@@ -49,7 +49,37 @@ DEFAULT_MAPPING_RULES: dict[str, tuple[str, ...]] = {
     "concentration_or_dose_unit": ("concentration_or_dose_unit", "dose_unit", "unit", "concentration_unit", "unit_concentration_unit"),
     "exposure_duration": ("exposure_duration", "duration", "time", "timepoint", "exposure_time", "factor_value_time"),
     "exposure_duration_unit": ("exposure_duration_unit", "duration_unit", "time_unit"),
-    "developmental_stage": ("developmental_age_or_stage_at_exposure", "developmental_stage", "stage", "day", "age", "developmental_age"),
+    "exposure_start_stage": (
+        "exposure_start_time_or_stage",
+        "developmental_age_or_stage_at_exposure",
+        "exposure_start_stage",
+        "exposure_start_day",
+        "exposure_start",
+        "start_day",
+        "start_stage",
+        "age_at_exposure",
+        "stage_at_exposure",
+    ),
+    "collection_stage": (
+        "developmental_age_or_stage_at_collection",
+        "collection_time_relative_to_exposure",
+        "collection_stage",
+        "collection_day",
+        "harvest_day",
+        "harvest_stage",
+        "collection_age",
+        "harvest_age",
+        "day_at_collection",
+    ),
+    "developmental_stage": (
+        "developmental_stage",
+        "stage",
+        "day",
+        "age",
+        "developmental_age",
+        "characteristics_age",
+        "characteristics_developmental_stage",
+    ),
     "species": ("species", "organism", "characteristics_organism"),
     "source_material_type": ("source_material_type", "material_type", "cell_type", "source_type"),
     "cell_line": ("cell_line_or_source_identifier", "cell_line", "line", "characteristics_cell_line", "cell_line_name"),
@@ -104,6 +134,9 @@ def _find_attribute_value(
 
 def _is_control_record(record: RawSampleRecord, rules: dict[str, tuple[str, ...]], defaults: dict[str, Any]) -> bool:
     """Determine whether a raw record represents a control condition."""
+    raw_ctrl_type, _ = _find_attribute_value(record, rules.get("control_type", ("control_type", "vehicle", "control")))
+    if raw_ctrl_type and str(raw_ctrl_type).lower() in ["vehicle", "control", "untreated", "negative_reference"]:
+        return True
     raw_cond_status, _ = _find_attribute_value(record, rules["condition_status"])
     cond_str = _clean_str(raw_cond_status) or defaults.get("condition_status")
     status_lower = cond_str.lower() if cond_str else ""
@@ -156,6 +189,10 @@ class CanonicalMetadataMapper:
             status: str = "reported",
         ) -> dict[str, Any]:
             nonlocal prov_counter
+            # If status is reported but original value is None, switch to explicit missingness
+            if val is None and status == "reported":
+                status = "unknown"
+
             if status != "reported":
                 return {
                     "original_value": None,
@@ -243,20 +280,60 @@ class CanonicalMetadataMapper:
 
         seen_sample_ids: set[str] = set()
 
-        # Pre-scan control records to determine if heterogeneous control groups exist in the study
-        ctrl_signatures: set[tuple[str, str, str, str]] = set()
+        # Pre-scan records to assess heterogeneity across controls and treatments
+        ctrl_signatures: set[tuple[str, str, str, str, str, str]] = set()
+        trt_durations: set[str] = set()
+        trt_stages: set[str] = set()
+        trt_cell_lines: set[str] = set()
+        trt_organoids: set[str] = set()
+        ctrl_durations: set[str] = set()
+        ctrl_cell_lines: set[str] = set()
+
         for rec in raw_records:
-            if _is_control_record(rec, self.rules, self.defaults):
+            is_ctrl = _is_control_record(rec, self.rules, self.defaults)
+
+            raw_dur_v, _ = _find_attribute_value(rec, self.rules["exposure_duration"])
+            dur_str_val = str(raw_dur_v).strip() if raw_dur_v is not None else ""
+
+            raw_es_v, _ = _find_attribute_value(rec, self.rules.get("exposure_start_stage", ()))
+            raw_cs_v, _ = _find_attribute_value(rec, self.rules.get("collection_stage", ()))
+            raw_gs_v, _ = _find_attribute_value(rec, self.rules.get("developmental_stage", ()))
+            st_str_val = (_clean_str(raw_es_v) or _clean_str(raw_cs_v) or _clean_str(raw_gs_v) or "").lower()
+
+            raw_cl_v, _ = _find_attribute_value(rec, self.rules["cell_line"])
+            cl_str_val = (_clean_str(raw_cl_v) or "").lower()
+
+            raw_org_v, _ = _find_attribute_value(rec, self.rules["organoid_type"])
+            org_str_val = (_clean_str(raw_org_v) or "").lower()
+
+            if is_ctrl:
                 raw_c_type, _ = _find_attribute_value(rec, self.rules["control_type"])
                 c_type = _clean_str(raw_c_type) or "vehicle"
                 raw_ag, _ = _find_attribute_value(rec, self.rules["agent_name"])
                 c_ag = _clean_str(raw_ag) or ""
-                raw_stage, _ = _find_attribute_value(rec, self.rules["developmental_stage"])
-                c_stage = _clean_str(raw_stage) or ""
-                raw_cl, _ = _find_attribute_value(rec, self.rules["cell_line"])
-                c_cl = _clean_str(raw_cl) or ""
-                ctrl_signatures.add((c_type, c_ag, c_stage, c_cl))
+                ctrl_signatures.add((c_type, c_ag, st_str_val, dur_str_val, cl_str_val, org_str_val))
+                if dur_str_val:
+                    ctrl_durations.add(dur_str_val)
+                if cl_str_val:
+                    ctrl_cell_lines.add(cl_str_val)
+            else:
+                if dur_str_val:
+                    trt_durations.add(dur_str_val)
+                if st_str_val:
+                    trt_stages.add(st_str_val)
+                if cl_str_val:
+                    trt_cell_lines.add(cl_str_val)
+                if org_str_val:
+                    trt_organoids.add(org_str_val)
+
         has_multiple_control_groups = len(ctrl_signatures) > 1
+        has_multiple_ctrl_durations = len(ctrl_durations) > 1
+        has_multiple_ctrl_cell_lines = len(ctrl_cell_lines) > 1
+
+        has_multiple_durations = len(trt_durations) > 1
+        has_multiple_stages = len(trt_stages) > 1
+        has_multiple_cell_lines = len(trt_cell_lines) > 1
+        has_multiple_organoids = len(trt_organoids) > 1
 
         for idx, rec in enumerate(raw_records):
             sid = rec.sample_id
@@ -278,37 +355,37 @@ class CanonicalMetadataMapper:
             status_lower = cond_str.lower() if cond_str else ""
 
             is_control = False
-            if any(k in status_lower for k in ["control", "ctrl", "baseline", "untreated", "vehicle", "none", "dmso"]):
+            is_treatment = False
+            raw_ctrl_type, ctrl_type_key = _find_attribute_value(rec, self.rules.get("control_type", ("control_type", "vehicle", "control")))
+            if raw_ctrl_type and str(raw_ctrl_type).lower() in ["vehicle", "control", "untreated", "negative_reference"]:
+                is_control = True
+            elif any(k in status_lower for k in ["control", "ctrl", "baseline", "untreated", "vehicle", "none", "dmso"]):
                 is_control = True
             elif "treat" in status_lower or "exposed" in status_lower or "vpa" in status_lower:
-                is_control = False
+                is_treatment = True
             else:
                 # Check agent name if condition status is ambiguous
                 raw_agent_check, _ = _find_attribute_value(rec, self.rules["agent_name"])
                 if raw_agent_check and str(raw_agent_check).lower() in ["none", "untreated", "vehicle", "control"]:
                     is_control = True
                 elif raw_agent_check and str(raw_agent_check).strip():
-                    is_control = False
+                    is_treatment = True
                 else:
                     findings.append(
                         MappingFinding(
                             severity="WARNING",
                             rule="ambiguous_condition_status",
                             field_path=f"samples[{idx}].condition_status",
-                            message=f"Sample '{sid}' has ambiguous condition status '{cond_str}'; defaulting to treatment.",
+                            message=f"Sample '{sid}' has unprovided or ambiguous condition status; preserved as unknown.",
                         )
                     )
-                    is_control = False
 
-            treatment_status = "control" if is_control else "treatment"
+            treatment_status = "control" if is_control else ("treatment" if is_treatment else None)
 
             # Resolve Chemical Identity
             raw_agent, agent_key = _find_attribute_value(rec, self.rules["agent_name"])
             clean_agent = _clean_str(raw_agent) or self.defaults.get("agent_name")
-            if is_control and not clean_agent:
-                clean_agent = "Vehicle Control"
-            elif not is_control and not clean_agent:
-                clean_agent = "Unknown Agent"
+            if is_treatment and not clean_agent:
                 findings.append(
                     MappingFinding(
                         severity="WARNING",
@@ -321,63 +398,102 @@ class CanonicalMetadataMapper:
             # Resolve Dose / Concentration
             raw_dose, dose_key = _find_attribute_value(rec, self.rules["concentration_or_dose"])
             raw_dose_unit, dose_unit_key = _find_attribute_value(rec, self.rules["concentration_or_dose_unit"])
-            dose_val = raw_dose if raw_dose is not None else (0.0 if is_control else self.defaults.get("concentration_or_dose"))
-            dose_unit = raw_dose_unit if raw_dose_unit is not None else ("uM" if is_control else self.defaults.get("concentration_or_dose_unit", "uM"))
+            dose_val = raw_dose if raw_dose is not None else self.defaults.get("concentration_or_dose")
+            dose_unit = raw_dose_unit if raw_dose_unit is not None else self.defaults.get("concentration_or_dose_unit")
 
             norm_dose = normalize_concentration(dose_val, dose_unit, target_unit=self.target_dose_unit)
 
-            # Resolve Duration
+            # Resolve Duration (no unsupported default)
             raw_dur, dur_key = _find_attribute_value(rec, self.rules["exposure_duration"])
             raw_dur_unit, dur_unit_key = _find_attribute_value(rec, self.rules["exposure_duration_unit"])
-            dur_val = raw_dur if raw_dur is not None else self.defaults.get("exposure_duration", 48.0)
-            dur_unit = raw_dur_unit if raw_dur_unit is not None else self.defaults.get("exposure_duration_unit", "h")
+            dur_val = raw_dur if raw_dur is not None else self.defaults.get("exposure_duration")
+            dur_unit = raw_dur_unit if raw_dur_unit is not None else self.defaults.get("exposure_duration_unit")
 
-            norm_dur = normalize_duration(dur_val, dur_unit, target_unit=self.target_duration_unit)
+            if dur_val is not None and dur_unit is not None:
+                norm_dur = normalize_duration(dur_val, dur_unit, target_unit=self.target_duration_unit)
+            else:
+                norm_dur = None
 
-            # Resolve Developmental Stage
-            raw_stage, stage_key = _find_attribute_value(rec, self.rules["developmental_stage"])
-            clean_stage = _clean_str(raw_stage) or self.defaults.get("developmental_stage", "Day 45")
+            # Resolve Developmental Stages: Separate Exposure Start Age vs Collection Age
+            raw_exp_stage, exp_stage_key = _find_attribute_value(rec, self.rules.get("exposure_start_stage", ()))
+            clean_exp_stage = _clean_str(raw_exp_stage) or self.defaults.get("exposure_start_stage") or self.defaults.get("developmental_age_or_stage_at_exposure")
 
-            # Resolve Biological Source / Cell Line
+            raw_col_stage, col_stage_key = _find_attribute_value(rec, self.rules.get("collection_stage", ()))
+            clean_col_stage = _clean_str(raw_col_stage) or self.defaults.get("collection_stage") or self.defaults.get("developmental_age_or_stage_at_collection")
+
+            raw_gen_stage, gen_stage_key = _find_attribute_value(rec, self.rules.get("developmental_stage", ()))
+            clean_gen_stage = _clean_str(raw_gen_stage) or self.defaults.get("developmental_stage")
+
+            # When the source provides only an ambiguous developmental-stage field,
+            # map it to the sample's collection age (developmental_age_or_stage_at_collection).
+            # Do NOT copy it into exposure start age; exposure start age remains distinct and unknown
+            # unless explicitly specified as an exposure start attribute.
+            if clean_col_stage is None and clean_gen_stage is not None:
+                clean_col_stage = clean_gen_stage
+                col_stage_key = gen_stage_key
+
+            # Resolve Biological Source / Cell Line / Material Type (no unsupported defaults)
             raw_species, sp_key = _find_attribute_value(rec, self.rules["species"])
-            species_str = _clean_str(raw_species) or self.defaults.get("species", "Homo sapiens")
+            clean_species = _clean_str(raw_species) or self.defaults.get("species")
 
             raw_cell_line, cl_key = _find_attribute_value(rec, self.rules["cell_line"])
-            cell_line_str = _clean_str(raw_cell_line) or self.defaults.get("cell_line", "cell_line_01")
+            clean_cell_line = _clean_str(raw_cell_line) or self.defaults.get("cell_line")
 
             raw_mat_type, mat_key = _find_attribute_value(rec, self.rules["source_material_type"])
-            mat_type_str = _clean_str(raw_mat_type) or self.defaults.get("source_material_type", "iPSC")
-            if mat_type_str not in ["iPSC", "hESC", "other"]:
-                mat_type_str = "iPSC" if "ipsc" in mat_type_str.lower() else "other"
+            clean_mat_type = _clean_str(raw_mat_type) or self.defaults.get("source_material_type")
 
-            bio_source_id = f"source_{re.sub(r'[^a-zA-Z0-9_]', '_', cell_line_str)}"
+            bio_source_id = f"source_{re.sub(r'[^a-zA-Z0-9_]', '_', clean_cell_line)}" if clean_cell_line else f"source_{exp_id}_unknown"
+
+            if clean_mat_type:
+                m_lower = clean_mat_type.lower()
+                if "ipsc" in m_lower or "induced pluripotent" in m_lower:
+                    norm_mat = "iPSC"
+                elif "hesc" in m_lower or "embryonic" in m_lower:
+                    norm_mat = "hESC"
+                elif clean_mat_type in ["iPSC", "hESC", "other"]:
+                    norm_mat = clean_mat_type
+                else:
+                    norm_mat = "other"
+                mat_record = make_value_record(clean_mat_type, norm_mat, "biological_sources", bio_source_id, "source_material_type", mat_key, status="reported")
+            else:
+                mat_record = make_value_record(None, None, "biological_sources", bio_source_id, "source_material_type", None, status="unknown")
+
+            if clean_species is not None:
+                species_record = make_value_record(clean_species, clean_species, "biological_sources", bio_source_id, "species", sp_key, status="reported")
+            else:
+                species_record = make_value_record(None, None, "biological_sources", bio_source_id, "species", None, status="unknown")
+
+            if clean_cell_line is not None:
+                cell_line_record = make_value_record(clean_cell_line, clean_cell_line, "biological_sources", bio_source_id, "cell_line_or_source_identifier", cl_key, status="reported")
+            else:
+                cell_line_record = make_value_record(None, None, "biological_sources", bio_source_id, "cell_line_or_source_identifier", None, status="unknown")
+
             if bio_source_id not in bio_sources_map:
                 bio_sources_map[bio_source_id] = {
                     "biological_source_id": bio_source_id,
-                    "species": make_value_record(species_str, species_str, "biological_sources", bio_source_id, "species", sp_key),
-                    "source_material_type": make_value_record(mat_type_str, mat_type_str, "biological_sources", bio_source_id, "source_material_type", mat_key),
-                    "cell_line_or_source_identifier": make_value_record(cell_line_str, cell_line_str, "biological_sources", bio_source_id, "cell_line_or_source_identifier", cl_key),
+                    "species": species_record,
+                    "source_material_type": mat_record,
+                    "cell_line_or_source_identifier": cell_line_record,
                     "metadata_validation_status": "not_validated",
                 }
 
-            # Resolve Organoid Context
+            # Resolve Organoid Context (no unsupported defaults)
             raw_org_type, org_key = _find_attribute_value(rec, self.rules["organoid_type"])
-            org_type_str = _clean_str(raw_org_type) or self.defaults.get("organoid_type", "cerebral organoid")
+            org_type_str = _clean_str(raw_org_type) or self.defaults.get("organoid_type")
 
             raw_region, reg_key = _find_attribute_value(rec, self.rules["brain_region"])
-            region_str = _clean_str(raw_region) or self.defaults.get("brain_region", "dorsal forebrain")
+            region_str = _clean_str(raw_region) or self.defaults.get("brain_region")
 
-            org_ctx_id = f"ctx_{re.sub(r'[^a-zA-Z0-9_]', '_', org_type_str)}"
+            org_ctx_id = f"ctx_{re.sub(r'[^a-zA-Z0-9_]', '_', org_type_str)}" if org_type_str else f"ctx_{exp_id}_unknown"
             if org_ctx_id not in organoid_contexts_map:
                 organoid_contexts_map[org_ctx_id] = {
                     "organoid_context_id": org_ctx_id,
-                    "organoid_type": make_value_record(org_type_str, org_type_str, "organoid_contexts", org_ctx_id, "organoid_type", org_key),
-                    "brain_region_or_model_identity": make_value_record(region_str, region_str, "organoid_contexts", org_ctx_id, "brain_region_or_model_identity", reg_key),
+                    "organoid_type": make_value_record(org_type_str, org_type_str, "organoid_contexts", org_ctx_id, "organoid_type", org_key, status="reported" if org_type_str else "unknown"),
+                    "brain_region_or_model_identity": make_value_record(region_str, region_str, "organoid_contexts", org_ctx_id, "brain_region_or_model_identity", reg_key, status="reported" if region_str else "unknown"),
                     "metadata_validation_status": "not_validated",
                 }
 
             # Construct Grouping Condition ID
-            # Group by: treatment/control + agent + dose + duration
             if is_control:
                 raw_ctrl_type, ctrl_type_key = _find_attribute_value(rec, self.rules["control_type"])
                 clean_ctrl_type = _clean_str(raw_ctrl_type) or "vehicle"
@@ -388,25 +504,58 @@ class CanonicalMetadataMapper:
                     quals = [clean_ctrl_type]
                     if clean_agent and clean_agent.lower() not in ("control", "ctrl", "vehicle", "none", "mock", "untreated", ""):
                         quals.append(re.sub(r"[^a-zA-Z0-9_]", "_", clean_agent.lower()))
-                    if clean_stage:
-                        quals.append(re.sub(r"[^a-zA-Z0-9_]", "_", clean_stage.lower()))
+                    if clean_exp_stage or clean_col_stage:
+                        st = clean_exp_stage or clean_col_stage
+                        quals.append(re.sub(r"[^a-zA-Z0-9_]", "_", st.lower()))
+                    if has_multiple_ctrl_durations:
+                        dur_lbl = f"{norm_dur.normalized_value}{norm_dur.normalized_unit}" if (norm_dur and norm_dur.normalized_unit) else (f"{dur_val}{dur_unit or ''}" if dur_val is not None else "")
+                        if dur_lbl:
+                            quals.append(dur_lbl)
+                    if has_multiple_ctrl_cell_lines and cell_line_str:
+                        quals.append(re.sub(r"[^a-zA-Z0-9_]", "_", cell_line_str.lower()))
                     cond_id = f"cond_{exp_id}_control_{'_'.join(quals)}"
                     cond_label = f"Control ({' '.join(quals)})"
                 else:
                     cond_id = f"cond_{exp_id}_control"
                     cond_label = "Vehicle Control"
+            elif is_treatment:
+                agent_slug = re.sub(r"[^a-zA-Z0-9_]", "_", clean_agent.lower()) if clean_agent else "unknown_agent"
+                dose_unit_str = f" {dose_unit}" if dose_unit else ""
+                dose_slug = f"{norm_dose.normalized_value or dose_val}{norm_dose.normalized_unit or dose_unit or ''}" if dose_val is not None else "dose_unspecified"
+
+                quals = []
+                if has_multiple_durations:
+                    dur_lbl = f"{norm_dur.normalized_value}{norm_dur.normalized_unit}" if (norm_dur and norm_dur.normalized_unit) else (f"{dur_val}{dur_unit or ''}" if dur_val is not None else "")
+                    if dur_lbl:
+                        quals.append(dur_lbl)
+                st_slug = clean_exp_stage or clean_col_stage
+                if has_multiple_stages and st_slug:
+                    quals.append(re.sub(r"[^a-zA-Z0-9_]", "_", st_slug.lower()))
+                if has_multiple_cell_lines and cell_line_str:
+                    quals.append(re.sub(r"[^a-zA-Z0-9_]", "_", cell_line_str.lower()))
+                if has_multiple_organoids and org_type_str:
+                    quals.append(re.sub(r"[^a-zA-Z0-9_]", "_", org_type_str.lower()))
+
+                if quals:
+                    cond_id = f"cond_{exp_id}_{agent_slug}_{dose_slug}_{'_'.join(quals)}"
+                    cond_label = f"{clean_agent or 'Unknown Agent'} {dose_val}{dose_unit_str} ({' '.join(quals)})"
+                else:
+                    cond_id = f"cond_{exp_id}_{agent_slug}_{dose_slug}"
+                    cond_label = f"{clean_agent or 'Unknown Agent'} {dose_val}{dose_unit_str}".strip() if dose_val is not None else (clean_agent or "Unknown Agent")
             else:
-                agent_slug = re.sub(r"[^a-zA-Z0-9_]", "_", clean_agent.lower())
-                dose_slug = f"{norm_dose.normalized_value or dose_val}{norm_dose.normalized_unit or dose_unit}"
-                cond_id = f"cond_{exp_id}_{agent_slug}_{dose_slug}"
-                cond_label = f"{clean_agent} {dose_val} {dose_unit}"
+                cond_id = f"cond_{exp_id}_unknown_{sid}"
+                cond_label = f"Sample {sid} (unspecified condition)"
 
             if cond_id not in conditions_map:
+                if treatment_status is not None:
+                    treat_rec = make_value_record(treatment_status, treatment_status, "conditions", cond_id, "treatment_control_status", cond_status_key)
+                else:
+                    treat_rec = make_value_record(None, None, "conditions", cond_id, "treatment_control_status", cond_status_key, status="unknown")
                 cond_dict = {
                     "condition_id": cond_id,
                     "experiment_id": exp_id,
                     "condition_label": make_value_record(cond_label, cond_label, "conditions", cond_id, "condition_label", "condition_label"),
-                    "treatment_control_status": make_value_record(treatment_status, treatment_status, "conditions", cond_id, "treatment_control_status", cond_status_key),
+                    "treatment_control_status": treat_rec,
                     "metadata_validation_status": "not_validated",
                 }
                 if is_control:
@@ -420,24 +569,82 @@ class CanonicalMetadataMapper:
                     "exposure_id": exp_rec_id,
                     "condition_id": cond_id,
                     "exposure_scope": "condition_planned",
-                    "developmental_age_or_stage_at_exposure": make_value_record(clean_stage, clean_stage, "exposures", exp_rec_id, "developmental_age_or_stage_at_exposure", stage_key, source_loc=rec.source_locator),
+                    "developmental_age_or_stage_at_exposure": make_value_record(
+                        clean_exp_stage,
+                        clean_exp_stage,
+                        "exposures",
+                        exp_rec_id,
+                        "developmental_age_or_stage_at_exposure",
+                        exp_stage_key,
+                        source_loc=rec.source_locator,
+                        status="reported" if clean_exp_stage is not None else "unknown",
+                    ),
                     "metadata_validation_status": "not_validated",
                 }
+                if clean_exp_stage is not None:
+                    exposure_entry["exposure_start_time_or_stage"] = make_value_record(
+                        clean_exp_stage,
+                        clean_exp_stage,
+                        "exposures",
+                        exp_rec_id,
+                        "exposure_start_time_or_stage",
+                        exp_stage_key,
+                        source_loc=rec.source_locator,
+                    )
                 if is_control:
                     exposure_entry["vehicle"] = make_value_record("vehicle", "vehicle", "exposures", exp_rec_id, "vehicle", "vehicle", source_loc=rec.source_locator)
-                else:
-                    exposure_entry["agent_name"] = make_value_record(clean_agent, clean_agent, "exposures", exp_rec_id, "agent_name", agent_key, source_loc=rec.source_locator)
-                    if norm_dose.original_value is not None:
-                        exposure_entry["concentration_or_dose"] = make_value_record(norm_dose.original_value, norm_dose.normalized_value, "exposures", exp_rec_id, "concentration_or_dose", dose_key, source_loc=rec.source_locator)
-                        exposure_entry["concentration_or_dose_unit"] = make_value_record(norm_dose.original_unit, norm_dose.normalized_unit, "exposures", exp_rec_id, "concentration_or_dose_unit", dose_unit_key, source_loc=rec.source_locator)
-                    if norm_dur.original_value is not None:
+                    if norm_dur is not None and norm_dur.original_value is not None and norm_dur.normalized_unit is not None:
                         exposure_entry["exposure_duration"] = make_value_record(norm_dur.original_value, norm_dur.normalized_value, "exposures", exp_rec_id, "exposure_duration", dur_key, source_loc=rec.source_locator)
                         exposure_entry["exposure_duration_unit"] = make_value_record(norm_dur.original_unit, norm_dur.normalized_unit, "exposures", exp_rec_id, "exposure_duration_unit", dur_unit_key, source_loc=rec.source_locator)
+                    elif dur_val is not None:
+                        exposure_entry["exposure_duration"] = make_value_record(dur_val, None, "exposures", exp_rec_id, "exposure_duration", dur_key, source_loc=rec.source_locator)
+                        exposure_entry["exposure_duration_unit"] = make_value_record(raw_dur_unit, None, "exposures", exp_rec_id, "exposure_duration_unit", dur_unit_key, source_loc=rec.source_locator, status="reported" if raw_dur_unit is not None else "unknown")
+                    else:
+                        exposure_entry["exposure_duration"] = make_value_record(None, None, "exposures", exp_rec_id, "exposure_duration", None, status="missing_not_reported")
+                        exposure_entry["exposure_duration_unit"] = make_value_record(None, None, "exposures", exp_rec_id, "exposure_duration_unit", None, status="missing_not_reported")
+                elif is_treatment:
+                    if clean_agent:
+                        exposure_entry["agent_name"] = make_value_record(clean_agent, clean_agent, "exposures", exp_rec_id, "agent_name", agent_key, source_loc=rec.source_locator)
+                    else:
+                        exposure_entry["agent_name"] = make_value_record(None, None, "exposures", exp_rec_id, "agent_name", None, status="missing_not_reported")
+                    if norm_dose.original_value is not None:
+                        has_valid_dose_unit = norm_dose.normalized_unit is not None
+                        norm_dose_val = norm_dose.normalized_value if has_valid_dose_unit else None
+                        norm_dose_unit = norm_dose.normalized_unit if has_valid_dose_unit else None
+                        unit_status = "reported" if raw_dose_unit is not None else "unknown"
+                        exposure_entry["concentration_or_dose"] = make_value_record(norm_dose.original_value, norm_dose_val, "exposures", exp_rec_id, "concentration_or_dose", dose_key, source_loc=rec.source_locator)
+                        exposure_entry["concentration_or_dose_unit"] = make_value_record(norm_dose.original_unit, norm_dose_unit, "exposures", exp_rec_id, "concentration_or_dose_unit", dose_unit_key, source_loc=rec.source_locator, status=unit_status)
+                    else:
+                        exposure_entry["concentration_or_dose"] = make_value_record(None, None, "exposures", exp_rec_id, "concentration_or_dose", None, status="missing_not_reported")
+                        exposure_entry["concentration_or_dose_unit"] = make_value_record(None, None, "exposures", exp_rec_id, "concentration_or_dose_unit", None, status="missing_not_reported")
+                    if norm_dur is not None and norm_dur.original_value is not None and norm_dur.normalized_unit is not None:
+                        exposure_entry["exposure_duration"] = make_value_record(norm_dur.original_value, norm_dur.normalized_value, "exposures", exp_rec_id, "exposure_duration", dur_key, source_loc=rec.source_locator)
+                        exposure_entry["exposure_duration_unit"] = make_value_record(norm_dur.original_unit, norm_dur.normalized_unit, "exposures", exp_rec_id, "exposure_duration_unit", dur_unit_key, source_loc=rec.source_locator)
+                    elif dur_val is not None:
+                        unit_status = "reported" if raw_dur_unit is not None else "unknown"
+                        exposure_entry["exposure_duration"] = make_value_record(dur_val, None, "exposures", exp_rec_id, "exposure_duration", dur_key, source_loc=rec.source_locator)
+                        exposure_entry["exposure_duration_unit"] = make_value_record(raw_dur_unit, None, "exposures", exp_rec_id, "exposure_duration_unit", dur_unit_key, source_loc=rec.source_locator, status=unit_status)
+                    else:
+                        exposure_entry["exposure_duration"] = make_value_record(None, None, "exposures", exp_rec_id, "exposure_duration", None, status="missing_not_reported")
+                        exposure_entry["exposure_duration_unit"] = make_value_record(None, None, "exposures", exp_rec_id, "exposure_duration_unit", None, status="missing_not_reported")
+                else:
+                    exposure_entry["agent_name"] = make_value_record(None, None, "exposures", exp_rec_id, "agent_name", None, status="unknown")
+                    exposure_entry["concentration_or_dose"] = make_value_record(None, None, "exposures", exp_rec_id, "concentration_or_dose", None, status="missing_not_reported")
+                    exposure_entry["concentration_or_dose_unit"] = make_value_record(None, None, "exposures", exp_rec_id, "concentration_or_dose_unit", None, status="missing_not_reported")
+                    exposure_entry["exposure_duration"] = make_value_record(None, None, "exposures", exp_rec_id, "exposure_duration", None, status="missing_not_reported")
+                    exposure_entry["exposure_duration_unit"] = make_value_record(None, None, "exposures", exp_rec_id, "exposure_duration_unit", None, status="missing_not_reported")
                 exposures_map[exp_rec_id] = exposure_entry
 
-            # Resolve Biological Replicate ID
+            # Resolve Biological Replicate ID (no invented default)
             raw_rep, rep_key = _find_attribute_value(rec, self.rules["biological_replicate_id"])
-            rep_str = _clean_str(raw_rep) or f"rep_{sid}"
+            clean_rep = _clean_str(raw_rep) or self.defaults.get("biological_replicate_id")
+            if clean_rep and clean_rep.lower() in ("none", "nan", "unknown", "unverified", "null", ""):
+                clean_rep = None
+
+            if clean_rep is not None:
+                rep_record = make_value_record(clean_rep, clean_rep, "samples", sid, "biological_replicate_id", rep_key, status="reported")
+            else:
+                rep_record = make_value_record(None, None, "samples", sid, "biological_replicate_id", rep_key, status="unknown")
 
             # Construct Canonical Sample Entry
             sample_entry: dict[str, Any] = {
@@ -446,9 +653,37 @@ class CanonicalMetadataMapper:
                 "condition_id": cond_id,
                 "biological_source_id": bio_source_id,
                 "organoid_context_id": org_ctx_id,
-                "biological_replicate_id": make_value_record(rep_str, rep_str, "samples", sid, "biological_replicate_id", rep_key),
-                "developmental_age_or_stage_at_collection": make_value_record(clean_stage, clean_stage, "samples", sid, "developmental_age_or_stage_at_collection", stage_key),
-                "collection_time_relative_to_exposure": make_value_record(f"{dur_val} {dur_unit}", f"{norm_dur.normalized_value} {norm_dur.normalized_unit}", "samples", sid, "collection_time_relative_to_exposure", dur_key),
+                "biological_replicate_id": rep_record,
+                "developmental_age_or_stage_at_collection": make_value_record(
+                    clean_col_stage,
+                    clean_col_stage,
+                    "samples",
+                    sid,
+                    "developmental_age_or_stage_at_collection",
+                    col_stage_key,
+                    status="reported" if clean_col_stage is not None else "unknown",
+                ),
+                "collection_time_relative_to_exposure": (
+                    make_value_record(
+                        f"{dur_val} {dur_unit}".strip() if dur_unit else str(dur_val),
+                        f"{norm_dur.normalized_value} {norm_dur.normalized_unit}" if (norm_dur and norm_dur.normalized_unit) else None,
+                        "samples",
+                        sid,
+                        "collection_time_relative_to_exposure",
+                        dur_key,
+                        status="reported" if dur_val is not None else "unknown",
+                    )
+                    if dur_val is not None
+                    else make_value_record(
+                        None,
+                        None,
+                        "samples",
+                        sid,
+                        "collection_time_relative_to_exposure",
+                        None,
+                        status="unknown",
+                    )
+                ),
                 "metadata_validation_status": "not_validated",
             }
             samples.append(sample_entry)
@@ -516,12 +751,18 @@ class CanonicalMetadataMapper:
                     stages.add(str(exp_st).strip().lower())
 
                 durs: set[str] = set()
+                dur_nums: set[float] = set()
                 for s in c_samples:
                     dur_val = s.get("collection_time_relative_to_exposure", {}).get("normalized_value")
                     if dur_val:
                         durs.add(str(dur_val).strip().lower())
                 exp_dur_val = c_exp.get("exposure_duration", {}).get("normalized_value") or c_exp.get("exposure_duration", {}).get("original_value")
                 exp_dur_u = c_exp.get("exposure_duration_unit", {}).get("normalized_value") or c_exp.get("exposure_duration_unit", {}).get("original_value")
+                if exp_dur_val is not None:
+                    try:
+                        dur_nums.add(float(exp_dur_val))
+                    except (ValueError, TypeError):
+                        pass
                 if exp_dur_val is not None and exp_dur_u is not None:
                     durs.add(f"{exp_dur_val} {exp_dur_u}".strip().lower())
 
@@ -536,6 +777,7 @@ class CanonicalMetadataMapper:
                     "org_contexts": org_ctxs,
                     "stages": stages,
                     "durations": durs,
+                    "duration_numbers": dur_nums,
                     "vehicles": vehs,
                 }
 
@@ -560,6 +802,19 @@ class CanonicalMetadataMapper:
                     # Developmental stage check
                     if t_prof["stages"] and c_prof["stages"]:
                         if not (t_prof["stages"] & c_prof["stages"]):
+                            continue
+
+                    # Exposure duration check: prevent automatic matching when known durations conflict
+                    if t_prof["duration_numbers"] and c_prof["duration_numbers"]:
+                        if not (t_prof["duration_numbers"] & c_prof["duration_numbers"]):
+                            continue
+                    elif t_prof["durations"] and c_prof["durations"]:
+                        if not (t_prof["durations"] & c_prof["durations"]):
+                            continue
+
+                    # Vehicle check: prevent matching when known vehicles conflict
+                    if t_prof["vehicles"] and c_prof["vehicles"]:
+                        if not (t_prof["vehicles"] & c_prof["vehicles"]):
                             continue
 
                     compatible_controls.append(c_cid)
