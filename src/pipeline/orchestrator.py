@@ -1,0 +1,1226 @@
+"""Unified governed pipeline orchestrator for DNT-Organoid-AI.
+
+Connects Stages 1 through 8 into one governed execution workflow:
+- Routes input files via canonical RouteExecutionPlan.
+- Enforces strict biological replication guards (n >= 2) before DESeq2.
+- Respects Stage 8 data eligibility (single-contrast Stage 8B blocked, GSEA universe reconciliation).
+- Quarantines independent DNT reference labels to prevent data leakage.
+- Saves all outputs to canonical run-isolated directories (outputs/runs/<RUN_ID>/).
+- Preserves GSM sample accessions and metadata across all stages and feature records.
+"""
+
+from __future__ import annotations
+
+from copy import deepcopy
+from dataclasses import asdict
+from datetime import datetime, timezone
+import json
+import logging
+import os
+from pathlib import Path
+import time
+from typing import Any
+
+import pandas as pd
+
+from src.differential_expression.models import (
+    DifferentialExpressionContrastResult,
+    DifferentialExpressionDataset,
+)
+from src.differential_expression.pipeline import run_differential_expression
+from src.differential_expression.published_adapter import ingest_published_deg_table
+from src.features.compound_pathway.models import PathwayEvidenceStatus
+from src.features.compound_pathway.runner import build_stage8d_evidence_pipeline, export_evidence_to_csv
+from src.features.coresponse.within_study import (
+    CoresponseQCStatus,
+    analyze_within_study_coexpression,
+)
+from src.features.cross_study.models import ConditionGeneResponseRegistry
+from src.features.cross_study.registry import build_condition_gene_response_registry
+from src.features.cross_study.serialization import export_registry_to_csv
+from src.features.pathway.pipeline import (
+    export_pathway_results_to_csv,
+    export_retained_non_entrez_genes_to_csv,
+    export_statistically_eligible_universe_to_csv,
+    run_pathway_enrichment_for_contrast,
+)
+from src.gene_harmonization.config import load_config as load_harmonization_config
+from src.gene_harmonization.harmonizer import harmonize_bulk_counts
+from src.gene_harmonization.reference import GeneReference
+from src.ingestion.models import Route
+from src.metadata.validator import MetadataValidator
+from src.normalization.normalizer import normalize_bulk_dataset
+from src.normalization.provenance_gate import ingest_processed_expression_matrix
+from src.pipeline.models import (
+    AnalysisRunConfig,
+    AnalysisRunManifest,
+    StageExecutionRecord,
+    StageStatus,
+    UnifiedPipelineResult,
+)
+from src.pipeline.storage import (
+    CanonicalRunStore,
+    generate_run_id,
+    probe_runtime_environment,
+    sha256_file,
+)
+from src.qc.config import load_rules
+from src.qc.matrix import CountMatrix, read_matrix
+from src.qc.result import Status as QCStatus
+from src.qc.validator import validate_bulk_counts
+from src.response_builder.builder import build_response_contrasts
+from src.response_builder.models import ContrastStatus
+from src.routing.dispatcher import plan_route_execution
+
+
+_CACHED_GENE_REF: GeneReference | None = None
+
+
+def _get_cached_gene_reference() -> GeneReference:
+    """Retrieve or load cached GeneReference for Ensembl Release 112."""
+    global _CACHED_GENE_REF
+    if _CACHED_GENE_REF is None:
+        cfg = load_harmonization_config()
+        _CACHED_GENE_REF = GeneReference.load_from_config(cfg)
+    return _CACHED_GENE_REF
+
+
+def _quarantine_dnt_labels(metadata: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Strictly quarantine any DNT outcome labels or toxicological classifications.
+    
+    Prevents reference label leakage into Stages 1-8 feature generation.
+    Returns (sanitized_metadata, quarantined_records).
+    """
+    clean_meta = deepcopy(metadata)
+    quarantined: list[dict[str, Any]] = []
+
+    if "dnt_reference_evidence" in clean_meta and clean_meta["dnt_reference_evidence"]:
+        quarantined.extend(clean_meta["dnt_reference_evidence"])
+        clean_meta["dnt_reference_evidence"] = []
+    elif "dnt_reference_evidence" not in clean_meta:
+        clean_meta["dnt_reference_evidence"] = []
+
+    # Also clean sample records if they carry raw DNT labels
+    if "samples" in clean_meta:
+        for s in clean_meta["samples"]:
+            for k in list(s.keys()):
+                if "dnt" in k.lower() or "label" in k.lower() or "toxic" in k.lower():
+                    quarantined.append({"sample_id": s.get("sample_id"), "field": k, "value": s.pop(k)})
+
+    return clean_meta, quarantined
+
+
+def run_governed_pipeline(
+    config: AnalysisRunConfig,
+    gene_reference: GeneReference | None = None,
+    mock_deseq2_runner: Any = None,
+    mock_gsea_runner: Any = None,
+) -> UnifiedPipelineResult:
+    """Execute the end-to-end governed pipeline across Stages 1-8.
+    
+    Enforces:
+    - Route governance.
+    - Lossless GSM accession preservation.
+    - Biological replication checks.
+    - Non-overwriting run isolation.
+    - Complete provenance recording.
+    """
+    start_time_all = datetime.now(timezone.utc)
+    start_iso = start_time_all.isoformat()
+
+    # 1. Initialize Run ID and Directory
+    run_id = config.run_id or generate_run_id(config.dataset_id, start_time_all)
+    run_store = CanonicalRunStore(config.output_base_dir)
+    run_dir = run_store.initialize_run_directory(run_id)
+
+    # 2. Setup run-isolated logger
+    log_file = run_dir / "execution.log"
+    logger = logging.getLogger(f"pipeline_{run_id}")
+    logger.setLevel(logging.INFO)
+    fh = logging.FileHandler(log_file, encoding="utf-8")
+    fh.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
+    logger.addHandler(fh)
+    logger.info(f"Initialized governed pipeline run '{run_id}' for dataset '{config.dataset_id}'.")
+
+    stage_records: dict[str, StageExecutionRecord] = {}
+    created_artifacts: dict[str, Path] = {}
+    software_versions = probe_runtime_environment(config.r_binary_path)
+    input_assets_manifest: list[dict[str, Any]] = []
+
+    # 3. Record input asset checksum
+    if config.input_path.is_file():
+        inp_checksum = sha256_file(config.input_path)
+        input_assets_manifest.append({
+            "path": str(config.input_path),
+            "sha256": inp_checksum,
+            "size_bytes": config.input_path.stat().st_size,
+        })
+        logger.info(f"Verified input asset '{config.input_path}' (SHA-256: {inp_checksum[:12]}...).")
+    else:
+        logger.warning(f"Input path '{config.input_path}' is not a local regular file.")
+
+    # 4. Quarantine DNT labels
+    sanitized_metadata, quarantined_labels = _quarantine_dnt_labels(config.canonical_metadata)
+    if quarantined_labels:
+        logger.info(f"Quarantined {len(quarantined_labels)} DNT reference label records from feature generation.")
+
+    # Align input asset source references with config.input_path if valid local file
+    if config.input_path.is_file() and sanitized_metadata.get("input_data_assets"):
+        for asset in sanitized_metadata["input_data_assets"]:
+            src_ref = asset.get("source_file_identifier_or_reference")
+            if isinstance(src_ref, dict):
+                norm_val = src_ref.get("normalized_value")
+                if not norm_val or not Path(str(norm_val)).exists():
+                    src_ref["normalized_value"] = str(config.input_path)
+                    src_ref["original_value"] = str(config.input_path)
+
+    # 5. Route Planning (Stage 1 / Format Detection)
+    t0 = time.perf_counter()
+    st1_start = datetime.now(timezone.utc).isoformat()
+    if sanitized_metadata.get("input_data_assets"):
+        route_plan = plan_route_execution(sanitized_metadata)
+        effective_route = config.force_route or str(route_plan.route)
+        plan_status = route_plan.status
+    else:
+        ext = config.input_path.suffix.lower()
+        if ext in (".fastq", ".fq", ".gz") and ("_1" in config.input_path.name or "_2" in config.input_path.name):
+            effective_route = config.force_route or str(Route.RAW_READ_PIPELINE)
+            plan_status = "READY_FOR_EXECUTION"
+        elif ext in (".xlsx", ".xls"):
+            effective_route = config.force_route or str(Route.DIFFERENTIAL_EXPRESSION_PIPELINE)
+            plan_status = "READY_FOR_EXECUTION"
+        else:
+            effective_route = config.force_route or str(Route.BULK_RAW_COUNT_PIPELINE)
+            plan_status = "READY_FOR_BULK_COUNT_PIPELINE"
+
+    st1_dur = time.perf_counter() - t0
+    st1_end = datetime.now(timezone.utc).isoformat()
+
+    logger.info(f"Route planning completed: {effective_route} (status: {plan_status}).")
+    stage_records["stage_1_routing"] = StageExecutionRecord(
+        stage_id="stage_1_routing",
+        stage_name="Route Planning & Modality Detection",
+        status=StageStatus.PASSED if (plan_status in ("READY_FOR_EXECUTION", "READY_FOR_BULK_COUNT_PIPELINE") or bool(config.force_route)) else StageStatus.BLOCKED,
+        start_time_utc=st1_start,
+        end_time_utc=st1_end,
+        duration_seconds=st1_dur,
+        metrics={"route": effective_route, "plan_status": plan_status},
+    )
+
+    # 6. Metadata Validation (Stages 3-4)
+    t0 = time.perf_counter()
+    st3_start = datetime.now(timezone.utc).isoformat()
+    val = MetadataValidator()
+    val_res = val.validate(sanitized_metadata)
+    st3_dur = time.perf_counter() - t0
+    st3_end = datetime.now(timezone.utc).isoformat()
+
+    is_meta_valid = str(val_res.status).upper() in ("VALID", "VALID_WITH_WARNINGS")
+    meta_status = StageStatus.PASSED if is_meta_valid else StageStatus.FAILED
+    meta_warnings = tuple(f.message for f in val_res.findings if f.severity.lower() == "warning")
+    meta_errors = tuple(f.message for f in val_res.findings if f.severity.lower() == "error")
+
+    stage_records["stage_3_metadata"] = StageExecutionRecord(
+        stage_id="stage_3_metadata",
+        stage_name="Metadata Validation & Schema Invariants",
+        status=meta_status,
+        start_time_utc=st3_start,
+        end_time_utc=st3_end,
+        duration_seconds=st3_dur,
+        metrics={"is_valid": is_meta_valid, "findings_count": len(val_res.findings)},
+        warnings=meta_warnings,
+        errors=meta_errors,
+    )
+    logger.info(f"Metadata validation completed: {meta_status} ({len(val_res.findings)} findings).")
+
+    # Halt if metadata is invalid and not forced
+    if not is_meta_valid and not config.force_route:
+        logger.error("Pipeline halting early due to invalid canonical metadata.")
+        return _finalize_run(
+            run_id=run_id,
+            dataset_id=config.dataset_id,
+            route_name=effective_route,
+            overall_status=StageStatus.FAILED,
+            stage_records=stage_records,
+            created_artifacts=created_artifacts,
+            run_dir=run_dir,
+            run_store=run_store,
+            config=config,
+            software_versions=software_versions,
+            input_assets_manifest=input_assets_manifest,
+            start_iso=start_iso,
+            logger=logger,
+            error_message="Canonical metadata validation failed.",
+        )
+
+    # 7. Ingestion & Format Parsing (Stage 5)
+    t0 = time.perf_counter()
+    st5_start = datetime.now(timezone.utc).isoformat()
+    raw_matrix: CountMatrix | None = None
+    published_contrast_result: DifferentialExpressionContrastResult | None = None
+    processed_dataset: Any = None
+    is_raw_reads_input = False
+
+    try:
+        if effective_route == str(Route.DIFFERENTIAL_EXPRESSION_PIPELINE) or config.input_path.suffix.lower() in (".xlsx", ".xls"):
+            logger.info("Ingesting published differential expression table.")
+            published_contrast_result, _ = ingest_published_deg_table(
+                deg_table_path=config.input_path,
+                metadata=sanitized_metadata,
+            )
+            st5_status = StageStatus.PASSED
+        elif effective_route == str(Route.PROCESSED_EXPRESSION_PIPELINE):
+            logger.info("Ingesting processed continuous expression matrix.")
+            processed_dataset = ingest_processed_expression_matrix(
+                matrix_path=config.input_path,
+                metadata=sanitized_metadata,
+            )
+            st5_status = StageStatus.PASSED
+        elif effective_route == str(Route.RAW_READ_PIPELINE) and (
+            config.input_path.name.endswith(".fastq")
+            or config.input_path.name.endswith(".fastq.gz")
+            or config.input_path.name.endswith(".fq.gz")
+            or config.input_path.suffix.lower() == ".sra"
+        ):
+            logger.info(f"Ingesting raw reads asset '{config.input_path.name}' via RAW_READ_PIPELINE.")
+            is_raw_reads_input = True
+            st5_status = StageStatus.PASSED
+        else:
+            logger.info(f"Reading raw count matrix from '{config.input_path}'.")
+            qc_rules = load_rules()
+            raw_matrix, matrix_findings = read_matrix(config.input_path, qc_rules)
+            st5_status = StageStatus.PASSED
+    except Exception as exc:
+        logger.error(f"Input ingestion failed: {exc}", exc_info=True)
+        st5_status = StageStatus.FAILED
+        stage_records["stage_5_ingestion"] = StageExecutionRecord(
+            stage_id="stage_5_ingestion",
+            stage_name="Input Parsing & Matrix Construction",
+            status=StageStatus.FAILED,
+            start_time_utc=st5_start,
+            end_time_utc=datetime.now(timezone.utc).isoformat(),
+            duration_seconds=time.perf_counter() - t0,
+            errors=(str(exc),),
+        )
+        return _finalize_run(
+            run_id=run_id,
+            dataset_id=config.dataset_id,
+            route_name=effective_route,
+            overall_status=StageStatus.FAILED,
+            stage_records=stage_records,
+            created_artifacts=created_artifacts,
+            run_dir=run_dir,
+            run_store=run_store,
+            config=config,
+            software_versions=software_versions,
+            input_assets_manifest=input_assets_manifest,
+            start_iso=start_iso,
+            logger=logger,
+            error_message=f"Input ingestion failed: {exc}",
+        )
+
+    st5_dur = time.perf_counter() - t0
+    st5_end = datetime.now(timezone.utc).isoformat()
+    st5_metrics = {}
+    if raw_matrix is not None:
+        st5_metrics = {"genes_count": len(raw_matrix.gene_ids), "samples_count": len(raw_matrix.sample_ids), "sample_ids": list(raw_matrix.sample_ids)}
+    elif processed_dataset is not None:
+        st5_metrics = {
+            "genes_count": processed_dataset.matrix.number_of_genes,
+            "samples_count": processed_dataset.matrix.number_of_samples,
+            "sample_ids": list(processed_dataset.matrix.sample_ids),
+        }
+    stage_records["stage_5_ingestion"] = StageExecutionRecord(
+        stage_id="stage_5_ingestion",
+        stage_name="Input Parsing & Matrix Construction",
+        status=st5_status,
+        start_time_utc=st5_start,
+        end_time_utc=st5_end,
+        duration_seconds=st5_dur,
+        metrics=st5_metrics,
+    )
+
+    contrast_results_list: list[DifferentialExpressionContrastResult] = []
+
+    # 8. Route-Specific Execution Handlers
+    if processed_dataset is not None:
+        # PROCESSED_EXPRESSION_PIPELINE: strictly block DESeq2 and mark raw-count QC NOT_APPLICABLE
+        stage_records["stage_6a_qc"] = StageExecutionRecord(
+            stage_id="stage_6a_qc",
+            stage_name="Bulk Raw-Count QC",
+            status=StageStatus.NOT_APPLICABLE,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"reason": "Processed continuous expression matrix ingested (TPM/FPKM); raw integer count QC not applicable."},
+        )
+        stage_records["stage_6b_harmonization"] = StageExecutionRecord(
+            stage_id="stage_6b_harmonization",
+            stage_name="Gene Harmonization (Ensembl 112)",
+            status=StageStatus.PASSED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"harmonized_genes": len(processed_dataset.harmonized_genes)},
+        )
+        stage_records["stage_6c_normalization"] = StageExecutionRecord(
+            stage_id="stage_6c_normalization",
+            stage_name="Cohort Normalization",
+            status=StageStatus.NOT_APPLICABLE,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"reason": "Processed continuous expression matrix ingested; median-of-ratios count normalization not applicable."},
+        )
+        stage_records["stage_7a_contrasts"] = StageExecutionRecord(
+            stage_id="stage_7a_contrasts",
+            stage_name="Treatment-Control Contrast Pairing",
+            status=StageStatus.PASSED if processed_dataset.is_statistically_eligible else StageStatus.BLOCKED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"is_statistically_eligible": processed_dataset.is_statistically_eligible},
+        )
+        stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+            stage_id="stage_7b_deseq2",
+            stage_name="Differential Molecular Response (DESeq2)",
+            status=StageStatus.BLOCKED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={
+                "reason": "BLOCKED_CONTINUOUS_EXPRESSION_ROUTING",
+                "blocked_engines": list(processed_dataset.blocked_analysis_engines),
+            },
+            warnings=("DESeq2 is strictly blocked for continuous normalized metrics (TPM/FPKM) to prevent invalid dispersion estimates.",),
+        )
+        stage_records["stage_8a_cross_study"] = StageExecutionRecord(
+            stage_id="stage_8a_cross_study",
+            stage_name="Cross-Study Condition Registry",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+            stage_id="stage_8b_coresponse",
+            stage_name="Gene Co-Response & Network Modules",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_8c_pathway"] = StageExecutionRecord(
+            stage_id="stage_8c_pathway",
+            stage_name="Pathway & Signaling GSEA",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_8d_evidence"] = StageExecutionRecord(
+            stage_id="stage_8d_evidence",
+            stage_name="Compound-Gene-Pathway Evidence",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        return _finalize_run(
+            run_id=run_id,
+            dataset_id=config.dataset_id,
+            route_name=effective_route,
+            overall_status=StageStatus.BLOCKED,
+            stage_records=stage_records,
+            created_artifacts=created_artifacts,
+            run_dir=run_dir,
+            run_store=run_store,
+            config=config,
+            software_versions=software_versions,
+            input_assets_manifest=input_assets_manifest,
+            start_iso=start_iso,
+            logger=logger,
+            error_message="DESeq2 is strictly blocked for continuous normalized metrics (TPM/FPKM); routes to future U3.3 limma-trend engine.",
+        )
+
+    elif is_raw_reads_input:
+        # RAW_READ_PIPELINE: dispatches to quantification_bridge for alignment and featureCounts quantification
+        stage_records["stage_6a_qc"] = StageExecutionRecord(
+            stage_id="stage_6a_qc",
+            stage_name="Bulk Raw-Count QC",
+            status=StageStatus.BLOCKED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"reason": "RAW_READ_ALIGNMENT_HANDOFF_REQUIRED"},
+            warnings=("Raw reads (FASTQ/SRA) require alignment via quantification_bridge (STAR/featureCounts) before entering raw-count QC.",),
+        )
+        stage_records["stage_6b_harmonization"] = StageExecutionRecord(
+            stage_id="stage_6b_harmonization",
+            stage_name="Gene Harmonization (Ensembl 112)",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_6c_normalization"] = StageExecutionRecord(
+            stage_id="stage_6c_normalization",
+            stage_name="Cohort Normalization",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_7a_contrasts"] = StageExecutionRecord(
+            stage_id="stage_7a_contrasts",
+            stage_name="Treatment-Control Contrast Pairing",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+            stage_id="stage_7b_deseq2",
+            stage_name="Differential Molecular Response (DESeq2)",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_8a_cross_study"] = StageExecutionRecord(
+            stage_id="stage_8a_cross_study",
+            stage_name="Cross-Study Condition Registry",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+            stage_id="stage_8b_coresponse",
+            stage_name="Gene Co-Response & Network Modules",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_8c_pathway"] = StageExecutionRecord(
+            stage_id="stage_8c_pathway",
+            stage_name="Pathway & Signaling GSEA",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        stage_records["stage_8d_evidence"] = StageExecutionRecord(
+            stage_id="stage_8d_evidence",
+            stage_name="Compound-Gene-Pathway Evidence",
+            status=StageStatus.SKIPPED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+        )
+        return _finalize_run(
+            run_id=run_id,
+            dataset_id=config.dataset_id,
+            route_name=effective_route,
+            overall_status=StageStatus.BLOCKED,
+            stage_records=stage_records,
+            created_artifacts=created_artifacts,
+            run_dir=run_dir,
+            run_store=run_store,
+            config=config,
+            software_versions=software_versions,
+            input_assets_manifest=input_assets_manifest,
+            start_iso=start_iso,
+            logger=logger,
+            error_message="Raw reads (FASTQ/SRA) dispatched to quantification_bridge; alignment execution required before raw-count QC.",
+        )
+
+    elif published_contrast_result is not None:
+        contrast_results_list.append(published_contrast_result)
+        stage_records["stage_6a_qc"] = StageExecutionRecord(
+            stage_id="stage_6a_qc",
+            stage_name="Bulk Raw-Count QC",
+            status=StageStatus.NOT_APPLICABLE,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"reason": "Published DEG table ingested; raw count QC not applicable."},
+        )
+        stage_records["stage_6b_harmonization"] = StageExecutionRecord(
+            stage_id="stage_6b_harmonization",
+            stage_name="Gene Harmonization (Ensembl 112)",
+            status=StageStatus.PASSED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"harmonized_genes": len(published_contrast_result.gene_results)},
+        )
+        stage_records["stage_6c_normalization"] = StageExecutionRecord(
+            stage_id="stage_6c_normalization",
+            stage_name="Cohort Normalization",
+            status=StageStatus.NOT_APPLICABLE,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"reason": "Published DEG table ingested; size factor normalization not applicable."},
+        )
+        stage_records["stage_7a_contrasts"] = StageExecutionRecord(
+            stage_id="stage_7a_contrasts",
+            stage_name="Treatment-Control Contrast Pairing",
+            status=StageStatus.PASSED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            metrics={"contrasts_count": 1, "contrast_id": published_contrast_result.contrast_id},
+        )
+        stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+            stage_id="stage_7b_deseq2",
+            stage_name="Differential Molecular Response",
+            status=StageStatus.PASSED,
+            start_time_utc=st5_end,
+            end_time_utc=st5_end,
+            duration_seconds=0.0,
+            output_files=("deseq2_results.csv",),
+            metrics={"total_genes": len(published_contrast_result.gene_results)},
+        )
+        # Export published DEG results to deseq2_results.csv preserving GSM accessions
+        deseq2_csv_path = run_dir / "deseq2_results.csv"
+        de_rows = []
+        trt_sids = published_contrast_result.treatment_sample_ids
+        ctrl_sids = published_contrast_result.control_sample_ids
+        for g_res in published_contrast_result.gene_results:
+            de_rows.append({
+                "contrast_id": published_contrast_result.contrast_id,
+                "dataset_id": config.dataset_id,
+                "canonical_gene_id": g_res.canonical_gene_id,
+                "approved_symbol": g_res.approved_symbol,
+                "base_mean": g_res.base_mean,
+                "log2_fold_change": g_res.log2_fold_change,
+                "lfc_standard_error": g_res.lfc_standard_error,
+                "wald_statistic": g_res.wald_statistic,
+                "p_value": g_res.p_value,
+                "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
+                "treatment_gsm_ids": ";".join(trt_sids),
+                "control_gsm_ids": ";".join(ctrl_sids),
+            })
+        pd.DataFrame(de_rows).to_csv(deseq2_csv_path, index=False)
+        created_artifacts["deseq2_results.csv"] = deseq2_csv_path
+    else:
+        assert raw_matrix is not None
+        # 9. Stage 6A: Quality Control
+        t0 = time.perf_counter()
+        st6a_start = datetime.now(timezone.utc).isoformat()
+        asset_id = "asset_1"
+        if sanitized_metadata.get("input_data_assets"):
+            asset_id = sanitized_metadata["input_data_assets"][0].get("asset_id", "asset_1")
+        assay_id = "assay_1"
+        if sanitized_metadata.get("sequencing_assays"):
+            assay_id = sanitized_metadata["sequencing_assays"][0].get("assay_id", "assay_1")
+
+        qc_result = validate_bulk_counts(
+            path=config.input_path,
+            metadata=sanitized_metadata,
+            asset_id=asset_id,
+            assay_id=assay_id,
+        )
+        st6a_dur = time.perf_counter() - t0
+        st6a_end = datetime.now(timezone.utc).isoformat()
+
+        # Save QC report JSON
+        qc_report_path = run_dir / "qc_report.json"
+        qc_dict = asdict(qc_result)
+        qc_report_path.write_text(json.dumps(qc_dict, indent=2, sort_keys=True, default=str), encoding="utf-8")
+        created_artifacts["qc_report.json"] = qc_report_path
+
+        qc_passed = qc_result.status in (QCStatus.PASS, QCStatus.PASS_WITH_WARNINGS)
+        st6a_status = StageStatus.PASSED if qc_passed else StageStatus.FAILED
+        stage_records["stage_6a_qc"] = StageExecutionRecord(
+            stage_id="stage_6a_qc",
+            stage_name="Bulk Raw-Count QC",
+            status=st6a_status,
+            start_time_utc=st6a_start,
+            end_time_utc=st6a_end,
+            duration_seconds=st6a_dur,
+            output_files=("qc_report.json",),
+            metrics={"qc_status": str(qc_result.status), "number_of_genes": qc_result.number_of_genes, "number_of_samples": qc_result.number_of_samples},
+            warnings=tuple(f.message for f in qc_result.findings if f.severity.value == "WARNING"),
+            errors=tuple(f.message for f in qc_result.findings if f.severity.value == "ERROR"),
+        )
+        logger.info(f"Stage 6A QC finished: {st6a_status}.")
+
+        if not qc_passed:
+            logger.error("Pipeline halting due to Stage 6A QC failure.")
+            return _finalize_run(
+                run_id=run_id,
+                dataset_id=config.dataset_id,
+                route_name=effective_route,
+                overall_status=StageStatus.FAILED,
+                stage_records=stage_records,
+                created_artifacts=created_artifacts,
+                run_dir=run_dir,
+                run_store=run_store,
+                config=config,
+                software_versions=software_versions,
+                input_assets_manifest=input_assets_manifest,
+                start_iso=start_iso,
+                logger=logger,
+                error_message="Stage 6A Bulk Raw-Count QC failed.",
+            )
+
+        # 10. Stage 6B: Gene Harmonization (Ensembl 112)
+        t0 = time.perf_counter()
+        st6b_start = datetime.now(timezone.utc).isoformat()
+        gene_ref = gene_reference or _get_cached_gene_reference()
+        harmonized = harmonize_bulk_counts(
+            matrix=raw_matrix,
+            metadata=sanitized_metadata,
+            asset_id=asset_id,
+            assay_id=assay_id,
+            qc_result=qc_result,
+            reference=gene_ref,
+        )
+        st6b_dur = time.perf_counter() - t0
+        st6b_end = datetime.now(timezone.utc).isoformat()
+
+        stage_records["stage_6b_harmonization"] = StageExecutionRecord(
+            stage_id="stage_6b_harmonization",
+            stage_name="Gene Harmonization (Ensembl 112)",
+            status=StageStatus.PASSED,
+            start_time_utc=st6b_start,
+            end_time_utc=st6b_end,
+            duration_seconds=st6b_dur,
+            metrics={
+                "canonical_genes": harmonized.summary.uniquely_mapped_genes,
+                "unmapped_genes": harmonized.summary.unmapped_genes,
+                "total_genes": harmonized.summary.total_genes,
+            },
+        )
+        logger.info(f"Stage 6B Gene Harmonization finished: {harmonized.summary.uniquely_mapped_genes} canonical genes.")
+
+        # 11. Stage 6C: Normalization
+        t0 = time.perf_counter()
+        st6c_start = datetime.now(timezone.utc).isoformat()
+        normalized = normalize_bulk_dataset(harmonized, sanitized_metadata)
+        st6c_dur = time.perf_counter() - t0
+        st6c_end = datetime.now(timezone.utc).isoformat()
+
+        all_size_factors = {
+            sf.sample_id: sf.size_factor
+            for cr in normalized.cohort_results
+            for sf in cr.size_factors
+        }
+        stage_records["stage_6c_normalization"] = StageExecutionRecord(
+            stage_id="stage_6c_normalization",
+            stage_name="Cohort Normalization (DESeq2 Size Factors)",
+            status=StageStatus.PASSED,
+            start_time_utc=st6c_start,
+            end_time_utc=st6c_end,
+            duration_seconds=st6c_dur,
+            metrics={"size_factors": all_size_factors, "number_of_cohorts": len(normalized.cohort_results)},
+        )
+        logger.info(f"Stage 6C Normalization finished: {len(all_size_factors)} samples normalized.")
+
+        # 12. Stage 7A: Treatment-Control Contrast Construction
+        t0 = time.perf_counter()
+        st7a_start = datetime.now(timezone.utc).isoformat()
+        contrast_dataset = build_response_contrasts(normalized, sanitized_metadata)
+        st7a_dur = time.perf_counter() - t0
+        st7a_end = datetime.now(timezone.utc).isoformat()
+
+        eligible_contrasts = [c for c in contrast_dataset.contrasts if c.status == ContrastStatus.ELIGIBLE]
+        st7a_status = StageStatus.PASSED if eligible_contrasts else StageStatus.BLOCKED
+        st7a_warnings = tuple(f.message for c in contrast_dataset.contrasts for f in c.findings if f.severity.lower() == "warning")
+        st7a_errors = tuple(f.message for c in contrast_dataset.contrasts for f in c.findings if f.severity.lower() == "error")
+
+        stage_records["stage_7a_contrasts"] = StageExecutionRecord(
+            stage_id="stage_7a_contrasts",
+            stage_name="Treatment-Control Contrast Pairing",
+            status=st7a_status,
+            start_time_utc=st7a_start,
+            end_time_utc=st7a_end,
+            duration_seconds=st7a_dur,
+            metrics={
+                "total_contrasts": len(contrast_dataset.contrasts),
+                "eligible_contrasts": len(eligible_contrasts),
+            },
+            warnings=st7a_warnings,
+            errors=st7a_errors,
+        )
+        logger.info(f"Stage 7A Contrast Pairing finished: {len(eligible_contrasts)} eligible contrasts.")
+
+        # Check Biological Replication Guard (n >= 2)
+        has_under_replicated = any(not c.is_inferentially_eligible for c in contrast_dataset.contrasts)
+        if not eligible_contrasts or has_under_replicated:
+            logger.warning(
+                "Biological replication guard active: contrast(s) lack >= 2 independent biological replicates. "
+                "Halting inferential DESeq2 to prevent ungrounded claims."
+            )
+            stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+                stage_id="stage_7b_deseq2",
+                stage_name="Differential Molecular Response (DESeq2)",
+                status=StageStatus.BLOCKED,
+                start_time_utc=st7a_end,
+                end_time_utc=st7a_end,
+                duration_seconds=0.0,
+                metrics={"reason": "BLOCKED_INSUFFICIENT_BIOLOGICAL_REPLICATION"},
+                warnings=("Biological replication guard: minimum n >= 2 required for inferential differential expression.",),
+            )
+            stage_records["stage_8a_cross_study"] = StageExecutionRecord(
+                stage_id="stage_8a_cross_study",
+                stage_name="Cross-Study Condition Registry",
+                status=StageStatus.SKIPPED,
+                start_time_utc=st7a_end,
+                end_time_utc=st7a_end,
+                duration_seconds=0.0,
+            )
+            stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+                stage_id="stage_8b_coresponse",
+                stage_name="Gene Co-Response & Networks",
+                status=StageStatus.SKIPPED,
+                start_time_utc=st7a_end,
+                end_time_utc=st7a_end,
+                duration_seconds=0.0,
+            )
+            stage_records["stage_8c_pathway"] = StageExecutionRecord(
+                stage_id="stage_8c_pathway",
+                stage_name="Pathway & Signaling GSEA",
+                status=StageStatus.SKIPPED,
+                start_time_utc=st7a_end,
+                end_time_utc=st7a_end,
+                duration_seconds=0.0,
+            )
+            stage_records["stage_8d_evidence"] = StageExecutionRecord(
+                stage_id="stage_8d_evidence",
+                stage_name="Compound-Gene-Pathway Evidence",
+                status=StageStatus.SKIPPED,
+                start_time_utc=st7a_end,
+                end_time_utc=st7a_end,
+                duration_seconds=0.0,
+            )
+            return _finalize_run(
+                run_id=run_id,
+                dataset_id=config.dataset_id,
+                route_name=effective_route,
+                overall_status=StageStatus.BLOCKED,
+                stage_records=stage_records,
+                created_artifacts=created_artifacts,
+                run_dir=run_dir,
+                run_store=run_store,
+                config=config,
+                software_versions=software_versions,
+                input_assets_manifest=input_assets_manifest,
+                start_iso=start_iso,
+                logger=logger,
+                error_message="Inferential analysis gated by biological replication requirement (n >= 2).",
+            )
+
+        # 13. Stage 7B: DESeq2 Differential Expression
+        t0 = time.perf_counter()
+        st7b_start = datetime.now(timezone.utc).isoformat()
+        if mock_deseq2_runner is not None:
+            logger.info("Invoking mock DESeq2 runner for testing.")
+            de_dataset = mock_deseq2_runner(contrast_dataset)
+        else:
+            logger.info("Invoking official Bioconductor DESeq2 runner.")
+            de_dataset = run_differential_expression(
+                contrast_dataset=contrast_dataset,
+                normalized_dataset=normalized,
+                harmonized_dataset=harmonized,
+                sample_metadata=sanitized_metadata.get("samples", []),
+                r_binary_path=config.r_binary_path,
+                strict_version_check=True,
+                r_timeout_seconds=config.timeout_seconds,
+            )
+        st7b_dur = time.perf_counter() - t0
+        st7b_end = datetime.now(timezone.utc).isoformat()
+
+        contrast_results_list.extend(de_dataset.contrast_results)
+        primary_cr = contrast_results_list[0]
+
+        # Export Stage 7B DESeq2 CSV preserving GSM identifiers
+        deseq2_csv_path = run_dir / "deseq2_results.csv"
+        de_rows = []
+        gene_res_list = primary_cr.gene_results if hasattr(primary_cr, "gene_results") else getattr(primary_cr, "results", ())
+        trt_sids = primary_cr.treatment_sample_ids if hasattr(primary_cr, "treatment_sample_ids") else getattr(primary_cr.contrast, "treatment_sample_ids", ())
+        ctrl_sids = primary_cr.control_sample_ids if hasattr(primary_cr, "control_sample_ids") else getattr(primary_cr.contrast, "control_sample_ids", ())
+
+        for g_res in gene_res_list:
+            de_rows.append({
+                "contrast_id": primary_cr.contrast_id,
+                "dataset_id": config.dataset_id,
+                "canonical_gene_id": g_res.canonical_gene_id,
+                "approved_symbol": g_res.approved_symbol,
+                "base_mean": g_res.base_mean,
+                "log2_fold_change": g_res.log2_fold_change,
+                "lfc_standard_error": g_res.lfc_standard_error,
+                "wald_statistic": g_res.wald_statistic,
+                "p_value": g_res.p_value,
+                "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
+                "treatment_gsm_ids": ";".join(trt_sids),
+                "control_gsm_ids": ";".join(ctrl_sids),
+            })
+        pd.DataFrame(de_rows).to_csv(deseq2_csv_path, index=False)
+        created_artifacts["deseq2_results.csv"] = deseq2_csv_path
+
+        # Export excluded genes audit
+        ex_csv_path = run_dir / "excluded_genes_audit.csv"
+        ex_rows = [
+            {"gene_id": eg.canonical_gene_id, "exclusion_reason": eg.exclusion_reason.value if hasattr(eg.exclusion_reason, "value") else str(eg.exclusion_reason), "details": eg.details}
+            for eg in primary_cr.excluded_genes
+        ]
+        pd.DataFrame(ex_rows).to_csv(ex_csv_path, index=False)
+        created_artifacts["excluded_genes_audit.csv"] = ex_csv_path
+
+        sig_count = sum(1 for g in gene_res_list if g.adjusted_p_value_bh is not None and g.adjusted_p_value_bh < 0.05)
+        stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+            stage_id="stage_7b_deseq2",
+            stage_name="Differential Molecular Response (DESeq2)",
+            status=StageStatus.PASSED,
+            start_time_utc=st7b_start,
+            end_time_utc=st7b_end,
+            duration_seconds=st7b_dur,
+            output_files=("deseq2_results.csv", "excluded_genes_audit.csv"),
+            metrics={
+                "evaluated_genes": len(gene_res_list),
+                "excluded_genes": len(primary_cr.excluded_genes),
+                "significant_degs_fdr05": sig_count,
+                "treatment_gsms": list(trt_sids),
+                "control_gsms": list(ctrl_sids),
+            },
+        )
+        logger.info(f"Stage 7B DESeq2 finished: {sig_count} significant DEGs (FDR < 0.05).")
+
+    # 14. Stage 8A: Cross-Study Condition Registry
+    registry: ConditionGeneResponseRegistry | None = None
+    if config.enable_stage8a and contrast_results_list:
+        t0 = time.perf_counter()
+        st8a_start = datetime.now(timezone.utc).isoformat()
+
+        registry = build_condition_gene_response_registry(contrast_results_list)
+        reg_csv_path = run_dir / "condition_gene_response_registry.csv"
+        export_registry_to_csv(registry, reg_csv_path)
+        created_artifacts["condition_gene_response_registry.csv"] = reg_csv_path
+
+        st8a_dur = time.perf_counter() - t0
+        st8a_end = datetime.now(timezone.utc).isoformat()
+        stage_records["stage_8a_cross_study"] = StageExecutionRecord(
+            stage_id="stage_8a_cross_study",
+            stage_name="Cross-Study Condition Registry",
+            status=StageStatus.PASSED,
+            start_time_utc=st8a_start,
+            end_time_utc=st8a_end,
+            duration_seconds=st8a_dur,
+            output_files=("condition_gene_response_registry.csv",),
+            metrics={"total_records": len(registry.records)},
+        )
+        logger.info(f"Stage 8A Condition Registry created: {len(registry.records)} gene records.")
+    else:
+        stage_records["stage_8a_cross_study"] = StageExecutionRecord(
+            stage_id="stage_8a_cross_study",
+            stage_name="Cross-Study Condition Registry",
+            status=StageStatus.SKIPPED,
+            start_time_utc=datetime.now(timezone.utc).isoformat(),
+            end_time_utc=datetime.now(timezone.utc).isoformat(),
+            duration_seconds=0.0,
+        )
+
+    # 15. Stage 8B: Gene Co-Response & Networks
+    # Invariant: Respect data eligibility requirements.
+    # A single contrast (or single study) cannot infer empirical data-adaptive co-response modules.
+    network_summary: Any = None
+    if config.enable_stage8b:
+        t0 = time.perf_counter()
+        st8b_start = datetime.now(timezone.utc).isoformat()
+
+        # Check multi-contrast eligibility
+        if len(contrast_results_list) < 2:
+            st8b_dur = time.perf_counter() - t0
+            st8b_end = datetime.now(timezone.utc).isoformat()
+            stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+                stage_id="stage_8b_coresponse",
+                stage_name="Gene Co-Response & Network Modules",
+                status=StageStatus.BLOCKED,
+                start_time_utc=st8b_start,
+                end_time_utc=st8b_end,
+                duration_seconds=st8b_dur,
+                metrics={
+                    "eligibility": "BLOCKED_INSUFFICIENT_CONTRASTS",
+                    "reason": "Empirical data-adaptive co-response network learning requires multiple independent contrasts across varied conditions.",
+                },
+                warnings=("Stage 8B co-response network learning blocked for single-contrast dataset.",),
+            )
+            logger.info("Stage 8B co-response network learning blocked: dataset has only 1 contrast.")
+        else:
+            # Multi-contrast co-response analysis
+            try:
+                # Build expression matrix across all samples
+                if raw_matrix:
+                    expr_df = pd.DataFrame(dict(zip(raw_matrix.sample_ids, raw_matrix.columns)), index=raw_matrix.gene_ids)
+                else:
+                    expr_df = pd.DataFrame()
+                net, coresp_summary = analyze_within_study_coexpression(
+                    expression_matrix=expr_df,
+                    study_id=config.dataset_id,
+                )
+                network_summary = coresp_summary
+                st8b_dur = time.perf_counter() - t0
+                st8b_end = datetime.now(timezone.utc).isoformat()
+                stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+                    stage_id="stage_8b_coresponse",
+                    stage_name="Gene Co-Response & Network Modules",
+                    status=StageStatus.PASSED,
+                    start_time_utc=st8b_start,
+                    end_time_utc=st8b_end,
+                    duration_seconds=st8b_dur,
+                    metrics={"evaluated_pairs": coresp_summary.evaluated_gene_pairs_count},
+                )
+            except Exception as exc:
+                st8b_dur = time.perf_counter() - t0
+                stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+                    stage_id="stage_8b_coresponse",
+                    stage_name="Gene Co-Response & Network Modules",
+                    status=StageStatus.FAILED,
+                    start_time_utc=st8b_start,
+                    end_time_utc=datetime.now(timezone.utc).isoformat(),
+                    duration_seconds=st8b_dur,
+                    errors=(str(exc),),
+                )
+    else:
+        stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+            stage_id="stage_8b_coresponse",
+            stage_name="Gene Co-Response & Network Modules",
+            status=StageStatus.SKIPPED,
+            start_time_utc=datetime.now(timezone.utc).isoformat(),
+            end_time_utc=datetime.now(timezone.utc).isoformat(),
+            duration_seconds=0.0,
+        )
+
+    # 16. Stage 8C: Pathway & Signaling GSEA
+    gsea_dataset: Any = None
+    if config.enable_stage8c and contrast_results_list:
+        t0 = time.perf_counter()
+        st8c_start = datetime.now(timezone.utc).isoformat()
+        primary_cr = contrast_results_list[0]
+
+        if mock_gsea_runner is not None:
+            logger.info("Invoking mock GSEA runner for testing.")
+            gsea_dataset = mock_gsea_runner(primary_cr)
+            st8c_status = StageStatus.PASSED
+        else:
+            try:
+                logger.info("Invoking official clusterProfiler preranked GSEA runner.")
+                gsea_dataset = run_pathway_enrichment_for_contrast(
+                    contrast=primary_cr,
+                    gene_reference=gene_reference or _get_cached_gene_reference(),
+                    r_binary_path=config.r_binary_path,
+                    timeout_seconds=config.timeout_seconds,
+                )
+                st8c_status = StageStatus.PASSED
+            except Exception as exc:
+                logger.warning(f"Stage 8C GSEA failed or timed out: {exc}")
+                st8c_status = StageStatus.FAILED
+
+        st8c_dur = time.perf_counter() - t0
+        st8c_end = datetime.now(timezone.utc).isoformat()
+
+        if gsea_dataset is not None and st8c_status == StageStatus.PASSED:
+            go_path = run_dir / "gsea_go_bp_results.csv"
+            kegg_path = run_dir / "gsea_kegg_results.csv"
+            univ_path = run_dir / "statistically_eligible_universe.csv"
+            non_entrez_path = run_dir / "retained_non_entrez_genes.csv"
+
+            export_pathway_results_to_csv(gsea_dataset.go_results, go_path)
+            export_pathway_results_to_csv(gsea_dataset.kegg_results, kegg_path)
+            export_statistically_eligible_universe_to_csv(gsea_dataset.statistically_eligible_universe, univ_path)
+            export_retained_non_entrez_genes_to_csv(gsea_dataset.retained_non_entrez_genes, non_entrez_path)
+
+            created_artifacts["gsea_go_bp_results.csv"] = go_path
+            created_artifacts["gsea_kegg_results.csv"] = kegg_path
+            created_artifacts["statistically_eligible_universe.csv"] = univ_path
+            created_artifacts["retained_non_entrez_genes.csv"] = non_entrez_path
+
+            stage_records["stage_8c_pathway"] = StageExecutionRecord(
+                stage_id="stage_8c_pathway",
+                stage_name="Pathway & Signaling GSEA",
+                status=StageStatus.PASSED,
+                start_time_utc=st8c_start,
+                end_time_utc=st8c_end,
+                duration_seconds=st8c_dur,
+                output_files=("gsea_go_bp_results.csv", "gsea_kegg_results.csv", "statistically_eligible_universe.csv"),
+                metrics={
+                    "go_pathways": len(gsea_dataset.go_results),
+                    "kegg_pathways": len(gsea_dataset.kegg_results),
+                    "eligible_universe": len(gsea_dataset.statistically_eligible_universe),
+                },
+            )
+            logger.info(f"Stage 8C GSEA finished: {len(gsea_dataset.go_results)} GO BP pathways, {len(gsea_dataset.kegg_results)} KEGG pathways.")
+        else:
+            stage_records["stage_8c_pathway"] = StageExecutionRecord(
+                stage_id="stage_8c_pathway",
+                stage_name="Pathway & Signaling GSEA",
+                status=StageStatus.FAILED,
+                start_time_utc=st8c_start,
+                end_time_utc=st8c_end,
+                duration_seconds=st8c_dur,
+                errors=("GSEA execution failed or timed out.",),
+            )
+    else:
+        stage_records["stage_8c_pathway"] = StageExecutionRecord(
+            stage_id="stage_8c_pathway",
+            stage_name="Pathway & Signaling GSEA",
+            status=StageStatus.SKIPPED,
+            start_time_utc=datetime.now(timezone.utc).isoformat(),
+            end_time_utc=datetime.now(timezone.utc).isoformat(),
+            duration_seconds=0.0,
+        )
+
+    # 17. Stage 8D: Compound-Gene-Pathway Evidence Synthesis
+    evidence_dataset: Any = None
+    if config.enable_stage8d and registry is not None:
+        t0 = time.perf_counter()
+        st8d_start = datetime.now(timezone.utc).isoformat()
+        primary_cr = contrast_results_list[0]
+
+        pathway_results_all = []
+        pw_status = PathwayEvidenceStatus.NOT_AVAILABLE
+        if gsea_dataset is not None:
+            pathway_results_all = list(gsea_dataset.go_results) + list(gsea_dataset.kegg_results)
+            pw_status = PathwayEvidenceStatus.AVAILABLE if pathway_results_all else PathwayEvidenceStatus.NOT_AVAILABLE
+
+        ev_dataset, ev_qc = build_stage8d_evidence_pipeline(
+            registry=registry,
+            pathway_results=pathway_results_all if pathway_results_all else None,
+            pathway_status=pw_status,
+            contrast_id=primary_cr.contrast_id,
+            dataset_id=config.dataset_id,
+        )
+        evidence_dataset = ev_dataset
+        ev_csv_path = run_dir / "chemical_gene_pathway_evidence.csv"
+        export_evidence_to_csv(ev_dataset, ev_csv_path)
+        created_artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
+
+        st8d_dur = time.perf_counter() - t0
+        st8d_end = datetime.now(timezone.utc).isoformat()
+
+        stage_records["stage_8d_evidence"] = StageExecutionRecord(
+            stage_id="stage_8d_evidence",
+            stage_name="Compound-Gene-Pathway Evidence",
+            status=StageStatus.PASSED,
+            start_time_utc=st8d_start,
+            end_time_utc=st8d_end,
+            duration_seconds=st8d_dur,
+            output_files=("chemical_gene_pathway_evidence.csv",),
+            metrics={
+                "total_evidence_records": len(ev_dataset.records),
+                "pathway_evidence_status": str(pw_status),
+                "is_qc_valid": ev_qc.is_valid,
+            },
+        )
+        logger.info(f"Stage 8D Evidence Synthesis finished: {len(ev_dataset.records)} evidence records.")
+    else:
+        stage_records["stage_8d_evidence"] = StageExecutionRecord(
+            stage_id="stage_8d_evidence",
+            stage_name="Compound-Gene-Pathway Evidence",
+            status=StageStatus.SKIPPED,
+            start_time_utc=datetime.now(timezone.utc).isoformat(),
+            end_time_utc=datetime.now(timezone.utc).isoformat(),
+            duration_seconds=0.0,
+        )
+
+    # Determine overall status
+    overall_status = StageStatus.PASSED
+    if any(s.status == StageStatus.FAILED for s in stage_records.values()):
+        overall_status = StageStatus.FAILED
+    elif stage_records.get("stage_7b_deseq2") and stage_records["stage_7b_deseq2"].status == StageStatus.BLOCKED:
+        overall_status = StageStatus.BLOCKED
+
+    return _finalize_run(
+        run_id=run_id,
+        dataset_id=config.dataset_id,
+        route_name=effective_route,
+        overall_status=overall_status,
+        stage_records=stage_records,
+        created_artifacts=created_artifacts,
+        run_dir=run_dir,
+        run_store=run_store,
+        config=config,
+        software_versions=software_versions,
+        input_assets_manifest=input_assets_manifest,
+        start_iso=start_iso,
+        logger=logger,
+        contrast_results=tuple(contrast_results_list),
+        registry=registry,
+        gsea_dataset=gsea_dataset,
+        network_summary=network_summary,
+        evidence_dataset=evidence_dataset,
+    )
+
+
+def _finalize_run(
+    run_id: str,
+    dataset_id: str,
+    route_name: str,
+    overall_status: StageStatus,
+    stage_records: dict[str, StageExecutionRecord],
+    created_artifacts: dict[str, Path],
+    run_dir: Path,
+    run_store: CanonicalRunStore,
+    config: AnalysisRunConfig,
+    software_versions: dict[str, str],
+    input_assets_manifest: list[dict[str, Any]],
+    start_iso: str,
+    logger: logging.Logger,
+    error_message: str | None = None,
+    contrast_results: tuple[Any, ...] = (),
+    registry: Any = None,
+    gsea_dataset: Any = None,
+    network_summary: Any = None,
+    evidence_dataset: Any = None,
+) -> UnifiedPipelineResult:
+    """Finalize run manifest, checksums, stage status, and registry."""
+    end_iso = datetime.now(timezone.utc).isoformat()
+
+    # Compute checksums for all created artifacts
+    artifact_checksums: dict[str, str] = {}
+    for rel_name, fpath in created_artifacts.items():
+        if fpath.is_file():
+            artifact_checksums[rel_name] = sha256_file(fpath)
+
+    manifest = AnalysisRunManifest(
+        run_id=run_id,
+        dataset_id=dataset_id,
+        route_name=route_name,
+        start_time_utc=start_iso,
+        end_time_utc=end_iso,
+        overall_status=overall_status,
+        git_commit_sha=software_versions.get("git_commit_sha", "unknown"),
+        software_versions=software_versions,
+        parameters=config.to_dict(),
+        input_assets=tuple(input_assets_manifest),
+        stages=tuple(stage_records.values()),
+        artifacts=artifact_checksums,
+        canonical_output_dir=str(run_dir),
+    )
+
+    # Save manifest, stage summary, and register completed run
+    run_store.save_manifest(run_dir, manifest)
+    run_store.save_stage_status_summary(run_dir, tuple(stage_records.values()))
+    run_store.register_completed_run(manifest)
+
+    logger.info(f"Run '{run_id}' finalized with overall status '{overall_status}'. Manifest and {len(artifact_checksums)} artifacts saved.")
+
+    return UnifiedPipelineResult(
+        run_id=run_id,
+        dataset_id=dataset_id,
+        manifest=manifest,
+        canonical_output_dir=run_dir,
+        stage_records=stage_records,
+        artifacts=created_artifacts,
+        contrast_results=contrast_results,
+        registry=registry,
+        gsea_dataset=gsea_dataset,
+        network_summary=network_summary,
+        evidence_dataset=evidence_dataset,
+        error_message=error_message,
+    )
