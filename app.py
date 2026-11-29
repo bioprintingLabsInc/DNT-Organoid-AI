@@ -42,6 +42,15 @@ from src.app.pipeline_runner import (
     prepare_plot_data,
     run_full_analysis_pipeline,
 )
+from src.collaboration.auth import AuthenticationManager
+from src.collaboration.models import (
+    CorrectionStatus,
+    RecordType,
+    ReviewStatus,
+    UserAccount,
+    UserRole,
+)
+from src.collaboration.store import ReviewStore
 from src.pipeline.models import (
     AnalysisRunConfig,
     AnalysisRunManifest,
@@ -54,6 +63,18 @@ from src.reporting.excel_export import (
     build_master_workbook_data,
     export_dnt_master_workbook_bytes,
 )
+
+
+@st.cache_resource
+def get_auth_manager() -> AuthenticationManager:
+    """Retrieve shared authentication manager."""
+    return AuthenticationManager()
+
+
+@st.cache_resource
+def get_review_store() -> ReviewStore:
+    """Retrieve shared review store."""
+    return ReviewStore()
 
 # -----------------------------------------------------------------------------
 # Streamlit Page Configuration & Professional Styling
@@ -134,6 +155,92 @@ st.markdown(
 )
 
 # -----------------------------------------------------------------------------
+# Research Team Authentication (Phase C)
+# -----------------------------------------------------------------------------
+auth_mgr = get_auth_manager()
+review_store = get_review_store()
+
+if "current_user" not in st.session_state:
+    st.session_state["current_user"] = None
+
+current_user: UserAccount | None = st.session_state["current_user"]
+
+st.sidebar.markdown("### 🔐 Research Team Auth")
+if current_user is None:
+    all_users = auth_mgr.list_users()
+    if not all_users:
+        with st.sidebar.expander("🛠️ Bootstrap Admin Account", expanded=True):
+            st.caption("No accounts registered. Create initial administrator:")
+            b_username = st.text_input("Admin Username", key="boot_user_input")
+            b_password = st.text_input("Password (min 8 chars)", type="password", key="boot_pass_input")
+            b_email = st.text_input("Email", placeholder="admin@lab.org", key="boot_email_input")
+            if st.button("Create Admin Account", type="primary", key="boot_create_btn"):
+                if len(b_password) >= 8 and b_username.strip():
+                    try:
+                        new_admin = auth_mgr.create_user(
+                            creator=None,
+                            username=b_username.strip(),
+                            password=b_password,
+                            role=UserRole.ADMINISTRATOR,
+                            email=b_email.strip(),
+                        )
+                        st.session_state["current_user"] = new_admin
+                        st.rerun()
+                    except Exception as err:
+                        st.error(str(err))
+                else:
+                    st.warning("Username required, password ≥ 8 chars.")
+    else:
+        with st.sidebar.expander("🔑 Team Sign In", expanded=True):
+            u_in = st.text_input("Username", key="login_u_in")
+            p_in = st.text_input("Password", type="password", key="login_p_in")
+            if st.button("Sign In", type="primary", key="login_submit_btn"):
+                auth_res = auth_mgr.authenticate(u_in, p_in)
+                if auth_res:
+                    st.session_state["current_user"] = auth_res
+                    st.rerun()
+                else:
+                    st.error("Invalid credentials.")
+else:
+    role_color = "#166534" if current_user.role == UserRole.ADMINISTRATOR else ("#1E40AF" if current_user.role == UserRole.REVIEWER else "#475569")
+    st.sidebar.markdown(
+        f'<div style="padding: 10px; background-color: #F1F5F9; border-radius: 6px; margin-bottom: 8px;">'
+        f'👤 <b>{current_user.username}</b><br>'
+        f'<span style="color: {role_color}; font-weight: 600; font-size: 0.85rem;">Role: {current_user.role.value.capitalize()}</span>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    if current_user.role == UserRole.ADMINISTRATOR:
+        with st.sidebar.expander("👥 Provision Team Account", expanded=False):
+            prov_user = st.text_input("New Username", key="prov_u")
+            prov_pass = st.text_input("New Password", type="password", key="prov_p")
+            prov_role = st.selectbox(
+                "Role",
+                options=[UserRole.RESEARCHER.value, UserRole.REVIEWER.value, UserRole.ADMINISTRATOR.value],
+                key="prov_r",
+            )
+            prov_email = st.text_input("Email (optional)", key="prov_e")
+            if st.button("Provision User", key="prov_btn"):
+                try:
+                    auth_mgr.create_user(
+                        creator=current_user,
+                        username=prov_user,
+                        password=prov_pass,
+                        role=prov_role,
+                        email=prov_email,
+                    )
+                    st.success(f"Provisioned {prov_user} ({prov_role})")
+                except Exception as ex:
+                    st.error(str(ex))
+
+    if st.sidebar.button("Sign Out", key="logout_btn"):
+        st.session_state["current_user"] = None
+        st.rerun()
+
+st.sidebar.markdown("---")
+
+# -----------------------------------------------------------------------------
 # Top-Level Navigation
 # -----------------------------------------------------------------------------
 st.sidebar.markdown("## 🧭 Navigation")
@@ -141,6 +248,7 @@ nav_choice = st.sidebar.radio(
     "Select View",
     options=[
         "📊 Master Pipeline Dashboard",
+        "👥 Research Team Collaboration & Review",
         "🧬 Treatment-Response Explorer (Ad-Hoc)",
         "📋 GSM Metadata & Invariants",
         "❓ Seven Research Questions",
@@ -376,13 +484,20 @@ if nav_choice == "📊 Master Pipeline Dashboard":
 
             with sub1:
                 st.markdown("#### All Collected GEO Datasets (Tracking Unexecuted vs Completed)")
-                col_filter1, col_filter2 = st.columns(2)
+                col_filter1, col_filter2, col_filter3 = st.columns(3)
                 with col_filter1:
                     status_filter = st.selectbox("Filter by Processing Status:", ["ALL", "COMPLETED", "AWAITING PROCESSING", "BLOCKED / HELD"], key="ds_status_filter")
                 with col_filter2:
                     elig_filter = st.selectbox("Filter by AI Training Eligibility:", ["ALL", "ELIGIBLE", "NOT_ELIGIBLE"], key="ds_elig_filter")
+                with col_filter3:
+                    review_filter = st.selectbox("Filter by Team Review Status:", ["ALL", "APPROVED", "CHANGES_REQUESTED", "REJECTED", "PENDING_REVIEW"], key="ds_review_filter")
 
                 df_ds_disp = inv_data["datasets_df"].copy()
+                df_ds_disp["Team Review Status"] = [
+                    review_store.get_record_summary(RecordType.DATASET, str(row.get("Dataset ID", ""))).status.value
+                    for _, row in df_ds_disp.iterrows()
+                ]
+
                 if status_filter == "COMPLETED":
                     df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"] == "COMPLETED"]
                 elif status_filter == "AWAITING PROCESSING":
@@ -392,6 +507,9 @@ if nav_choice == "📊 Master Pipeline Dashboard":
 
                 if elig_filter != "ALL":
                     df_ds_disp = df_ds_disp[df_ds_disp["AI Training Eligible"] == elig_filter]
+
+                if review_filter != "ALL":
+                    df_ds_disp = df_ds_disp[df_ds_disp["Team Review Status"] == review_filter]
 
                 st.write(f"Showing **{len(df_ds_disp)}** of {kpis['total_collected_datasets']} datasets:")
                 st.dataframe(df_ds_disp, use_container_width=True, hide_index=True)
@@ -459,7 +577,372 @@ if nav_choice == "📊 Master Pipeline Dashboard":
 
 
 # -----------------------------------------------------------------------------
-# VIEW 2: AD-HOC TREATMENT-RESPONSE EXPLORER (STAGE 6–7 RUNNER)
+# VIEW 2: RESEARCH TEAM COLLABORATION & DATASET REVIEW (PHASE C)
+# -----------------------------------------------------------------------------
+elif nav_choice == "👥 Research Team Collaboration & Review":
+    st.markdown('<div class="main-title">👥 Research Team Collaboration & Dataset Review</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="subtitle">'
+        "Multi-user review workflow for collected GEO datasets. Threaded peer discussions, non-destructive proposed metadata corrections with mandatory evidence links, "
+        "and formal review approval gates."
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    # 1. Dataset Selection
+    inv_data_rev = load_v21_inventory()
+    if inv_data_rev["is_available"]:
+        all_ds_options = sorted(inv_data_rev["datasets_df"]["Dataset ID"].unique().tolist())
+    else:
+        all_ds_options = sorted(list(
+            ReviewStore.V21_VERIFIED_APPROVED
+            | set(ReviewStore.V21_DOCUMENTED_OPEN_ISSUES.keys())
+            | set(ReviewStore.V21_DOCUMENTED_EXCLUSIONS.keys())
+        ))
+
+    col_sel1, col_sel2 = st.columns([2, 3])
+    with col_sel1:
+        selected_ds = st.selectbox("Select Dataset for Review:", options=all_ds_options, key="collab_ds_sel")
+
+    summary = review_store.get_record_summary(RecordType.DATASET, selected_ds)
+    is_approved_gate = review_store.is_dataset_approved_for_processing(selected_ds)
+
+    # Baseline provenance indicator
+    with col_sel2:
+        if selected_ds in ReviewStore.V21_VERIFIED_APPROVED:
+            st.info("✅ **Authoritative Baseline**: Formally verified as eligible during Phase A/B v21 inventory audit.")
+        elif selected_ds in ReviewStore.V21_DOCUMENTED_OPEN_ISSUES:
+            st.warning(f"⚠️ **Authoritative Baseline Open Issue**: {ReviewStore.V21_DOCUMENTED_OPEN_ISSUES[selected_ds]}")
+        elif selected_ds in ReviewStore.V21_DOCUMENTED_EXCLUSIONS:
+            st.error(f"🛑 **Authoritative Baseline Exclusion**: {ReviewStore.V21_DOCUMENTED_EXCLUSIONS[selected_ds]}")
+        else:
+            st.caption("ℹ️ Newly registered candidate dataset awaiting initial peer review.")
+
+    # 2. KPI Summary Cards
+    k1, k2, k3, k4, k5 = st.columns(5)
+    with k1:
+        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{summary.status.value}</div><div class="kpi-label">Review Status</div></div>', unsafe_allow_html=True)
+    with k2:
+        gate_label = "APPROVED" if is_approved_gate else "HELD / GATED"
+        gate_color = "#166534" if is_approved_gate else "#991B1B"
+        st.markdown(f'<div class="kpi-card"><div class="kpi-value" style="color: {gate_color};">{gate_label}</div><div class="kpi-label">Pipeline Gate</div></div>', unsafe_allow_html=True)
+    with k3:
+        b_color = "#B91C1C" if summary.unresolved_blocking_issues > 0 else "#1E293B"
+        st.markdown(f'<div class="kpi-card"><div class="kpi-value" style="color: {b_color};">{summary.unresolved_blocking_issues}</div><div class="kpi-label">Blocking Issues</div></div>', unsafe_allow_html=True)
+    with k4:
+        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{summary.pending_corrections}</div><div class="kpi-label">Pending Corrections</div></div>', unsafe_allow_html=True)
+    with k5:
+        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{summary.total_comments}</div><div class="kpi-label">Total Comments</div></div>', unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # 3. Collaboration Workspace Tabs
+    t_comm, t_corr, t_dec, t_gsm, t_audit = st.tabs([
+        "💬 Comments & Discussion",
+        "✏️ Proposed Metadata Corrections",
+        "⚖️ Governed Review Decisions",
+        "🧬 GSM Sample Review",
+        "📜 Immutable Audit Trail",
+    ])
+
+    # TAB 1: COMMENTS & DISCUSSION
+    with t_comm:
+        st.markdown(f"#### Threaded Review Comments for `{selected_ds}`")
+        comments = review_store.get_comments(RecordType.DATASET, selected_ds)
+        if comments:
+            for c in comments:
+                border_color = "#DC2626" if (c.is_blocking_issue and not c.resolved) else ("#16A34A" if c.resolved else "#CBD5E1")
+                bg_color = "#FEF2F2" if (c.is_blocking_issue and not c.resolved) else "#FFFFFF"
+                st.markdown(
+                    f'<div style="border-left: 4px solid {border_color}; background-color: {bg_color}; padding: 12px; margin-bottom: 12px; border-radius: 4px; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">'
+                    f'<b>{c.author_username}</b> ({c.author_role.value.capitalize()}) '
+                    f'<span style="color: #64748B; font-size: 0.8rem; margin-left: 8px;">{c.timestamp_utc}</span><br>'
+                    f'<div style="margin-top: 6px; font-size: 0.95rem;">{c.comment_text}</div>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+
+                col_b1, col_b2 = st.columns([4, 1])
+                with col_b1:
+                    if c.is_blocking_issue and not c.resolved:
+                        st.markdown('<span class="badge-failed">⚠️ UNRESOLVED BLOCKING ISSUE</span>', unsafe_allow_html=True)
+                    elif c.resolved:
+                        st.markdown(f'<span class="badge-passed">✅ Resolved by {c.resolved_by} ({c.resolved_at_utc})</span>', unsafe_allow_html=True)
+                with col_b2:
+                    if not c.resolved and current_user is not None:
+                        if st.button("Mark Resolved", key=f"res_{c.comment_id}"):
+                            try:
+                                review_store.resolve_comment(RecordType.DATASET, selected_ds, c.comment_id, current_user)
+                                st.success("Comment marked as resolved.")
+                                st.rerun()
+                            except Exception as ex:
+                                st.error(str(ex))
+        else:
+            st.info("No comments recorded yet for this dataset.")
+
+        st.markdown("---")
+        st.subheader("➕ Add Review Comment")
+        if current_user is None:
+            st.warning("⚠️ Please sign in via the sidebar to post review comments or flag blocking issues.")
+        else:
+            with st.form("new_comment_form", clear_on_submit=True):
+                c_text = st.text_area("Comment Text:", placeholder="Enter scientific feedback, replication notes, or experimental details...")
+                c_block = st.checkbox("Flag as blocking issue (reverts dataset to CHANGES_REQUESTED until resolved)", value=False)
+                c_submit = st.form_submit_button("Post Comment", type="primary")
+
+                if c_submit:
+                    if c_text.strip():
+                        try:
+                            review_store.add_comment(
+                                record_type=RecordType.DATASET,
+                                record_id=selected_ds,
+                                author=current_user,
+                                comment_text=c_text.strip(),
+                                is_blocking=c_block,
+                            )
+                            st.success("Comment posted successfully.")
+                            st.rerun()
+                        except Exception as e:
+                            st.error(str(e))
+                    else:
+                        st.warning("Comment text cannot be empty.")
+
+    # TAB 2: PROPOSED CORRECTIONS
+    with t_corr:
+        st.markdown(f"#### Proposed Metadata Corrections for `{selected_ds}`")
+        st.info(
+            "Non-destructive metadata curation: Original inventory values are never silently overwritten. "
+            "Every proposed correction requires a formal scientific rationale and an explicit evidence link "
+            "(PubMed ID, GEO link, or DOI). Only Reviewers or Administrators can accept corrections."
+        )
+
+        corrections = review_store.get_corrections(RecordType.DATASET, selected_ds)
+        if corrections:
+            for corr in corrections:
+                st.markdown(f"##### Correction ID: `{corr.correction_id}` | Status: `{corr.status.value}`")
+                st.write(
+                    f"**Field**: `{corr.field_name}` | **Original**: `{corr.original_value}` ➔ **Proposed**: `{corr.proposed_value}`\n\n"
+                    f"**Rationale**: {corr.rationale}\n\n"
+                    f"**Evidence Link**: `{corr.evidence_reference}`\n\n"
+                    f"**Proposed by**: {corr.author_username} ({corr.author_role.value}) on {corr.timestamp_utc}"
+                )
+                if corr.reviewed_by:
+                    st.caption(f"Reviewed by: {corr.reviewed_by} at {corr.reviewed_at_utc} | Notes: {corr.review_notes}")
+
+                if corr.status == CorrectionStatus.PENDING and current_user is not None:
+                    if auth_mgr.check_permission(current_user, "can_decide_corrections"):
+                        col_dec1, col_dec2 = st.columns(2)
+                        with col_dec1:
+                            acc_notes = st.text_input("Review Notes (optional):", key=f"notes_acc_{corr.correction_id}")
+                            if st.button("✅ Accept Correction", key=f"acc_{corr.correction_id}"):
+                                try:
+                                    review_store.decide_correction(
+                                        record_type=RecordType.DATASET,
+                                        record_id=selected_ds,
+                                        correction_id=corr.correction_id,
+                                        reviewer=current_user,
+                                        accept=True,
+                                        review_notes=acc_notes,
+                                    )
+                                    st.success(f"Accepted correction {corr.correction_id}.")
+                                    st.rerun()
+                                except Exception as e:
+                                    st.error(str(e))
+                        with col_dec2:
+                            rej_notes = st.text_input("Rejection Reason:", key=f"notes_rej_{corr.correction_id}")
+                            if st.button("❌ Reject Correction", key=f"rej_{corr.correction_id}"):
+                                try:
+                                    review_store.decide_correction(
+                                        record_type=RecordType.DATASET,
+                                        record_id=selected_ds,
+                                        correction_id=corr.correction_id,
+                                        reviewer=current_user,
+                                        accept=False,
+                                        review_notes=rej_notes,
+                                    )
+                                    st.success(f"Rejected correction {corr.correction_id}.")
+                                    st.rerun()
+                                except Exception as e:
+                                    st.error(str(e))
+                st.markdown("---")
+        else:
+            st.info("No proposed corrections recorded yet for this dataset.")
+
+        st.subheader("➕ Propose Metadata Correction")
+        if current_user is None:
+            st.warning("⚠️ Please sign in via the sidebar to propose metadata corrections.")
+        else:
+            with st.form("new_correction_form", clear_on_submit=True):
+                p_field = st.selectbox(
+                    "Target Metadata Field:",
+                    options=[
+                        "exposure_duration_hours",
+                        "developmental_age",
+                        "chemical_name",
+                        "concentration_value",
+                        "concentration_unit",
+                        "biological_replicate_count",
+                        "matched_control_gsm",
+                        "cell_line_or_organoid_type",
+                        "other",
+                    ],
+                )
+                p_orig = st.text_input("Original Value (Current Inventory):")
+                p_prop = st.text_input("Proposed Corrected Value:")
+                p_rat = st.text_area("Scientific Rationale:", placeholder="Explain why this correction is necessary...")
+                p_ev = st.text_input("Evidence Reference * (PMID, DOI, GEO Accession, or Figure/Table link):", placeholder="e.g. PMID:30123456 or GEO:GSM7068218")
+                p_submit = st.form_submit_button("Submit Proposed Correction", type="primary")
+
+                if p_submit:
+                    if p_field and p_rat.strip() and p_ev.strip():
+                        try:
+                            review_store.propose_correction(
+                                record_type=RecordType.DATASET,
+                                record_id=selected_ds,
+                                author=current_user,
+                                field_name=p_field,
+                                original_value=p_orig.strip(),
+                                proposed_value=p_prop.strip(),
+                                rationale=p_rat.strip(),
+                                evidence_reference=p_ev.strip(),
+                            )
+                            st.success("Proposed correction submitted for reviewer verification.")
+                            st.rerun()
+                        except Exception as e:
+                            st.error(str(e))
+                    else:
+                        st.warning("Field name, rationale, and evidence reference are mandatory.")
+
+    # TAB 3: FORMAL REVIEW DECISIONS
+    with t_dec:
+        st.markdown(f"#### Governed Review Decisions for `{selected_ds}`")
+        decisions = review_store.get_decisions(RecordType.DATASET, selected_ds)
+        if decisions:
+            st.write("Execution Approval History:")
+            dec_records = [
+                {
+                    "Decision ID": d.decision_id,
+                    "Decision": d.decision.value,
+                    "Reviewer": d.reviewer_username,
+                    "Role": d.reviewer_role.value,
+                    "Timestamp (UTC)": d.timestamp_utc,
+                    "Unresolved Issues at Review": d.unresolved_issues_count,
+                    "Justification": d.justification,
+                }
+                for d in decisions
+            ]
+            st.dataframe(pd.DataFrame(dec_records), use_container_width=True, hide_index=True)
+        else:
+            st.info("No explicit manual review decisions recorded yet. Baseline status active.")
+
+        st.markdown("---")
+        st.subheader("⚖️ Record Formal Review Decision")
+        if current_user is None:
+            st.warning("⚠️ Sign in as a Reviewer or Administrator to record formal review decisions.")
+        elif current_user.role == UserRole.RESEARCHER:
+            st.info("ℹ️ Your role is **Researcher**. Only **Reviewers** and **Administrators** can formally approve, reject, or request changes on datasets.")
+        else:
+            with st.form("formal_decision_form"):
+                dec_choice = st.selectbox("Review Decision:", options=[ReviewStatus.APPROVED.value, ReviewStatus.CHANGES_REQUESTED.value, ReviewStatus.REJECTED.value, ReviewStatus.PENDING_REVIEW.value])
+                dec_just = st.text_area("Formal Scientific Justification *:", placeholder="Provide evidence-based rationale for this decision...")
+                admin_force = False
+                if current_user.role == UserRole.ADMINISTRATOR:
+                    admin_force = st.checkbox("Administrator Override: Force approval despite open issues (must be justified above)", value=False)
+
+                if dec_choice == ReviewStatus.APPROVED.value and (summary.unresolved_blocking_issues > 0 or summary.pending_corrections > 0):
+                    if current_user.role != UserRole.ADMINISTRATOR:
+                        st.error(f"🛑 Approval is gated: {summary.unresolved_blocking_issues} open blocking issue(s) and {summary.pending_corrections} pending correction(s) must be resolved first.")
+
+                dec_submit = st.form_submit_button("Record Formal Decision", type="primary")
+
+                if dec_submit:
+                    if dec_just.strip():
+                        try:
+                            review_store.record_decision(
+                                record_type=RecordType.DATASET,
+                                record_id=selected_ds,
+                                reviewer=current_user,
+                                decision=ReviewStatus(dec_choice),
+                                justification=dec_just.strip(),
+                                force_unresolved=admin_force,
+                            )
+                            st.success(f"Successfully recorded review decision: {dec_choice}")
+                            st.rerun()
+                        except Exception as e:
+                            st.error(str(e))
+                    else:
+                        st.warning("Formal scientific justification is mandatory.")
+
+    # TAB 4: GSM SAMPLE REVIEW
+    with t_gsm:
+        st.markdown(f"#### GSM Sample Review for `{selected_ds}`")
+        st.info("Inspect sample-level metadata and submit annotations or corrections attached to individual GSM accessions.")
+
+        # Find candidate GSMs for this dataset
+        cand_gsms = []
+        if inv_data_rev["is_available"] and not inv_data_rev["candidate_comparisons_df"].empty:
+            df_cand = inv_data_rev["candidate_comparisons_df"]
+            matching_cand = df_cand[df_cand["Dataset ID"] == selected_ds]
+            for _, r in matching_cand.iterrows():
+                trt_g = str(r.get("Treatment GSMs", "")).split(",")
+                ctl_g = str(r.get("Control GSMs", "")).split(",")
+                for g in trt_g + ctl_g:
+                    g_clean = g.strip()
+                    if g_clean.startswith("GSM") and g_clean not in cand_gsms:
+                        cand_gsms.append(g_clean)
+
+        if not cand_gsms:
+            cand_gsms = [f"GSM_{selected_ds}_01", f"GSM_{selected_ds}_02"]
+
+        selected_gsm = st.selectbox("Select GSM Accession to Inspect:", options=cand_gsms, key="gsm_sel_box")
+        gsm_summary = review_store.get_record_summary(RecordType.GSM_SAMPLE, selected_gsm)
+
+        st.write(
+            f"**Selected GSM**: `{selected_gsm}` | **Review Status**: `{gsm_summary.status.value}` | "
+            f"**Comments**: {gsm_summary.total_comments} | **Pending Corrections**: {gsm_summary.pending_corrections}"
+        )
+
+        gsm_comments = review_store.get_comments(RecordType.GSM_SAMPLE, selected_gsm)
+        if gsm_comments:
+            st.caption("GSM-Specific Comments:")
+            for gc in gsm_comments:
+                st.markdown(f"- **{gc.author_username}** ({gc.timestamp_utc}): {gc.comment_text}")
+
+        if current_user is not None:
+            with st.expander(f"➕ Add Comment / Note on `{selected_gsm}`", expanded=False):
+                with st.form(f"gsm_comm_form_{selected_gsm}", clear_on_submit=True):
+                    gsm_text = st.text_input("Comment text:")
+                    gsm_block = st.checkbox("Flag as blocking issue for this sample", key=f"gsm_blk_{selected_gsm}")
+                    if st.form_submit_button("Submit GSM Comment"):
+                        if gsm_text.strip():
+                            review_store.add_comment(RecordType.GSM_SAMPLE, selected_gsm, current_user, gsm_text.strip(), is_blocking=gsm_block)
+                            st.success("GSM comment saved.")
+                            st.rerun()
+
+    # TAB 5: IMMUTABLE AUDIT TRAIL
+    with t_audit:
+        st.markdown(f"#### Append-Only Immutable Audit Trail for `{selected_ds}`")
+        st.info("Every comment, resolution, proposed correction, and decision is cryptographically logged in an append-only audit stream.")
+        audit_events = review_store.get_audit_trail(RecordType.DATASET, selected_ds)
+        if audit_events:
+            audit_rows = [
+                {
+                    "Event ID": ev.event_id,
+                    "Event Type": ev.event_type,
+                    "Actor": ev.actor_username,
+                    "Role": ev.actor_role.value,
+                    "Timestamp (UTC)": ev.timestamp_utc,
+                    "Details": json.dumps(ev.details),
+                }
+                for ev in audit_events
+            ]
+            st.dataframe(pd.DataFrame(audit_rows), use_container_width=True, hide_index=True)
+        else:
+            st.caption("No audit events recorded yet for this dataset.")
+
+
+# -----------------------------------------------------------------------------
+# VIEW 3: AD-HOC TREATMENT-RESPONSE EXPLORER (STAGE 6–7 RUNNER)
 # -----------------------------------------------------------------------------
 elif nav_choice == "🧬 Treatment-Response Explorer (Ad-Hoc)":
     st.markdown('<div class="main-title">🧬 Treatment-Response Explorer (Ad-Hoc)</div>', unsafe_allow_html=True)

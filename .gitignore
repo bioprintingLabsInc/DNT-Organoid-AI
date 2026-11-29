@@ -48,6 +48,13 @@ data/model_ready/*
 # Generated outputs and model artifacts
 outputs/*/*
 !outputs/*/.gitkeep
+
+# Research team credentials and collaboration state
+data/collaboration/*
+!data/collaboration/.gitkeep
+.env
+.env.*
+secrets.toml
 *.pkl
 *.joblib
 *.onnx
