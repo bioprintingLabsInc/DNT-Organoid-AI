@@ -56,7 +56,7 @@ def validate_coexpression_matrix_eligibility(
     sample_metadata: pd.DataFrame | None = None,
     min_independent_samples: int = 10,
     biological_replicate_col: str = "biological_replicate_id",
-    condition_cols: Sequence[str] = ("group", "condition", "compound", "treatment", "treatment_status"),
+    condition_cols: Sequence[str] = ("condition_id", "group", "condition", "compound", "treatment", "treatment_status"),
 ) -> tuple[bool, int, str]:
     """Validate whether an expression matrix is statistically eligible for co-expression analysis.
 
@@ -104,7 +104,11 @@ def validate_coexpression_matrix_eligibility(
         valid_samples = [s for s in expression_matrix.columns if s in sample_metadata.index]
         if valid_samples:
             sub_meta = sample_metadata.loc[valid_samples]
-            unique_bio = set(sub_meta[biological_replicate_col].dropna())
+            unique_bio = {
+                v.get("normalized_value", v.get("original_value", str(v)))
+                if isinstance(v, dict) else str(v)
+                for v in sub_meta[biological_replicate_col].dropna()
+            }
             independent_n = len(unique_bio)
         else:
             independent_n = n_samples
@@ -135,7 +139,7 @@ def analyze_within_study_coexpression(
     max_fdr: float = 0.05,
     max_evaluated_genes: int | None = 2000,
     biological_replicate_col: str = "biological_replicate_id",
-    condition_cols: Sequence[str] = ("group", "condition", "compound", "treatment", "treatment_status"),
+    condition_cols: Sequence[str] = ("condition_id", "group", "condition", "compound", "treatment", "treatment_status"),
 ) -> tuple[BiologicalNetwork, CoresponseEvaluationSummary]:
     """Execute within-study gene co-expression analysis with strict statistical gating.
 
