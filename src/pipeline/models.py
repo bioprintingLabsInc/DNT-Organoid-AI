@@ -44,6 +44,26 @@ class StageExecutionRecord:
         d["status"] = str(self.status)
         return d
 
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "StageExecutionRecord":
+        status_val = data.get("status", "NOT_RUN")
+        if isinstance(status_val, str):
+            status = StageStatus(status_val) if status_val in [s.value for s in StageStatus] else StageStatus.FAILED
+        else:
+            status = status_val
+        return cls(
+            stage_id=data["stage_id"],
+            stage_name=data["stage_name"],
+            status=status,
+            start_time_utc=data.get("start_time_utc", ""),
+            end_time_utc=data.get("end_time_utc", ""),
+            duration_seconds=float(data.get("duration_seconds", 0.0)),
+            output_files=tuple(data.get("output_files", ())),
+            metrics=dict(data.get("metrics", {})),
+            warnings=tuple(data.get("warnings", ())),
+            errors=tuple(data.get("errors", ())),
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class AnalysisRunManifest:
@@ -68,6 +88,35 @@ class AnalysisRunManifest:
         d["overall_status"] = str(self.overall_status)
         d["stages"] = [s.to_dict() for s in self.stages]
         return d
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "AnalysisRunManifest":
+        status_val = data.get("overall_status", "FAILED")
+        if isinstance(status_val, str):
+            overall_status = StageStatus(status_val) if status_val in [s.value for s in StageStatus] else StageStatus.FAILED
+        else:
+            overall_status = status_val
+        raw_stages = data.get("stages", [])
+        stages = tuple(
+            s if isinstance(s, StageExecutionRecord) else StageExecutionRecord.from_dict(s)
+            for s in raw_stages
+        )
+        return cls(
+            run_id=data["run_id"],
+            dataset_id=data["dataset_id"],
+            route_name=data["route_name"],
+            start_time_utc=data.get("start_time_utc", ""),
+            end_time_utc=data.get("end_time_utc", ""),
+            overall_status=overall_status,
+            git_commit_sha=data.get("git_commit_sha", "unknown"),
+            software_versions=dict(data.get("software_versions", {})),
+            parameters=dict(data.get("parameters", {})),
+            input_assets=tuple(data.get("input_assets", ())),
+            stages=stages,
+            artifacts=dict(data.get("artifacts", {})),
+            canonical_output_dir=data.get("canonical_output_dir", ""),
+        )
+
 
 
 @dataclass(frozen=True, slots=True)

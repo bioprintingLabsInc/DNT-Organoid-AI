@@ -186,3 +186,47 @@ class CanonicalRunStore:
             encoding="utf-8",
         )
         tmp_index.replace(self.index_path)
+
+    def list_runs(self) -> list[dict[str, Any]]:
+        """List all registered runs from index, or discover run directories with manifests."""
+        runs_list = []
+        if self.index_path.is_file():
+            try:
+                index = json.loads(self.index_path.read_text(encoding="utf-8"))
+                for r_id, info in index.get("runs", {}).items():
+                    info_copy = dict(info)
+                    info_copy["run_id"] = r_id
+                    runs_list.append(info_copy)
+            except Exception:
+                pass
+        if not runs_list and self.base_dir.is_dir():
+            # Fallback to directory scan
+            for child in self.base_dir.iterdir():
+                if child.is_dir() and (child / "run_manifest.json").exists():
+                    m = self.load_manifest(child)
+                    if m is not None:
+                        runs_list.append({
+                            "run_id": m.run_id,
+                            "dataset_id": m.dataset_id,
+                            "route_name": m.route_name,
+                            "overall_status": str(m.overall_status),
+                            "start_time_utc": m.start_time_utc,
+                            "end_time_utc": m.end_time_utc,
+                            "canonical_output_dir": str(child),
+                            "git_commit_sha": m.git_commit_sha,
+                            "artifact_count": len(m.artifacts),
+                        })
+        return sorted(runs_list, key=lambda x: x.get("start_time_utc", ""), reverse=True)
+
+    def load_manifest(self, run_dir: Path | str) -> AnalysisRunManifest | None:
+        """Load an AnalysisRunManifest from a run directory."""
+        r_p = Path(run_dir)
+        m_file = r_p / "run_manifest.json"
+        if not m_file.exists():
+            return None
+        try:
+            data = json.loads(m_file.read_text(encoding="utf-8"))
+            return AnalysisRunManifest.from_dict(data)
+        except Exception:
+            return None
+
