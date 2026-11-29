@@ -322,6 +322,31 @@ class MetadataValidatorTests(unittest.TestCase):
         )
         self.assert_rule(document, "conflicting_comparison_identifiers")
 
+    def test_shared_control_across_multiple_treatment_comparisons_is_valid(self):
+        """Legitimate shared controls used across multiple distinct treatment comparisons must validate successfully."""
+        document = canonical_bulk_study()
+        # Add a second treatment condition sharing the same experiment and model
+        second_trt_condition = deepcopy(document["conditions"][1])
+        second_trt_condition["condition_id"] = "condition_treatment_2"
+        document["conditions"].append(second_trt_condition)
+
+        # Add a second relationship pairing second_trt_condition with the existing shared control
+        shared_ctrl_ids = list(document["treatment_control_relationships"][0]["matched_control_condition_ids"])
+        document["treatment_control_relationships"].append({
+            "relationship_id": "comparison_treatment_2_vs_shared_control",
+            "treatment_condition_ids": ["condition_treatment_2"],
+            "matched_control_condition_ids": shared_ctrl_ids,
+            "matching_basis": reported("shared vehicle control across treatments"),
+            "metadata_validation_status": "not_validated",
+        })
+
+        result = self.validator.validate(document)
+        self.assertIn(
+            result.status,
+            (ValidationStatus.VALID, ValidationStatus.VALID_WITH_WARNINGS),
+            f"Validation failed unexpectedly: {[f.message for f in result.findings if f.severity.value == 'error']}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

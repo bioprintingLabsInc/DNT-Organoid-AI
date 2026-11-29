@@ -134,7 +134,7 @@ def main():
         enable_stage8c=True,
         enable_stage8d=True,
         r_binary_path="Rscript",
-        timeout_seconds=600,
+        timeout_seconds=900,
     )
 
     t0 = time.time()

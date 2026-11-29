@@ -18,6 +18,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import re
 import time
 from typing import Any
 
@@ -29,7 +30,7 @@ from src.differential_expression.models import (
 )
 from src.differential_expression.pipeline import run_differential_expression
 from src.differential_expression.published_adapter import ingest_published_deg_table
-from src.features.compound_pathway.models import PathwayEvidenceStatus
+from src.features.compound_pathway.models import ChemicalGenePathwayEvidenceDataset, PathwayEvidenceStatus
 from src.features.compound_pathway.runner import build_stage8d_evidence_pipeline, export_evidence_to_csv
 from src.features.coresponse.within_study import (
     CoresponseQCStatus,
@@ -1059,6 +1060,15 @@ def run_governed_pipeline(
                 all_eligible_universe.extend(cr_gsea.statistically_eligible_universe)
                 all_retained_non_entrez.extend(cr_gsea.retained_non_entrez_genes)
 
+                # Export separate per-contrast pathway files with explicit contrast identifier in filenames
+                safe_cid = re.sub(r"[^\w\-.]", "_", cr.contrast_id)
+                cr_go_path = run_dir / f"gsea_go_bp_{safe_cid}.csv"
+                cr_kegg_path = run_dir / f"gsea_kegg_{safe_cid}.csv"
+                export_pathway_results_to_csv(cr_gsea.go_results, cr_go_path)
+                export_pathway_results_to_csv(cr_gsea.kegg_results, cr_kegg_path)
+                created_artifacts[cr_go_path.name] = cr_go_path
+                created_artifacts[cr_kegg_path.name] = cr_kegg_path
+
         st8c_dur = time.perf_counter() - t0
         st8c_end = datetime.now(timezone.utc).isoformat()
         st8c_status = StageStatus.PASSED if (all_go_results or all_kegg_results) else StageStatus.FAILED
@@ -1121,7 +1131,6 @@ def run_governed_pipeline(
     if config.enable_stage8d and registry is not None:
         t0 = time.perf_counter()
         st8d_start = datetime.now(timezone.utc).isoformat()
-        primary_cr = contrast_results_list[0]
 
         pathway_results_all = []
         pw_status = PathwayEvidenceStatus.NOT_AVAILABLE
@@ -1133,13 +1142,33 @@ def run_governed_pipeline(
             registry=registry,
             pathway_results=pathway_results_all if pathway_results_all else None,
             pathway_status=pw_status,
-            contrast_id=primary_cr.contrast_id,
+            contrast_id=None,
             dataset_id=config.dataset_id,
         )
         evidence_dataset = ev_dataset
         ev_csv_path = run_dir / "chemical_gene_pathway_evidence.csv"
         export_evidence_to_csv(ev_dataset, ev_csv_path)
         created_artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
+
+        # Export separate per-contrast evidence CSVs
+        distinct_cids = sorted(list({r.contrast_id for r in ev_dataset.records}))
+        for c_id in distinct_cids:
+            c_records = tuple(r for r in ev_dataset.records if r.contrast_id == c_id)
+            c_cg = tuple(cg for cg in ev_dataset.chemical_gene_records if cg.exposure.contrast_id == c_id)
+            c_cp = tuple(cp for cp in ev_dataset.chemical_pathway_records if cp.exposure.contrast_id == c_id)
+            if c_records:
+                c_dataset = ChemicalGenePathwayEvidenceDataset(
+                    dataset_id=config.dataset_id,
+                    records=c_records,
+                    chemical_gene_records=c_cg,
+                    chemical_pathway_records=c_cp,
+                    created_at=ev_dataset.created_at,
+                    analysis_version=ev_dataset.analysis_version,
+                )
+                safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
+                c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
+                export_evidence_to_csv(c_dataset, c_ev_path)
+                created_artifacts[c_ev_path.name] = c_ev_path
 
         st8d_dur = time.perf_counter() - t0
         st8d_end = datetime.now(timezone.utc).isoformat()
@@ -1156,9 +1185,10 @@ def run_governed_pipeline(
                 "total_evidence_records": len(ev_dataset.records),
                 "pathway_evidence_status": str(pw_status),
                 "is_qc_valid": ev_qc.is_valid,
+                "contrasts_evaluated": len(distinct_cids),
             },
         )
-        logger.info(f"Stage 8D Evidence Synthesis finished: {len(ev_dataset.records)} evidence records.")
+        logger.info(f"Stage 8D Evidence Synthesis finished: {len(ev_dataset.records)} evidence records across {len(distinct_cids)} contrasts.")
     else:
         stage_records["stage_8d_evidence"] = StageExecutionRecord(
             stage_id="stage_8d_evidence",
