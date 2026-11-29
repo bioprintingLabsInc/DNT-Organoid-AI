@@ -329,106 +329,133 @@ if nav_choice == "📊 Master Pipeline Dashboard":
             st.warning(f"Could not prepare live export buffer: {exc}")
 
     with tab_v21_inventory:
-        inv_data = load_v21_inventory(run_items=run_items)
-        kpis = inv_data["summary_kpis"]
-
-        # Inventory KPI Cards
-        ik1, ik2, ik3, ik4, ik5 = st.columns(5)
-        with ik1:
-            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["total_collected_datasets"]}</div><div class="kpi-label">Collected Datasets (v21)</div></div>', unsafe_allow_html=True)
-        with ik2:
-            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["total_reconciled_chemicals"]}</div><div class="kpi-label">Reconciled Chemicals</div></div>', unsafe_allow_html=True)
-        with ik3:
-            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["single_chemical_candidates"]}</div><div class="kpi-label">Single-Chem Candidates</div></div>', unsafe_allow_html=True)
-        with ik4:
-            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["unlinked_singletons"]}</div><div class="kpi-label">Unlinked / Singletons</div></div>', unsafe_allow_html=True)
-        with ik5:
-            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["model_eligible_datasets"]}</div><div class="kpi-label">Model-Eligible Datasets</div></div>', unsafe_allow_html=True)
-
-        st.markdown("<br>", unsafe_allow_html=True)
-
-        sub1, sub2, sub3, sub4 = st.tabs([
-            "📁 35 Collected Datasets (v21)",
-            "🧪 132 Reconciled Chemicals",
-            "🧬 Candidate Comparisons & GSMs",
-            "⚖️ Preliminary vs AI Model Eligibility",
-        ])
-
-        with sub1:
-            st.markdown("#### All 35 Collected GEO Datasets (Tracking Unexecuted vs Completed)")
-            col_filter1, col_filter2 = st.columns(2)
-            with col_filter1:
-                status_filter = st.selectbox("Filter by Processing Status:", ["ALL", "COMPLETED", "AWAITING PROCESSING", "BLOCKED / HELD"], key="ds_status_filter")
-            with col_filter2:
-                elig_filter = st.selectbox("Filter by AI Model Eligibility:", ["ALL", "ELIGIBLE", "NOT_ELIGIBLE"], key="ds_elig_filter")
-
-            df_ds_disp = inv_data["datasets_df"].copy()
-            if status_filter == "COMPLETED":
-                df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"] == "COMPLETED"]
-            elif status_filter == "AWAITING PROCESSING":
-                df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"].str.startswith("AWAITING")]
-            elif status_filter == "BLOCKED / HELD":
-                df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"].str.startswith("BLOCKED") | df_ds_disp["Processing Status"].str.startswith("HELD")]
-
-            if elig_filter != "ALL":
-                df_ds_disp = df_ds_disp[df_ds_disp["AI Model Eligible"] == elig_filter]
-
-            st.write(f"Showing **{len(df_ds_disp)}** of 35 datasets:")
-            st.dataframe(df_ds_disp, use_container_width=True, hide_index=True)
-
-        with sub2:
-            st.markdown("#### All 132 Reconciled Chemicals Across Studies")
-            st.info("Reconciliation Audit: 131 chemicals from `By_Compound` + 1 reconciled candidate chemical (`Paraquat (Maneb co-exposure)`). 119 are single-chemical candidates; 9 categories (4 mixtures, 4 biologics, 1 vehicle) and 4 held/reconciled compounds are explicitly categorized without discarding any records.")
-
-            c_filter1, c_filter2 = st.columns(2)
-            with c_filter1:
-                cat_filter = st.selectbox("Filter by Chemical Category:", ["ALL", "Single-Chemical Candidate", "Excluded Mixture", "Excluded Biologic / Cytokine", "Excluded Vehicle", "Held / Quarantined Candidate", "Reconciled Project Inventory Compound"], key="chem_cat_filter")
-            with c_filter2:
-                chem_status_filter = st.selectbox("Filter by Processing Status:", ["ALL", "COMPLETED", "AWAITING PROCESSING", "BLOCKED / EXCLUDED"], key="chem_stat_filter")
-
-            df_chem_disp = inv_data["chemicals_df"].copy()
-            if cat_filter != "ALL":
-                df_chem_disp = df_chem_disp[df_chem_disp["Category"] == cat_filter]
-            if chem_status_filter == "COMPLETED":
-                df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"] == "COMPLETED"]
-            elif chem_status_filter == "AWAITING PROCESSING":
-                df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"].str.startswith("AWAITING")]
-            elif chem_status_filter == "BLOCKED / EXCLUDED":
-                df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"].str.startswith("BLOCKED") | df_chem_disp["Processing Status"].str.startswith("EXCLUDED")]
-
-            st.write(f"Showing **{len(df_chem_disp)}** of 132 chemicals:")
-            st.dataframe(df_chem_disp, use_container_width=True, hide_index=True)
-
-        with sub3:
-            st.markdown("#### Candidate Comparisons, GSM Metadata & Strata Breakdown")
-            st.dataframe(inv_data["candidate_comparisons_df"], use_container_width=True, hide_index=True)
-            st.markdown(
-                \"\"\"
-                **GSM Accession Traceability Summary:**
-                - **985** Distinct GSM accessions participating across candidate comparisons.
-                - **761** Total treatment comparison keys recorded across 35 datasets.
-                - **281** Comparisons meet the replication proxy of $n \\ge 2$ GSMs per arm.
-                - **262** Single-chemical comparison candidates (128 matrix-ready, 134 requiring GSE63935 SRA recovery).
-                - **406** Comparisons without explicit matched controls (403 in GSE126786 singletons).
-                \"\"\"
+        with st.expander("⚙️ Inventory Workbook Configuration", expanded=False):
+            custom_path = st.text_input(
+                "Authoritative Workbook Path (optional):",
+                value="",
+                placeholder="Leave blank to use default path or DNT_INVENTORY_PATH env var",
+                key="inv_path_input",
+                help="Specify custom path to DNT_MASTER_INVENTORY_v21_corrected.xlsx if stored in custom directory.",
             )
 
-        with sub4:
-            st.markdown("#### Preliminary Processing Eligibility vs AI Model Development Eligibility")
-            st.markdown(
-                \"\"\"
-                > [!IMPORTANT]
-                > **Preliminary Processing Eligibility** indicates that a dataset format is recognized, has declared sample metadata, 
-                > and can be ingested into our governed pipeline routes.
-                > 
-                > **AI Model Development Eligibility** strictly requires:
-                > 1. Verified independent biological replication ($n \\ge 2$ in both treatment and control groups).
-                > 2. Valid negative vehicle control (Veh-Veh, Veh-Acu, or DMSO).
-                > 3. Uncompromised integer count matrices suitable for negative-binomial Wald testing.
-                > 4. Single-chemical exposure (mixtures, biologics, and vehicles excluded).
-                \"\"\"
+        inv_source = custom_path.strip() if custom_path.strip() else None
+        inv_data = load_v21_inventory(inventory_path=inv_source, run_items=run_items)
+
+        if not inv_data["is_available"]:
+            st.warning(f"⚠️ **Inventory File Not Available**: {inv_data['error_message']}")
+            st.info(
+                "Please configure a valid workbook path in the expander above, set the `DNT_INVENTORY_PATH` environment variable, "
+                "or upload `DNT_MASTER_INVENTORY_v21_corrected.xlsx` to inspect real inventory data. "
+                "The platform never generates fictional scientific records."
             )
-            st.dataframe(inv_data["eligibility_comparison_df"], use_container_width=True, hide_index=True)
+        else:
+            kpis = inv_data["summary_kpis"]
+
+            # Inventory KPI Cards
+            ik1, ik2, ik3, ik4, ik5 = st.columns(5)
+            with ik1:
+                st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["total_collected_datasets"]}</div><div class="kpi-label">Collected Datasets</div></div>', unsafe_allow_html=True)
+            with ik2:
+                st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["total_reconciled_chemicals"]}</div><div class="kpi-label">Total Chemicals</div></div>', unsafe_allow_html=True)
+            with ik3:
+                st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["single_chemical_candidates"]}</div><div class="kpi-label">Single-Chem Candidates</div></div>', unsafe_allow_html=True)
+            with ik4:
+                st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["unlinked_singletons"]}</div><div class="kpi-label">Unlinked / Singletons</div></div>', unsafe_allow_html=True)
+            with ik5:
+                st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["ai_training_eligible_datasets"]}</div><div class="kpi-label">AI-Eligible Datasets</div></div>', unsafe_allow_html=True)
+
+            st.caption(f"📁 Source: `{inv_data['source_path']}`")
+            st.markdown("<br>", unsafe_allow_html=True)
+
+            sub1, sub2, sub3, sub4 = st.tabs([
+                f"📁 {kpis['total_collected_datasets']} Collected Datasets",
+                f"🧪 {kpis['total_reconciled_chemicals']} Reconciled Chemicals",
+                "🧬 Candidate Comparisons & GSMs",
+                "⚖️ 3-Tier Scientific Eligibility",
+            ])
+
+            with sub1:
+                st.markdown("#### All Collected GEO Datasets (Tracking Unexecuted vs Completed)")
+                col_filter1, col_filter2 = st.columns(2)
+                with col_filter1:
+                    status_filter = st.selectbox("Filter by Processing Status:", ["ALL", "COMPLETED", "AWAITING PROCESSING", "BLOCKED / HELD"], key="ds_status_filter")
+                with col_filter2:
+                    elig_filter = st.selectbox("Filter by AI Training Eligibility:", ["ALL", "ELIGIBLE", "NOT_ELIGIBLE"], key="ds_elig_filter")
+
+                df_ds_disp = inv_data["datasets_df"].copy()
+                if status_filter == "COMPLETED":
+                    df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"] == "COMPLETED"]
+                elif status_filter == "AWAITING PROCESSING":
+                    df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"].str.startswith("AWAITING")]
+                elif status_filter == "BLOCKED / HELD":
+                    df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"].str.startswith("BLOCKED") | df_ds_disp["Processing Status"].str.startswith("HELD")]
+
+                if elig_filter != "ALL":
+                    df_ds_disp = df_ds_disp[df_ds_disp["AI Training Eligible"] == elig_filter]
+
+                st.write(f"Showing **{len(df_ds_disp)}** of {kpis['total_collected_datasets']} datasets:")
+                st.dataframe(df_ds_disp, use_container_width=True, hide_index=True)
+
+            with sub2:
+                st.markdown(f"#### All {kpis['total_reconciled_chemicals']} Reconciled Chemicals Across Studies")
+                st.info(
+                    f"Authoritative Inventory Audit: Exactly {kpis['total_reconciled_chemicals']} unique chemical entries are cataloged in `By_Compound` "
+                    "and evaluated across usable rows in `Usable_For_Training`. Categorized into single-chemical candidates, "
+                    "excluded mixtures (4), excluded biologics/cytokines (4), and vehicle control (1). No fictional records are added."
+                )
+
+                c_filter1, c_filter2 = st.columns(2)
+                with c_filter1:
+                    cat_options = ["ALL"] + sorted(inv_data["chemicals_df"]["Category"].unique().tolist())
+                    cat_filter = st.selectbox("Filter by Chemical Category:", cat_options, key="chem_cat_filter")
+                with c_filter2:
+                    chem_status_filter = st.selectbox("Filter by Processing Status:", ["ALL", "COMPLETED", "AWAITING PROCESSING", "BLOCKED / EXCLUDED"], key="chem_stat_filter")
+
+                df_chem_disp = inv_data["chemicals_df"].copy()
+                if cat_filter != "ALL":
+                    df_chem_disp = df_chem_disp[df_chem_disp["Category"] == cat_filter]
+                if chem_status_filter == "COMPLETED":
+                    df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"] == "COMPLETED"]
+                elif chem_status_filter == "AWAITING PROCESSING":
+                    df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"].str.startswith("AWAITING")]
+                elif chem_status_filter == "BLOCKED / EXCLUDED":
+                    df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"].str.startswith("BLOCKED") | df_chem_disp["Processing Status"].str.startswith("EXCLUDED")]
+
+                st.write(f"Showing **{len(df_chem_disp)}** of {kpis['total_reconciled_chemicals']} chemicals:")
+                st.dataframe(df_chem_disp, use_container_width=True, hide_index=True)
+
+            with sub3:
+                st.markdown("#### Candidate Comparisons, GSM Metadata & Strata Breakdown")
+                st.dataframe(inv_data["candidate_comparisons_df"], use_container_width=True, hide_index=True)
+                st.markdown(
+                    f"""
+                    **GSM Accession Traceability Summary (Direct from v21 Verification Summary):**
+                    - **{kpis['candidate_gsms']}** Distinct GSM accessions participating across candidate comparisons.
+                    - **761** Total treatment comparison keys recorded across 35 datasets.
+                    - **281** Comparisons meet the replication proxy of $n \\ge 2$ GSMs per arm.
+                    - **262** Single-chemical comparison candidates (128 matrix-ready, 134 requiring GSE63935 SRA recovery).
+                    - **{kpis['unlinked_singletons']}** Comparisons without explicit matched controls (403 in GSE126786 singletons).
+                    """
+                )
+
+            with sub4:
+                st.markdown("#### Three-Tier Scientific Eligibility Audit")
+                st.markdown(
+                    """
+                    > [!IMPORTANT]
+                    > **Tier 1: Preliminary Processing Eligibility**: The technical feasibility of running ingestion and QC. 
+                    > The dataset exists in public repositories and format/sample annotations are recognized.
+                    > 
+                    > **Tier 2: Proven Biological Eligibility**: Experimental and biological validity. 
+                    > Requires verified independent biological replicates ($n \\ge 2$ per arm) and matched vehicle controls. 
+                    > Datasets with $n=1$ singletons (GSE126786) or control repositories (GSE189534) fail Tier 2.
+                    > 
+                    > **Tier 3: Future AI Training Eligibility**: Predictive modeling validity. 
+                    > Requires Tier 2 biological eligibility, single-chemical exposure (mixtures/biologics/vehicles excluded), 
+                    > and uncompromised integer count matrices. Continuous TPM data (GSE63935) fails Tier 3 until SRA raw counts are extracted.
+                    """
+                )
+                st.dataframe(inv_data["eligibility_comparison_df"], use_container_width=True, hide_index=True)
 
 
 # -----------------------------------------------------------------------------

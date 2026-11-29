@@ -183,71 +183,100 @@ def test_seven_research_questions_answers(test_manifest_store):
     assert eligible_recs["dataset_id"].iloc[0] == "GSE_TEST_PASS"
 
 
-def test_v21_inventory_reconciliation_and_display(test_manifest_store):
-    """Verify authoritative v21 inventory reconciliation for 35 datasets and 132 chemicals.
+def test_missing_workbook_never_generates_fictional_data():
+    """Verify that a missing inventory workbook returns an unavailable state with zero fictional data."""
+    inv = load_v21_inventory(inventory_path="non_existent_inventory_file.xlsx")
 
-    Asserts:
-    1. Exactly 35 collected GEO datasets are accounted for.
-    2. Exactly 132 chemicals are reconciled without discarding any records.
-    3. Excluded categories (4 mixtures, 4 biologics, 1 vehicle) are identified.
-    4. GSE63935 is flagged as requiring SRA recovery (SRP050892) before DESeq2.
-    5. GSE126786 is flagged as blocked due to 403 singletons without paired controls.
-    6. Completed runs from Phase A are correctly marked as COMPLETED.
-    7. Clear separation between preliminary processing eligibility and AI model eligibility.
-    """
+    assert inv["is_available"] is False
+    assert "does not exist" in inv["error_message"]
+    assert len(inv["datasets_df"]) == 0
+    assert len(inv["chemicals_df"]) == 0
+    assert len(inv["candidate_comparisons_df"]) == 0
+    assert len(inv["eligibility_comparison_df"]) == 0
+    assert inv["summary_kpis"]["total_collected_datasets"] == 0
+    assert inv["summary_kpis"]["total_reconciled_chemicals"] == 0
+
+
+def test_chemical_counts_calculated_from_real_records_no_appended_targets(test_manifest_store):
+    """Verify chemical counts are strictly derived from the workbook without artificial padding."""
     store, tmp_path = test_manifest_store
     run_items = load_runs(tmp_path)
 
     inv = load_v21_inventory(run_items=run_items)
+    if not inv["is_available"]:
+        pytest.skip("Local DNT_MASTER_INVENTORY_v21_corrected.xlsx not available in test environment.")
 
-    # 1. Dataset count & completeness
-    df_ds = inv["datasets_df"]
-    assert len(df_ds) == 35, f"Expected 35 datasets in v21 inventory, found {len(df_ds)}"
-    all_ds_ids = set(df_ds["Dataset ID"])
-    assert "GSE63935" in all_ds_ids
-    assert "GSE126786" in all_ds_ids
-    assert "GSE189534" in all_ds_ids
-    assert "GSE335920" in all_ds_ids
-    assert "GSE166297" in all_ds_ids
-
-    # 2. Chemical count & reconciliation
     df_chem = inv["chemicals_df"]
-    assert len(df_chem) == 132, f"Expected exactly 132 chemicals, found {len(df_chem)}"
+    # Real By_Compound has exactly 131 rows
+    assert len(df_chem) == 131, f"Expected exactly 131 rows from By_Compound, got {len(df_chem)}"
+    assert inv["summary_kpis"]["total_reconciled_chemicals"] == 131
 
-    # 3. Chemical categories
-    categories = set(df_chem["Category"])
-    assert "Single-Chemical Candidate" in categories
-    assert "Excluded Mixture" in categories
-    assert "Excluded Biologic / Cytokine" in categories
-    assert "Excluded Vehicle" in categories
+    # Confirm no artificial "Paraquat (Maneb co-exposure)" or placeholder was added
+    chem_names = list(df_chem["Chemical Name"])
+    assert "Paraquat (Maneb co-exposure)" not in chem_names
+    assert not any("Chemical_Candidate" in c for c in chem_names)
 
-    # 4. Excluded mixtures & biologics counts
-    n_mixtures = sum(df_chem["Category"] == "Excluded Mixture")
-    assert n_mixtures == 4, f"Expected 4 excluded mixtures, got {n_mixtures}"
+
+def test_unknown_dnt_labels_stay_unknown_in_inventory():
+    """Verify that unknown/unlabeled compounds remain explicitly UNLABELED without fictional assignments."""
+    inv = load_v21_inventory()
+    if not inv["is_available"]:
+        pytest.skip("Local DNT_MASTER_INVENTORY_v21_corrected.xlsx not available in test environment.")
+
+    df_chem = inv["chemicals_df"]
+    label_counts = df_chem["DNT Reference Label"].value_counts()
+
+    # The actual workbook has exactly 42 UNLABELED, 43 POSITIVE, 30 NEGATIVE, 7 AMBIGUOUS
+    assert label_counts.get("UNLABELED") == 42
+    assert label_counts.get("POSITIVE") == 43
+    assert label_counts.get("NEGATIVE") == 30
+    assert label_counts.get("AMBIGUOUS") == 7
+
+
+def test_dashboard_totals_agree_with_actual_workbook(test_manifest_store):
+    """Verify that dashboard totals strictly agree with the actual workbook records."""
+    store, tmp_path = test_manifest_store
+    run_items = load_runs(tmp_path)
+
+    inv = load_v21_inventory(run_items=run_items)
+    if not inv["is_available"]:
+        pytest.skip("Local DNT_MASTER_INVENTORY_v21_corrected.xlsx not available in test environment.")
+
+    # 1. Dataset totals
+    df_ds = inv["datasets_df"]
+    assert len(df_ds) == 35
+    assert inv["summary_kpis"]["total_collected_datasets"] == 35
+
+    # 2. Excluded non-single chemical categories
+    n_mixtures = sum(df_chem["Category"] == "Excluded Mixture") if (df_chem := inv["chemicals_df"]) is not None else 0
+    assert n_mixtures == 4
     n_biologics = sum(df_chem["Category"] == "Excluded Biologic / Cytokine")
-    assert n_biologics == 4, f"Expected 4 excluded biologics, got {n_biologics}"
+    assert n_biologics == 4
+    n_vehicles = sum(df_chem["Category"] == "Excluded Vehicle")
+    assert n_vehicles == 1
 
-    # 5. Dataset status checks
-    gse63935_row = df_ds[df_ds["Dataset ID"] == "GSE63935"].iloc[0]
-    assert "SRA Recovery" in gse63935_row["Processing Status"]
-    assert gse63935_row["Preliminary Eligible"] == "YES"
-    assert gse63935_row["AI Model Eligible"] == "NOT_ELIGIBLE"
-
-    gse126786_row = df_ds[df_ds["Dataset ID"] == "GSE126786"].iloc[0]
-    assert "Singletons" in gse126786_row["Processing Status"]
-    assert gse126786_row["AI Model Eligible"] == "NOT_ELIGIBLE"
-
-    # 6. Candidate comparisons summary
-    df_comp = inv["candidate_comparisons_df"]
-    assert not df_comp.empty
-    assert inv["summary_kpis"]["single_chemical_candidates"] == 262
-    assert inv["summary_kpis"]["unlinked_singletons"] == 406
-    assert inv["summary_kpis"]["candidate_gsms"] == 985
-
-    # 7. Model eligibility vs preliminary eligibility
+    # 3. Scientific 3-tier eligibility separation
     df_elig = inv["eligibility_comparison_df"]
     assert len(df_elig) == 35
-    assert all(df_elig["Preliminary Processing Eligible"] == "YES")
-    # AI model eligibility is restricted (not all 35 qualify)
-    assert any(df_elig["AI Model Development Eligible"] == "NOT_ELIGIBLE")
-    assert any(df_elig["AI Model Development Eligible"] == "ELIGIBLE")
+
+    # Tier 1: All 35 are preliminary processing eligible
+    assert sum(df_elig["Tier 1: Preliminary Processing"] == "YES") == 35
+
+    # Tier 2: 27 datasets meet proven biological eligibility (n >= 2 replicates, non-singleton, not control-only)
+    assert sum(df_elig["Tier 2: Proven Biological"] == "ELIGIBLE") == 27
+
+    # Tier 3: 26 datasets meet AI training eligibility (GSE63935 fails Tier 3 until SRA raw counts are extracted)
+    assert sum(df_elig["Tier 3: Future AI Training"] == "ELIGIBLE") == 26
+
+    # Verify GSE63935 specific tier separation
+    gse63935_row = df_elig[df_elig["Dataset ID"] == "GSE63935"].iloc[0]
+    assert gse63935_row["Tier 1: Preliminary Processing"] == "YES"
+    assert gse63935_row["Tier 2: Proven Biological"] == "ELIGIBLE"
+    assert gse63935_row["Tier 3: Future AI Training"] == "NOT_ELIGIBLE"
+    assert "SRP050892" in gse63935_row["Scientific Rationale"]
+
+    # Verify GSE126786 specific tier separation
+    gse126786_row = df_elig[df_elig["Dataset ID"] == "GSE126786"].iloc[0]
+    assert gse126786_row["Tier 1: Preliminary Processing"] == "YES"
+    assert gse126786_row["Tier 2: Proven Biological"] == "NOT_ELIGIBLE"
+    assert gse126786_row["Tier 3: Future AI Training"] == "NOT_ELIGIBLE"
