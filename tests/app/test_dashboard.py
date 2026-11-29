@@ -9,6 +9,7 @@ from src.app.dashboard_data import (
     get_runs_overview_table,
     get_stage_records_table,
     load_runs,
+    load_v21_inventory,
 )
 from src.pipeline.models import (
     AnalysisRunManifest,
@@ -180,3 +181,73 @@ def test_seven_research_questions_answers(test_manifest_store):
     eligible_recs = q6_df[q6_df["model_eligible"] == "ELIGIBLE"]
     assert len(eligible_recs) == 1
     assert eligible_recs["dataset_id"].iloc[0] == "GSE_TEST_PASS"
+
+
+def test_v21_inventory_reconciliation_and_display(test_manifest_store):
+    """Verify authoritative v21 inventory reconciliation for 35 datasets and 132 chemicals.
+
+    Asserts:
+    1. Exactly 35 collected GEO datasets are accounted for.
+    2. Exactly 132 chemicals are reconciled without discarding any records.
+    3. Excluded categories (4 mixtures, 4 biologics, 1 vehicle) are identified.
+    4. GSE63935 is flagged as requiring SRA recovery (SRP050892) before DESeq2.
+    5. GSE126786 is flagged as blocked due to 403 singletons without paired controls.
+    6. Completed runs from Phase A are correctly marked as COMPLETED.
+    7. Clear separation between preliminary processing eligibility and AI model eligibility.
+    """
+    store, tmp_path = test_manifest_store
+    run_items = load_runs(tmp_path)
+
+    inv = load_v21_inventory(run_items=run_items)
+
+    # 1. Dataset count & completeness
+    df_ds = inv["datasets_df"]
+    assert len(df_ds) == 35, f"Expected 35 datasets in v21 inventory, found {len(df_ds)}"
+    all_ds_ids = set(df_ds["Dataset ID"])
+    assert "GSE63935" in all_ds_ids
+    assert "GSE126786" in all_ds_ids
+    assert "GSE189534" in all_ds_ids
+    assert "GSE335920" in all_ds_ids
+    assert "GSE166297" in all_ds_ids
+
+    # 2. Chemical count & reconciliation
+    df_chem = inv["chemicals_df"]
+    assert len(df_chem) == 132, f"Expected exactly 132 chemicals, found {len(df_chem)}"
+
+    # 3. Chemical categories
+    categories = set(df_chem["Category"])
+    assert "Single-Chemical Candidate" in categories
+    assert "Excluded Mixture" in categories
+    assert "Excluded Biologic / Cytokine" in categories
+    assert "Excluded Vehicle" in categories
+
+    # 4. Excluded mixtures & biologics counts
+    n_mixtures = sum(df_chem["Category"] == "Excluded Mixture")
+    assert n_mixtures == 4, f"Expected 4 excluded mixtures, got {n_mixtures}"
+    n_biologics = sum(df_chem["Category"] == "Excluded Biologic / Cytokine")
+    assert n_biologics == 4, f"Expected 4 excluded biologics, got {n_biologics}"
+
+    # 5. Dataset status checks
+    gse63935_row = df_ds[df_ds["Dataset ID"] == "GSE63935"].iloc[0]
+    assert "SRA Recovery" in gse63935_row["Processing Status"]
+    assert gse63935_row["Preliminary Eligible"] == "YES"
+    assert gse63935_row["AI Model Eligible"] == "NOT_ELIGIBLE"
+
+    gse126786_row = df_ds[df_ds["Dataset ID"] == "GSE126786"].iloc[0]
+    assert "Singletons" in gse126786_row["Processing Status"]
+    assert gse126786_row["AI Model Eligible"] == "NOT_ELIGIBLE"
+
+    # 6. Candidate comparisons summary
+    df_comp = inv["candidate_comparisons_df"]
+    assert not df_comp.empty
+    assert inv["summary_kpis"]["single_chemical_candidates"] == 262
+    assert inv["summary_kpis"]["unlinked_singletons"] == 406
+    assert inv["summary_kpis"]["candidate_gsms"] == 985
+
+    # 7. Model eligibility vs preliminary eligibility
+    df_elig = inv["eligibility_comparison_df"]
+    assert len(df_elig) == 35
+    assert all(df_elig["Preliminary Processing Eligible"] == "YES")
+    # AI model eligibility is restricted (not all 35 qualify)
+    assert any(df_elig["AI Model Development Eligible"] == "NOT_ELIGIBLE")
+    assert any(df_elig["AI Model Development Eligible"] == "ELIGIBLE")

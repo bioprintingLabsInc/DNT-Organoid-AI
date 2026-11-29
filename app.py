@@ -31,6 +31,7 @@ from src.app.dashboard_data import (
     get_runs_overview_table,
     get_stage_records_table,
     load_runs,
+    load_v21_inventory,
 )
 from src.app.geo_resolver import fetch_geo_metadata, resolve_geo_samples
 from src.app.pipeline_runner import (
@@ -164,165 +165,270 @@ if nav_choice == "📊 Master Pipeline Dashboard":
 
     run_items = load_runs("outputs/runs")
 
-    # If no runs on disk, provide demo synthetic fixture runs for immediate exploration
-    if not run_items:
-        st.info("ℹ️ No saved runs currently detected in `outputs/runs`. Showing verified synthetic benchmark fixtures.")
-        # Provide synthetic fallback data
-        metrics = {
-            "total_runs": 3,
-            "unique_datasets": 3,
-            "unique_chemicals": 1,
-            "total_gsm_samples": 20,
-            "model_eligible_runs": 2,
-            "passed_runs": 2,
-            "blocked_runs": 1,
-            "failed_runs": 0,
-        }
-    else:
-        metrics = calculate_dashboard_metrics(run_items)
+    tab_active_runs, tab_v21_inventory = st.tabs([
+        "⚡ Active Governed Runs (Phase A)",
+        "🗂️ Authoritative v21 Inventory (35 Datasets / 132 Chemicals)",
+    ])
 
-    # 1. KPI Cards
-    col1, col2, col3, col4, col5 = st.columns(5)
-    with col1:
-        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["total_runs"]}</div><div class="kpi-label">Total Pipeline Runs</div></div>', unsafe_allow_html=True)
-    with col2:
-        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["unique_datasets"]}</div><div class="kpi-label">Unique Datasets</div></div>', unsafe_allow_html=True)
-    with col3:
-        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["unique_chemicals"]}</div><div class="kpi-label">Unique Chemicals</div></div>', unsafe_allow_html=True)
-    with col4:
-        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["model_eligible_runs"]}</div><div class="kpi-label">Model-Eligible Runs</div></div>', unsafe_allow_html=True)
-    with col5:
-        st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["total_gsm_samples"]}</div><div class="kpi-label">Tracked GSM Samples</div></div>', unsafe_allow_html=True)
+    with tab_active_runs:
+        # If no runs on disk, provide demo synthetic fixture runs for immediate exploration
+        if not run_items:
+            st.info("ℹ️ No saved runs currently detected in `outputs/runs`. Showing verified synthetic benchmark fixtures.")
+            metrics = {
+                "total_runs": 3,
+                "unique_datasets": 3,
+                "unique_chemicals": 1,
+                "total_gsm_samples": 20,
+                "model_eligible_runs": 2,
+                "passed_runs": 2,
+                "blocked_runs": 1,
+                "failed_runs": 0,
+            }
+        else:
+            metrics = calculate_dashboard_metrics(run_items)
 
-    st.markdown("<br>", unsafe_allow_html=True)
+        # 1. KPI Cards
+        col1, col2, col3, col4, col5 = st.columns(5)
+        with col1:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["total_runs"]}</div><div class="kpi-label">Total Pipeline Runs</div></div>', unsafe_allow_html=True)
+        with col2:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["unique_datasets"]}</div><div class="kpi-label">Unique Datasets</div></div>', unsafe_allow_html=True)
+        with col3:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["unique_chemicals"]}</div><div class="kpi-label">Unique Chemicals</div></div>', unsafe_allow_html=True)
+        with col4:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["model_eligible_runs"]}</div><div class="kpi-label">Model-Eligible Runs</div></div>', unsafe_allow_html=True)
+        with col5:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{metrics["total_gsm_samples"]}</div><div class="kpi-label">Tracked GSM Samples</div></div>', unsafe_allow_html=True)
 
-    # 2. Master Runs Table
-    st.subheader("📋 Governed Pipeline Execution History")
-    if run_items:
-        overview_df = get_runs_overview_table(run_items)
-        st.dataframe(overview_df, use_container_width=True, hide_index=True)
-    else:
-        # Fallback display table
-        sample_overview = pd.DataFrame([
-            {"Run ID": "RUN_20261128_SYNTH_01", "Dataset ID": "GSE_SYNTH_001", "Route": "BULK_RAW_COUNT_PIPELINE", "Status": "PASSED", "Model Eligible": "YES", "QC (6A)": "PASSED", "DESeq2 (7B)": "PASSED", "Cross-Study (8A)": "PASSED", "Co-Response (8B)": "BLOCKED", "Pathways (8C)": "PASSED", "Evidence (8D)": "PASSED"},
-            {"Run ID": "RUN_20261128_E-MTAB_02", "Dataset ID": "E-MTAB-15191", "Route": "DIFFERENTIAL_EXPRESSION_PIPELINE", "Status": "PASSED", "Model Eligible": "YES", "QC (6A)": "NOT_APPLICABLE", "DESeq2 (7B)": "PASSED", "Cross-Study (8A)": "PASSED", "Co-Response (8B)": "BLOCKED", "Pathways (8C)": "PASSED", "Evidence (8D)": "PASSED"},
-            {"Run ID": "RUN_20261128_TPM_03", "Dataset ID": "GSE232218", "Route": "PROCESSED_EXPRESSION_PIPELINE", "Status": "BLOCKED", "Model Eligible": "NO", "QC (6A)": "NOT_APPLICABLE", "DESeq2 (7B)": "BLOCKED", "Cross-Study (8A)": "SKIPPED", "Co-Response (8B)": "SKIPPED", "Pathways (8C)": "SKIPPED", "Evidence (8D)": "SKIPPED"},
-        ])
-        st.dataframe(sample_overview, use_container_width=True, hide_index=True)
+        st.markdown("<br>", unsafe_allow_html=True)
 
-    # 3. Detailed Run Inspector
-    st.markdown("---")
-    st.subheader("🔍 Detailed Run Inspector")
+        # 2. Master Runs Table
+        st.subheader("📋 Governed Pipeline Execution History")
+        if run_items:
+            overview_df = get_runs_overview_table(run_items)
+            st.dataframe(overview_df, use_container_width=True, hide_index=True)
+        else:
+            sample_overview = pd.DataFrame([
+                {"Run ID": "RUN_20261128_SYNTH_01", "Dataset ID": "GSE_SYNTH_001", "Route": "BULK_RAW_COUNT_PIPELINE", "Status": "PASSED", "Model Eligible": "YES", "QC (6A)": "PASSED", "DESeq2 (7B)": "PASSED", "Cross-Study (8A)": "PASSED", "Co-Response (8B)": "BLOCKED", "Pathways (8C)": "PASSED", "Evidence (8D)": "PASSED"},
+                {"Run ID": "RUN_20261128_E-MTAB_02", "Dataset ID": "E-MTAB-15191", "Route": "DIFFERENTIAL_EXPRESSION_PIPELINE", "Status": "PASSED", "Model Eligible": "YES", "QC (6A)": "NOT_APPLICABLE", "DESeq2 (7B)": "PASSED", "Cross-Study (8A)": "PASSED", "Co-Response (8B)": "BLOCKED", "Pathways (8C)": "PASSED", "Evidence (8D)": "PASSED"},
+                {"Run ID": "RUN_20261128_TPM_03", "Dataset ID": "GSE232218", "Route": "PROCESSED_EXPRESSION_PIPELINE", "Status": "BLOCKED", "Model Eligible": "NO", "QC (6A)": "NOT_APPLICABLE", "DESeq2 (7B)": "BLOCKED", "Cross-Study (8A)": "SKIPPED", "Co-Response (8B)": "SKIPPED", "Pathways (8C)": "SKIPPED", "Evidence (8D)": "SKIPPED"},
+            ])
+            st.dataframe(sample_overview, use_container_width=True, hide_index=True)
 
-    if run_items:
-        run_ids = [r["run_id"] for r in run_items]
-        selected_run_id = st.selectbox("Select Run to Inspect:", options=run_ids)
-        sel_item = next(r for r in run_items if r["run_id"] == selected_run_id)
-        m: AnalysisRunManifest = sel_item["manifest"]
-        r_dir: Path = sel_item["run_dir"]
+        # 3. Detailed Run Inspector
+        st.markdown("---")
+        st.subheader("🔍 Detailed Run Inspector")
 
-        t1, t2, t3, t4, t5 = st.tabs([
-            "🚦 Stage Statuses & Scientific Justifications",
-            "📈 Differential Expression (DESeq2)",
-            "🛡️ Excluded Genes Audit",
-            "🌐 Stage 8 Biological Features",
-            "📦 Manifest, Versions & Provenance",
-        ])
+        if run_items:
+            run_ids = [r["run_id"] for r in run_items]
+            selected_run_id = st.selectbox("Select Run to Inspect:", options=run_ids)
+            sel_item = next(r for r in run_items if r["run_id"] == selected_run_id)
+            m: AnalysisRunManifest = sel_item["manifest"]
+            r_dir: Path = sel_item["run_dir"]
 
-        with t1:
-            st.markdown(f"**Run Path**: `{r_dir}` | **Overall Status**: `{m.overall_status.value if hasattr(m.overall_status, 'value') else m.overall_status}`")
-            stage_df = get_stage_records_table(m)
-            st.dataframe(stage_df, use_container_width=True, hide_index=True)
+            t1, t2, t3, t4, t5 = st.tabs([
+                "🚦 Stage Statuses & Scientific Justifications",
+                "📈 Differential Expression (DESeq2)",
+                "🛡️ Excluded Genes Audit",
+                "🌐 Stage 8 Biological Features",
+                "📦 Manifest, Versions & Provenance",
+            ])
 
-            # Blocked reasons callout
-            blocked_stages = [s for s in m.stages if (s.status.value if hasattr(s.status, "value") else str(s.status)) == "BLOCKED"]
-            if blocked_stages:
-                st.warning("⚠️ **Gated / Blocked Analyses Detail**:")
-                for b in blocked_stages:
-                    st.markdown(f"- **{b.stage_name} ({b.stage_id})**: Blocked to protect inferential validity.")
+            with t1:
+                st.markdown(f"**Run Path**: `{r_dir}` | **Overall Status**: `{m.overall_status.value if hasattr(m.overall_status, 'value') else m.overall_status}`")
+                stage_df = get_stage_records_table(m)
+                st.dataframe(stage_df, use_container_width=True, hide_index=True)
 
-        with t2:
-            de_csv = r_dir / "deseq2_results.csv"
-            if de_csv.exists():
-                df_de = pd.read_csv(de_csv)
-                st.write(f"Evaluated Genes: **{len(df_de):,}**")
-                st.dataframe(df_de, use_container_width=True)
+                blocked_stages = [s for s in m.stages if (s.status.value if hasattr(s.status, "value") else str(s.status)) == "BLOCKED"]
+                if blocked_stages:
+                    st.warning("⚠️ **Gated / Blocked Analyses Detail**:")
+                    for b in blocked_stages:
+                        st.markdown(f"- **{b.stage_name} ({b.stage_id})**: Blocked to protect inferential validity.")
 
-                if "log2_fold_change" in df_de.columns and "adjusted_p_value_bh" in df_de.columns:
-                    valid_de = df_de.dropna(subset=["log2_fold_change", "adjusted_p_value_bh"]).copy()
-                    valid_de["-log10(padj)"] = -np.log10(np.clip(valid_de["adjusted_p_value_bh"], 1e-50, 1.0))
-                    valid_de["is_sig"] = valid_de["adjusted_p_value_bh"] < 0.05
+            with t2:
+                de_csv = r_dir / "deseq2_results.csv"
+                if de_csv.exists():
+                    df_de = pd.read_csv(de_csv)
+                    st.write(f"Evaluated Genes: **{len(df_de):,}**")
+                    st.dataframe(df_de, use_container_width=True)
 
-                    fig = px.scatter(
-                        valid_de,
-                        x="log2_fold_change",
-                        y="-log10(padj)",
-                        color="is_sig",
-                        color_discrete_map={True: "#EF4444", False: "#9CA3AF"},
-                        hover_data=["approved_symbol", "canonical_gene_id"] if "approved_symbol" in valid_de.columns else None,
-                        title=f"Volcano Plot: Differential Molecular Response ({m.dataset_id})",
-                        labels={"log2_fold_change": "Log2 Fold Change", "-log10(padj)": "-log10(FDR)"},
-                    )
-                    fig.update_layout(template="plotly_white", height=450)
-                    st.plotly_chart(fig, use_container_width=True)
-            else:
-                st.info("No DESeq2 results CSV available for this run (stage blocked or not executed).")
+                    if "log2_fold_change" in df_de.columns and "adjusted_p_value_bh" in df_de.columns:
+                        valid_de = df_de.dropna(subset=["log2_fold_change", "adjusted_p_value_bh"]).copy()
+                        valid_de["-log10(padj)"] = -np.log10(np.clip(valid_de["adjusted_p_value_bh"], 1e-50, 1.0))
+                        valid_de["is_sig"] = valid_de["adjusted_p_value_bh"] < 0.05
 
-        with t3:
-            ex_csv = r_dir / "excluded_genes_audit.csv"
-            if ex_csv.exists():
-                df_ex = pd.read_csv(ex_csv)
-                st.write(f"Excluded Features Audit: **{len(df_ex):,} genes**")
-                st.dataframe(df_ex, use_container_width=True)
-            else:
-                st.info("Zero features were excluded, or no excluded gene audit file was generated.")
+                        fig = px.scatter(
+                            valid_de,
+                            x="log2_fold_change",
+                            y="-log10(padj)",
+                            color="is_sig",
+                            color_discrete_map={True: "#EF4444", False: "#9CA3AF"},
+                            hover_data=["approved_symbol", "canonical_gene_id"] if "approved_symbol" in valid_de.columns else None,
+                            title=f"Volcano Plot: Differential Molecular Response ({m.dataset_id})",
+                            labels={"log2_fold_change": "Log2 Fold Change", "-log10(padj)": "-log10(FDR)"},
+                        )
+                        fig.update_layout(template="plotly_white", height=450)
+                        st.plotly_chart(fig, use_container_width=True)
+                else:
+                    st.info("No DESeq2 results CSV available for this run (stage blocked or not executed).")
 
-        with t4:
-            st.markdown("#### Stage 8 Biological Features & Pathway Enrichment")
-            ev_csv = r_dir / "chemical_gene_pathway_evidence.csv"
-            if ev_csv.exists():
-                df_ev = pd.read_csv(ev_csv)
-                st.write(f"Compound-Gene-Pathway Evidence Records: **{len(df_ev):,}**")
-                st.dataframe(df_ev, use_container_width=True)
-            else:
-                st.info("Stage 8D Compound-Gene-Pathway Evidence table not present in this run directory.")
+            with t3:
+                ex_csv = r_dir / "excluded_genes_audit.csv"
+                if ex_csv.exists():
+                    df_ex = pd.read_csv(ex_csv)
+                    st.write(f"Excluded Features Audit: **{len(df_ex):,} genes**")
+                    st.dataframe(df_ex, use_container_width=True)
+                else:
+                    st.info("Zero features were excluded, or no excluded gene audit file was generated.")
 
-        with t5:
-            st.markdown("#### Execution Manifest & SHA-256 Artifact Checksums")
-            st.json({
-                "run_id": m.run_id,
-                "dataset_id": m.dataset_id,
-                "route_name": m.route_name,
-                "start_time_utc": m.start_time_utc,
-                "end_time_utc": m.end_time_utc,
-                "git_commit_sha": m.git_commit_sha,
-                "software_versions": m.software_versions,
-                "artifact_checksums": m.artifacts,
-            })
-    else:
-        st.info("Execute or load a pipeline run to inspect stage artifacts.")
+            with t4:
+                st.markdown("#### Stage 8 Biological Features & Pathway Enrichment")
+                ev_csv = r_dir / "chemical_gene_pathway_evidence.csv"
+                if ev_csv.exists():
+                    df_ev = pd.read_csv(ev_csv)
+                    st.write(f"Compound-Gene-Pathway Evidence Records: **{len(df_ev):,}**")
+                    st.dataframe(df_ev, use_container_width=True)
+                else:
+                    st.info("Stage 8D Compound-Gene-Pathway Evidence table not present in this run directory.")
 
-    # 4. Master Excel Export Button
-    st.markdown("---")
-    st.subheader("📥 Export DNT Master Processed Dataset Workbook")
-    st.write(
-        "Download the official seven-sheet Excel workbook containing: "
-        "`Dataset Overview`, `GSM Metadata`, `Treatment–Control Comparisons`, `Analysis Results`, "
-        "`Chemical Summary`, `DNT Reference Labels`, and `Processing History`."
-    )
+            with t5:
+                st.markdown("#### Execution Manifest & SHA-256 Artifact Checksums")
+                st.json({
+                    "run_id": m.run_id,
+                    "dataset_id": m.dataset_id,
+                    "route_name": m.route_name,
+                    "start_time_utc": m.start_time_utc,
+                    "end_time_utc": m.end_time_utc,
+                    "git_commit_sha": m.git_commit_sha,
+                    "software_versions": m.software_versions,
+                    "artifact_checksums": m.artifacts,
+                })
+        else:
+            st.info("Execute or load a pipeline run to inspect stage artifacts.")
 
-    try:
-        wb_bytes = export_dnt_master_workbook_bytes(runs=None, run_store=CanonicalRunStore("outputs/runs"))
-        st.download_button(
-            label="📊 Download DNT Master Processed Dataset (.xlsx)",
-            data=wb_bytes,
-            file_name="DNT_Master_Processed_Dataset.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            use_container_width=True,
-            type="primary",
+        # 4. Master Excel Export Button
+        st.markdown("---")
+        st.subheader("📥 Export DNT Master Processed Dataset Workbook")
+        st.write(
+            "Download the official seven-sheet Excel workbook containing: "
+            "`Dataset Overview`, `GSM Metadata`, `Treatment–Control Comparisons`, `Analysis Results`, "
+            "`Chemical Summary`, `DNT Reference Labels`, and `Processing History`."
         )
-    except Exception as exc:
-        st.warning(f"Could not prepare live export buffer: {exc}")
+
+        try:
+            wb_bytes = export_dnt_master_workbook_bytes(runs=None, run_store=CanonicalRunStore("outputs/runs"))
+            st.download_button(
+                label="📊 Download DNT Master Processed Dataset (.xlsx)",
+                data=wb_bytes,
+                file_name="DNT_Master_Processed_Dataset.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                use_container_width=True,
+                type="primary",
+            )
+        except Exception as exc:
+            st.warning(f"Could not prepare live export buffer: {exc}")
+
+    with tab_v21_inventory:
+        inv_data = load_v21_inventory(run_items=run_items)
+        kpis = inv_data["summary_kpis"]
+
+        # Inventory KPI Cards
+        ik1, ik2, ik3, ik4, ik5 = st.columns(5)
+        with ik1:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["total_collected_datasets"]}</div><div class="kpi-label">Collected Datasets (v21)</div></div>', unsafe_allow_html=True)
+        with ik2:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["total_reconciled_chemicals"]}</div><div class="kpi-label">Reconciled Chemicals</div></div>', unsafe_allow_html=True)
+        with ik3:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["single_chemical_candidates"]}</div><div class="kpi-label">Single-Chem Candidates</div></div>', unsafe_allow_html=True)
+        with ik4:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["unlinked_singletons"]}</div><div class="kpi-label">Unlinked / Singletons</div></div>', unsafe_allow_html=True)
+        with ik5:
+            st.markdown(f'<div class="kpi-card"><div class="kpi-value">{kpis["model_eligible_datasets"]}</div><div class="kpi-label">Model-Eligible Datasets</div></div>', unsafe_allow_html=True)
+
+        st.markdown("<br>", unsafe_allow_html=True)
+
+        sub1, sub2, sub3, sub4 = st.tabs([
+            "📁 35 Collected Datasets (v21)",
+            "🧪 132 Reconciled Chemicals",
+            "🧬 Candidate Comparisons & GSMs",
+            "⚖️ Preliminary vs AI Model Eligibility",
+        ])
+
+        with sub1:
+            st.markdown("#### All 35 Collected GEO Datasets (Tracking Unexecuted vs Completed)")
+            col_filter1, col_filter2 = st.columns(2)
+            with col_filter1:
+                status_filter = st.selectbox("Filter by Processing Status:", ["ALL", "COMPLETED", "AWAITING PROCESSING", "BLOCKED / HELD"], key="ds_status_filter")
+            with col_filter2:
+                elig_filter = st.selectbox("Filter by AI Model Eligibility:", ["ALL", "ELIGIBLE", "NOT_ELIGIBLE"], key="ds_elig_filter")
+
+            df_ds_disp = inv_data["datasets_df"].copy()
+            if status_filter == "COMPLETED":
+                df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"] == "COMPLETED"]
+            elif status_filter == "AWAITING PROCESSING":
+                df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"].str.startswith("AWAITING")]
+            elif status_filter == "BLOCKED / HELD":
+                df_ds_disp = df_ds_disp[df_ds_disp["Processing Status"].str.startswith("BLOCKED") | df_ds_disp["Processing Status"].str.startswith("HELD")]
+
+            if elig_filter != "ALL":
+                df_ds_disp = df_ds_disp[df_ds_disp["AI Model Eligible"] == elig_filter]
+
+            st.write(f"Showing **{len(df_ds_disp)}** of 35 datasets:")
+            st.dataframe(df_ds_disp, use_container_width=True, hide_index=True)
+
+        with sub2:
+            st.markdown("#### All 132 Reconciled Chemicals Across Studies")
+            st.info("Reconciliation Audit: 131 chemicals from `By_Compound` + 1 reconciled candidate chemical (`Paraquat (Maneb co-exposure)`). 119 are single-chemical candidates; 9 categories (4 mixtures, 4 biologics, 1 vehicle) and 4 held/reconciled compounds are explicitly categorized without discarding any records.")
+
+            c_filter1, c_filter2 = st.columns(2)
+            with c_filter1:
+                cat_filter = st.selectbox("Filter by Chemical Category:", ["ALL", "Single-Chemical Candidate", "Excluded Mixture", "Excluded Biologic / Cytokine", "Excluded Vehicle", "Held / Quarantined Candidate", "Reconciled Project Inventory Compound"], key="chem_cat_filter")
+            with c_filter2:
+                chem_status_filter = st.selectbox("Filter by Processing Status:", ["ALL", "COMPLETED", "AWAITING PROCESSING", "BLOCKED / EXCLUDED"], key="chem_stat_filter")
+
+            df_chem_disp = inv_data["chemicals_df"].copy()
+            if cat_filter != "ALL":
+                df_chem_disp = df_chem_disp[df_chem_disp["Category"] == cat_filter]
+            if chem_status_filter == "COMPLETED":
+                df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"] == "COMPLETED"]
+            elif chem_status_filter == "AWAITING PROCESSING":
+                df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"].str.startswith("AWAITING")]
+            elif chem_status_filter == "BLOCKED / EXCLUDED":
+                df_chem_disp = df_chem_disp[df_chem_disp["Processing Status"].str.startswith("BLOCKED") | df_chem_disp["Processing Status"].str.startswith("EXCLUDED")]
+
+            st.write(f"Showing **{len(df_chem_disp)}** of 132 chemicals:")
+            st.dataframe(df_chem_disp, use_container_width=True, hide_index=True)
+
+        with sub3:
+            st.markdown("#### Candidate Comparisons, GSM Metadata & Strata Breakdown")
+            st.dataframe(inv_data["candidate_comparisons_df"], use_container_width=True, hide_index=True)
+            st.markdown(
+                \"\"\"
+                **GSM Accession Traceability Summary:**
+                - **985** Distinct GSM accessions participating across candidate comparisons.
+                - **761** Total treatment comparison keys recorded across 35 datasets.
+                - **281** Comparisons meet the replication proxy of $n \\ge 2$ GSMs per arm.
+                - **262** Single-chemical comparison candidates (128 matrix-ready, 134 requiring GSE63935 SRA recovery).
+                - **406** Comparisons without explicit matched controls (403 in GSE126786 singletons).
+                \"\"\"
+            )
+
+        with sub4:
+            st.markdown("#### Preliminary Processing Eligibility vs AI Model Development Eligibility")
+            st.markdown(
+                \"\"\"
+                > [!IMPORTANT]
+                > **Preliminary Processing Eligibility** indicates that a dataset format is recognized, has declared sample metadata, 
+                > and can be ingested into our governed pipeline routes.
+                > 
+                > **AI Model Development Eligibility** strictly requires:
+                > 1. Verified independent biological replication ($n \\ge 2$ in both treatment and control groups).
+                > 2. Valid negative vehicle control (Veh-Veh, Veh-Acu, or DMSO).
+                > 3. Uncompromised integer count matrices suitable for negative-binomial Wald testing.
+                > 4. Single-chemical exposure (mixtures, biologics, and vehicles excluded).
+                \"\"\"
+            )
+            st.dataframe(inv_data["eligibility_comparison_df"], use_container_width=True, hide_index=True)
 
 
 # -----------------------------------------------------------------------------
