@@ -14,6 +14,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import asdict
 from datetime import datetime, timezone
+import hashlib
 import json
 import logging
 import os
@@ -981,26 +982,50 @@ def run_governed_pipeline(
                     expr_df = pd.DataFrame(dict(zip(raw_matrix.sample_ids, raw_matrix.columns)), index=raw_matrix.gene_ids)
                 else:
                     expr_df = pd.DataFrame()
+
+                # Build sample metadata DataFrame to guard against Simpson's paradox and multi-condition confounding
+                sample_meta_rows = sanitized_metadata.get("samples", [])
+                sample_meta_df = pd.DataFrame(sample_meta_rows).set_index("sample_id") if sample_meta_rows else None
+
                 net, coresp_summary = analyze_within_study_coexpression(
                     expression_matrix=expr_df,
                     study_id=config.dataset_id,
+                    sample_metadata=sample_meta_df,
                 )
                 network_summary = coresp_summary
                 st8b_dur = time.perf_counter() - t0
                 st8b_end = datetime.now(timezone.utc).isoformat()
-                stage_records["stage_8b_coresponse"] = StageExecutionRecord(
-                    stage_id="stage_8b_coresponse",
-                    stage_name="Gene Co-Response & Network Modules",
-                    status=StageStatus.PASSED,
-                    start_time_utc=st8b_start,
-                    end_time_utc=st8b_end,
-                    duration_seconds=st8b_dur,
-                    metrics={
-                        "evaluated_genes": coresp_summary.evaluated_genes_count,
-                        "evaluated_samples": coresp_summary.evaluated_samples_count,
-                        "inferred_edges": coresp_summary.inferred_edges_count,
-                    },
-                )
+
+                if not coresp_summary.is_eligible:
+                    stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+                        stage_id="stage_8b_coresponse",
+                        stage_name="Gene Co-Response & Network Modules",
+                        status=StageStatus.BLOCKED,
+                        start_time_utc=st8b_start,
+                        end_time_utc=st8b_end,
+                        duration_seconds=st8b_dur,
+                        metrics={
+                            "eligibility": "BLOCKED_HETEROGENEOUS_CONDITIONS" if "Heterogeneous" in str(coresp_summary.scientific_limitations) else "BLOCKED_INSUFFICIENT_SAMPLES",
+                            "reason": coresp_summary.scientific_limitations,
+                            "inferred_edges": 0,
+                        },
+                        warnings=(coresp_summary.scientific_limitations,),
+                    )
+                    logger.info(f"Stage 8B co-response network learning blocked: {coresp_summary.scientific_limitations}")
+                else:
+                    stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+                        stage_id="stage_8b_coresponse",
+                        stage_name="Gene Co-Response & Network Modules",
+                        status=StageStatus.PASSED,
+                        start_time_utc=st8b_start,
+                        end_time_utc=st8b_end,
+                        duration_seconds=st8b_dur,
+                        metrics={
+                            "evaluated_genes": coresp_summary.evaluated_genes_count,
+                            "evaluated_samples": coresp_summary.evaluated_samples_count,
+                            "inferred_edges": coresp_summary.inferred_edges_count,
+                        },
+                    )
             except Exception as exc:
                 st8b_dur = time.perf_counter() - t0
                 stage_records["stage_8b_coresponse"] = StageExecutionRecord(
@@ -1062,6 +1087,9 @@ def run_governed_pipeline(
 
                 # Export separate per-contrast pathway files with explicit contrast identifier in filenames
                 safe_cid = re.sub(r"[^\w\-.]", "_", cr.contrast_id)
+                if len(safe_cid) > 40:
+                    cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
+                    safe_cid = f"{safe_cid[:31]}_{cid_hash}"
                 cr_go_path = run_dir / f"gsea_go_bp_{safe_cid}.csv"
                 cr_kegg_path = run_dir / f"gsea_kegg_{safe_cid}.csv"
                 export_pathway_results_to_csv(cr_gsea.go_results, cr_go_path)
@@ -1166,6 +1194,9 @@ def run_governed_pipeline(
                     analysis_version=ev_dataset.analysis_version,
                 )
                 safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
+                if len(safe_cid) > 40:
+                    cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
+                    safe_cid = f"{safe_cid[:31]}_{cid_hash}"
                 c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
                 export_evidence_to_csv(c_dataset, c_ev_path)
                 created_artifacts[c_ev_path.name] = c_ev_path
