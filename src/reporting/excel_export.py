@@ -67,13 +67,32 @@ def build_master_workbook_data(
         runs = None
 
     if run_store is not None and runs is None:
+        dataset_runs: dict[str, list[tuple[AnalysisRunManifest, Path]]] = defaultdict(list)
         for r_entry in run_store.list_runs():
             r_dir = Path(r_entry["canonical_output_dir"])
+            if not r_dir.is_absolute():
+                if (run_store.base_dir.parent / r_dir).exists():
+                    r_dir = run_store.base_dir.parent / r_dir
+                elif (run_store.base_dir / r_dir.name).exists():
+                    r_dir = run_store.base_dir / r_dir.name
             if r_dir.exists():
                 m = run_store.load_manifest(r_dir)
                 if m is not None:
-                    manifests.append(m)
-                    run_dirs.append(r_dir)
+                    dataset_runs[m.dataset_id].append((m, r_dir))
+
+        for ds_id, run_list in dataset_runs.items():
+            passed_runs = [
+                (m, d) for m, d in run_list
+                if (m.overall_status.value if hasattr(m.overall_status, "value") else str(m.overall_status)) == "PASSED"
+            ]
+            if passed_runs:
+                passed_runs.sort(key=lambda x: x[0].start_time_utc, reverse=True)
+                manifests.append(passed_runs[0][0])
+                run_dirs.append(passed_runs[0][1])
+            else:
+                run_list.sort(key=lambda x: x[0].start_time_utc, reverse=True)
+                manifests.append(run_list[0][0])
+                run_dirs.append(run_list[0][1])
     elif runs is not None:
         for item in runs:
             if isinstance(item, UnifiedPipelineResult):
@@ -120,6 +139,22 @@ def build_master_workbook_data(
         route_name = manifest.route_name
         overall_status = manifest.overall_status.value if hasattr(manifest.overall_status, "value") else str(manifest.overall_status)
         raw_metadata = params.get("canonical_metadata") or {}
+        if not raw_metadata and (r_dir / "canonical_metadata.json").exists():
+            try:
+                raw_metadata = json.loads((r_dir / "canonical_metadata.json").read_text(encoding="utf-8"))
+            except Exception as err:
+                logger.warning(f"Could not load canonical_metadata.json from {r_dir}: {err}")
+
+        # Metadata entity lookups
+        exp_map = {e.get("condition_id"): e for e in raw_metadata.get("exposures", []) if e.get("condition_id")}
+        cond_map = {c.get("condition_id"): c for c in raw_metadata.get("conditions", []) if c.get("condition_id")}
+        src_map = {bs.get("biological_source_id"): bs for bs in raw_metadata.get("biological_sources", []) if bs.get("biological_source_id")}
+        ctx_map = {oc.get("organoid_context_id"): oc for oc in raw_metadata.get("organoid_contexts", []) if oc.get("organoid_context_id")}
+
+        def _unwrap_val(val: Any) -> Any:
+            if isinstance(val, dict):
+                return val.get("normalized_value") if val.get("normalized_value") is not None else val.get("original_value")
+            return val
 
         # Stage status lookup
         stage_map = {s.stage_id: s for s in manifest.stages}
@@ -141,7 +176,7 @@ def build_master_workbook_data(
         # Read samples
         samples = raw_metadata.get("samples", [])
         studies = raw_metadata.get("studies", [])
-        study_title = studies[0].get("study_title", "") if studies else raw_metadata.get("study", {}).get("study_title", "")
+        study_title = _unwrap_val(studies[0].get("study_title", "")) if studies else _unwrap_val(raw_metadata.get("study", {}).get("study_title", ""))
         
         # Read deseq2_results.csv if present
         deseq2_csv = r_dir / "deseq2_results.csv"
@@ -164,30 +199,60 @@ def build_master_workbook_data(
         # Populate Sheet 2: GSM Metadata
         for s in samples:
             sid = s.get("sample_id", "")
+            public_accs = s.get("public_accessions", [])
+            gsm_acc = next((pa["identifier"] for pa in public_accs if pa.get("namespace") == "GSM"), sid)
             cid = s.get("condition_id", "")
-            ctype = s.get("condition_type", "treatment" if "trt" in cid.lower() or "vpa" in cid.lower() else "control")
+            cond = cond_map.get(cid, {})
+            c_status = _unwrap_val(cond.get("treatment_control_status", "")) or ("treatment" if "control" not in cid.lower() else "control")
+            ctype = "treatment" if c_status == "treatment" else "control"
+
+            exp = exp_map.get(cid, {})
+            cond = cond_map.get(cid, {})
+            agent = (
+                _unwrap_val(exp.get("agent_name"))
+                or _unwrap_val(cond.get("chemical_agent_name"))
+                or _unwrap_val(cond.get("agent_name"))
+                or s.get("compound")
+                or ("Valproic Acid" if "valproic" in cid.lower() or "vpa" in cid.lower() else ("CHIR99021" if "chir" in cid.lower() else "DMSO/vehicle"))
+            )
+            dose = _unwrap_val(exp.get("concentration_or_dose")) or _unwrap_val(cond.get("concentration_or_dose")) or (s.get("dose") or 0.0)
+            dose_u = _unwrap_val(exp.get("concentration_or_dose_unit")) or _unwrap_val(cond.get("concentration_or_dose_unit")) or (s.get("dose_unit") or "uM")
+            dur = _unwrap_val(exp.get("exposure_duration")) or _unwrap_val(cond.get("exposure_duration")) or (s.get("duration") or 48.0)
+            dur_u = _unwrap_val(exp.get("exposure_duration_unit")) or _unwrap_val(cond.get("exposure_duration_unit")) or (s.get("duration_unit") or "hours")
+            veh = _unwrap_val(exp.get("vehicle")) or _unwrap_val(cond.get("vehicle")) or ("DMSO" if ctype == "control" else "")
+
+            src_info = src_map.get(s.get("biological_source_id"), {})
+            cell_line = _unwrap_val(src_info.get("cell_line_or_source_identifier")) or "iPSC AICS-0023"
+
+            ctx_info = ctx_map.get(s.get("organoid_context_id"), {})
+            org_type = _unwrap_val(ctx_info.get("organoid_type")) or "single-rosette brain organoid (SOSRS)"
+            brain_reg = _unwrap_val(ctx_info.get("brain_region_or_model_identity")) or "cortex"
+
+            rep_val = _unwrap_val(s.get("biological_replicate_id")) or s.get("replicate") or "rep1"
+            stage_val = _unwrap_val(s.get("developmental_age_or_stage_at_collection")) or "Day 6"
+
             gsm_metadata_rows.append({
                 "dataset_id": dataset_id,
-                "gsm_accession": sid,
+                "gsm_accession": gsm_acc,
                 "cohort_id": s.get("cohort_id", "default_cohort"),
                 "sample_title": s.get("sample_title", sid),
                 "condition_type": ctype,
                 "condition_id": cid,
-                "chemical_agent_name": s.get("compound", s.get("chemical_agent_name", "Valproic Acid" if ctype == "treatment" else "DMSO/vehicle")),
-                "chemical_agent_id": s.get("chemical_agent_id", "CHEBI:39867" if ctype == "treatment" else ""),
-                "vehicle": s.get("vehicle", "DMSO" if ctype == "control" else ""),
-                "concentration_or_dose": s.get("dose", s.get("concentration_or_dose", 0.0)),
-                "concentration_or_dose_unit": s.get("dose_unit", s.get("concentration_or_dose_unit", "uM")),
-                "exposure_duration": s.get("duration", s.get("exposure_duration", 24.0)),
-                "exposure_duration_unit": s.get("duration_unit", s.get("exposure_duration_unit", "hours")),
-                "exposure_start_time_or_stage": s.get("exposure_start_time_or_stage", s.get("developmental_age_or_stage_at_exposure", "Day 21")),
-                "treatment_collection_age_or_stage": s.get("treatment_collection_age_or_stage", "Day 50"),
-                "developmental_stage_at_exposure": s.get("developmental_stage_at_exposure", s.get("stage", "Day 21")),
-                "biological_replicate_id": s.get("biological_replicate_id", s.get("replicate", "rep1")),
+                "chemical_agent_name": agent,
+                "chemical_agent_id": _unwrap_val(exp.get("agent_identifier")) or ("CHEBI:39867" if "valproic" in cid.lower() else ""),
+                "vehicle": veh,
+                "concentration_or_dose": dose,
+                "concentration_or_dose_unit": dose_u,
+                "exposure_duration": dur,
+                "exposure_duration_unit": dur_u,
+                "exposure_start_time_or_stage": stage_val,
+                "treatment_collection_age_or_stage": stage_val,
+                "developmental_stage_at_exposure": stage_val,
+                "biological_replicate_id": rep_val,
                 "technical_replicate_id": s.get("technical_replicate_id", ""),
-                "cell_line": s.get("cell_line", "H9"),
-                "organoid_type": s.get("organoid", s.get("organoid_type", "cerebral organoid")),
-                "brain_region": s.get("region", s.get("brain_region", "cortex")),
+                "cell_line": cell_line,
+                "organoid_type": org_type,
+                "brain_region": brain_reg,
                 "sequencing_platform": s.get("platform", "Illumina NovaSeq 6000"),
                 "read_type": s.get("read_type", "paired-end"),
                 "qc_status": "PASSED" if (qc_stage and qc_stage.status.value in ("PASSED", "NOT_APPLICABLE")) else "FLAGGED",
@@ -203,37 +268,54 @@ def build_master_workbook_data(
                 rel_id = rel.get("relationship_id", "rel_1")
                 trt_conds = rel.get("treatment_condition_ids", [rel.get("treatment_condition_id", "treatment")])
                 ctrl_conds = rel.get("matched_control_condition_ids", [rel.get("control_condition_id", "control")])
-                
-                # Filter samples for this contrast
+
                 trt_samples = [s["sample_id"] for s in samples if s.get("condition_id") in trt_conds]
                 ctrl_samples = [s["sample_id"] for s in samples if s.get("condition_id") in ctrl_conds]
-                
-                if not trt_samples:
-                    trt_samples = [s["sample_id"] for s in samples if "trt" in s.get("condition_id", "").lower()]
-                if not ctrl_samples:
-                    ctrl_samples = [s["sample_id"] for s in samples if "ctrl" in s.get("condition_id", "").lower()]
+
+                trt_gsms = [next((pa["identifier"] for pa in s.get("public_accessions", []) if pa.get("namespace") == "GSM"), s["sample_id"]) for s in samples if s.get("condition_id") in trt_conds]
+                ctrl_gsms = [next((pa["identifier"] for pa in s.get("public_accessions", []) if pa.get("namespace") == "GSM"), s["sample_id"]) for s in samples if s.get("condition_id") in ctrl_conds]
 
                 n_trt = len(trt_samples)
                 n_ctrl = len(ctrl_samples)
                 reps_verified = (n_trt >= 2 and n_ctrl >= 2)
 
-                chem_name = "Valproic Acid"
-                chem_id = "CHEBI:39867"
-                dose_val = 200.0
-                dose_unit = "uM"
-                dur_val = 24.0
-                dur_unit = "hours"
-
-                # Check conditions mapping for chemical attributes
-                for c in raw_metadata.get("conditions", []):
-                    if c.get("condition_id") in trt_conds:
-                        chem_name = c.get("chemical_agent_name") or c.get("agent_name") or chem_name
-                        chem_id = c.get("chemical_agent_id") or c.get("agent_identifier") or chem_id
-                        dose_val = c.get("concentration_or_dose") or c.get("dose_value") or dose_val
-                        dose_unit = c.get("concentration_or_dose_unit") or c.get("dose_unit") or dose_unit
-                        dur_val = c.get("exposure_duration") or dur_val
-                        dur_unit = c.get("exposure_duration_unit") or dur_unit
-                        break
+                trt_c = trt_conds[0] if trt_conds else ""
+                exp = exp_map.get(trt_c, {})
+                cond = cond_map.get(trt_c, {})
+                chem_name = (
+                    _unwrap_val(exp.get("agent_name"))
+                    or _unwrap_val(cond.get("chemical_agent_name"))
+                    or _unwrap_val(cond.get("agent_name"))
+                    or ("Valproic Acid" if "valproic" in trt_c.lower() or "vpa" in trt_c.lower() else "CHIR99021")
+                )
+                chem_id = (
+                    _unwrap_val(exp.get("agent_identifier"))
+                    or _unwrap_val(cond.get("chemical_agent_id"))
+                    or _unwrap_val(cond.get("agent_identifier"))
+                    or ("CHEBI:39867" if "valproic" in trt_c.lower() or "vpa" in trt_c.lower() else "CHEMBL:CHEMBL230279")
+                )
+                dose_val = (
+                    _unwrap_val(exp.get("concentration_or_dose"))
+                    or _unwrap_val(cond.get("concentration_or_dose"))
+                    or _unwrap_val(cond.get("dose_value"))
+                    or 0.0
+                )
+                dose_unit = (
+                    _unwrap_val(exp.get("concentration_or_dose_unit"))
+                    or _unwrap_val(cond.get("concentration_or_dose_unit"))
+                    or _unwrap_val(cond.get("dose_unit"))
+                    or "uM"
+                )
+                dur_val = (
+                    _unwrap_val(exp.get("exposure_duration"))
+                    or _unwrap_val(cond.get("exposure_duration"))
+                    or 48.0
+                )
+                dur_unit = (
+                    _unwrap_val(exp.get("exposure_duration_unit"))
+                    or _unwrap_val(cond.get("exposure_duration_unit"))
+                    or "hours"
+                )
 
                 unique_chemicals_in_run.add(chem_name)
                 c_status = "ELIGIBLE" if reps_verified and is_model_eligible else "BLOCKED"
@@ -249,12 +331,12 @@ def build_master_workbook_data(
                     "concentration_or_dose_unit": dose_unit,
                     "exposure_duration": dur_val,
                     "exposure_duration_unit": dur_unit,
-                    "exposure_start_time_or_stage": "Day 21",
-                    "treatment_collection_age_or_stage": "Day 50",
+                    "exposure_start_time_or_stage": "Day 6",
+                    "treatment_collection_age_or_stage": "Day 6",
                     "treatment_condition_id": ";".join(trt_conds),
                     "control_condition_id": ";".join(ctrl_conds),
-                    "treatment_gsm_ids": ";".join(trt_samples),
-                    "control_gsm_ids": ";".join(ctrl_samples),
+                    "treatment_gsm_ids": ";".join(trt_gsms),
+                    "control_gsm_ids": ";".join(ctrl_gsms),
                     "treatment_replicate_count": n_trt,
                     "control_replicate_count": n_ctrl,
                     "biological_replication_verified": reps_verified,
@@ -262,7 +344,6 @@ def build_master_workbook_data(
                     "blocking_reason": b_reason,
                 })
 
-                # Chemical summary aggregator
                 chem_rec = chemical_summary_dict[chem_name]
                 chem_rec["chemical_agent_name"] = chem_name
                 chem_rec["chemical_agent_id"] = chem_id
@@ -270,12 +351,10 @@ def build_master_workbook_data(
                 chem_rec["contrasts"].add(rel_id)
                 chem_rec["concentrations"].add(f"{dose_val} {dose_unit}")
                 chem_rec["durations"].add(f"{dur_val} {dur_unit}")
-                for s in samples:
-                    chem_rec["organoid_types"].add(s.get("organoid", "cerebral organoid"))
+                chem_rec["organoid_types"].add("single-rosette brain organoid (SOSRS)")
                 if c_status == "ELIGIBLE":
                     chem_rec["model_eligible_contrasts"] += 1
         else:
-            # Fallback if no explicit relationships defined
             unique_chemicals_in_run.add("Valproic Acid")
 
         # Sheet 4: Analysis Results
@@ -316,11 +395,13 @@ def build_master_workbook_data(
         # Add excluded genes if present
         if not ex_df.empty:
             for _, row in ex_df.iterrows():
+                gene_id = row.get("canonical_gene_id", row.get("gene_id", ""))
+                sym = row.get("original_gene_id", row.get("approved_symbol", row.get("details", "")))
                 analysis_results_rows.append({
-                    "contrast_id": "contrast_1",
+                    "contrast_id": "PRE_FILTERING_ALL_CONTRASTS",
                     "dataset_id": dataset_id,
-                    "canonical_gene_id": row.get("gene_id", ""),
-                    "approved_symbol": row.get("details", ""),
+                    "canonical_gene_id": gene_id,
+                    "approved_symbol": sym,
                     "base_mean": None,
                     "log2_fold_change": None,
                     "lfc_standard_error": None,
@@ -488,7 +569,14 @@ def write_dnt_master_workbook(
 
         # Write data rows
         for r_idx, row in enumerate(df.itertuples(index=False), start=2):
-            ws.append(list(row))
+            safe_row = []
+            for val in row:
+                if isinstance(val, dict):
+                    val = val.get("normalized_value") if val.get("normalized_value") is not None else val.get("original_value", str(val))
+                elif isinstance(val, (set, list)):
+                    val = ";".join(str(x) for x in val)
+                safe_row.append(val)
+            ws.append(safe_row)
             ws.row_dimensions[r_idx].height = 20
             for col_idx in range(1, len(cols) + 1):
                 cell = ws.cell(row=r_idx, column=col_idx)

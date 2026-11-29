@@ -838,41 +838,55 @@ def run_governed_pipeline(
         contrast_results_list.extend(de_dataset.contrast_results)
         primary_cr = contrast_results_list[0]
 
-        # Export Stage 7B DESeq2 CSV preserving GSM identifiers
+        # Export Stage 7B DESeq2 CSV preserving GSM identifiers across all evaluated contrasts
         deseq2_csv_path = run_dir / "deseq2_results.csv"
         de_rows = []
-        gene_res_list = primary_cr.gene_results if hasattr(primary_cr, "gene_results") else getattr(primary_cr, "results", ())
-        trt_sids = primary_cr.treatment_sample_ids if hasattr(primary_cr, "treatment_sample_ids") else getattr(primary_cr.contrast, "treatment_sample_ids", ())
-        ctrl_sids = primary_cr.control_sample_ids if hasattr(primary_cr, "control_sample_ids") else getattr(primary_cr.contrast, "control_sample_ids", ())
+        for cr in contrast_results_list:
+            gene_res_list = cr.gene_results if hasattr(cr, "gene_results") else getattr(cr, "results", ())
+            trt_sids = cr.treatment_sample_ids if hasattr(cr, "treatment_sample_ids") else getattr(cr.contrast, "treatment_sample_ids", ())
+            ctrl_sids = cr.control_sample_ids if hasattr(cr, "control_sample_ids") else getattr(cr.contrast, "control_sample_ids", ())
 
-        for g_res in gene_res_list:
-            de_rows.append({
-                "contrast_id": primary_cr.contrast_id,
-                "dataset_id": config.dataset_id,
-                "canonical_gene_id": g_res.canonical_gene_id,
-                "approved_symbol": g_res.approved_symbol,
-                "base_mean": g_res.base_mean,
-                "log2_fold_change": g_res.log2_fold_change,
-                "lfc_standard_error": g_res.lfc_standard_error,
-                "wald_statistic": g_res.wald_statistic,
-                "p_value": g_res.p_value,
-                "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
-                "treatment_gsm_ids": ";".join(trt_sids),
-                "control_gsm_ids": ";".join(ctrl_sids),
-            })
+            for g_res in gene_res_list:
+                de_rows.append({
+                    "contrast_id": cr.contrast_id,
+                    "dataset_id": config.dataset_id,
+                    "canonical_gene_id": g_res.canonical_gene_id,
+                    "approved_symbol": g_res.approved_symbol,
+                    "base_mean": g_res.base_mean,
+                    "log2_fold_change": g_res.log2_fold_change,
+                    "lfc_standard_error": g_res.lfc_standard_error,
+                    "wald_statistic": g_res.wald_statistic,
+                    "p_value": g_res.p_value,
+                    "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
+                    "treatment_gsm_ids": ";".join(trt_sids),
+                    "control_gsm_ids": ";".join(ctrl_sids),
+                })
         pd.DataFrame(de_rows).to_csv(deseq2_csv_path, index=False)
         created_artifacts["deseq2_results.csv"] = deseq2_csv_path
 
-        # Export excluded genes audit
+        # Export excluded genes audit across all evaluated contrasts
         ex_csv_path = run_dir / "excluded_genes_audit.csv"
-        ex_rows = [
-            {"gene_id": eg.canonical_gene_id, "exclusion_reason": eg.exclusion_reason.value if hasattr(eg.exclusion_reason, "value") else str(eg.exclusion_reason), "details": eg.details}
-            for eg in primary_cr.excluded_genes
-        ]
+        ex_rows = []
+        for cr in contrast_results_list:
+            for eg in cr.excluded_genes:
+                ex_rows.append({
+                    "contrast_id": cr.contrast_id,
+                    "original_gene_id": getattr(eg, "original_gene_id", getattr(eg, "canonical_gene_id", "")),
+                    "canonical_gene_id": getattr(eg, "canonical_gene_id", ""),
+                    "exclusion_reason": eg.exclusion_reason.value if hasattr(eg.exclusion_reason, "value") else str(eg.exclusion_reason),
+                    "mapping_status": getattr(eg, "mapping_status", ""),
+                    "details": getattr(eg, "details", ""),
+                })
         pd.DataFrame(ex_rows).to_csv(ex_csv_path, index=False)
         created_artifacts["excluded_genes_audit.csv"] = ex_csv_path
 
-        sig_count = sum(1 for g in gene_res_list if g.adjusted_p_value_bh is not None and g.adjusted_p_value_bh < 0.05)
+        sig_count = sum(
+            1 for cr in contrast_results_list
+            for g in (cr.gene_results if hasattr(cr, "gene_results") else getattr(cr, "results", ()))
+            if g.adjusted_p_value_bh is not None and g.adjusted_p_value_bh < 0.05
+        )
+        total_eval = sum(len(cr.gene_results if hasattr(cr, "gene_results") else getattr(cr, "results", ())) for cr in contrast_results_list)
+        total_excl = sum(len(cr.excluded_genes) for cr in contrast_results_list)
         stage_records["stage_7b_deseq2"] = StageExecutionRecord(
             stage_id="stage_7b_deseq2",
             stage_name="Differential Molecular Response (DESeq2)",
@@ -882,11 +896,10 @@ def run_governed_pipeline(
             duration_seconds=st7b_dur,
             output_files=("deseq2_results.csv", "excluded_genes_audit.csv"),
             metrics={
-                "evaluated_genes": len(gene_res_list),
-                "excluded_genes": len(primary_cr.excluded_genes),
+                "evaluated_genes": total_eval,
+                "excluded_genes": total_excl,
                 "significant_degs_fdr05": sig_count,
-                "treatment_gsms": list(trt_sids),
-                "control_gsms": list(ctrl_sids),
+                "contrasts_count": len(contrast_results_list),
             },
         )
         logger.info(f"Stage 7B DESeq2 finished: {sig_count} significant DEGs (FDR < 0.05).")
@@ -973,7 +986,11 @@ def run_governed_pipeline(
                     start_time_utc=st8b_start,
                     end_time_utc=st8b_end,
                     duration_seconds=st8b_dur,
-                    metrics={"evaluated_pairs": coresp_summary.evaluated_gene_pairs_count},
+                    metrics={
+                        "evaluated_genes": coresp_summary.evaluated_genes_count,
+                        "evaluated_samples": coresp_summary.evaluated_samples_count,
+                        "inferred_edges": coresp_summary.inferred_edges_count,
+                    },
                 )
             except Exception as exc:
                 st8b_dur = time.perf_counter() - t0

@@ -126,8 +126,19 @@ def _detect_matrix(asset: RegisteredAsset, inspection: Inspection) -> Detection:
     if deg_result is not None:
         return deg_result
 
+    # Filter out known annotation columns from sample numeric check
+    header = rows[0]
+    sample_indices = [
+        idx for idx, col in enumerate(header)
+        if idx > 0 and col.strip().lower() not in {
+            "entrezgene_id", "external_gene_name", "description", "gene_name", "symbol", "chrom", "start", "end", "strand", "length", "transcript_id"
+        }
+    ]
+    if not sample_indices:
+        sample_indices = list(range(1, len(header)))
+
     try:
-        values = [float(value) for row in rows[1:] for value in row[1:]]
+        values = [float(row[idx]) for row in rows[1:] for idx in sample_indices]
     except ValueError:
         return _review("Matrix body is not consistently numeric", "ambiguous_matrix")
     if not values:

@@ -10,6 +10,13 @@ from .result import Finding, Severity
 class CountMatrix:
     gene_ids: tuple[str,...]; sample_ids: tuple[str,...]; columns: tuple[tuple[int,...],...]
 
+KNOWN_ANNOTATION_COLUMNS = {
+    "entrezgene_id", "entrez_id", "entrez", "ncbi_gene_id", "external_gene_name", "gene_name",
+    "symbol", "gene_symbol", "approved_symbol", "display_name", "description", "desc", "definition",
+    "gene_biotype", "biotype", "transcript_biotype", "type", "feature_type", "chromosome", "chrom",
+    "chr", "seqname", "start", "end", "strand", "length", "gene_length", "exon_length", "gc_content", "version"
+}
+
 def read_matrix(path: str|Path, rules: dict) -> tuple[CountMatrix|None,list[Finding]]:
     findings=[]; path=Path(path)
     if path.suffix.lower() == ".xlsx":
@@ -22,15 +29,17 @@ def read_matrix(path: str|Path, rules: dict) -> tuple[CountMatrix|None,list[Find
     try:
         if is_gz:
             with gzip.open(path, mode="rt", encoding="utf-8-sig", newline="") as stream:
-                rows = list(csv.reader(stream, delimiter="," if is_csv else "	"))
+                rows = list(csv.reader(stream, delimiter="," if is_csv else "\t"))
         else:
             with path.open(encoding="utf-8-sig", newline="") as stream:
-                rows = list(csv.reader(stream, delimiter="," if is_csv else "	"))
+                rows = list(csv.reader(stream, delimiter="," if is_csv else "\t"))
     except (OSError,UnicodeError,csv.Error) as e: return None,[Finding(Severity.ERROR,"malformed_matrix","dataset",None,"matrix",str(e))]
     if not rows or not any(rows): return None,[Finding(Severity.ERROR,"malformed_matrix","dataset",None,"matrix","Matrix is empty.")]
     header=rows[0]
     if not header or not header[0].strip(): findings.append(Finding(Severity.ERROR,"gene_identifier_column_required","dataset",None,"header[0]","Gene identifier column is missing."))
-    samples=tuple(header[1:])
+    
+    sample_indices = [i for i, h in enumerate(header[1:], 1) if h.lower().strip() not in KNOWN_ANNOTATION_COLUMNS]
+    samples=tuple(header[i] for i in sample_indices)
     if not samples: findings.append(Finding(Severity.ERROR,"sample_columns_required","dataset",None,"header","At least one sample column is required."))
     sample_counts = Counter(samples)
     for s in sorted([x for x, c in sample_counts.items() if c > 1]): findings.append(Finding(Severity.ERROR,"unique_sample_identifiers_required","sample",s,"header","Duplicate sample identifier."))
@@ -40,7 +49,8 @@ def read_matrix(path: str|Path, rules: dict) -> tuple[CountMatrix|None,list[Find
         if len(row)!=len(header): findings.append(Finding(Severity.ERROR,"malformed_row","gene",row[0] if row else None,f"row[{i}]","Row width differs from header.")); continue
         gene=row[0].strip(); genes.append(gene)
         if not gene: findings.append(Finding(Severity.ERROR,"empty_gene_identifiers","gene",None,f"row[{i}].gene_id","Empty gene identifier."))
-        for j,text in enumerate(row[1:]):
+        for j, col_idx in enumerate(sample_indices):
+            text = row[col_idx]
             if text.strip()=="": findings.append(Finding(Severity.ERROR,"missing_counts_forbidden","sample",samples[j],f"row[{i}].{samples[j]}","Missing count value.")); continue
             try: number=float(text)
             except ValueError: findings.append(Finding(Severity.ERROR,"numeric_counts_required","sample",samples[j],f"row[{i}].{samples[j]}","Count must be numeric.")); continue
