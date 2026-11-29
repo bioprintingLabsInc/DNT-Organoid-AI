@@ -303,6 +303,25 @@ class MetadataValidatorTests(unittest.TestCase):
         self.assertEqual("unknown", document["exposures"][1]["concentration_or_dose"]["value_status"])
         self.assertIsNone(document["exposures"][1]["concentration_or_dose"]["original_value"])
 
+    def test_conflicting_comparison_identifiers_rejected(self):
+        document = canonical_bulk_study()
+        # Add duplicate conflicting relationship with a different relationship_id for same conditions
+        document["treatment_control_relationships"].append({
+            "relationship_id": "comparison_conflicting_duplicate",
+            "treatment_condition_ids": list(document["treatment_control_relationships"][0]["treatment_condition_ids"]),
+            "matched_control_condition_ids": list(document["treatment_control_relationships"][0]["matched_control_condition_ids"]),
+            "matching_basis": reported("conflicting basis"),
+            "metadata_validation_status": "not_validated",
+        })
+        self.assert_rule(document, "conflicting_comparison_identifiers")
+
+    def test_condition_self_comparison_rejected(self):
+        document = canonical_bulk_study()
+        document["treatment_control_relationships"][0]["matched_control_condition_ids"] = list(
+            document["treatment_control_relationships"][0]["treatment_condition_ids"]
+        )
+        self.assert_rule(document, "conflicting_comparison_identifiers")
+
 
 if __name__ == "__main__":
     unittest.main()

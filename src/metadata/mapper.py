@@ -349,6 +349,28 @@ class CanonicalMetadataMapper:
                 continue
             seen_sample_ids.add(sid)
 
+            # Detect conflicting comparison identifiers across raw attributes
+            pair_val, _ = _find_attribute_value(rec, ("contrast (pair key)", "contrast (pair)", "pair_key", "contrast_key"))
+            group_val, _ = _find_attribute_value(rec, ("treatment / control group", "treatment_control_group", "group_assignment"))
+            if pair_val and group_val:
+                pair_str = str(pair_val).strip()
+                group_str = str(group_val).strip()
+                match = re.search(r"PAIR\s+([A-Za-z0-9_\-]+)", group_str, re.IGNORECASE)
+                if match:
+                    group_pair = match.group(1).strip()
+                    if group_pair.lower() != pair_str.lower():
+                        findings.append(
+                            MappingFinding(
+                                severity="WARNING",
+                                rule="conflicting_comparison_identifiers",
+                                field_path=f"samples[{rec.sample_id}]",
+                                message=(
+                                    f"Sample '{rec.sample_id}' has conflicting comparison identifiers: "
+                                    f"'contrast (PAIR key)'={pair_str} vs 'Treatment / Control Group' PAIR={group_pair}."
+                                ),
+                            )
+                        )
+
             # Resolve Condition Status (treatment vs control)
             raw_cond_status, cond_status_key = _find_attribute_value(rec, self.rules["condition_status"])
             cond_str = _clean_str(raw_cond_status) or self.defaults.get("condition_status")

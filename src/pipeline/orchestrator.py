@@ -880,6 +880,14 @@ def run_governed_pipeline(
         pd.DataFrame(ex_rows).to_csv(ex_csv_path, index=False)
         created_artifacts["excluded_genes_audit.csv"] = ex_csv_path
 
+        # Write canonical metadata to run dir for transparent downstream provenance
+        if config.canonical_metadata:
+            meta_json_path = run_dir / "canonical_metadata.json"
+            try:
+                meta_json_path.write_text(json.dumps(config.canonical_metadata, indent=2), encoding="utf-8")
+            except Exception as exc:
+                logger.warning(f"Could not persist canonical_metadata.json: {exc}")
+
         sig_count = sum(
             1 for cr in contrast_results_list
             for g in (cr.gene_results if hasattr(cr, "gene_results") else getattr(cr, "results", ()))
@@ -1015,42 +1023,56 @@ def run_governed_pipeline(
 
     # 16. Stage 8C: Pathway & Signaling GSEA
     gsea_dataset: Any = None
+    all_go_results: list[Any] = []
+    all_kegg_results: list[Any] = []
+    all_eligible_universe: list[Any] = []
+    all_retained_non_entrez: list[Any] = []
+    st8c_errors: list[str] = []
+
     if config.enable_stage8c and contrast_results_list:
         t0 = time.perf_counter()
         st8c_start = datetime.now(timezone.utc).isoformat()
-        primary_cr = contrast_results_list[0]
 
-        if mock_gsea_runner is not None:
-            logger.info("Invoking mock GSEA runner for testing.")
-            gsea_dataset = mock_gsea_runner(primary_cr)
-            st8c_status = StageStatus.PASSED
-        else:
-            try:
-                logger.info("Invoking official clusterProfiler preranked GSEA runner.")
-                gsea_dataset = run_pathway_enrichment_for_contrast(
-                    contrast=primary_cr,
-                    gene_reference=gene_reference or _get_cached_gene_reference(),
-                    r_binary_path=config.r_binary_path,
-                    timeout_seconds=config.timeout_seconds,
-                )
-                st8c_status = StageStatus.PASSED
-            except Exception as exc:
-                logger.warning(f"Stage 8C GSEA failed or timed out: {exc}")
-                st8c_status = StageStatus.FAILED
+        for cr in contrast_results_list:
+            if mock_gsea_runner is not None:
+                logger.info(f"Invoking mock GSEA runner for contrast {cr.contrast_id}.")
+                cr_gsea = mock_gsea_runner(cr)
+            else:
+                try:
+                    logger.info(f"Invoking official clusterProfiler preranked GSEA runner for contrast {cr.contrast_id}.")
+                    cr_gsea = run_pathway_enrichment_for_contrast(
+                        contrast=cr,
+                        gene_reference=gene_reference or _get_cached_gene_reference(),
+                        r_binary_path=config.r_binary_path,
+                        timeout_seconds=config.timeout_seconds,
+                    )
+                except Exception as exc:
+                    logger.warning(f"Stage 8C GSEA failed or timed out for contrast {cr.contrast_id}: {exc}")
+                    st8c_errors.append(f"Contrast {cr.contrast_id}: {exc}")
+                    continue
+
+            if cr_gsea is not None:
+                if gsea_dataset is None:
+                    gsea_dataset = cr_gsea
+                all_go_results.extend(cr_gsea.go_results)
+                all_kegg_results.extend(cr_gsea.kegg_results)
+                all_eligible_universe.extend(cr_gsea.statistically_eligible_universe)
+                all_retained_non_entrez.extend(cr_gsea.retained_non_entrez_genes)
 
         st8c_dur = time.perf_counter() - t0
         st8c_end = datetime.now(timezone.utc).isoformat()
+        st8c_status = StageStatus.PASSED if (all_go_results or all_kegg_results) else StageStatus.FAILED
 
-        if gsea_dataset is not None and st8c_status == StageStatus.PASSED:
+        if st8c_status == StageStatus.PASSED:
             go_path = run_dir / "gsea_go_bp_results.csv"
             kegg_path = run_dir / "gsea_kegg_results.csv"
             univ_path = run_dir / "statistically_eligible_universe.csv"
             non_entrez_path = run_dir / "retained_non_entrez_genes.csv"
 
-            export_pathway_results_to_csv(gsea_dataset.go_results, go_path)
-            export_pathway_results_to_csv(gsea_dataset.kegg_results, kegg_path)
-            export_statistically_eligible_universe_to_csv(gsea_dataset.statistically_eligible_universe, univ_path)
-            export_retained_non_entrez_genes_to_csv(gsea_dataset.retained_non_entrez_genes, non_entrez_path)
+            export_pathway_results_to_csv(all_go_results, go_path)
+            export_pathway_results_to_csv(all_kegg_results, kegg_path)
+            export_statistically_eligible_universe_to_csv(all_eligible_universe, univ_path)
+            export_retained_non_entrez_genes_to_csv(all_retained_non_entrez, non_entrez_path)
 
             created_artifacts["gsea_go_bp_results.csv"] = go_path
             created_artifacts["gsea_kegg_results.csv"] = kegg_path
@@ -1066,12 +1088,14 @@ def run_governed_pipeline(
                 duration_seconds=st8c_dur,
                 output_files=("gsea_go_bp_results.csv", "gsea_kegg_results.csv", "statistically_eligible_universe.csv"),
                 metrics={
-                    "go_pathways": len(gsea_dataset.go_results),
-                    "kegg_pathways": len(gsea_dataset.kegg_results),
-                    "eligible_universe": len(gsea_dataset.statistically_eligible_universe),
+                    "contrasts_evaluated": len(contrast_results_list),
+                    "go_pathways": len(all_go_results),
+                    "kegg_pathways": len(all_kegg_results),
+                    "eligible_universe": len(all_eligible_universe),
                 },
+                warnings=tuple(st8c_errors) if st8c_errors else (),
             )
-            logger.info(f"Stage 8C GSEA finished: {len(gsea_dataset.go_results)} GO BP pathways, {len(gsea_dataset.kegg_results)} KEGG pathways.")
+            logger.info(f"Stage 8C GSEA finished across {len(contrast_results_list)} contrasts: {len(all_go_results)} GO BP pathways, {len(all_kegg_results)} KEGG pathways.")
         else:
             stage_records["stage_8c_pathway"] = StageExecutionRecord(
                 stage_id="stage_8c_pathway",
@@ -1080,7 +1104,7 @@ def run_governed_pipeline(
                 start_time_utc=st8c_start,
                 end_time_utc=st8c_end,
                 duration_seconds=st8c_dur,
-                errors=("GSEA execution failed or timed out.",),
+                errors=tuple(st8c_errors) if st8c_errors else ("GSEA execution failed or timed out.",),
             )
     else:
         stage_records["stage_8c_pathway"] = StageExecutionRecord(
@@ -1101,8 +1125,8 @@ def run_governed_pipeline(
 
         pathway_results_all = []
         pw_status = PathwayEvidenceStatus.NOT_AVAILABLE
-        if gsea_dataset is not None:
-            pathway_results_all = list(gsea_dataset.go_results) + list(gsea_dataset.kegg_results)
+        if all_go_results or all_kegg_results:
+            pathway_results_all = list(all_go_results) + list(all_kegg_results)
             pw_status = PathwayEvidenceStatus.AVAILABLE if pathway_results_all else PathwayEvidenceStatus.NOT_AVAILABLE
 
         ev_dataset, ev_qc = build_stage8d_evidence_pipeline(

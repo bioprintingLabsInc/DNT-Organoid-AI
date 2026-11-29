@@ -262,9 +262,41 @@ class MetadataValidator:
 
     def _validate_comparisons(self) -> None:
         conditions = self._indexes.get("conditions", {})
+        seen_pairs: dict[tuple[tuple[str, ...], tuple[str, ...]], str] = {}
         for position, relationship in enumerate(self._records.get("treatment_control_relationships", [])):
             identifier = self._id(relationship.get("relationship_id"))
             experiment_ids: set[str] = set()
+
+            trt_ids = tuple(sorted(relationship.get("treatment_condition_ids") or []))
+            ctrl_ids = tuple(sorted(relationship.get("matched_control_condition_ids") or []))
+
+            # Condition compared to itself
+            overlap = set(trt_ids) & set(ctrl_ids)
+            if overlap:
+                self._add(
+                    Severity.ERROR,
+                    "treatment_control_relationships",
+                    identifier,
+                    f"treatment_control_relationships[{position}]",
+                    "conflicting_comparison_identifiers",
+                    f"Relationship '{identifier}' compares condition(s) {sorted(overlap)} against themselves.",
+                )
+
+            # Conflicting comparison identifiers / duplicate conflicting definitions
+            pair_key = (trt_ids, ctrl_ids)
+            if trt_ids and ctrl_ids:
+                if pair_key in seen_pairs and seen_pairs[pair_key] != identifier:
+                    self._add(
+                        Severity.ERROR,
+                        "treatment_control_relationships",
+                        identifier,
+                        f"treatment_control_relationships[{position}].relationship_id",
+                        "conflicting_comparison_identifiers",
+                        f"Conflicting comparison identifiers: relationships '{seen_pairs[pair_key]}' and '{identifier}' assert conflicting definitions for the same conditions.",
+                    )
+                else:
+                    seen_pairs[pair_key] = identifier or ""
+
             for field, expected in (("treatment_condition_ids", "treatment"), ("matched_control_condition_ids", "control")):
                 values = relationship.get(field)
                 if not isinstance(values, list) or not values:
