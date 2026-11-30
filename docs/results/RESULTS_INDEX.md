@@ -1,15 +1,15 @@
 # DNT-Organoid-AI — Master Scientific Results Index
 
-This index provides the permanent, cryptographically verified record of validated production runs executed under the **DNT-Organoid-AI** framework. Full results, including contrast-specific DESeq2 tables, GSEA GO/KEGG pathway enrichments, QC reports, and evidence registries, are permanently preserved as GitHub Release attachments and verified with SHA-256 checksums.
+This index provides the permanent, cryptographically verified record of validated production runs executed under the **DNT-Organoid-AI** framework. Full results, including contrast-specific DESeq2 differential expression tables, GSEA GO/KEGG pathway enrichments, QC reports, and evidence registries, are permanently preserved as GitHub Release attachments and verified with bit-level SHA-256 checksums.
 
 ---
 
 ## 1. Verified Production Runs Summary
 
-| Dataset Accession | Production Run ID | Execution Date (UTC) | Git Commit SHA | Sample Count | Contrasts | Artifact Count | Pipeline Status | Archive Package (GitHub Release) |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **GSE232218** | `RUN_20261129_182654_GSE232218_3bf07923` | 2026-11-29 | `2069211` | 15 | 3 | 18 | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261129_182654_GSE232218_3bf07923.tar.gz) |
-| **GSE166297** | `RUN_20261130_003542_GSE166297_dc34efac` | 2026-11-30 | `3c31418` | 88 | 10 | 39 | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261130_003542_GSE166297_dc34efac.tar.gz) |
+| Dataset Accession | Production Run ID | Execution Date (UTC) | Git Commit SHA | Sample Count | Contrasts | Artifact Count | Statistical Design | Pipeline Status | Archive Package (GitHub Release) |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **GSE232218** | `RUN_20261129_182654_GSE232218_3bf07923` | 2026-11-29 | `2069211` | 15 | 3 | 18 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261129_182654_GSE232218_3bf07923.tar.gz) |
+| **GSE166297** | `RUN_20261130_003542_GSE166297_dc34efac` | 2026-11-30 | `3c31418` | 88 | 10 | 39 | `~ batch + condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261130_003542_GSE166297_dc34efac.tar.gz) |
 
 **GitHub Release Tag:** [`v2026.11-pilot-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-pilot-results)  
 **Release Name:** `DNT-Organoid-AI Pilot Production Results (GSE232218 & GSE166297)`  
@@ -22,19 +22,31 @@ This index provides the permanent, cryptographically verified record of validate
 ### GSE232218 — Human Cerebral Organoid Model
 
 - **Dataset Accession:** `GSE232218`
-- **Biological System:** Human brain organoids (differentiated neural models)
+- **Biological System:** Human cerebral organoids (differentiated neural models)
 - **Production Run ID:** `RUN_20261129_182654_GSE232218_3bf07923`
 - **Execution Window:** `2026-11-29T18:26:54.298272+00:00` to `2026-11-29T18:51:48.676978+00:00`
 - **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
-- **Execution Git SHA:** `20692119cb2e517428db39b85c708e573b8e57d4`
+- **Execution Git SHA:** `20692119cb2e517428db39b85c708e573b8e57d4` (`2069211`)
 - **Overall Status:** `PASSED`
-- **Sample Count:** 15 GSM samples
-- **Design Formula:** `~ condition`
+- **Sample Count:** 15 GSM samples across 4 conditions (Vehicle Control + 3 treatments; triplicates)
+- **Statistical Model Design:** `~ condition` (single donor/cell line, unbatched triplicates: 3 treated vs. 3 controls per contrast)
 
-#### Treatment vs. Control Comparisons (3 Contrasts)
-1. `cond_exp_GSE232218_01_chir99021_10_0uM_vs_cond_exp_GSE232218_01_control`: CHIR99021 10.0 µM vs. Vehicle Control
-2. `cond_exp_GSE232218_01_valproic_acid_200_0uM_vs_cond_exp_GSE232218_01_control`: Valproic Acid 200.0 µM vs. Vehicle Control
-3. `cond_exp_GSE232218_01_valproic_acid_400_0uM_vs_cond_exp_GSE232218_01_control`: Valproic Acid 400.0 µM vs. Vehicle Control
+#### Treatment vs. Control Comparisons (3 Contrasts across 2 Chemicals)
+1. `contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_chir99021_10_0uM_vs_cond_exp_GSE232218_01_control`:
+   - **Compound:** CHIR99021
+   - **Dose:** 10.0 µM
+   - **Treatment Condition ID:** `cond_exp_GSE232218_01_chir99021_10.0uM`
+   - **Matched Control ID:** `cond_exp_GSE232218_01_control`
+2. `contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_200_0uM_vs_cond_exp_GSE232218_01_control`:
+   - **Compound:** Valproic Acid
+   - **Dose:** 200.0 µM
+   - **Treatment Condition ID:** `cond_exp_GSE232218_01_valproic_acid_200.0uM`
+   - **Matched Control ID:** `cond_exp_GSE232218_01_control`
+3. `contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_400_0uM_vs_cond_exp_GSE232218_01_control`:
+   - **Compound:** Valproic Acid
+   - **Dose:** 400.0 µM
+   - **Treatment Condition ID:** `cond_exp_GSE232218_01_valproic_acid_400.0uM`
+   - **Matched Control ID:** `cond_exp_GSE232218_01_control`
 
 #### Cryptographic Input Integrity
 - **Raw Input File:** `data/raw/GSE232218/GSE232218_gene_expected_count.txt.gz`
@@ -50,29 +62,79 @@ This index provides the permanent, cryptographically verified record of validate
 
 ---
 
-### GSE166297 — Multidose Chemical Screening in Organoid Model
+### GSE166297 — Multidose Chemical Screening in 3D Neural Organoid Model
 
 - **Dataset Accession:** `GSE166297`
-- **Biological System:** Human 3D neural organoids
+- **Biological System:** Human 3D neurospheres / neural organoids (H9 human embryonic stem cell line-derived)
 - **Production Run ID:** `RUN_20261130_003542_GSE166297_dc34efac`
 - **Execution Window:** `2026-11-30T00:35:42.105436+00:00` to `2026-11-30T01:52:48.634108+00:00`
 - **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
-- **Execution Git SHA:** `3c314182812d14b9f11cf21bf1bce0c9cd923764`
+- **Execution Git SHA:** `3c314182812d14b9f11cf21bf1bce0c9cd923764` (`3c31418`)
 - **Overall Status:** `PASSED`
-- **Sample Count:** 88 GSM samples (8 biological replicates per condition)
-- **Design Formula:** `~ condition`
+- **Sample Count:** 88 GSM samples (8 biological replicates per condition across 11 conditions: 1 shared vehicle control + 10 treatments across 5 chemicals)
+- **Statistical Model Design:** `~ batch + condition` (evaluates treatment vs. control adjusted for experimental batches `run_1` through `run_6`, full-rank model matrix with 16 samples per contrast: 8 treated and 8 matched controls)
 
 #### Treatment vs. Control Comparisons (10 Contrasts across 5 Chemicals)
-1. `contrast_GSE166297_exp_GSE16629_13ce5887`: Acrylamide (ACR) 5.0 µM vs. Vehicle Control
-2. `contrast_GSE166297_exp_GSE16629_17fe9117`: Acrylamide (ACR) 15.0 µM vs. Vehicle Control
-3. `contrast_GSE166297_exp_GSE16629_2801bca5`: Chlorpyrifos (CPF) 1.0 µM vs. Vehicle Control
-4. `contrast_GSE166297_exp_GSE16629_371d0c28`: Chlorpyrifos (CPF) 3.0 µM vs. Vehicle Control
-5. `contrast_GSE166297_exp_GSE16629_567fadf4`: Lead(II) chloride (PbCl2) 0.1 µM vs. Vehicle Control
-6. `contrast_GSE166297_exp_GSE16629_649dc7dc`: Lead(II) chloride (PbCl2) 0.5 µM vs. Vehicle Control
-7. `contrast_GSE166297_exp_GSE16629_7a2efaba`: Methylmercury(II) chloride (MeHgCl) 0.005 µM vs. Vehicle Control
-8. `contrast_GSE166297_exp_GSE16629_94afaa00`: Methylmercury(II) chloride (MeHgCl) 0.015 µM vs. Vehicle Control
-9. `contrast_GSE166297_exp_GSE16629_9c89dbed`: Valproic acid (VPA) 50.0 µM vs. Vehicle Control
-10. `contrast_GSE166297_exp_GSE16629_cf366d1d`: Valproic acid (VPA) 150.0 µM vs. Vehicle Control
+1. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_acrylamide_6_5uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Acrylamide (ACR)
+   - **Concentration:** 6.5 µM (benchmark: IC20/100)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_acrylamide_6.5uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_cf366d1d.csv`
+2. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_acrylamide_450_0uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Acrylamide (ACR)
+   - **Concentration:** 450.0 µM (benchmark: IC5)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_acrylamide_450.0uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_17fe9117.csv`
+3. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_chlorpyrifos_0_3uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Chlorpyrifos (CPF)
+   - **Concentration:** 0.3 µM (benchmark: IC20/100)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_chlorpyrifos_0.3uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_371d0c28.csv`
+4. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_chlorpyrifos_15_0uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Chlorpyrifos (CPF)
+   - **Concentration:** 15.0 µM (benchmark: IC5)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_chlorpyrifos_15.0uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_94afaa00.csv`
+5. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_fluoxetine_0_12uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Fluoxetine (FLX)
+   - **Concentration:** 0.12 µM (benchmark: IC20/100)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_fluoxetine_0.12uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_567fadf4.csv`
+6. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_fluoxetine_10_0uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Fluoxetine (FLX)
+   - **Concentration:** 10.0 µM (benchmark: IC5)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_fluoxetine_10.0uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_2801bca5.csv`
+7. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_methylmercury_0_0015uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Methylmercury (MeHg)
+   - **Concentration:** 0.0015 µM (benchmark: IC20/100)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_methylmercury_0.0015uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_649dc7dc.csv`
+8. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_methylmercury_0_1uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Methylmercury (MeHg)
+   - **Concentration:** 0.1 µM (benchmark: IC5)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_methylmercury_0.1uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_9c89dbed.csv`
+9. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_valproic_acid_6_0uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Valproic Acid (VPA)
+   - **Concentration:** 6.0 µM (benchmark: IC20/100)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_valproic_acid_6.0uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_13ce5887.csv`
+10. `contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_valproic_acid_250_0uM_vs_cond_exp_GSE166297_01_control`:
+   - **Compound:** Valproic Acid (VPA)
+   - **Concentration:** 250.0 µM (benchmark: IC5)
+   - **Treatment Condition ID:** `cond_exp_GSE166297_01_valproic_acid_250.0uM`
+   - **Matched Control ID:** `cond_exp_GSE166297_01_control`
+   - **Evidence File:** `chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_7a2efaba.csv`
 
 #### Cryptographic Input Integrity
 - **Raw Input File:** `data/raw/GSE166297/GSE166297_counttable_justified.txt.gz`
@@ -104,6 +166,6 @@ python scripts/storage/verify_run_artifacts.py unpack \
     outputs/runs/
 ```
 
-If all extracted artifacts match their cryptographic signatures, the tool prints:
+If all extracted artifacts match their cryptographic signatures, the tool outputs:
 `UNPACK & VERIFY SUCCESS: All unpacked files match cryptographic SHA-256 signatures.`
-If any bit has been modified, corrupted, or deleted, non-zero exit code is raised with the exact failing files.
+If any bit has been modified, corrupted, or deleted, a non-zero exit code is raised with the exact failing files.
