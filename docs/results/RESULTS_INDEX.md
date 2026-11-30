@@ -10,6 +10,7 @@ This index provides the permanent, cryptographically verified record of validate
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **GSE232218** | `RUN_20261129_182654_GSE232218_3bf07923` | 2026-11-29 | `2069211` | 15 | 3 | 18 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261129_182654_GSE232218_3bf07923.tar.gz) |
 | **GSE166297** | `RUN_20261130_003542_GSE166297_dc34efac` | 2026-11-30 | `3c31418` | 88 | 10 | 39 | `~ batch + condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261130_003542_GSE166297_dc34efac.tar.gz) |
+| **GSE335920** | RUN_20261130_073716_GSE335920_21ee6bf8 | 2026-11-30 | 1e72d19 | 48 | 18 | 63 | ~ batch + condition | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261130_073716_GSE335920_21ee6bf8.tar.gz) |
 
 **GitHub Release Tag:** [`v2026.11-pilot-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-pilot-results)  
 **Release Name:** `DNT-Organoid-AI Pilot Production Results (GSE232218 & GSE166297)`  
@@ -149,6 +150,45 @@ This index provides the permanent, cryptographically verified record of validate
 - **Embedded Checksum Manifest:** `checksums.sha256` and `artifact_catalog.json`
 
 ---
+
+### GSE335920 — Human Multi-Donor Cortical Organoid Model (Acetaminophen Response)
+
+- **Dataset Accession:** GSE335920
+- **Biological System:** Human induced pluripotent stem cell (iPSC)-derived cortical organoids across 6 genetically distinct donor lines (AG28049 *B, TD55, AG28057 *B, GM23476 *C, TD63, WT83 c6)
+- **Production Run ID:** RUN_20261130_073716_GSE335920_21ee6bf8
+- **Execution Window:** 2026-11-30 01:37:16 to 2026-11-30 02:56:02 (4726.15s, 78.77 minutes)
+- **Pipeline Execution Route:** BULK_RAW_COUNT_PIPELINE
+- **Execution Git SHA:** 1e72d19a154109536a9ad86b138c39d23c764f69 (1e72d19)
+- **Overall Status:** PASSED
+- **Sample Count:** 48 GSM samples (GSM9823180 to GSM9823227) across 24 conditions (6 donor lines x 4 conditions: Day 45 Vehicle Control + 25.0 µM, 50.0 µM, 100.0 µM Acetaminophen; duplicates N=2 per arm)
+- **Statistical Model Design:** ~ batch + condition (where batch = donor line / iPSC cell line)
+
+#### Treatment vs. Control Comparisons (18 Contrasts across 6 Donor Lines)
+- 18 donor-matched pairwise comparisons between Acetaminophen (25.0 µM, 50.0 µM, 100.0 µM) and donor-matched vehicle control (0.0 µM, 168 hours exposure):
+  - **Doses:** 25.0 µM, 50.0 µM, 100.0 µM
+  - **Donor lines:** AG28049 *B, TD55, AG28057 *B, GM23476 *C, TD63, WT83 c6
+- **Significant Differential Genes:** 28,792 statistically significant DEGs across 18 contrasts (FDR < 0.05)
+- **Enriched GSEA GO Biological Processes:** 87,070 pathways (FDR < 0.05)
+- **Enriched GSEA KEGG Pathways:** 6,176 pathways (FDR < 0.05)
+
+#### Cryptographic Input Integrity
+- **Raw Input File:** data/raw/GSE335920/GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz
+- **Input File Size:** 2,149,183 bytes
+- **Raw Input SHA-256:** e8d0aee3827e38a779ec795bc8caba38a9209aa53aaff581199dce1cbc9d8c09
+- **Justified Input File:** data/raw/GSE335920/GSE335920_counttable_justified.txt.gz
+- **Justified Input SHA-256:** f2bfc86d95046d07d9cc1ad85bbd99d79b2b53b981d1c32f62a762f7f21c1e7a
+
+#### Remote Backup & Artifact Details
+- **Archive Filename:** RUN_20261130_073716_GSE335920_21ee6bf8.tar.gz
+- **Archive Size:** 403,731,660 bytes (403.7 MB)
+- **Archive SHA-256:** d1215c8be9e9ead77afb29cc44c569f58f5d70e60e06cab0b5fc60ea9b05f9b9
+- **GitHub Release Asset ID:** 811907033
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-pilot-results/RUN_20261130_073716_GSE335920_21ee6bf8.tar.gz)
+- **Total Run Artifacts:** 63 files (including 18 contrast-specific GSEA GO BP files, 18 contrast-specific GSEA KEGG files, and 18 Stage 8D Evidence registries)
+- **Embedded Checksum Manifest:** checksums.sha256 and rtifact_catalog.json
+
+---
+
 
 ## 3. Cryptographic Verification Protocol
 

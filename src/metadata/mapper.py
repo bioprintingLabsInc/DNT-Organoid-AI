@@ -460,6 +460,7 @@ class CanonicalMetadataMapper:
 
             raw_cell_line, cl_key = _find_attribute_value(rec, self.rules["cell_line"])
             clean_cell_line = _clean_str(raw_cell_line) or self.defaults.get("cell_line")
+            cell_line_str = clean_cell_line
 
             raw_mat_type, mat_key = _find_attribute_value(rec, self.rules["source_material_type"])
             clean_mat_type = _clean_str(raw_mat_type) or self.defaults.get("source_material_type")

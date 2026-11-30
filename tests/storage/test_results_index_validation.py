@@ -17,6 +17,7 @@ RAW_DATA_DIR = REPO_ROOT / "data" / "raw"
 
 EXPECTED_GSE232218_RUN_ID = "RUN_20261129_182654_GSE232218_3bf07923"
 EXPECTED_GSE166297_RUN_ID = "RUN_20261130_003542_GSE166297_dc34efac"
+EXPECTED_GSE335920_RUN_ID = "RUN_20261130_073716_GSE335920_21ee6bf8"
 
 
 def compute_file_sha256(path: Path) -> str:
@@ -118,3 +119,43 @@ def test_results_index_gse166297_metadata():
     if archive_file.exists():
         actual_archive_hash = compute_file_sha256(archive_file)
         assert actual_archive_hash in text
+
+
+def test_results_index_gse335920_metadata():
+    text = RESULTS_INDEX_PATH.read_text(encoding="utf-8")
+    run_dir = RUNS_DIR / EXPECTED_GSE335920_RUN_ID
+    assert run_dir.exists(), f"Production run directory {run_dir} not found"
+
+    manifest = json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8"))
+
+    # Assert basic identifiers
+    assert EXPECTED_GSE335920_RUN_ID in text
+    assert manifest["git_commit_sha"][:7] in text
+    assert "48" in text  # 48 samples
+    assert "18" in text  # 18 contrasts
+
+    # Statistical design must be ~ batch + condition
+    assert "~ batch + condition" in text
+
+    # Chemical and concentrations
+    assert "Acetaminophen" in text
+    for dose in ["25.0", "50.0", "100.0"]:
+        assert dose in text
+
+    # Verify raw and justified input hashes
+    raw_file = RAW_DATA_DIR / "GSE335920" / "GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz"
+    assert raw_file.exists()
+    actual_raw_hash = compute_file_sha256(raw_file)
+    assert actual_raw_hash in text
+
+    justified_file = RAW_DATA_DIR / "GSE335920" / "GSE335920_counttable_justified.txt.gz"
+    assert justified_file.exists()
+    actual_justified_hash = compute_file_sha256(justified_file)
+    assert actual_justified_hash in text
+
+    # Verify archive hash
+    archive_file = ARCHIVES_DIR / f"{EXPECTED_GSE335920_RUN_ID}.tar.gz"
+    if archive_file.exists():
+        actual_archive_hash = compute_file_sha256(archive_file)
+        assert actual_archive_hash in text
+

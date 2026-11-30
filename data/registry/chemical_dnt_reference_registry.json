@@ -1,0 +1,2429 @@
+{
+  "metadata": {
+    "registry_version": "v1.0.0",
+    "created_at": "2026-11-30T01:22:53.624366",
+    "source_inventory": "DNT_MASTER_INVENTORY_v21_corrected (1).xlsx",
+    "total_unique_chemicals": 141,
+    "dnt_label_counts": {
+      "NOT APPLICABLE - untreated/vehicle control": 10,
+      "UNLABELED": 42,
+      "POSITIVE": 43,
+      "NEGATIVE": 30,
+      "AMBIGUOUS": 7,
+      "MIXTURE - not a single-compound exposure": 4,
+      "VEHICLE AS TEST ARTICLE - no DNT label": 1,
+      "NOT A CHEMICAL EXPOSURE": 4
+    },
+    "approval_counts": {
+      "REVIEW_REQUIRED": 105,
+      "APPROVED": 36
+    },
+    "oecd_377_counts": {
+      "None": 134,
+      "POSITIVE": 7
+    }
+  },
+  "chemicals": [
+    {
+      "chemical_name": "0.5 % DMSO",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "2,6-Di-tert-butylphenol (DTBP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "2-Butoxypropanoic acid (2BPA)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE304103"
+      ],
+      "treated_samples": 24,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "2-Imidazolidinethione",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 14,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "4-hydroxy-tamoxifen",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "5-Fluorouracil",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 11,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Acetaminophen",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 4,
+      "datasets": [
+        "GSE126786",
+        "GSE335920",
+        "GSE335985",
+        "GSE63935"
+      ],
+      "treated_samples": 55,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "MEDIUM - GSE335920: n=2 per arm, dose molar value stated, control None (zero-dose / NT control) (MATCHED), bulk RNA-seq -> MEDIUM | GSE335985: n=1 per arm, dose molar value stated, control None (zero-dose / NT control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Acetamiprid (ACE)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Acrylamide",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE166297"
+      ],
+      "treated_samples": 16,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Amiodarone",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Amoxicillin",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "MEDIUM - GSE216991: n=2 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> MEDIUM"
+    },
+    {
+      "chemical_name": "Amprolium",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Antioxidant 168 (AO168)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Antioxidant 2246 (AO2246)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Arabinose",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Arsenic",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 9,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "HIGH - GSE278489: n=3 per arm, dose molar value stated, control None (untreated control) (MATCHED), bulk RNA-seq -> HIGH | GSE281225: n=3 per arm, dose molar value stated, control None (non-treated control) (MATCH INFERRED), bulk RNA-seq -> MEDIUM"
+    },
+    {
+      "chemical_name": "Ascorbic acid vehicle control (100 uM)",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Aspirin",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 9,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "BHT-CHO",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "BHT-COOH",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "BHT-quinol",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "BHT-quinone (BHT-Q)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "BMAA",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Benzene",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - OECD 377 reference chemical; see oecd377_source_and_caveat",
+      "oecd_377_reference_class": "POSITIVE",
+      "label_independent_of_study_authors": true,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Bioallethrin",
+      "dnt_outcome_label": "AMBIGUOUS",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Bisindolylmaleimide I",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Bisphenol A",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: NTP library (promoted into this file in v3)",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE171566"
+      ],
+      "treated_samples": 19,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE151239: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), microarray -> LOW"
+    },
+    {
+      "chemical_name": "Busulfan",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 9,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Butylated hydroxyanisole (BHA)",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH",
+      "oecd_377_reference_class": "POSITIVE",
+      "label_independent_of_study_authors": true,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "label only - no data-quality assessment for this new compound"
+    },
+    {
+      "chemical_name": "Butylated hydroxytoluene (BHT)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "CHIR99021",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE232218"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Cadmium",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 9,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "MEDIUM - GSE281225: n=3 per arm, dose molar value stated, control None (non-treated control) (MATCH INFERRED), bulk RNA-seq -> MEDIUM"
+    },
+    {
+      "chemical_name": "Carbamazepine",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - OECD 377 reference chemical; see oecd377_source_and_caveat",
+      "oecd_377_reference_class": "POSITIVE",
+      "label_independent_of_study_authors": true,
+      "approval_status": "APPROVED",
+      "n_datasets": 3,
+      "datasets": [
+        "GSE126786",
+        "GSE209962",
+        "GSE63935"
+      ],
+      "treated_samples": 21,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "MEDIUM - GSE209962: n=3 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> MEDIUM"
+    },
+    {
+      "chemical_name": "Carbenicillin",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Cefepime",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Chlorpyrifos",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE166297"
+      ],
+      "treated_samples": 16,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Cholesterol",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE324518"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Cholesterol + semaglutide (co-exposure)",
+      "dnt_outcome_label": "MIXTURE - not a single-compound exposure",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE324518"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Cocaine",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE234767"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Cyclopamine",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Cycloxaprid (CYC)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Cytarabine (Ara-C)",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 9,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "DEAB (N,N-diethylaminobenzaldehyde)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE232669",
+        "GSE241071"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "DG",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "DMSO",
+      "dnt_outcome_label": "VEHICLE AS TEST ARTICLE - no DNT label",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "DMSO (vehicle control)",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Dexamethasone",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 3,
+      "datasets": [
+        "GSE126786",
+        "GSE252522",
+        "GSE63935"
+      ],
+      "treated_samples": 39,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Diazinon",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Diethyl phthalate (DEP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE274212"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Dioxin",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Dipentyl phthalate (DPP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE274212"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Diphenhydramine",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - label judged on its evidence tier: none",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE209962"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "MEDIUM - GSE209962: n=3 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> MEDIUM | GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Dipropyl phthalate (DPrP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE274212"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Dolutegravir",
+      "dnt_outcome_label": "AMBIGUOUS",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE263394",
+        "GSE275931"
+      ],
+      "treated_samples": 7,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW | GSE263394: n=1 per arm, dose molar value stated, control None (untreated control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Dopamine",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE234766",
+        "GSE234767"
+      ],
+      "treated_samples": 12,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Doxycycline",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Exenatide",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE315127"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Fentanyl",
+      "dnt_outcome_label": "AMBIGUOUS",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE315127"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Ficoll 400",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Fluoxetine",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - OECD 377 reference chemical; see oecd377_source_and_caveat",
+      "oecd_377_reference_class": "POSITIVE",
+      "label_independent_of_study_authors": true,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE166297"
+      ],
+      "treated_samples": 16,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Fructose",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "GBR 12909",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "GDC-0449",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Glucosamine",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 11,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Glycerol",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 11,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Glycogen",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Glyphosate",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 13,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Human chorionic gonadotropin (hCG)",
+      "dnt_outcome_label": "NOT A CHEMICAL EXPOSURE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Hydroxyurea",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Ibuprofen",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 14,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Imidacloprid (IMI)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Imidaclothiz (IMZ)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Interleukin-1\u03b2",
+      "dnt_outcome_label": "NOT A CHEMICAL EXPOSURE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE126750"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Isotretinoin",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 3,
+      "datasets": [
+        "GSE126786",
+        "GSE209962",
+        "GSE63935"
+      ],
+      "treated_samples": 19,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE209962: n=1 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> LOW | GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "K252a",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Kainate",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "L-741,626",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "L-Ascorbic acid",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: NTP library (promoted into this file in v3)",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE209962"
+      ],
+      "treated_samples": 8,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE209962: n=1 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "L-ascorbic acid (vitamin C)",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: NTP library (promoted into this file in v3)",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE171566"
+      ],
+      "treated_samples": 13,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE209962: n=1 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "L-phenylalanine",
+      "dnt_outcome_label": "AMBIGUOUS",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "LDE225",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Lactose",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Lead acetate",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "MEDIUM - GSE285507: n=2 per arm, dose molar value stated, control None (medium-only control) (MATCHED), bulk RNA-seq -> MEDIUM"
+    },
+    {
+      "chemical_name": "Liraglutide",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE315127"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Lithium chloride",
+      "dnt_outcome_label": "AMBIGUOUS",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE209962"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE209962: n=1 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Maltose",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Maneb",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 5,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Manganese",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE316010"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Meropenem",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Methadone",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - OECD 377 reference chemical; see oecd377_source_and_caveat",
+      "oecd_377_reference_class": "POSITIVE",
+      "label_independent_of_study_authors": true,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE210682"
+      ],
+      "treated_samples": 7,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Methamphetamine",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE286054"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Methotrexate",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE262517"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Methylmercury",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 3,
+      "datasets": [
+        "GSE166297",
+        "GSE169751",
+        "GSE209962"
+      ],
+      "treated_samples": 25,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE209962: n=1 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "MixN endocrine-disrupting chemical mixture",
+      "dnt_outcome_label": "MIXTURE - not a single-compound exposure",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE171566"
+      ],
+      "treated_samples": 89,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "MixN endocrine-disrupting mixture + triiodothyronine (T3)",
+      "dnt_outcome_label": "MIXTURE - not a single-compound exposure",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE171566"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Mixture DEPPP: DEP + DPrP + DPP",
+      "dnt_outcome_label": "MIXTURE - not a single-compound exposure",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE274212"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Monosodium glutamate",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - OECD 377 reference chemical; see oecd377_source_and_caveat",
+      "oecd_377_reference_class": "POSITIVE",
+      "label_independent_of_study_authors": true,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Montelukast",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE232669",
+        "GSE241071"
+      ],
+      "treated_samples": 6,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Naproxen sodium",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 14,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Okadaic acid",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 9,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE99140: n=3 per arm, dose molar value stated, control None (untreated control, group C0) (MATCHED), microarray -> LOW"
+    },
+    {
+      "chemical_name": "Oleic acid",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Ouabain",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "PD0325901",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "SEE LEGACY COLUMN - label judged on its evidence tier: U",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "PD166866",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 14,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "PEG 3350",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 14,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "PVP (polyvinylpyrrolidone)",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Penicillin\u2013streptomycin (PenStrep 1x)",
+      "dnt_outcome_label": "NOT A CHEMICAL EXPOSURE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Permethrin",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Phenytoin",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - label judged on its evidence tier: none",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE209962"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "MEDIUM - GSE209962: n=3 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> MEDIUM | GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Propofol",
+      "dnt_outcome_label": "AMBIGUOUS",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE294524"
+      ],
+      "treated_samples": 10,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Propylene glycol butyl ether (PGBE)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE304103"
+      ],
+      "treated_samples": 24,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Propylthiouracil",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Resveratrol",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Retinoic acid (all-trans)",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": "POSITIVE",
+      "label_independent_of_study_authors": true,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Rotenone",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE348515"
+      ],
+      "treated_samples": 72,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Saccharin",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 11,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Semaglutide",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE324518"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Shared vehicle control \u2014 DEP , DPrP , DPP",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Shared vehicle control \u2014 Fentanyl, Exenatide, Liraglutide",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Shared vehicle control \u2014 Rotenone, Hydrogen peroxide",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Sorbitol",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 12,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE333295: n=3 per arm, dose molar value stated, control None (untreated control) (MATCHED), microarray -> LOW"
+    },
+    {
+      "chemical_name": "Sucrose",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 15,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "TNF\u03b1 + IL-1\u03b1",
+      "dnt_outcome_label": "NOT A CHEMICAL EXPOSURE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NOT ASSESSED",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE126750"
+      ],
+      "treated_samples": 3,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Tamoxifen",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    },
+    {
+      "chemical_name": "Thalidomide",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "MEDIUM - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 3,
+      "datasets": [
+        "GSE126786",
+        "GSE209962",
+        "GSE63935"
+      ],
+      "treated_samples": 22,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE151239: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), microarray -> LOW | GSE209962: n=1 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Tri-n-butyl phosphate (TnBP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Triethyl phosphate (TEP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Triiodothyronine (T3)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE171566"
+      ],
+      "treated_samples": 12,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Triphenyl phosphate (TPHP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Tris(1,3-dichloro-2-propyl) phosphate (TDCIPP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Tris(2-chloroethyl) phosphate (TCEP)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "U0126",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 14,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Untreated (0 mM, medium only)",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Untreated (NPC1-mutant background)",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Untreated (medium only)",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Untreated (no treatment)",
+      "dnt_outcome_label": "NOT APPLICABLE - untreated/vehicle control",
+      "dnt_evidence_source": "control arm of the paired contrast",
+      "dnt_label_confidence": "NOT ASSESSED - control row",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "label_data_quality": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [],
+      "treated_samples": 1,
+      "source_origin": "Usable_For_Training_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "Valproic acid",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "HIGH - label judged on its evidence tier: A",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "APPROVED",
+      "n_datasets": 8,
+      "datasets": [
+        "GSE129241",
+        "GSE157676",
+        "GSE166297",
+        "GSE186814",
+        "GSE187006",
+        "GSE209962",
+        "GSE222509",
+        "GSE232218"
+      ],
+      "treated_samples": 57,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE209962: n=1 per arm, dose NOT stated as a molar value, control 0.5 % DMSO (vehicle control); None (untreated control) (MATCHED), bulk RNA-seq -> LOW | GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "Vincristine",
+      "dnt_outcome_label": "POSITIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 2,
+      "datasets": [
+        "GSE126786",
+        "GSE63935"
+      ],
+      "treated_samples": 9,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "HIGH - GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW | GSE305998: n=3 per arm, dose molar value stated, control Paclitaxel (Taxol) vehicle (vehicle control for the Paclitaxel (Taxol) (MATCHED), bulk RNA-seq -> HIGH"
+    },
+    {
+      "chemical_name": "Vorinostat",
+      "dnt_outcome_label": "AMBIGUOUS",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: B",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE115205"
+      ],
+      "treated_samples": 26,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "LOW - GSE115205: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW | GSE185644: n=1 per arm, dose NOT stated as a molar value, control None (untreated control) (MATCHED), bulk RNA-seq -> LOW | GSE216991: n=1 per arm, dose molar value stated, control DMSO (vehicle control) (MATCHED), bulk RNA-seq -> LOW"
+    },
+    {
+      "chemical_name": "tert-Butylhydroquinone (TBHQ)",
+      "dnt_outcome_label": "UNLABELED",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "NONE - unlabeled",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE213302"
+      ],
+      "treated_samples": 2,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": []
+    },
+    {
+      "chemical_name": "\u03b2-Estradiol",
+      "dnt_outcome_label": "NEGATIVE",
+      "dnt_evidence_source": "DNT_MASTER_INVENTORY_v21 By_Compound / OECD 377 / EPA DNT / Literature",
+      "dnt_label_confidence": "LOW - label judged on its evidence tier: C",
+      "oecd_377_reference_class": null,
+      "label_independent_of_study_authors": null,
+      "approval_status": "REVIEW_REQUIRED",
+      "n_datasets": 1,
+      "datasets": [
+        "GSE63935"
+      ],
+      "treated_samples": 4,
+      "source_origin": "By_Compound_sheet",
+      "evidence_records": [],
+      "label_data_quality": "not assessed in v3 - no candidate-addition rows for this compound"
+    }
+  ]
+}
