@@ -1,0 +1,9 @@
+sample_title,matrix_col,gsm,condition,compound,dose,unit,duration,role
+"vehicle control, rep 1",VC_1_Read_Count,GSM8445221,control,vehicle,0.0,uM,144.0,control
+"vehicle control, rep 2",VC_2_Read_Count,GSM8445222,control,vehicle,0.0,uM,144.0,control
+"DEP 100 uM, rep 1",DEP_1_Read_Count,GSM8445213,treatment,Diethyl phthalate (DEP),100.0,uM,144.0,treated
+"DEP 100 uM, rep 2",DEP_2_Read_Count,GSM8445214,treatment,Diethyl phthalate (DEP),100.0,uM,144.0,treated
+"DPP 100 uM, rep 1",DPP_1_Read_Count,GSM8445215,treatment,Dipentyl phthalate (DPP),100.0,uM,144.0,treated
+"DPP 100 uM, rep 2",DPP_2_Read_Count,GSM8445216,treatment,Dipentyl phthalate (DPP),100.0,uM,144.0,treated
+"DProP 100 uM, rep 1",DProP_1_Read_Count,GSM8445217,treatment,Dipropyl phthalate (DPrP),100.0,uM,144.0,treated
+"DProP 100 uM, rep 2",DProP_2_Read_Count,GSM8445218,treatment,Dipropyl phthalate (DPrP),100.0,uM,144.0,treated

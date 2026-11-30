@@ -1,0 +1,7 @@
+sample_title,matrix_col,gsm,condition,compound,dose,unit,duration,role
+4W NPC1,4W-NPC1,GSM4773170,control,vehicle,0.0,uM,168.0,control
+4W NPC2,4W-NPC2,GSM4773171,control,vehicle,0.0,uM,168.0,control
+4W NPC3,4W-NPC3,GSM4773172,control,vehicle,0.0,uM,168.0,control
+4W VPA1,4W-VPA1,GSM4773173,treatment,Valproic Acid,1000.0,uM,168.0,treated
+4W VPA2,4W-VPA2,GSM4773174,treatment,Valproic Acid,1000.0,uM,168.0,treated
+4W VPA3,4W-VPA3,GSM4773175,treatment,Valproic Acid,1000.0,uM,168.0,treated
