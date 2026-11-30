@@ -71,6 +71,7 @@ class PreflightFinding:
     severity: PreflightSeverity
     check_name: str
     message: str
+    requires_approval: bool = False
     context: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -79,6 +80,7 @@ class PreflightFinding:
             "severity": str(self.severity),
             "check_name": self.check_name,
             "message": self.message,
+            "requires_approval": self.requires_approval,
             "context": self.context,
         }
 
@@ -97,6 +99,18 @@ class PreflightReport:
     def is_executable(self) -> bool:
         return self.overall_status in (PreflightStatus.READY, PreflightStatus.REVIEW_REQUIRED)
 
+    @property
+    def approval_required_findings(self) -> tuple[PreflightFinding, ...]:
+        return tuple(f for f in self.findings if f.severity == PreflightSeverity.WARNING and f.requires_approval)
+
+    @property
+    def has_approval_required_findings(self) -> bool:
+        return len(self.approval_required_findings) > 0
+
+    @property
+    def advisory_findings(self) -> tuple[PreflightFinding, ...]:
+        return tuple(f for f in self.findings if f.severity == PreflightSeverity.WARNING and not f.requires_approval)
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "dataset_id": self.dataset_id,
@@ -104,6 +118,9 @@ class PreflightReport:
             "findings": [f.to_dict() for f in self.findings],
             "stage_eligibility": {k: str(v) for k, v in self.stage_eligibility.items()},
             "summary_message": self.summary_message,
+            "has_approval_required_findings": self.has_approval_required_findings,
+            "approval_required_checks": [f.check_name for f in self.approval_required_findings],
+            "advisory_checks": [f.check_name for f in self.advisory_findings],
         }
 
 
@@ -211,6 +228,7 @@ def run_dataset_preflight(
                             severity=PreflightSeverity.WARNING,
                             check_name="count_fractional_estimates",
                             message="Count matrix contains fractional values (e.g. Salmon/RSEM/tximport estimates); requires justified nearest-integer discretization for DESeq2.",
+                            requires_approval=True,
                         ))
             except Exception as exc:
                 findings.append(PreflightFinding(
@@ -390,9 +408,36 @@ def run_dataset_preflight(
     # 6. BATCH AND DONOR DESIGN VALIDITY
     # =========================================================================
     formula = config.design_formula or "~ condition"
+    sample_records = metadata.get("samples", [])
+    if sample_records:
+        df_samples = pd.DataFrame(sample_records)
+        # Normalize dict entries
+        for col in df_samples.columns:
+            df_samples[col] = df_samples[col].apply(lambda x: x.get("value") if isinstance(x, dict) else x)
+
+        batch_col = "batch" if "batch" in df_samples.columns else ("sequencing_batch" if "sequencing_batch" in df_samples.columns else None)
+        donor_col = "donor" if "donor" in df_samples.columns else ("donor_id" if "donor_id" in df_samples.columns else ("biological_source_id" if "biological_source_id" in df_samples.columns else None))
+
+        if "batch" not in formula and "donor" not in formula:
+            if batch_col and df_samples[batch_col].dropna().nunique() > 1:
+                findings.append(PreflightFinding(
+                    category=PreflightCategory.DESIGN_VALIDITY,
+                    severity=PreflightSeverity.WARNING,
+                    check_name="unmodeled_batch_covariates",
+                    message=f"Sample metadata records {df_samples[batch_col].dropna().nunique()} distinct batches, but design formula '{formula}' does not model batch. Explicit approval required.",
+                    requires_approval=True,
+                ))
+            elif donor_col and df_samples[donor_col].dropna().nunique() > 1:
+                findings.append(PreflightFinding(
+                    category=PreflightCategory.DESIGN_VALIDITY,
+                    severity=PreflightSeverity.WARNING,
+                    check_name="unmodeled_batch_covariates",
+                    message=f"Sample metadata records {df_samples[donor_col].dropna().nunique()} distinct biological donors, but design formula '{formula}' does not model donor. Explicit approval required.",
+                    requires_approval=True,
+                ))
+
     if "batch" in formula or "donor" in formula or "run" in formula:
         # Check design matrix collinearity
-        sample_records = metadata.get("samples", [])
         if sample_records:
             df_samples = pd.DataFrame(sample_records)
             # Normalize dict entries
@@ -518,14 +563,21 @@ def run_dataset_preflight(
     # CONSOLIDATE STATUS
     # =========================================================================
     has_error = any(f.severity == PreflightSeverity.ERROR for f in findings)
-    has_warning = any(f.severity == PreflightSeverity.WARNING for f in findings)
+    approval_findings = [f for f in findings if f.severity == PreflightSeverity.WARNING and f.requires_approval]
+    advisory_findings = [f for f in findings if f.severity == PreflightSeverity.WARNING and not f.requires_approval]
 
     if has_error:
         overall_status = PreflightStatus.BLOCKED
         summary = f"Preflight BLOCKED: {sum(1 for f in findings if f.severity == PreflightSeverity.ERROR)} critical invariant violations detected."
-    elif has_warning:
+    elif approval_findings:
         overall_status = PreflightStatus.REVIEW_REQUIRED
-        summary = f"Preflight REVIEW REQUIRED: All critical checks passed, but {sum(1 for f in findings if f.severity == PreflightSeverity.WARNING)} advisory warning(s) detected."
+        summary = (
+            f"Preflight REVIEW REQUIRED: {len(approval_findings)} scientific issue(s) require explicit approval "
+            f"({', '.join(f.check_name for f in approval_findings)})."
+        )
+    elif advisory_findings:
+        overall_status = PreflightStatus.READY
+        summary = f"Preflight READY (with {len(advisory_findings)} advisory warning(s)): All critical checks passed."
     else:
         overall_status = PreflightStatus.READY
         summary = "Preflight READY: All checks passed. Dataset is fully eligible for production pipeline execution."

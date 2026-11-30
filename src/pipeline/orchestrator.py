@@ -1309,6 +1309,16 @@ def _finalize_run(
         if fpath.is_file():
             artifact_checksums[rel_name] = sha256_file(fpath)
 
+    # Compute deterministic analysis fingerprint
+    params = config.to_dict()
+    try:
+        from src.pipeline.fingerprint import compute_analysis_fingerprint
+        fp = compute_analysis_fingerprint(config, code_version=software_versions.get("git_commit_sha", "unknown"))
+        params["analysis_fingerprint"] = fp.fingerprint_hash
+        params["fingerprint_breakdown"] = fp.to_dict()
+    except Exception as exc:
+        logger.warning(f"Could not compute analysis fingerprint: {exc}")
+
     manifest = AnalysisRunManifest(
         run_id=run_id,
         dataset_id=dataset_id,
@@ -1318,7 +1328,7 @@ def _finalize_run(
         overall_status=overall_status,
         git_commit_sha=software_versions.get("git_commit_sha", "unknown"),
         software_versions=software_versions,
-        parameters=config.to_dict(),
+        parameters=params,
         input_assets=tuple(input_assets_manifest),
         stages=tuple(stage_records.values()),
         artifacts=artifact_checksums,

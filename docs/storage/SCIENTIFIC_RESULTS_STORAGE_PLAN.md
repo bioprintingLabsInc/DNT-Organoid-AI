@@ -102,13 +102,46 @@ python scripts/storage/verify_run_artifacts.py unpack outputs/archives/GSE166297
 
 ---
 
-## 5. Status of Production Pilot Runs
+## 5. Status of Production Pilot Runs & Remote Storage Authorization Gate
 
 Both production runs have been preserved untouched in their canonical directories, and their authoritative SHA-256 manifests have been generated and cryptographically verified:
 
-| Dataset ID | Canonical Run ID | Artifact Count | Total Size | Checksum Manifest | Status |
-| :--- | :--- | :---: | :---: | :--- | :--- |
-| **GSE232218** | `RUN_20261129_182654_GSE232218_3bf07923` | 18 | ~150 MB | [checksums.sha256](file:///C:/Projects/DNT-Organoid-AI/outputs/runs/RUN_20261129_182654_GSE232218_3bf07923/checksums.sha256) | **VERIFIED** |
-| **GSE166297** | `RUN_20261130_003542_GSE166297_dc34efac` | 39 | 2.50 GB | [checksums.sha256](file:///C:/Projects/DNT-Organoid-AI/outputs/runs/RUN_20261130_003542_GSE166297_dc34efac/checksums.sha256) | **VERIFIED** |
+| Dataset ID | Canonical Run ID | Artifact Count | Raw Size | Compressed Archive Size (`.tar.gz`) | Checksum Manifest | Local Manifest Status | Remote Backup Status |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
+| **GSE232218** | `RUN_20261129_182654_GSE232218_3bf07923` | 18 | 150 MB | **69.8 MB** (53.5% reduction) | [checksums.sha256](file:///C:/Projects/DNT-Organoid-AI/outputs/runs/RUN_20261129_182654_GSE232218_3bf07923/checksums.sha256) | **VERIFIED INTACT** | **PENDING DESTINATION AUTHORIZATION** |
+| **GSE166297** | `RUN_20261130_003542_GSE166297_dc34efac` | 39 | 2.50 GB | **233.8 MB** (90.6% reduction) | [checksums.sha256](file:///C:/Projects/DNT-Organoid-AI/outputs/runs/RUN_20261130_003542_GSE166297_dc34efac/checksums.sha256) | **VERIFIED INTACT** | **PENDING DESTINATION AUTHORIZATION** |
 
-*Note: In accordance with our strict protocol, no files have been uploaded to paid third-party cloud storage pending authorization.*
+> [!IMPORTANT]
+> **Strict Policy Enforced:** Permanent scientific results storage is NOT labeled complete at this stage. Complete status strictly requires that compressed archive bundles have been uploaded to an approved destination, retrieved independently on a target environment, unpacked, and verified against SHA-256 checksums with zero errors.
+
+---
+
+## 6. Recommended Practical Storage Option (Zero Cost / Private)
+
+To store full scientific archives permanently without recurring cloud bills or exposing private data:
+
+### Recommendation: Private GitHub Releases (Asset Attachments)
+- **Repository:** `bioprintingLabsInc/DNT-Organoid-AI` (Private)
+- **Mechanism:** Attach compressed `.tar.gz` archive packages directly to a tagged private release (e.g. tag `v2026.11-pilot-runs`).
+- **Cost:** **$0.00** (Free within GitHub private repository allowances).
+- **File Size Limits:** GitHub allows up to **2.0 GB per individual asset file**.
+  - GSE232218 archive: **69.8 MB** (well within 2 GB limit).
+  - GSE166297 archive: **233.8 MB** (well within 2 GB limit).
+  - Combined storage: **303.6 MB** total.
+- **Security & Privacy:** Release assets inherit private repository authentication (`GH_TOKEN`). No public URLs, no repo visibility modifications.
+- **Verification Protocol Prior to Declaring Remote Storage Complete:**
+  1. Upload archives via GitHub CLI:
+     ```bash
+     gh release create v2026.11-pilot-runs outputs/archives/RUN_20261129_182654_GSE232218_3bf07923.tar.gz outputs/archives/RUN_20261130_003542_GSE166297_dc34efac.tar.gz --title "Pilot Production Runs: GSE232218 & GSE166297" --notes "Authoritative production runs with embedded checksums.sha256"
+     ```
+  2. Download to a separate target machine / temporary directory:
+     ```bash
+     gh release download v2026.11-pilot-runs --dir /tmp/verify_remote/
+     ```
+  3. Execute automated unpack and cryptographic verification:
+     ```bash
+     python scripts/storage/verify_run_artifacts.py unpack /tmp/verify_remote/RUN_20261129_182654_GSE232218_3bf07923.tar.gz /tmp/restored/
+     python scripts/storage/verify_run_artifacts.py unpack /tmp/verify_remote/RUN_20261130_003542_GSE166297_dc34efac.tar.gz /tmp/restored/
+     ```
+  4. Only upon obtaining exit code 0 (`VERIFICATION SUCCESS: All files match cryptographic SHA-256 signatures`) for both archives will remote storage be officially signed off as complete.
+

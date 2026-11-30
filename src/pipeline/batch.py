@@ -19,10 +19,12 @@ from pathlib import Path
 import time
 from typing import Any
 
+from src.pipeline.fingerprint import compute_analysis_fingerprint
 from src.pipeline.models import AnalysisRunConfig, StageStatus, UnifiedPipelineResult
 from src.pipeline.orchestrator import run_governed_pipeline
 from src.pipeline.preflight import PreflightReport, PreflightStatus, run_dataset_preflight
 from src.pipeline.storage import CanonicalRunStore
+from src.storage.manifest import generate_run_checksum_manifest, verify_run_checksum_manifest
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +87,8 @@ class BatchExecutionPlan:
     skip_already_passed: bool = True
     run_preflight: bool = True
     force_run: bool = False
+    allow_review_required: bool = False
+    approved_datasets: tuple[str, ...] = ()
     mock_deseq2_runner: Any = None
     mock_gsea_runner: Any = None
     output_base_dir: Path = field(default_factory=lambda: Path("outputs/runs"))
@@ -112,17 +116,82 @@ def execute_governed_batch(plan: BatchExecutionPlan) -> BatchRunReport:
 
         # 1. Idempotency Check: Skip if already passed and not forced
         if plan.skip_already_passed and not plan.force_run:
+            current_fp = compute_analysis_fingerprint(config)
             existing_runs = store.list_runs()
             passed_runs = [
                 r for r in existing_runs
                 if r.get("dataset_id") == ds_id and r.get("overall_status") == "PASSED"
             ]
-            if passed_runs:
-                # Re-use most recent passed run
-                latest_passed = passed_runs[-1]
-                run_id = latest_passed.get("run_id")
-                out_dir = latest_passed.get("canonical_output_dir")
-                logger.info(f"Dataset '{ds_id}' already has verified valid run '{run_id}' (PASSED). Skipping execution to avoid duplication.")
+
+            reusable_run = None
+            for candidate in reversed(passed_runs):
+                cand_run_id = candidate.get("run_id")
+                cand_dir_str = candidate.get("canonical_output_dir")
+                if not cand_dir_str:
+                    continue
+                cand_dir = Path(cand_dir_str)
+                if not cand_dir.exists():
+                    logger.info(f"Candidate run '{cand_run_id}' dir '{cand_dir}' not found on disk. Cannot reuse.")
+                    continue
+
+                # Load candidate run manifest
+                cand_manifest_path = cand_dir / "run_manifest.json"
+                if not cand_manifest_path.exists():
+                    logger.info(f"Candidate run '{cand_run_id}' missing run_manifest.json. Cannot reuse.")
+                    continue
+
+                try:
+                    with open(cand_manifest_path, "r", encoding="utf-8") as mf:
+                        cand_m = json.load(mf)
+                except Exception as exc:
+                    logger.warning(f"Could not read manifest for run '{cand_run_id}': {exc}")
+                    continue
+
+                # Check analysis fingerprint
+                cand_params = cand_m.get("parameters", {})
+                cand_fp = cand_params.get("analysis_fingerprint")
+                if cand_fp:
+                    if cand_fp != current_fp.fingerprint_hash:
+                        logger.info(
+                            f"Dataset '{ds_id}' candidate run '{cand_run_id}' fingerprint "
+                            f"({cand_fp[:10]}...) does not match current configuration ({current_fp.fingerprint_hash[:10]}...). Cannot reuse."
+                        )
+                        continue
+                else:
+                    # Legacy fallback check: input hash + parameters
+                    cand_assets = cand_m.get("input_assets", [])
+                    cand_inp_hash = cand_assets[0].get("sha256") if cand_assets else None
+                    if cand_inp_hash and cand_inp_hash != current_fp.input_file_sha256:
+                        logger.info(f"Dataset '{ds_id}' candidate run '{cand_run_id}' input hash mismatch. Cannot reuse.")
+                        continue
+                    if (cand_params.get("design_formula") != config.design_formula or
+                        cand_params.get("enable_stage8a") != config.enable_stage8a or
+                        cand_params.get("enable_stage8b") != config.enable_stage8b or
+                        cand_params.get("enable_stage8c") != config.enable_stage8c or
+                        cand_params.get("enable_stage8d") != config.enable_stage8d):
+                        logger.info(f"Dataset '{ds_id}' candidate run '{cand_run_id}' parameters mismatch. Cannot reuse.")
+                        continue
+
+                # Check artifact cryptographic integrity
+                is_valid, errors = verify_run_checksum_manifest(cand_dir)
+                if not is_valid:
+                    logger.warning(
+                        f"Dataset '{ds_id}' candidate run '{cand_run_id}' artifact integrity check failed "
+                        f"({len(errors)} error(s)). Invalidating reuse: {errors[:3]}"
+                    )
+                    continue
+
+                # Both fingerprint and artifact checksums verified 100%!
+                reusable_run = candidate
+                break
+
+            if reusable_run:
+                run_id = reusable_run.get("run_id")
+                out_dir = reusable_run.get("canonical_output_dir")
+                logger.info(
+                    f"Dataset '{ds_id}' already has verified valid run '{run_id}' (PASSED, fingerprint verified, "
+                    f"artifacts intact). Safely skipping execution to avoid duplication."
+                )
                 dataset_results[ds_id] = BatchDatasetResult(
                     dataset_id=ds_id,
                     status="SKIPPED_ALREADY_PASSED",
@@ -143,8 +212,12 @@ def execute_governed_batch(plan: BatchExecutionPlan) -> BatchRunReport:
                 )
                 preflight_dict = preflight.to_dict()
 
-                if preflight.overall_status == PreflightStatus.BLOCKED and not plan.force_run:
-                    logger.warning(f"Dataset '{ds_id}' preflight BLOCKED: {preflight.summary_message}")
+                # CRITICAL INVARIANT: BLOCKED is NEVER bypassable, even if force_run=True!
+                if preflight.overall_status == PreflightStatus.BLOCKED:
+                    logger.warning(
+                        f"Dataset '{ds_id}' preflight BLOCKED: {preflight.summary_message} "
+                        f"(force_run={plan.force_run} cannot bypass mandatory scientific safeguards)."
+                    )
                     dataset_results[ds_id] = BatchDatasetResult(
                         dataset_id=ds_id,
                         status="BLOCKED",
@@ -155,6 +228,36 @@ def execute_governed_batch(plan: BatchExecutionPlan) -> BatchRunReport:
                     )
                     blocked_count += 1
                     continue
+
+                # Approval Policy: REVIEW_REQUIRED with approval-required findings requires explicit approval
+                if preflight.overall_status == PreflightStatus.REVIEW_REQUIRED:
+                    if preflight.has_approval_required_findings:
+                        is_approved = plan.allow_review_required or (ds_id in plan.approved_datasets)
+                        if not is_approved:
+                            reasons = [f.check_name for f in preflight.approval_required_findings]
+                            logger.warning(
+                                f"Dataset '{ds_id}' preflight REVIEW_REQUIRED with scientific issues requiring explicit approval: "
+                                f"{reasons}. Halting execution."
+                            )
+                            dataset_results[ds_id] = BatchDatasetResult(
+                                dataset_id=ds_id,
+                                status="HALTED_REVIEW_REQUIRED",
+                                preflight_report=preflight_dict,
+                                stage_statuses={k: str(v) for k, v in preflight.stage_eligibility.items()},
+                                duration_seconds=time.perf_counter() - t0,
+                                error_message=f"Preflight requires explicit approval for: {', '.join(reasons)}",
+                            )
+                            blocked_count += 1
+                            continue
+                        else:
+                            logger.info(
+                                f"Dataset '{ds_id}' has REVIEW_REQUIRED findings, but explicit approval was granted. Proceeding with execution."
+                            )
+                    else:
+                        logger.info(
+                            f"Dataset '{ds_id}' has {len(preflight.advisory_findings)} advisory warning(s); proceeding automatically."
+                        )
+
             except Exception as exc:
                 logger.error(f"Dataset '{ds_id}' preflight failed with exception: {exc}", exc_info=True)
                 if not plan.continue_on_failure:
@@ -175,6 +278,12 @@ def execute_governed_batch(plan: BatchExecutionPlan) -> BatchRunReport:
                 mock_deseq2_runner=plan.mock_deseq2_runner,
                 mock_gsea_runner=plan.mock_gsea_runner,
             )
+
+            # Generate authoritative cryptographic checksum manifest for new run
+            try:
+                generate_run_checksum_manifest(result.canonical_output_dir)
+            except Exception as exc:
+                logger.warning(f"Could not generate checksum manifest for run '{result.run_id}': {exc}")
 
             stage_statuses = {s.stage_id: str(s.status) for s in result.manifest.stages}
             dur = time.perf_counter() - t0

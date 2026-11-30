@@ -97,23 +97,51 @@ tests/pipeline/test_historical_regression.py::test_defect_5_stage_8b_multi_condi
 tests/pipeline/test_historical_regression.py::test_defect_6_column_name_consistency_contrast_id PASSED
 tests/pipeline/test_historical_regression.py::test_defect_7_negative_count_rejection PASSED
 tests/pipeline/test_historical_regression.py::test_defect_8_replication_guard_halts_inferential_analysis PASSED
+tests/pipeline/test_fingerprint.py::test_fingerprint_deterministic PASSED
+tests/pipeline/test_fingerprint.py::test_fingerprint_sensitive_to_chemical_concentration PASSED
+tests/pipeline/test_fingerprint.py::test_fingerprint_sensitive_to_design_formula PASSED
+tests/pipeline/test_fingerprint.py::test_fingerprint_sensitive_to_input_data_change PASSED
 tests/pipeline/test_preflight.py::test_preflight_blocks_invalid_concentration PASSED
 tests/pipeline/test_preflight.py::test_preflight_blocks_missing_gsms PASSED
 tests/pipeline/test_preflight.py::test_preflight_blocks_negative_counts PASSED
 tests/pipeline/test_preflight.py::test_preflight_blocks_under_replicated_contrast PASSED
 tests/pipeline/test_preflight.py::test_preflight_clean_dataset_ready PASSED
 tests/pipeline/test_preflight.py::test_preflight_flags_fractional_estimates_for_review PASSED
+tests/pipeline/test_batch_reliability.py::test_corrupted_artifact_invalidates_skip PASSED
 tests/pipeline/test_batch_reliability.py::test_failure_isolation_in_batch PASSED
+tests/pipeline/test_batch_reliability.py::test_fingerprint_invalidates_skip_when_concentrations_change PASSED
+tests/pipeline/test_batch_reliability.py::test_force_run_cannot_bypass_preflight_blocked PASSED
 tests/pipeline/test_batch_reliability.py::test_idempotent_skip_of_already_passed_runs PASSED
 tests/pipeline/test_batch_reliability.py::test_multi_dataset_batch_success PASSED
+tests/pipeline/test_batch_reliability.py::test_review_required_policy_halts_without_approval_and_proceeds_with_approval PASSED
 tests/pipeline/test_batch_reliability.py::test_scientific_stage_quarantine_integrity PASSED
 tests/storage/test_storage_manifest.py::test_archive_packaging_and_unpack_verification PASSED
 tests/storage/test_storage_manifest.py::test_generate_and_verify_checksum_manifest PASSED
 tests/storage/test_storage_manifest.py::test_verification_detects_missing_file PASSED
 tests/storage/test_storage_manifest.py::test_verification_detects_tampering PASSED
 
-============================== 22 passed in 69.66s ==============================
+============================== 30 passed in 199.18s ==============================
 ```
+
+---
+
+## 5B. Strengthened Safety Governance Policies
+
+### 1. Preflight Approval Policy (Advisory vs Approval-Required)
+- **Advisory Warnings (`requires_approval=False`):** Non-blocking notices such as minor disk probe warnings or routine cohort notices. The batch engine logs the warning and proceeds automatically.
+- **Scientific Issues Requiring Explicit Approval (`requires_approval=True`):** Material scientific conditions such as:
+  - Fractional counts requiring integer rounding / tximport justification (`count_fractional_estimates`).
+  - Unmodeled donor or sequencing batch covariates (`unmodeled_batch_covariates`).
+  When present, preflight transitions to `REVIEW_REQUIRED`. In batch mode, execution is strictly halted as `HALTED_REVIEW_REQUIRED` unless `allow_review_required=True` or the dataset ID is in `approved_datasets`.
+
+### 2. Inviolable Safeguard: `force_run` Safety Enclosure
+- `force_run=True` is restricted purely to step 1 (bypassing the skip-already-passed check to produce a fresh execution of a previously passed dataset).
+- `force_run` **CANNOT** bypass `PreflightStatus.BLOCKED`. Datasets with negative counts, missing GSMs, unparsable concentrations, or self-comparisons are strictly halted as `BLOCKED`.
+
+### 3. Cryptographic Analysis Fingerprinting & Checksum Verification
+- Reusing an existing run with `status="SKIPPED_ALREADY_PASSED"` requires two independent cryptographic checks:
+  1. **Fingerprint Match:** Computes SHA-256 over raw input file bytes, canonicalized metadata (concentrations, doses, duration, GSM condition maps, contrasts), scientific configuration (formula, enabled stages, reference versions), and Git commit SHA. If any concentration changes (e.g. 50 µM -> 15 µM) or input file changes, the existing run cannot be reused and a fresh run is triggered.
+  2. **Artifact Integrity:** Verifies `checksums.sha256` for all saved output files. If any file is missing, truncated, or tampered with, reuse is invalidated and a fresh run is executed.
 
 ---
 
