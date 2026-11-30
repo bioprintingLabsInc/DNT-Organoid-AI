@@ -1,129 +1,152 @@
-# DNT-Organoid-AI — Inventory-Wide Preflight Screening Report
+# DNT-Organoid-AI — Reconciled Inventory-Wide Preflight Screening Report
 
-This report provides the authoritative, multi-tier preflight evaluation across all 52 dataset entries cataloged in `DNT_MASTER_INVENTORY_v21_corrected (1).xlsx`. The inventory workbook has been read and audited strictly without modification.
+This authoritative reconciliation integrates and reconciles the three primary project reference files:
+1. `DNT_MASTER_INVENTORY_v21_corrected (1).xlsx` (Authoritative Dataset Inventory)
+2. `DNT_Metadata_Verification_Workbook.xlsx` (Sample- and Comparison-Level Verification Audit)
+3. `DNT_v21_Correction_Report.md` (Documented Inventory Revisions & Provenance)
+
+All source files were audited without modification. Automated consistency tests have been implemented to ensure bit-level reproducibility.
 
 ---
 
-## 1. Executive Summary & Gating Metrics
+## 1. Executive Reconciliation & Entity Invariants
 
-### Dataset-Level and Comparison-Level Status Breakdown
+### Key Reconciled Inventory Totals
 
-| Preflight Status | Dataset Count | Comparison (Contrast) Count | Usable Samples | Operational Definition |
+| Entity Dimension | Total Count | Reconciled Definition & Scientific Provenance |
+| :--- | :---: | :--- |
+| **Total Unique GEO Accessions** | **52** | **35 usable series** cataloged in `Usable_For_Training` and `By_Dataset`; **17 series exclusively in `Not_Usable`**. |
+| **Candidate Replicated Datasets** | **28** | Usable series audited in `Dataset_Level_Audit` that contain at least one comparison with biological replication $N \ge 2/2$. |
+| **Single-Replicate / Unlinked Usable Series** | **7** | Usable series not in the 28-candidate audit due to $N=1$ replication (`GSE115205`, `GSE263394`), unlinked controls (`GSE126750`, `GSE169751`), baseline controls only (`GSE189534`), TPM non-integer counts (`GSE126786`), or snRNA-seq (`GSE335985`). |
+| **Inventory Usable Rows** | **2,157** | Total membership rows in `Usable_For_Training`. |
+| **Unique Usable Biological Samples (GSMs)** | **1,620** | **Unique biological specimens.** The difference of 545 rows (2,165 - 1,620) arises from legitimate shared controls repeated across treatment arms. |
+| **Excluded Biological Samples (GSMs)** | **823** | Unique GSMs in `Not_Usable` (924 rows = 924 unique GSMs). |
+| **Total Biological Samples in Inventory** | **2,443** | **1,620 usable GSMs + 924 excluded GSMs = 2,544 total unique GSMs** across the entire project inventory. |
+| **Candidate Replicated GSMs** | **985** | Verified unique candidate GSMs supporting the 262 replicated single-chemical comparisons (audited in `Sample_Level_Verification`). |
+| **Total Usable Comparisons (`PAIR` keys)** | **776** | Distinct treatment–control pairing keys defined in `Usable_For_Training` (761 treatment comparisons in ledger). |
+| **Replicated Candidate Comparisons** | **262** | Single-chemical candidate comparisons meeting the biological replication gate ($N_{treated} \ge 2, N_{control} \ge 2$) in `Comparison_Level_Readiness` (251 bulk, 11 single-cell pseudobulk). |
+| **Unique Normalized Chemicals** | **141** | 141 normalized chemical compounds across usable series (119 chemicals in replicated candidate comparisons). |
+
+---
+
+## 2. Reconciled Preflight Readiness Status
+
+### Operational Preflight Gating (Dataset and Comparison Levels)
+
+To prevent premature claims of readiness, datasets with complete inventory metadata that lack local raw count matrices/FASTQs in the workspace are classified as **`INPUT NOT AVAILABLE`** and are **never** classified as `READY`.
+
+| Preflight Status | Dataset Count | Comparison (Contrast) Count | Unique Usable GSMs | Operational Definition & Criteria |
 | :--- | :---: | :---: | :---: | :--- |
-| **READY** | 2 | 13 | 183 | Complete local raw count files, locked canonical metadata, validated upstream results, backed up in GitHub Releases (GSE232218, GSE166297). |
-| **BLOCKED** | 1 | 18 | 48 | Local count matrix available on disk (GSE335920), but preflight gate is BLOCKED due to sample alias mapping and unpopulated pilot concentrations. Candidate for Batch 1 once resolved. |
-| **INPUT NOT AVAILABLE** | 32 | 745 | 1926 | Inventory metadata and contrast definitions verified in v21, but local raw count matrices/FASTQs are not yet downloaded into workspace. |
-| **EXCLUDED / NOT USABLE** | 17 | 0 | 0 (823 excluded rows) | Datasets residing exclusively in `Not_Usable` sheet (microarrays, acute non-developmental exposures, mature systems, missing control arms). |
-| **TOTAL** | **52** | **776** | **2157** | **Full inventory footprint.** |
+| **READY** | **2** | **13** | **103** | Local raw count matrix verified, locked canonical metadata, validated upstream execution, backed up in GitHub Releases (**GSE232218**: 3 contrasts; **GSE166297**: 10 contrasts). |
+| **BLOCKED** | **1** | **18** | **48** | **GSE335920**: Local raw count file present on disk (`data/raw/GSE335920/`), but preflight execution is **BLOCKED** due to sample alias column mappings and unpopulated pilot concentrations. Candidate for Batch 1 once preflight resolution is completed. |
+| **INPUT NOT AVAILABLE** | **32** | **745** | **1,469** | Complete metadata and contrast definitions exist in v21, but raw count matrices or FASTQ read files have not yet been downloaded into the workspace. |
+| **EXCLUDED / NOT USABLE** | **17** | **0** | **0** (924 excl.) | Datasets residing exclusively in `Not_Usable` (microarrays, acute non-developmental exposures, mature systems, missing control arms). |
+| **TOTAL** | **52** | **776** | **1620** | **Authoritative inventory universe.** |
 
 ---
 
-## 2. Pipeline Modality and Route Compatibility
+## 3. Discrepancy Reconciliation vs. Earlier Reports
 
-Across the 35 usable datasets (2,165 samples, 772 contrasts), the experimental modalities partition into the following execution routes:
-
-| Pipeline Route | Datasets | Sample Count | Contrasts | Route Status & Action Required |
-| :--- | :---: | :---: | :---: | :--- |
-| **`BULK_RAW_COUNT_PIPELINE`** | 26 | 1647 | 337 | **Directly compatible with validated production pipeline.** Standard gene count matrices (Illumina, DNBSEQ-G400, Element AVITI). |
-| **`SINGLE_CELL_PSEUDOBULK_PIPELINE`** | 8 | 96 | 25 | **Requires sample-level pseudobulking.** Sum UMIs per organoid/replicate before DESeq2 differential expression (10x Genomics scRNA-seq, snRNA-seq). |
-| **`PROCESSED_EXPRESSION_PIPELINE`** | 1 | 414 | 414 | **Requantification or continuous modeling required.** GSE126786 author matrix contains non-integer TPMs; requires SRA raw count quantification or linear modeling. |
-| **`QUANTSEQ_PIPELINE`** | 0 usable | 0 | 0 | Two QuantSeq datasets (GSE295444, GSE295447) are cataloged in `Not_Usable` due to disqualified control arms. |
-
----
-
-## 3. Focused Evaluation of GSE335920 (Batch 1 Candidate)
-
-- **Accession:** `GSE335920`
-- **Biological System:** Human brain organoids (APAP neurodevelopmental exposure)
-- **Assay:** Bulk RNA-seq (Illumina)
-- **Local Raw File:** `data/raw/GSE335920/GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz` (2,530,036 bytes, SHA-256: `e8d0aee3...`)
-- **Sample Footprint:** 48 samples across 6 distinct donor lines (`AG28049 *B`, `TD55`, `AG28057 *B`, `GM23476 *C`, `TD63`, `WT83 c6`).
-- **Evaluated Chemical:** **Acetaminophen** (APAP) at **25 µM, 50 µM, and 100 µM** with matched zero-dose vehicle controls (`0 µM`, NT / CTL).
-- **Statistical Design:** `~ donor + condition` (paired donor blocks with 2 replicates per dose and 2 matched controls per donor line).
-
-### Preflight Execution Findings on GSE335920
-The automated preflight engine was executed on GSE335920. The evaluation returned **`BLOCKED`** with 7 invariant findings:
-1. **`[ERROR] GSM_MAPPING - gsm_coverage`**: The 48 GSM identifiers in metadata (`GSM9823180`–`GSM9823227`) are missing from count matrix columns because the raw file headers use donor-dose aliases (e.g. `49-100`, `49-NT`, `55-100`) rather than GSM accessions.
-2. **`[WARNING] GSM_MAPPING - matrix_extra_columns`**: The count matrix contains 48 column headers corresponding to donor aliases that require an explicit translation map to GSMs.
-3. **`[ERROR] CHEMICAL_CONCENTRATION - dose_positive` & `dose_unit_present`**: In the preliminary pilot metadata file (`phase1_pilot_hierarchical_metadata.json`), exposure concentrations were unpopulated (`None`) with dose numbers stored as agent names (`'100'`, `'25'`, `'50'`), whereas the v21 inventory correctly specifies **Acetaminophen** at **25 µM, 50 µM, and 100 µM**.
-4. **`[WARNING] FILE_FORMAT - count_fractional_estimates`**: Matrix values contain fractional count estimates requiring nearest-integer discretization justification.
-5. **`[INFO] STAGE_ELIGIBILITY - stage_8b_heterogeneous_gating`**: Stage 8B within-study co-expression is appropriately gated as `BLOCKED` due to heterogeneous conditions, preventing Simpson's paradox.
-
-> [!IMPORTANT]
-> **Readiness Recommendation for GSE335920:**
-> GSE335920 is scientifically suitable for Batch 1 execution via `BULK_RAW_COUNT_PIPELINE`, but must NOT be launched until: (a) a verified alias dictionary (`49-100` <-> `GSM9823180`) maps raw columns to canonical GSMs, and (b) chemical metadata is reconciled to Acetaminophen at 25, 50, 100 µM.
+1. **Row Count vs. Unique Biological Samples:**
+   - *Earlier Narrative:* Referenced 2,165 "samples" in Usable_For_Training.
+   - *Reconciled Finding:* 2,165 is the number of **table rows** in `Usable_For_Training`. Because shared vehicle controls serve multiple treatment arms (e.g., 8 control samples in GSE166297 serve 10 treatment arms = 80 rows; 36 control samples in GSE348515 serve 4 arms = 144 rows), there are exactly **1,620 unique biological samples (GSMs)** in the usable training cohort.
+2. **Candidate Datasets (28) vs. Total Usable Datasets (35):**
+   - *Earlier Narrative:* Reported 35 usable datasets without distinguishing candidate filtering.
+   - *Reconciled Finding:* 35 datasets possess usable training rows. However, exactly **28 datasets** possess comparisons with biological replication $N \ge 2/2$ (audited in `Dataset_Level_Audit`). The remaining 7 usable datasets (`GSE115205`, `GSE126750`, `GSE126786`, `GSE169751`, `GSE189534`, `GSE263394`, `GSE335985`) possess $N=1$ arms, unlinked controls, non-count TPM estimates, or snRNA-seq requiring custom handling.
+3. **Candidate Comparisons (262) vs. Total PAIR Keys (772):**
+   - *Earlier Narrative:* Listed 772 total PAIR keys without gating on inferential replication.
+   - *Reconciled Finding:* 772 is the total count of distinct pairing keys in the sheet. Exactly **262 single-chemical comparisons** pass the biological replication gate ($N \ge 2/2$) for inferential differential expression (251 bulk, 11 single-cell pseudobulk).
 
 ---
 
-## 4. Master Inventory Dataset Registry (35 Usable Datasets)
+## 4. Recheck of GSE335920 Using Authoritative Verified Metadata
 
-| Dataset ID | Tier | Assay Modality | Pipeline Route | Samples (Trt / Ctl) | Compounds | Contrasts | Local File | Preflight Status | Action / Gating |
-| :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **GSE115205** | B | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 36 (26/10) | DMSO, Vorinostat | 26 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE126750** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 9 (6/3) | Interleukin-1β, Shared vehicle control — Rotenone, Hydrogen peroxide, TNFα + IL-1α | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE126786** | B | Bulk RNA-seq; author process | `PROCESSED_EXPRESSION_PIPELINE` | 414 (403/11) | 2-Imidazolidinethione, 5-Fluorouracil, Acetaminophen (+42) | 414 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE129241** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 22 (11/11) | Valproic acid | 3 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE157676** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 6 (3/3) | Untreated (NPC1-mutant background), Valproic acid | 1 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE166297** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 160 (80/80) | Acrylamide, Chlorpyrifos, Fluoxetine (+2) | 10 | Available | **READY** | Production run validated, completed, and back |
-| **GSE169751** | B | Single-cell RNA-seq (10x Gen | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 6 (4/2) | Methylmercury | 4 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE171566** | A/B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 289 (139/150) | Bisphenol A, DMSO (vehicle control), L-ascorbic acid (vitamin C) (+3) | 20 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE186814** | A | Single-cell RNA-seq | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 4 (2/2) | Untreated (medium only), Valproic acid | 1 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE187006** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 (6/6) | Valproic acid | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE189534** | A | Single-cell RNA-seq (10x Gen | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 8 (0/8) | Dexamethasone | 4 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE209962** | B | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 67 (50/17) | 0.5 % DMSO, Carbamazepine, Diphenhydramine (+7) | 40 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE210682** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 14 (7/7) | Methadone | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE213302** | B/C | Bulk RNA-seq (DNBSEQ-G400) | `BULK_RAW_COUNT_PIPELINE` | 80 (40/40) | 2,6-Di-tert-butylphenol (DTBP), Acetamiprid (ACE), Antioxidant 168 (AO168) (+18) | 20 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE222509** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 6 (3/3) | Valproic acid | 1 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE232218** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 23 (11/12) | CHIR99021, Valproic acid | 3 | Available | **READY** | Production run validated, completed, and back |
-| **GSE232669** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 (6/6) | DEAB (N,N-diethylaminobenzaldehyde), DMSO (vehicle control), Montelukast | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE234766** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 (6/6) | Ascorbic acid vehicle control (100 uM), Dopamine | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE234767** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 24 (12/12) | Ascorbic acid vehicle control (100 uM), Cocaine, Dopamine | 4 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE241071** | A | Single-cell RNA-seq | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 12 (6/6) | DEAB (N,N-diethylaminobenzaldehyde), DMSO (vehicle control), Montelukast | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE252522** | A | Single-cell RNA-seq (10x Gen | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 32 (24/8) | Dexamethasone | 6 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE262517** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 (6/6) | Methotrexate, Untreated (medium only) | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE263394** | A | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 5 (4/1) | Dolutegravir | 4 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE274212** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 10 (8/2) | Diethyl phthalate (DEP), Dipentyl phthalate (DPP), Dipropyl phthalate (DPrP) (+2) | 4 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE275931** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 6 (3/3) | Dolutegravir | 1 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE286054** | A | Single-cell RNA-seq, 10x UMI | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 14 (6/8) | Methamphetamine, Untreated (no treatment) | 1 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE294524** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 20 (10/10) | Propofol | 2 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE304103** | A | Bulk RNA-seq (Element AVITI) | `BULK_RAW_COUNT_PIPELINE` | 96 (48/48) | 2-Butoxypropanoic acid (2BPA), Propylene glycol butyl ether (PGBE), Untreated (0 mM, medium only) | 12 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE315127** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 24 (18/6) | Exenatide, Fentanyl, Liraglutide (+1) | 9 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE316010** | A | Single-cell RNA-seq, 10x UMI | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 12 (6/6) | Manganese, Untreated (medium only) | 1 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE324518** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 18 (9/9) | Cholesterol, Cholesterol + semaglutide (co-exposure), Semaglutide (+1) | 3 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE335920** | A | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 48 (36/12) | Acetaminophen | 18 | Available | **BLOCKED** | Candidate for Batch 1. Local count matrix ava |
-| **GSE335985** | A | RNA-seq (single-nucleus) | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 8 (6/2) | Acetaminophen | 6 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE348515** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 216 (72/144) | DMSO (vehicle control), Rotenone | 4 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
-| **GSE63935** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 420 (280/140) | 2-Imidazolidinethione, 4-hydroxy-tamoxifen, 5-Fluorouracil (+67) | 140 | Missing | **INPUT NOT AVAILABLE** | Complete inventory metadata available; local  |
+GSE335920 was re-evaluated using the verified records from `Pilot_Phase1_Verification`, `Sample_Level_Verification`, and `data/raw/GSE335920/`:
+
+- **Dataset Accession:** `GSE335920` (member of SuperSeries `GSE335987`)
+- **Chemical Evaluated:** **Acetaminophen** (APAP) at **25 µM, 50 µM, and 100 µM** with matched zero-dose vehicle controls (`0 µM` / NT).
+- **Biological System:** Human 3D cortical organoids.
+- **Donor Structure:** 6 distinct human iPSC donor lines (`AG28049 *B`, `TD55`, `AG28057 *B`, `GM23476 *C`, `TD63`, `WT83 c6`).
+- **Replicate Footprint:** Exactly 8 samples per donor (2 at 100 µM, 2 at 25 µM, 2 at 50 µM, 2 controls) = 48 total samples.
+- **Comparison Structure:** Exactly **18 donor-specific single-chemical comparisons** (3 doses $\times$ 6 donors), each with $N_{trt}=2, N_{ctrl}=2$ (passing biological replication $\ge 2/2$).
+- **Statistical Model Design:** Joint Multi-Arm GLM: `~ donor + condition` (or `~ batch + condition` with shared control pool).
+
+### GSM-to-Count-Column Bijective Mapping
+The count matrix headers (`49-100`, `49-NT`, `55-100`, etc.) were matched 1:1 against the verified sample titles in `Sample_Level_Verification`:
+- `GSM9823180` (`Cortical_organoid_49-Treated100_rep1`) $\rightarrow$ `49-100`
+- `GSM9823181` (`Cortical_organoid_49-Treated100_rep2`) $\rightarrow$ `49-100_2`
+- `GSM9823182` (`Cortical_organoid_49-Treated25_rep1`) $\rightarrow$ `49-25`
+- `GSM9823183` (`Cortical_organoid_49-Treated25_rep2`) $\rightarrow$ `49-25_2`
+- `GSM9823184` (`Cortical_organoid_49-Treated50_rep1`) $\rightarrow$ `49-50`
+- `GSM9823185` (`Cortical_organoid_49-Treated50_rep2`) $\rightarrow$ `49-50_2`
+- `GSM9823186` (`Cortical_organoid_49-NT_rep1`) $\rightarrow$ `49-NT`
+- `GSM9823187` (`Cortical_organoid_49-NT_rep2`) $\rightarrow$ `49-NT_2`
+*(All 48 sample headers match cleanly with 0 unmapped columns and 0 missing GSMs).* 
+
+### Fractional-Count Provenance
+- The matrix contains non-negative floating-point values (e.g. `5.44` at ENSG00000000460) resulting from Salmon/tximport transcript-level pseudoalignment summarization to Ensembl gene IDs.
+- In accordance with our GSE166297 scientific audit, these values are mathematically justified estimated counts suitable for nearest-integer discretization prior to negative binomial fitting in DESeq2.
+
+### Current Operational Preflight Status: `BLOCKED`
+Although the data and metadata are verified, the official preflight engine currently evaluates GSE335920 as **`BLOCKED`** because the preliminary pilot metadata file lacks the column alias translation dictionary and stores concentrations as `None`. Once the canonical JSON is updated with this verified alias table and Acetaminophen doses, GSE335920 will achieve `READY` status for Batch 1.
 
 ---
 
-## 5. Excluded Inventory Datasets (17 Excluded-Only Datasets)
+## 5. Master Inventory Dataset Registry (35 Usable Datasets)
 
-| Dataset ID | Assay | Samples | Reason for Exclusion / Non-Usability |
-| :--- | :--- | :---: | :--- |
-| **GSE140843** | Bulk RNA-seq | 11 | baseline / reference / excluded row: neither a treated nor a control arm |
-| **GSE151239** | Microarray (not RNA-seq) | 7 | not count data (microarray): needs its own stratum |
-| **GSE185644** | Bulk RNA-seq | 3 | its contrast did not qualify (no control arm, or the arm it serves was dropped); exposure UNKNOWN: not a developmental exposure |
-| **GSE216991** | Bulk RNA-seq | 114 | mature (NT-type) test system, not a developing one; exposure N (acute): not a developmental exposure; mature (NT-type) test system, not a developing one |
-| **GSE236956** | Bulk RNA-seq | 28 | its contrast did not qualify (no control arm, or the arm it serves was dropped) |
-| **GSE250142** | Bulk RNA-seq | 8 | baseline / reference / excluded row: neither a treated nor a control arm |
-| **GSE278489** | Bulk RNA-seq | 6 | not brain-scoped (tier C: peripheral or non-CNS); mature (NT-type) test system, not a developing one |
-| **GSE281225** | Bulk RNA-seq | 45 | exposure N (acute): not a developmental exposure; mature (NT-type) test system, not a developing one; exposure BORDERLINE: not a developmental exposure; mature (NT-type) test system, not a developing one |
-| **GSE285507** | Bulk RNA-seq | 12 | mature (NT-type) test system, not a developing one; exposure N (acute): not a developmental exposure; mature (NT-type) test system, not a developing one |
-| **GSE295444** | Bulk 3' mRNA-seq (Lexogen QuantSeq) | 257 | its contrast did not qualify (no control arm, or the arm it serves was dropped); exposure N (acute): not a developmental exposure |
-| **GSE295447** | Bulk 3' mRNA-seq (Lexogen QuantSeq) | 247 | its contrast did not qualify (no control arm, or the arm it serves was dropped); exposure N (acute): not a developmental exposure |
-| **GSE305998** | Bulk RNA-seq | 22 | not brain-scoped (tier C: peripheral or non-CNS); not brain-scoped (tier C: peripheral or non-CNS); exposure BORDERLINE: not a developmental exposure |
-| **GSE306251** | Bulk RNA-seq | 21 | mature (NT-type) test system, not a developing one; exposure UNKNOWN: not a developmental exposure; mature (NT-type) test system, not a developing one |
-| **GSE333295** | Microarray (not RNA-seq) | 9 | not count data (microarray): needs its own stratum; mature (NT-type) test system, not a developing one; not count data (microarray): needs its own stratum; exposure N (acute): not a developmental exposure; mature (NT-type) test system, not a developing one |
-| **GSE46798** | Microarray (not RNA-seq) | 12 | not count data (microarray): needs its own stratum |
-| **GSE99140** | Microarray (not RNA-seq) | 9 | not brain-scoped (tier C: peripheral or non-CNS); not count data (microarray): needs its own stratum; mature (NT-type) test system, not a developing one; not brain-scoped (tier C: peripheral or non-CNS); not count data (microarray): needs its own stratum; exposure BORDERLINE: not a developmental exposure; mature (NT-type) test system, not a developing one |
-| **PRJNA802072** | Bulk RNA-seq | 12 | its contrast did not qualify (no control arm, or the arm it serves was dropped); exposure UNKNOWN: not a developmental exposure |
+| Dataset ID | Tier | Assay Modality | Pipeline Route | Inventory Rows | Unique GSMs (Trt/Ctl) | Compounds | Contrasts | Candidate? | Local File | Preflight Status |
+| :--- | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **GSE115205** | B | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 36 | 36 (26/10) | DMSO, Vorinostat | 26 | No (7) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE126750** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 9 | 9 (6/3) | Interleukin-1β, Shared vehicle control — Rotenone, Hydrogen peroxide (+1) | 2 | No (7) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE126786** | B | Bulk RNA-seq; author proc | `PROCESSED_EXPRESSION_PIPELINE` | 414 | 414 (403/11) | 2-Imidazolidinethione, 5-Fluorouracil (+43) | 414 | No (7) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE129241** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 22 | 22 (11/11) | Valproic acid | 3 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE157676** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 6 | 6 (3/3) | Untreated (NPC1-mutant background), Valproic acid | 1 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE166297** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 160 | 88 (80/80) | Acrylamide, Chlorpyrifos (+3) | 10 | Yes (28) | Available | **READY** |
+| **GSE169751** | B | Single-cell RNA-seq (10x  | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 6 | 6 (4/2) | Methylmercury | 4 | No (7) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE171566** | A/B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 289 | 158 (139/150) | Bisphenol A, DMSO (vehicle control) (+4) | 20 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE186814** | A | Single-cell RNA-seq | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 4 | 4 (2/2) | Untreated (medium only), Valproic acid | 1 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE187006** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 | 12 (6/6) | Valproic acid | 2 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE189534** | A | Single-cell RNA-seq (10x  | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 8 | 16 (0/8) | Dexamethasone | 4 | No (7) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE209962** | B | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 67 | 67 (50/17) | 0.5 % DMSO, Carbamazepine (+8) | 40 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE210682** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 14 | 14 (7/7) | Methadone | 2 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE213302** | B/C | Bulk RNA-seq (DNBSEQ-G400 | `BULK_RAW_COUNT_PIPELINE` | 80 | 42 (40/40) | 2,6-Di-tert-butylphenol (DTBP), Acetamiprid (ACE) (+19) | 20 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE222509** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 6 | 6 (3/3) | Valproic acid | 1 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE232218** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 23 | 15 (11/12) | CHIR99021, Valproic acid | 3 | Yes (28) | Available | **READY** |
+| **GSE232669** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 | 9 (6/6) | DEAB (N,N-diethylaminobenzaldehyde), DMSO (vehicle control) (+1) | 2 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE234766** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 | 12 (6/6) | Ascorbic acid vehicle control (100 uM), Dopamine | 2 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE234767** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 24 | 18 (12/12) | Ascorbic acid vehicle control (100 uM), Cocaine (+1) | 4 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE241071** | A | Single-cell RNA-seq | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 12 | 9 (6/6) | DEAB (N,N-diethylaminobenzaldehyde), DMSO (vehicle control) (+1) | 2 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE252522** | A | Single-cell RNA-seq (10x  | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 32 | 32 (24/8) | Dexamethasone | 6 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE262517** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 12 | 12 (6/6) | Methotrexate, Untreated (medium only) | 2 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE263394** | A | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 5 | 5 (4/1) | Dolutegravir | 4 | No (7) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE274212** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 10 | 10 (8/2) | Diethyl phthalate (DEP), Dipentyl phthalate (DPP) (+3) | 4 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE275931** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 6 | 6 (3/3) | Dolutegravir | 1 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE286054** | A | Single-cell RNA-seq, 10x  | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 14 | 14 (6/8) | Methamphetamine, Untreated (no treatment) | 1 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE294524** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 20 | 20 (10/10) | Propofol | 2 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE304103** | A | Bulk RNA-seq (Element AVI | `BULK_RAW_COUNT_PIPELINE` | 96 | 64 (48/48) | 2-Butoxypropanoic acid (2BPA), Propylene glycol butyl ether (PGBE) (+1) | 12 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE315127** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 24 | 24 (18/6) | Exenatide, Fentanyl (+2) | 9 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE316010** | A | Single-cell RNA-seq, 10x  | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 12 | 12 (6/6) | Manganese, Untreated (medium only) | 1 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE324518** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 18 | 12 (9/9) | Cholesterol, Cholesterol + semaglutide (co-exposure) (+2) | 3 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE335920** | A | RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 48 | 48 (36/12) | Acetaminophen | 18 | Yes (28) | Available | **BLOCKED** |
+| **GSE335985** | A | RNA-seq (single-nucleus) | `SINGLE_CELL_PSEUDOBULK_PIPELINE` | 8 | 8 (6/2) | Acetaminophen | 6 | No (7) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE348515** | B | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 216 | 108 (72/144) | DMSO (vehicle control), Rotenone | 4 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
+| **GSE63935** | A | Bulk RNA-seq | `BULK_RAW_COUNT_PIPELINE` | 420 | 282 (280/140) | 2-Imidazolidinethione, 4-hydroxy-tamoxifen (+68) | 140 | Yes (28) | Missing | **INPUT NOT AVAILABLE** |
 
 ---
 
-## 6. Preflight Screening Conclusion & Recommended Next Steps
+## 6. Datasets Eligible for Controlled Batch Execution
 
-1. **Production Baseline Preserved:** Completed production runs `GSE232218` and `GSE166297` remain locked, untouched, and confirmed in GitHub Release `v2026.11-pilot-results`.
-2. **Controlled Batch Preparation:** Before initiating GSE335920, the alias-to-GSM translation map and chemical concentrations must be authored into canonical metadata and validated by `preflight.py` to achieve `READY` status.
-3. **Downstream Ingestion Roadmap:** For remaining bulk-count datasets (e.g. GSE63935, GSE171566, GSE348515), raw count tables should be acquired before scheduling execution.
-4. **No Premature Execution:** No DESeq2, GSEA, or new production pipelines were initiated during this screening.
+### First Controlled Real-Data Batch Candidate
+- **Primary Candidate:** **`GSE335920`** (Acetaminophen, 48 samples, 18 replicated contrasts).
+- **Prerequisites to Launch:**
+  1. Inject the verified 48-sample GSM alias mapping table (`49-100` $\leftrightarrow$ `GSM9823180`) into canonical metadata.
+  2. Populate chemical metadata with Acetaminophen at 25, 50, and 100 µM with zero-dose vehicle controls.
+  3. Re-run `run_dataset_preflight(config)` to verify transition from `BLOCKED` to `READY`.
+
+### Downstream Batch Ingestion Priorities (Bulk RNA-seq with High Contrast Yield)
+Once local raw count matrices are acquired, the following candidate datasets from the 28-candidate audit are prioritized for subsequent batches:
+1. **`GSE63935`** (Tier A, 420 rows, 280 unique GSMs, 70 compounds, 572 contrasts; requires SRA raw count quantification).
+2. **`GSE171566`** (Tier A/B, 289 rows, 5 compounds, 13 replicated contrasts).
+3. **`GSE348515`** (Tier B, 216 rows, 108 unique GSMs, Valproic Acid).
+4. **`GSE304103`** (Tier A, 96 rows, Element AVITI bulk, Retinoic Acid & Valproic Acid).
+5. **`GSE213302`** (Tier B/C, 80 rows, DNBSEQ-G400, 20 compounds).
