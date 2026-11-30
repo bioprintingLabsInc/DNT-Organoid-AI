@@ -18,7 +18,7 @@
           "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262517"
         }
       ],
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "experiments": [
@@ -33,7 +33,7 @@
           "prov_experiments_exp_GSE262517_01_2"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "conditions": [
@@ -56,7 +56,7 @@
           "prov_conditions_cond_exp_GSE262517_01_control_vehicle_day_25_6"
         ]
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "control_type": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -85,7 +85,7 @@
           "prov_conditions_cond_exp_GSE262517_01_methotrexate_0.5uM_day_25_27"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "condition_id": "cond_exp_GSE262517_01_control_vehicle_day_45",
@@ -106,7 +106,7 @@
           "prov_conditions_cond_exp_GSE262517_01_control_vehicle_day_45_49"
         ]
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "control_type": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -135,7 +135,7 @@
           "prov_conditions_cond_exp_GSE262517_01_methotrexate_0.5uM_day_45_70"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "biological_sources": [
@@ -163,7 +163,7 @@
           "prov_biological_sources_source_H9_hESC_4"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "organoid_contexts": [
@@ -183,7 +183,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "samples": [
@@ -217,7 +217,7 @@
           "prov_samples_GSM8170811_14"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170812",
@@ -249,7 +249,7 @@
           "prov_samples_GSM8170812_19"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170813",
@@ -281,7 +281,7 @@
           "prov_samples_GSM8170813_24"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170814",
@@ -313,7 +313,7 @@
           "prov_samples_GSM8170814_36"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170815",
@@ -345,7 +345,7 @@
           "prov_samples_GSM8170815_41"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170816",
@@ -377,7 +377,7 @@
           "prov_samples_GSM8170816_46"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170817",
@@ -409,7 +409,7 @@
           "prov_samples_GSM8170817_57"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170818",
@@ -441,7 +441,7 @@
           "prov_samples_GSM8170818_62"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170819",
@@ -473,7 +473,7 @@
           "prov_samples_GSM8170819_67"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170820",
@@ -505,7 +505,7 @@
           "prov_samples_GSM8170820_79"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170821",
@@ -537,7 +537,7 @@
           "prov_samples_GSM8170821_84"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8170822",
@@ -569,7 +569,7 @@
           "prov_samples_GSM8170822_89"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "exposures": [
@@ -583,7 +583,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "vehicle": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -619,7 +619,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "agent_name": {
         "original_value": "Methotrexate",
         "normalized_value": "Methotrexate",
@@ -671,7 +671,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "vehicle": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -707,7 +707,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "agent_name": {
         "original_value": "Methotrexate",
         "normalized_value": "Methotrexate",
@@ -767,7 +767,7 @@
           "prov_treatment_control_relationships_rel_cond_exp_GSE262517_01_methotrexate_0.5uM_day_25_vs_cond_exp_GSE262517_01_control_vehicle_day_25_96"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "relationship_id": "rel_cond_exp_GSE262517_01_methotrexate_0.5uM_day_45_vs_cond_exp_GSE262517_01_control_vehicle_day_45",
@@ -785,7 +785,7 @@
           "prov_treatment_control_relationships_rel_cond_exp_GSE262517_01_methotrexate_0.5uM_day_45_vs_cond_exp_GSE262517_01_control_vehicle_day_45_97"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "sample_comparison_exceptions": [],
@@ -830,7 +830,7 @@
           "prov_sequencing_assays_assay_exp_GSE262517_01_bulk_92"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "input_data_assets": [
@@ -864,7 +864,7 @@
         ]
       },
       "availability": "available",
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "provenance": [

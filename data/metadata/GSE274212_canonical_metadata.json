@@ -18,7 +18,7 @@
           "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274212"
         }
       ],
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "experiments": [
@@ -33,7 +33,7 @@
           "prov_experiments_exp_GSE274212_01_2"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "conditions": [
@@ -56,7 +56,7 @@
           "prov_conditions_cond_exp_GSE274212_01_control_6"
         ]
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "control_type": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -85,7 +85,7 @@
           "prov_conditions_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_22"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "condition_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
@@ -106,7 +106,7 @@
           "prov_conditions_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_39"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "condition_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
@@ -127,7 +127,7 @@
           "prov_conditions_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_56"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "biological_sources": [
@@ -155,7 +155,7 @@
           "prov_biological_sources_source_ReNcell_VM_4"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "organoid_contexts": [
@@ -175,7 +175,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "samples": [
@@ -209,7 +209,7 @@
           "prov_samples_GSM8445221_14"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8445222",
@@ -241,7 +241,7 @@
           "prov_samples_GSM8445222_19"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8445213",
@@ -273,7 +273,7 @@
           "prov_samples_GSM8445213_31"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8445214",
@@ -305,7 +305,7 @@
           "prov_samples_GSM8445214_36"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8445215",
@@ -337,7 +337,7 @@
           "prov_samples_GSM8445215_48"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8445216",
@@ -369,7 +369,7 @@
           "prov_samples_GSM8445216_53"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8445217",
@@ -401,7 +401,7 @@
           "prov_samples_GSM8445217_65"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM8445218",
@@ -433,7 +433,7 @@
           "prov_samples_GSM8445218_70"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "exposures": [
@@ -447,7 +447,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "vehicle": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -483,7 +483,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "agent_name": {
         "original_value": "Diethyl phthalate (DEP)",
         "normalized_value": "Diethyl phthalate (DEP)",
@@ -535,7 +535,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "agent_name": {
         "original_value": "Dipentyl phthalate (DPP)",
         "normalized_value": "Dipentyl phthalate (DPP)",
@@ -587,7 +587,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "agent_name": {
         "original_value": "Dipropyl phthalate (DPrP)",
         "normalized_value": "Dipropyl phthalate (DPrP)",
@@ -647,7 +647,7 @@
           "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_vs_cond_exp_GSE274212_01_control_77"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "relationship_id": "rel_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_vs_cond_exp_GSE274212_01_control",
@@ -665,7 +665,7 @@
           "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_vs_cond_exp_GSE274212_01_control_78"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "relationship_id": "rel_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_vs_cond_exp_GSE274212_01_control",
@@ -683,7 +683,7 @@
           "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_vs_cond_exp_GSE274212_01_control_79"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "sample_comparison_exceptions": [],
@@ -724,7 +724,7 @@
           "prov_sequencing_assays_assay_exp_GSE274212_01_bulk_73"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "input_data_assets": [
@@ -758,7 +758,7 @@
         ]
       },
       "availability": "available",
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "provenance": [

@@ -18,7 +18,7 @@
           "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157676"
         }
       ],
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "experiments": [
@@ -33,7 +33,7 @@
           "prov_experiments_exp_GSE157676_01_2"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "conditions": [
@@ -56,7 +56,7 @@
           "prov_conditions_cond_exp_GSE157676_01_control_6"
         ]
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "control_type": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -85,7 +85,7 @@
           "prov_conditions_cond_exp_GSE157676_01_valproic_acid_1000.0uM_27"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "biological_sources": [
@@ -113,7 +113,7 @@
           "prov_biological_sources_source_iNSC_NPC1_mutant_4"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "organoid_contexts": [
@@ -133,7 +133,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "samples": [
@@ -167,7 +167,7 @@
           "prov_samples_GSM4773170_14"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM4773171",
@@ -199,7 +199,7 @@
           "prov_samples_GSM4773171_19"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM4773172",
@@ -231,7 +231,7 @@
           "prov_samples_GSM4773172_24"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM4773173",
@@ -263,7 +263,7 @@
           "prov_samples_GSM4773173_36"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM4773174",
@@ -295,7 +295,7 @@
           "prov_samples_GSM4773174_41"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     },
     {
       "sample_id": "GSM4773175",
@@ -327,7 +327,7 @@
           "prov_samples_GSM4773175_46"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "exposures": [
@@ -341,7 +341,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "vehicle": {
         "original_value": "vehicle",
         "normalized_value": "vehicle",
@@ -377,7 +377,7 @@
         "value_status": "unknown",
         "assertion_provenance_ids": []
       },
-      "metadata_validation_status": "not_validated",
+      "metadata_validation_status": "valid",
       "agent_name": {
         "original_value": "Valproic Acid",
         "normalized_value": "Valproic Acid",
@@ -437,7 +437,7 @@
           "prov_treatment_control_relationships_rel_cond_exp_GSE157676_01_valproic_acid_1000.0uM_vs_cond_exp_GSE157676_01_control_53"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "sample_comparison_exceptions": [],
@@ -476,7 +476,7 @@
           "prov_sequencing_assays_assay_exp_GSE157676_01_bulk_49"
         ]
       },
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "input_data_assets": [
@@ -510,7 +510,7 @@
         ]
       },
       "availability": "available",
-      "metadata_validation_status": "not_validated"
+      "metadata_validation_status": "valid"
     }
   ],
   "provenance": [
