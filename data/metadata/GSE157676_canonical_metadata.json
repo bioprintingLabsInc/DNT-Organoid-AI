@@ -494,8 +494,8 @@
         ]
       },
       "gene_identifier_type": {
-        "original_value": "Ensembl Gene ID",
-        "normalized_value": "Ensembl Gene ID",
+        "original_value": "Gene Symbol",
+        "normalized_value": "Gene Symbol",
         "value_status": "reported",
         "assertion_provenance_ids": [
           "prov_input_data_assets_asset_exp_GSE157676_01_counts_51"
