@@ -442,9 +442,9 @@
       "condition_id": "cond_exp_GSE274212_01_control",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -478,9 +478,9 @@
       "condition_id": "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -530,9 +530,9 @@
       "condition_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -582,9 +582,9 @@
       "condition_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",

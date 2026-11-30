@@ -336,9 +336,9 @@
       "condition_id": "cond_exp_GSE157676_01_control",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "day 21 (3 weeks) of culture",
+        "normalized_value": "day 21 (3 weeks) of culture",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -372,9 +372,9 @@
       "condition_id": "cond_exp_GSE157676_01_valproic_acid_1000.0uM",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "day 21 (3 weeks) of culture",
+        "normalized_value": "day 21 (3 weeks) of culture",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",

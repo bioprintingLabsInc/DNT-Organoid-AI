@@ -5,9 +5,9 @@ hBO_d25_cont-3,hBO_d25_cont-3_Read_Count,GSM8170813,control,vehicle,0.0,uM,216.0
 hBO_d25_MTX-1,hBO_d25_MTX-1_Read_Count,GSM8170814,treatment,Methotrexate,0.5,uM,216.0,Day 25,treated
 hBO_d25_MTX-2,hBO_d25_MTX-2_Read_Count,GSM8170815,treatment,Methotrexate,0.5,uM,216.0,Day 25,treated
 hBO_d25_MTX-3,hBO_d25_MTX-3_Read_Count,GSM8170816,treatment,Methotrexate,0.5,uM,216.0,Day 25,treated
-hBO_d45_cont-1,hBO_d45_cont-1_Read_Count,GSM8170817,control,vehicle,0.0,uM,216.0,Day 45,control
-hBO_d45_cont-2,hBO_d45_cont-2_Read_Count,GSM8170818,control,vehicle,0.0,uM,216.0,Day 45,control
-hBO_d45_cont-3,hBO_d45_cont-3_Read_Count,GSM8170819,control,vehicle,0.0,uM,216.0,Day 45,control
-hBO_d45_MTX-1,hBO_d45_MTX-1_Read_Count,GSM8170820,treatment,Methotrexate,0.5,uM,216.0,Day 45,treated
-hBO_d45_MTX-2,hBO_d45_MTX-2_Read_Count,GSM8170821,treatment,Methotrexate,0.5,uM,216.0,Day 45,treated
-hBO_d45_MTX-3,hBO_d45_MTX-3_Read_Count,GSM8170822,treatment,Methotrexate,0.5,uM,216.0,Day 45,treated
+hBO_d45_cont-1,hBO_d45_cont-1_Read_Count,GSM8170817,control,vehicle,0.0,uM,696.0,Day 45,control
+hBO_d45_cont-2,hBO_d45_cont-2_Read_Count,GSM8170818,control,vehicle,0.0,uM,696.0,Day 45,control
+hBO_d45_cont-3,hBO_d45_cont-3_Read_Count,GSM8170819,control,vehicle,0.0,uM,696.0,Day 45,control
+hBO_d45_MTX-1,hBO_d45_MTX-1_Read_Count,GSM8170820,treatment,Methotrexate,0.5,uM,696.0,Day 45,treated
+hBO_d45_MTX-2,hBO_d45_MTX-2_Read_Count,GSM8170821,treatment,Methotrexate,0.5,uM,696.0,Day 45,treated
+hBO_d45_MTX-3,hBO_d45_MTX-3_Read_Count,GSM8170822,treatment,Methotrexate,0.5,uM,696.0,Day 45,treated

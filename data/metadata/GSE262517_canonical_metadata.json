@@ -578,9 +578,9 @@
       "condition_id": "cond_exp_GSE262517_01_control_vehicle_day_25",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "day 16 of differentiation",
+        "normalized_value": "day 16 of differentiation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -614,9 +614,9 @@
       "condition_id": "cond_exp_GSE262517_01_methotrexate_0.5uM_day_25",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "day 16 of differentiation",
+        "normalized_value": "day 16 of differentiation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -666,9 +666,9 @@
       "condition_id": "cond_exp_GSE262517_01_control_vehicle_day_45",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "day 16 of differentiation",
+        "normalized_value": "day 16 of differentiation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -681,8 +681,8 @@
         ]
       },
       "exposure_duration": {
-        "original_value": "216.0",
-        "normalized_value": 216.0,
+        "original_value": "696.0",
+        "normalized_value": 696.0,
         "value_status": "reported",
         "assertion_provenance_ids": [
           "prov_exposures_exp_cond_exp_GSE262517_01_control_vehicle_day_45_53"
@@ -702,9 +702,9 @@
       "condition_id": "cond_exp_GSE262517_01_methotrexate_0.5uM_day_45",
       "exposure_scope": "condition_planned",
       "developmental_age_or_stage_at_exposure": {
-        "original_value": null,
-        "normalized_value": null,
-        "value_status": "unknown",
+        "original_value": "day 16 of differentiation",
+        "normalized_value": "day 16 of differentiation",
+        "value_status": "reported",
         "assertion_provenance_ids": []
       },
       "metadata_validation_status": "valid",
@@ -733,8 +733,8 @@
         ]
       },
       "exposure_duration": {
-        "original_value": "216.0",
-        "normalized_value": 216.0,
+        "original_value": "696.0",
+        "normalized_value": 696.0,
         "value_status": "reported",
         "assertion_provenance_ids": [
           "prov_exposures_exp_cond_exp_GSE262517_01_methotrexate_0.5uM_day_45_75"
