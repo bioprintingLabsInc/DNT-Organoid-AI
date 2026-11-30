@@ -136,9 +136,10 @@ class AnalysisRunConfig:
     enable_stage8d: bool = True
     r_binary_path: str = "Rscript"
     timeout_seconds: int = 600
+    collision_disposition: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        d = {
             "dataset_id": self.dataset_id,
             "input_path": str(self.input_path),
             "output_base_dir": str(self.output_base_dir),
@@ -150,6 +151,9 @@ class AnalysisRunConfig:
             "enable_stage8c": self.enable_stage8c,
             "enable_stage8d": self.enable_stage8d,
         }
+        if self.collision_disposition is not None:
+            d["collision_disposition"] = self.collision_disposition
+        return d
 
 
 @dataclass(frozen=True, slots=True)

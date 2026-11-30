@@ -723,7 +723,11 @@ def run_governed_pipeline(
         # 11. Stage 6C: Normalization
         t0 = time.perf_counter()
         st6c_start = datetime.now(timezone.utc).isoformat()
-        normalized = normalize_bulk_dataset(harmonized, sanitized_metadata)
+        normalized = normalize_bulk_dataset(
+            harmonized,
+            sanitized_metadata,
+            collision_disposition=config.collision_disposition,
+        )
         st6c_dur = time.perf_counter() - t0
         st6c_end = datetime.now(timezone.utc).isoformat()
 
