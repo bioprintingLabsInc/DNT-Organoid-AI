@@ -112,8 +112,8 @@ def test_gse335920_bijective_mapping():
 
 def test_distinction_actual_preflight_vs_inferred_eligibility():
     local_datasets = {p.name for p in RAW_DATA_DIR.iterdir() if p.is_dir() and any(p.glob("*"))}
-    # Only 3 datasets have local raw files
-    assert local_datasets == {"GSE232218", "GSE166297", "GSE335920"}
+    # Pilot and batch candidate datasets have local raw files
+    assert {"GSE232218", "GSE166297", "GSE335920"}.issubset(local_datasets)
 
     # GSE232218 and GSE166297 are completed production runs
     # GSE335920 is BLOCKED until alias table and concentration reconciliation
