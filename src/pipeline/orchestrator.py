@@ -209,6 +209,26 @@ def run_governed_pipeline(
         metrics={"route": effective_route, "plan_status": plan_status},
     )
 
+    # Halt if route planning is blocked (e.g. MANUAL_REVIEW) and not forced
+    if stage_records["stage_1_routing"].status == StageStatus.BLOCKED and not config.force_route:
+        logger.error(f"Route planning blocked: route '{effective_route}' requires manual review (status: {plan_status}).")
+        return _finalize_run(
+            run_id=run_id,
+            dataset_id=config.dataset_id,
+            route_name=effective_route,
+            overall_status=StageStatus.BLOCKED,
+            stage_records=stage_records,
+            created_artifacts=created_artifacts,
+            run_dir=run_dir,
+            run_store=run_store,
+            config=config,
+            software_versions=software_versions,
+            input_assets_manifest=input_assets_manifest,
+            start_iso=start_iso,
+            logger=logger,
+            error_message=f"Route planning blocked: route '{effective_route}' requires manual review or is ineligible.",
+        )
+
     # 6. Metadata Validation (Stages 3-4)
     t0 = time.perf_counter()
     st3_start = datetime.now(timezone.utc).isoformat()
