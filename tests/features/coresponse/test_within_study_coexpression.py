@@ -245,3 +245,46 @@ def test_prjna802072_under_replicated_arms_honestly_rejected() -> None:
     assert summary_trt.inferred_edges_count == 0
     assert net_trt.edge_count == 0
 
+
+def test_regression_gse166297_dict_metadata_and_condition_id_gating() -> None:
+    """Regression test for GSE166297: dict annotations in metadata and condition_id column gating.
+
+    Ensures that structured dict objects in biological_replicate_id do not raise unhashable type
+    exceptions, and that multi-condition cohorts identified via 'condition_id' cleanly trigger
+    deliberate scientific BLOCKED gating against Simpson's paradox rather than software errors.
+    """
+    n_samples = 16
+    samples = [f"sample_{i}" for i in range(n_samples)]
+    expr = pd.DataFrame(
+        np.random.lognormal(3.0, 0.5, size=(30, n_samples)),
+        index=[f"ENSG{i:06d}" for i in range(30)],
+        columns=samples,
+    )
+
+    # GSE166297-style metadata with structured dicts and condition_id
+    meta_dict = {
+        "sample_id": samples,
+        "condition_id": [f"cond_control"] * 8 + [f"cond_acrylamide_450uM"] * 8,
+        "biological_replicate_id": [
+            {"original_value": f"rep_{i%8}", "normalized_value": f"rep_{i%8}", "value_status": "reported"}
+            for i in range(n_samples)
+        ],
+    }
+    sample_df = pd.DataFrame(meta_dict).set_index("sample_id")
+
+    # Must NOT raise TypeError: unhashable type: 'dict'
+    net, summary = analyze_within_study_coexpression(
+        expression_matrix=expr,
+        study_id="GSE166297_regression",
+        sample_metadata=sample_df,
+        min_independent_samples=10,
+    )
+
+    assert summary.is_eligible is False
+    assert summary.status == CoresponseQCStatus.INSUFFICIENT_EVIDENCE
+    assert summary.inferred_edges_count == 0
+    assert net.edge_count == 0
+    assert "Heterogeneous experimental conditions detected" in summary.scientific_limitations
+    assert "Simpson's paradox" in summary.scientific_limitations
+
+

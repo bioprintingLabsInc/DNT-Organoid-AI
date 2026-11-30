@@ -160,31 +160,31 @@ def build_gse166297_canonical_metadata() -> dict:
                 unit = "uM"
             elif "Chlorpyrifos_IC5" in title:
                 compound = "Chlorpyrifos"
-                dose = "50.0"
+                dose = "15.0"
                 unit = "uM"
             elif "Fluoxetine_IC20" in title:
                 compound = "Fluoxetine"
-                dose = "0.04"
+                dose = "0.12"
                 unit = "uM"
             elif "Fluoxetine_IC5" in title:
                 compound = "Fluoxetine"
-                dose = "2.5"
+                dose = "10.0"
                 unit = "uM"
             elif "MeHg_IC20" in title:
                 compound = "Methylmercury"
-                dose = "0.005"
+                dose = "0.0015"
                 unit = "uM"
             elif "MeHg_IC5" in title:
                 compound = "Methylmercury"
-                dose = "0.35"
+                dose = "0.1"
                 unit = "uM"
             elif "Valproic_acid_IC20" in title:
                 compound = "Valproic Acid"
-                dose = "10.0"
+                dose = "6.0"
                 unit = "uM"
             elif "Valproic_acid_IC5" in title:
                 compound = "Valproic Acid"
-                dose = "700.0"
+                dose = "250.0"
                 unit = "uM"
             else:
                 raise ValueError(f"Unknown sample group for title: {title}")
