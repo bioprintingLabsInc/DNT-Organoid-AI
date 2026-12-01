@@ -20,12 +20,15 @@ This index provides the permanent, cryptographically verified record of validate
 | **GSE234766** | `RUN_20261201_175845_GSE234766_bf7087a4` | 2026-12-01 | `797f0fe` | 12 | 2 | 21 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave3-results/RUN_20261201_175845_GSE234766_bf7087a4.tar.gz) |
 | **GSE234767** | `RUN_20261201_180953_GSE234767_c7be6e34` | 2026-12-01 | `797f0fe` | 18 | 4 | 27 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave3-results/RUN_20261201_180953_GSE234767_c7be6e34.tar.gz) |
 | **GSE348515** | `RUN_20261201_183130_GSE348515_4fbbc616` | 2026-12-01 | `797f0fe` | 108 | 4 | 25 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave3-results/RUN_20261201_183130_GSE348515_4fbbc616.tar.gz) |
+| **GSE275931** | `RUN_20261201_192039_GSE275931_49f470c7` | 2026-12-01 | `dc2f763` | 6 | 1 | 16 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave4-results/RUN_20261201_192039_GSE275931_49f470c7.tar.gz) |
+| **GSE304103** | `RUN_20261201_192631_GSE304103_f42cdbf0` | 2026-12-01 | `dc2f763` | 64 | 12 | 49 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave4-results/RUN_20261201_192631_GSE304103_f42cdbf0.tar.gz) |
 
 **GitHub Release Tags:**
 - Pilot & GSE335920: [`v2026.11-pilot-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-pilot-results)
 - Wave 1 Controlled Batch: [`v2026.11-wave1-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-wave1-results)
 - Wave 2 Controlled Batch: [`v2026.12-wave2-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave2-results)
-- Wave 3 Controlled Batch: [`v2026.12-wave3-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave3-results)  
+- Wave 3 Controlled Batch: [`v2026.12-wave3-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave3-results)
+- Wave 4 Controlled Batch: [`v2026.12-wave4-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave4-results)  
 **Repository:** `bioprintingLabsInc/DNT-Organoid-AI`
 
 ---
@@ -370,6 +373,42 @@ This index provides the permanent, cryptographically verified record of validate
 - **Archive SHA-256:** `d0f31b836c16e8606c6f8d8b99b05b7a518f172a21b322e3314dbac47c22cd82`
 - **GitHub Release Asset ID:** `818850911` (`RA_kwDOUMi5T84wzqxf`)
 - **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave3-results/RUN_20261201_183130_GSE348515_4fbbc616.tar.gz)
+
+---
+
+### GSE275931 — Human iPSC-Derived Forebrain Organoids, Dolutegravir (Wave 4)
+
+- **Dataset Accession:** `GSE275931`
+- **Biological System:** Human C12 hiPSC-derived forebrain organoids (DIV 20; exposed DIV 7–19 for 288 h)
+- **Production Run ID:** `RUN_20261201_192039_GSE275931_49f470c7`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `dc2f763dc6b0817e9b0a55f67e609126026f6cc9` (`dc2f763`)
+- **Overall Status:** `PASSED`
+- **Sample Count:** 6 GSM samples (`GSM8488285`–`GSM8488290`: Dolutegravir 10.0 µM vs DMSO vehicle)
+- **Statistical Model Design:** `~ condition` (1 contrast; audited `CollisionDisposition: EXCLUDE_COLLIDING_FEATURES` for 69 symbol collisions, 99.44% retention)
+- **Scientific Outputs:** 500 significant DEGs (`FDR < 0.05`), 4,701 GO BP / 337 KEGG pathway records, 130,186 evidence records
+- **Archive Filename:** `RUN_20261201_192039_GSE275931_49f470c7.tar.gz` (`17,776,136` bytes)
+- **Archive SHA-256:** `653d9b27f9e126d682da10c8f01f3b29a0c1abc4214df62c24605d9abbcaa0a0`
+- **GitHub Release Asset ID:** `819111084` (`RA_kwDOUMi5T84w0qSs`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave4-results/RUN_20261201_192039_GSE275931_49f470c7.tar.gz)
+
+---
+
+### GSE304103 — Human iPSC-Derived 3D BrainSpheres, 2BPA & PGBE (Wave 4)
+
+- **Dataset Accession:** `GSE304103`
+- **Biological System:** Human iPSC-derived 3D BrainSpheres (7 weeks old; 24 h and 168 h exposures)
+- **Production Run ID:** `RUN_20261201_192631_GSE304103_f42cdbf0`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `dc2f763dc6b0817e9b0a55f67e609126026f6cc9` (`dc2f763`)
+- **Overall Status:** `PASSED`
+- **Sample Count:** 64 GSM samples (`GSM9143427`–`GSM9143490`: 2BPA and PGBE at 5, 10, 20 mM across 24 h and 1 week)
+- **Statistical Model Design:** `~ condition` (12 chemical- and timepoint-stratified contrasts; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 16,600 significant DEGs (`FDR < 0.05`), 56,791 GO BP / 4,087 KEGG pathway records, 1,997,850 evidence records
+- **Archive Filename:** `RUN_20261201_192631_GSE304103_f42cdbf0.tar.gz` (`265,912,322` bytes)
+- **Archive SHA-256:** `7d489a36b9408c16973b4a5b02f1a60206c802bdcd86416aa67254f73e1c5577`
+- **GitHub Release Asset ID:** `819111080` (`RA_kwDOUMi5T84w0qSo`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave4-results/RUN_20261201_192631_GSE304103_f42cdbf0.tar.gz)
 
 ---
 
