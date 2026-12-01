@@ -1,0 +1,10 @@
+sample_title,matrix_col,gsm,condition,compound,dose,unit,duration,stage,rep
+"Brain Organoid, DMSO, Day 60, RNAseq, biol rep 1",D60_DMSO_RNAseq_1,GSM7371585,control,vehicle,0.0,uM,960.0,Day 60,rep1
+"Brain Organoid, DMSO, Day 60, RNAseq, biol rep 2",D60_DMSO_RNAseq_2,GSM7371586,control,vehicle,0.0,uM,960.0,Day 60,rep2
+"Brain Organoid, DMSO, Day 60, RNAseq, biol rep 3",D60_DMSO_RNAseq_3,GSM7371587,control,vehicle,0.0,uM,960.0,Day 60,rep3
+"Brain Organoid, DEAB, Day 60, RNAseq, biol rep 1",D60_DEAB_RNAseq_1,GSM7371588,treatment,"DEAB (N,N-diethylaminobenzaldehyde)",10.0,uM,960.0,Day 60,rep1
+"Brain Organoid, DEAB, Day 60, RNAseq, biol rep 2",D60_DEAB_RNAseq_2,GSM7371589,treatment,"DEAB (N,N-diethylaminobenzaldehyde)",10.0,uM,960.0,Day 60,rep2
+"Brain Organoid, DEAB, Day 60, RNAseq, biol rep 3",D60_DEAB_RNAseq_3,GSM7371590,treatment,"DEAB (N,N-diethylaminobenzaldehyde)",10.0,uM,960.0,Day 60,rep3
+"Brain Organoid, MTK, Day 60, RNAseq, biol rep 1",D60_MTK_RNAseq_1,GSM7371591,treatment,Montelukast,18.5,uM,960.0,Day 60,rep1
+"Brain Organoid, MTK, Day 60, RNAseq, biol rep 2",D60_MTK_RNAseq_2,GSM7371592,treatment,Montelukast,18.5,uM,960.0,Day 60,rep2
+"Brain Organoid, MTK, Day 60, RNAseq, biol rep 3",D60_MTK_RNAseq_3,GSM7371593,treatment,Montelukast,18.5,uM,960.0,Day 60,rep3

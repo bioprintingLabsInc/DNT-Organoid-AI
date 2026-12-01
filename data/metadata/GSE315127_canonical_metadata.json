@@ -1,0 +1,4651 @@
+{
+  "studies": [
+    {
+      "study_id": "GSE315127",
+      "source_type": "public",
+      "study_title": {
+        "original_value": "Fentanyl, Exenatide, and Liraglutide in human forebrain organoids across 3 donors (Day 83 to Day 90)",
+        "normalized_value": "Fentanyl, Exenatide, and Liraglutide in human forebrain organoids across 3 donors (Day 83 to Day 90)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_studies_GSE315127_1"
+        ]
+      },
+      "public_accessions": [
+        {
+          "namespace": "GSE",
+          "identifier": "GSE315127",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE315127"
+        }
+      ],
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_GSE315127_01",
+      "study_id": "GSE315127",
+      "experiment_title": {
+        "original_value": "Fentanyl, Exenatide, and Liraglutide in human forebrain organoids across 3 donors (Day 83 to Day 90)",
+        "normalized_value": "Fentanyl, Exenatide, and Liraglutide in human forebrain organoids across 3 donors (Day 83 to Day 90)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_experiments_exp_GSE315127_01_2"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Exenatide 0.15 nM (day_90_hcf13 hcf13)",
+        "normalized_value": "Exenatide 0.15 nM (day_90_hcf13 hcf13)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_7"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_6"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Fentanyl 3.0 nM (day_90_hcf13 hcf13)",
+        "normalized_value": "Fentanyl 3.0 nM (day_90_hcf13 hcf13)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_24"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_23"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Liraglutide 50.0 nM (day_90_hcf13 hcf13)",
+        "normalized_value": "Liraglutide 50.0 nM (day_90_hcf13 hcf13)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_41"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_40"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Control (vehicle day_90_hcf13 hcf13)",
+        "normalized_value": "Control (vehicle day_90_hcf13 hcf13)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_58"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_57"
+        ]
+      },
+      "metadata_validation_status": "valid",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_59"
+        ]
+      }
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Exenatide 0.15 nM (day_90_hcm3 hcm3)",
+        "normalized_value": "Exenatide 0.15 nM (day_90_hcm3 hcm3)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_74"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_73"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Fentanyl 3.0 nM (day_90_hcm3 hcm3)",
+        "normalized_value": "Fentanyl 3.0 nM (day_90_hcm3 hcm3)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_91"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_90"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Liraglutide 50.0 nM (day_90_hcm3 hcm3)",
+        "normalized_value": "Liraglutide 50.0 nM (day_90_hcm3 hcm3)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_108"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_107"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Control (vehicle day_90_hcm3 hcm3)",
+        "normalized_value": "Control (vehicle day_90_hcm3 hcm3)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_125"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_124"
+        ]
+      },
+      "metadata_validation_status": "valid",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_126"
+        ]
+      }
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Exenatide 0.15 nM (day_90_hcm7 hcm7)",
+        "normalized_value": "Exenatide 0.15 nM (day_90_hcm7 hcm7)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_141"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_140"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Fentanyl 3.0 nM (day_90_hcm7 hcm7)",
+        "normalized_value": "Fentanyl 3.0 nM (day_90_hcm7 hcm7)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_158"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_157"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Liraglutide 50.0 nM (day_90_hcm7 hcm7)",
+        "normalized_value": "Liraglutide 50.0 nM (day_90_hcm7 hcm7)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_175"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_174"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_label": {
+        "original_value": "Control (vehicle day_90_hcm7 hcm7)",
+        "normalized_value": "Control (vehicle day_90_hcm7 hcm7)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_192"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_191"
+        ]
+      },
+      "metadata_validation_status": "valid",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_193"
+        ]
+      }
+    }
+  ],
+  "biological_sources": [
+    {
+      "biological_source_id": "source_HCF13",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_HCF13_3"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "HCF13",
+        "normalized_value": "HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_HCF13_4"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "biological_source_id": "source_HCM3",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_HCM3_71"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "HCM3",
+        "normalized_value": "HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_HCM3_72"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "biological_source_id": "source_HCM7",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_HCM7_138"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "HCM7",
+        "normalized_value": "HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_HCM7_139"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "organoid_contexts": [
+    {
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "organoid_type": {
+        "original_value": "Brain Organoid",
+        "normalized_value": "Brain Organoid",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_organoid_contexts_ctx_Brain_Organoid_5"
+        ]
+      },
+      "brain_region_or_model_identity": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM9421732",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421732_13"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421732_14"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421732_15"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421733",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421733_18"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421733_19"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421733_20"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421734",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421734_30"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421734_31"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421734_32"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421735",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421735_35"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421735_36"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421735_37"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421736",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421736_47"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421736_48"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421736_49"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421737",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421737_52"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421737_53"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421737_54"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421738",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421738_63"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421738_64"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421738_65"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421739",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "biological_source_id": "source_HCF13",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421739_68"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCF13",
+        "normalized_value": "Day 90 HCF13",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421739_69"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421739_70"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421740",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421740_80"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421740_81"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421740_82"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421741",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421741_85"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421741_86"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421741_87"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421742",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421742_97"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421742_98"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421742_99"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421743",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421743_102"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421743_103"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421743_104"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421744",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421744_114"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421744_115"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421744_116"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421745",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421745_119"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421745_120"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421745_121"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421746",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421746_130"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421746_131"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421746_132"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421747",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "biological_source_id": "source_HCM3",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421747_135"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM3",
+        "normalized_value": "Day 90 HCM3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421747_136"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421747_137"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421748",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421748_147"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421748_148"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421748_149"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421749",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421749_152"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421749_153"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421749_154"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421750",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421750_164"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421750_165"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421750_166"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421751",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421751_169"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421751_170"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421751_171"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421752",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421752_181"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421752_182"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421752_183"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421753",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421753_186"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421753_187"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421753_188"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421754",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421754_197"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421754_198"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421754_199"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9421755",
+      "experiment_id": "exp_GSE315127_01",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "biological_source_id": "source_HCM7",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421755_202"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 90 HCM7",
+        "normalized_value": "Day 90 HCM7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421755_203"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "168.0 hours",
+        "normalized_value": "168.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9421755_204"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "exposures": [
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Exenatide",
+        "normalized_value": "Exenatide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_8"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "0.15",
+        "normalized_value": 0.00015,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_9"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_10"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_11"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_12"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Fentanyl",
+        "normalized_value": "Fentanyl",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_25"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "3.0",
+        "normalized_value": 0.003,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_26"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_27"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_28"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_29"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Liraglutide",
+        "normalized_value": "Liraglutide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_42"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "50.0",
+        "normalized_value": 0.05,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_43"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_44"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_45"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_46"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_60"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_61"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_62"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Exenatide",
+        "normalized_value": "Exenatide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_75"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "0.15",
+        "normalized_value": 0.00015,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_76"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_77"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_78"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_79"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Fentanyl",
+        "normalized_value": "Fentanyl",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_92"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "3.0",
+        "normalized_value": 0.003,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_93"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_94"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_95"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_96"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Liraglutide",
+        "normalized_value": "Liraglutide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_109"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "50.0",
+        "normalized_value": 0.05,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_110"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_111"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_112"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_113"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_127"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_128"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_129"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "condition_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Exenatide",
+        "normalized_value": "Exenatide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_142"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "0.15",
+        "normalized_value": 0.00015,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_143"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_144"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_145"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_146"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "condition_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Fentanyl",
+        "normalized_value": "Fentanyl",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_159"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "3.0",
+        "normalized_value": 0.003,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_160"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_161"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_162"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_163"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "condition_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Liraglutide",
+        "normalized_value": "Liraglutide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_176"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "50.0",
+        "normalized_value": 0.05,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_177"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_178"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_179"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_180"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "condition_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 83 of differentiation",
+        "normalized_value": "day 83 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_194"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "168.0",
+        "normalized_value": 168.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_195"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_196"
+        ]
+      }
+    }
+  ],
+  "treatment_control_relationships": [
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_211"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_212"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_213"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_214"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_215"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_216"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_217"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_218"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "treatment_condition_ids": [
+        "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_219"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "sample_comparison_exceptions": [],
+  "sequencing_assays": [
+    {
+      "assay_id": "assay_exp_GSE315127_01_bulk",
+      "sample_ids": [
+        "GSM9421732",
+        "GSM9421733",
+        "GSM9421734",
+        "GSM9421735",
+        "GSM9421736",
+        "GSM9421737",
+        "GSM9421738",
+        "GSM9421739",
+        "GSM9421740",
+        "GSM9421741",
+        "GSM9421742",
+        "GSM9421743",
+        "GSM9421744",
+        "GSM9421745",
+        "GSM9421746",
+        "GSM9421747",
+        "GSM9421748",
+        "GSM9421749",
+        "GSM9421750",
+        "GSM9421751",
+        "GSM9421752",
+        "GSM9421753",
+        "GSM9421754",
+        "GSM9421755"
+      ],
+      "rna_seq_modality": {
+        "original_value": "bulk_rna_seq",
+        "normalized_value": "bulk_rna_seq",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE315127_01_bulk_205"
+        ]
+      },
+      "library_strategy": {
+        "original_value": "polyA",
+        "normalized_value": "polyA",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE315127_01_bulk_206"
+        ]
+      },
+      "sequencing_platform": {
+        "original_value": "Illumina NovaSeq 6000",
+        "normalized_value": "Illumina NovaSeq 6000",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE315127_01_bulk_207"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "input_data_assets": [
+    {
+      "asset_id": "asset_exp_GSE315127_01_counts",
+      "assay_ids": [
+        "assay_exp_GSE315127_01_bulk"
+      ],
+      "input_data_format": {
+        "original_value": "raw_counts",
+        "normalized_value": "raw_counts",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE315127_01_counts_208"
+        ]
+      },
+      "gene_identifier_type": {
+        "original_value": "Gene Symbol",
+        "normalized_value": "Gene Symbol",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE315127_01_counts_209"
+        ]
+      },
+      "source_file_identifier_or_reference": {
+        "original_value": "source_metadata",
+        "normalized_value": "source_metadata",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE315127_01_counts_210"
+        ]
+      },
+      "availability": "available",
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "prov_studies_GSE315127_1",
+      "entity_type": "studies",
+      "entity_id": "GSE315127",
+      "field_path": "study_title",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.346891+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_experiments_exp_GSE315127_01_2",
+      "entity_type": "experiments",
+      "entity_id": "exp_GSE315127_01",
+      "field_path": "experiment_title",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.347133+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_3",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.352906+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_4",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.352930+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_organoid_contexts_ctx_Brain_Organoid_5",
+      "entity_type": "organoid_contexts",
+      "entity_id": "ctx_Brain_Organoid",
+      "field_path": "organoid_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "organoid",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353000+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_6",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353033+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_7",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353040+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_8",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353052+00:00",
+      "notes": "Sample GSM9421732 (FO_HCF13_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_9",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353059+00:00",
+      "notes": "Sample GSM9421732 (FO_HCF13_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_10",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353065+00:00",
+      "notes": "Sample GSM9421732 (FO_HCF13_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_11",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353072+00:00",
+      "notes": "Sample GSM9421732 (FO_HCF13_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_12",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353077+00:00",
+      "notes": "Sample GSM9421732 (FO_HCF13_EX_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421732_13",
+      "entity_type": "samples",
+      "entity_id": "GSM9421732",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353087+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421732_14",
+      "entity_type": "samples",
+      "entity_id": "GSM9421732",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353093+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421732_15",
+      "entity_type": "samples",
+      "entity_id": "GSM9421732",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353101+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_16",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353478+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_17",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353486+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421733_18",
+      "entity_type": "samples",
+      "entity_id": "GSM9421733",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353572+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421733_19",
+      "entity_type": "samples",
+      "entity_id": "GSM9421733",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353579+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421733_20",
+      "entity_type": "samples",
+      "entity_id": "GSM9421733",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353587+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_21",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353971+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_22",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.353982+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_23",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354058+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_24",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354065+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_25",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354075+00:00",
+      "notes": "Sample GSM9421734 (FO_HCF13_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_26",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354082+00:00",
+      "notes": "Sample GSM9421734 (FO_HCF13_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_27",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354088+00:00",
+      "notes": "Sample GSM9421734 (FO_HCF13_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_28",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354094+00:00",
+      "notes": "Sample GSM9421734 (FO_HCF13_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_29",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354100+00:00",
+      "notes": "Sample GSM9421734 (FO_HCF13_F_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421734_30",
+      "entity_type": "samples",
+      "entity_id": "GSM9421734",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354109+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421734_31",
+      "entity_type": "samples",
+      "entity_id": "GSM9421734",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354115+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421734_32",
+      "entity_type": "samples",
+      "entity_id": "GSM9421734",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354122+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_33",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354469+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_34",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354476+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421735_35",
+      "entity_type": "samples",
+      "entity_id": "GSM9421735",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354551+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421735_36",
+      "entity_type": "samples",
+      "entity_id": "GSM9421735",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354557+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421735_37",
+      "entity_type": "samples",
+      "entity_id": "GSM9421735",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354565+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_38",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354905+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_39",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354911+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_40",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354982+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_41",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354988+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_42",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.354998+00:00",
+      "notes": "Sample GSM9421736 (FO_HCF13_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_43",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355005+00:00",
+      "notes": "Sample GSM9421736 (FO_HCF13_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_44",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355011+00:00",
+      "notes": "Sample GSM9421736 (FO_HCF13_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_45",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355017+00:00",
+      "notes": "Sample GSM9421736 (FO_HCF13_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_46",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355023+00:00",
+      "notes": "Sample GSM9421736 (FO_HCF13_LR_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421736_47",
+      "entity_type": "samples",
+      "entity_id": "GSM9421736",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355032+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421736_48",
+      "entity_type": "samples",
+      "entity_id": "GSM9421736",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355038+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421736_49",
+      "entity_type": "samples",
+      "entity_id": "GSM9421736",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355045+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_50",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355412+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_51",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355419+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421737_52",
+      "entity_type": "samples",
+      "entity_id": "GSM9421737",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355498+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421737_53",
+      "entity_type": "samples",
+      "entity_id": "GSM9421737",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355504+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421737_54",
+      "entity_type": "samples",
+      "entity_id": "GSM9421737",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355512+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_55",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355905+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_56",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.355915+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_57",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356004+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_58",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356013+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_59",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "control_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356021+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_60",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "vehicle",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356032+00:00",
+      "notes": "Sample GSM9421738 (FO_HCF13_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_61",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356040+00:00",
+      "notes": "Sample GSM9421738 (FO_HCF13_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_62",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356047+00:00",
+      "notes": "Sample GSM9421738 (FO_HCF13_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421738_63",
+      "entity_type": "samples",
+      "entity_id": "GSM9421738",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356060+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421738_64",
+      "entity_type": "samples",
+      "entity_id": "GSM9421738",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356068+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421738_65",
+      "entity_type": "samples",
+      "entity_id": "GSM9421738",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.356079+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_66",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.359480+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCF13_67",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCF13",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.359566+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421739_68",
+      "entity_type": "samples",
+      "entity_id": "GSM9421739",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.359706+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421739_69",
+      "entity_type": "samples",
+      "entity_id": "GSM9421739",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.359794+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421739_70",
+      "entity_type": "samples",
+      "entity_id": "GSM9421739",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.359815+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_71",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360388+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_72",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360400+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_73",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360523+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_74",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360533+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_75",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360549+00:00",
+      "notes": "Sample GSM9421740 (FO_HCM3_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_76",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360560+00:00",
+      "notes": "Sample GSM9421740 (FO_HCM3_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_77",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360569+00:00",
+      "notes": "Sample GSM9421740 (FO_HCM3_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_78",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360581+00:00",
+      "notes": "Sample GSM9421740 (FO_HCM3_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_79",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360589+00:00",
+      "notes": "Sample GSM9421740 (FO_HCM3_EX_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421740_80",
+      "entity_type": "samples",
+      "entity_id": "GSM9421740",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360601+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421740_81",
+      "entity_type": "samples",
+      "entity_id": "GSM9421740",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360610+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421740_82",
+      "entity_type": "samples",
+      "entity_id": "GSM9421740",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.360622+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_83",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.361315+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_84",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.361331+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421741_85",
+      "entity_type": "samples",
+      "entity_id": "GSM9421741",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.361475+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421741_86",
+      "entity_type": "samples",
+      "entity_id": "GSM9421741",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.361486+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421741_87",
+      "entity_type": "samples",
+      "entity_id": "GSM9421741",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.361500+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_88",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362108+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_89",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362118+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_90",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362229+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_91",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362238+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_92",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362253+00:00",
+      "notes": "Sample GSM9421742 (FO_HCM3_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_93",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362264+00:00",
+      "notes": "Sample GSM9421742 (FO_HCM3_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_94",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362276+00:00",
+      "notes": "Sample GSM9421742 (FO_HCM3_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_95",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362285+00:00",
+      "notes": "Sample GSM9421742 (FO_HCM3_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_96",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362293+00:00",
+      "notes": "Sample GSM9421742 (FO_HCM3_F_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421742_97",
+      "entity_type": "samples",
+      "entity_id": "GSM9421742",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362306+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421742_98",
+      "entity_type": "samples",
+      "entity_id": "GSM9421742",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362315+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421742_99",
+      "entity_type": "samples",
+      "entity_id": "GSM9421742",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362327+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_100",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362878+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_101",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.362890+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421743_102",
+      "entity_type": "samples",
+      "entity_id": "GSM9421743",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363008+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421743_103",
+      "entity_type": "samples",
+      "entity_id": "GSM9421743",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363018+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421743_104",
+      "entity_type": "samples",
+      "entity_id": "GSM9421743",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363028+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_105",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363612+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_106",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363626+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_107",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363741+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_108",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363751+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_109",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363765+00:00",
+      "notes": "Sample GSM9421744 (FO_HCM3_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_110",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363779+00:00",
+      "notes": "Sample GSM9421744 (FO_HCM3_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_111",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363788+00:00",
+      "notes": "Sample GSM9421744 (FO_HCM3_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_112",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363797+00:00",
+      "notes": "Sample GSM9421744 (FO_HCM3_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_113",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363805+00:00",
+      "notes": "Sample GSM9421744 (FO_HCM3_LR_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421744_114",
+      "entity_type": "samples",
+      "entity_id": "GSM9421744",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363818+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421744_115",
+      "entity_type": "samples",
+      "entity_id": "GSM9421744",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363827+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421744_116",
+      "entity_type": "samples",
+      "entity_id": "GSM9421744",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.363838+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_117",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.364407+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_118",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.364416+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421745_119",
+      "entity_type": "samples",
+      "entity_id": "GSM9421745",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.364530+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421745_120",
+      "entity_type": "samples",
+      "entity_id": "GSM9421745",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.364539+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421745_121",
+      "entity_type": "samples",
+      "entity_id": "GSM9421745",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.364550+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_122",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365102+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_123",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365113+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_124",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365232+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_125",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365242+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_126",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "control_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365252+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_127",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "vehicle",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365292+00:00",
+      "notes": "Sample GSM9421746 (FO_HCM3_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_128",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365307+00:00",
+      "notes": "Sample GSM9421746 (FO_HCM3_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_129",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365317+00:00",
+      "notes": "Sample GSM9421746 (FO_HCM3_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421746_130",
+      "entity_type": "samples",
+      "entity_id": "GSM9421746",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365335+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421746_131",
+      "entity_type": "samples",
+      "entity_id": "GSM9421746",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365368+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421746_132",
+      "entity_type": "samples",
+      "entity_id": "GSM9421746",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.365381+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_133",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366002+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM3_134",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM3",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366012+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421747_135",
+      "entity_type": "samples",
+      "entity_id": "GSM9421747",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366136+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421747_136",
+      "entity_type": "samples",
+      "entity_id": "GSM9421747",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366145+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421747_137",
+      "entity_type": "samples",
+      "entity_id": "GSM9421747",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366157+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_138",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366763+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_139",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366774+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_140",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366905+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_141",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366915+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_142",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366929+00:00",
+      "notes": "Sample GSM9421748 (FO_HCM7_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_143",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366940+00:00",
+      "notes": "Sample GSM9421748 (FO_HCM7_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_144",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366950+00:00",
+      "notes": "Sample GSM9421748 (FO_HCM7_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_145",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366964+00:00",
+      "notes": "Sample GSM9421748 (FO_HCM7_EX_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_146",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366973+00:00",
+      "notes": "Sample GSM9421748 (FO_HCM7_EX_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421748_147",
+      "entity_type": "samples",
+      "entity_id": "GSM9421748",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366986+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421748_148",
+      "entity_type": "samples",
+      "entity_id": "GSM9421748",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.366996+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421748_149",
+      "entity_type": "samples",
+      "entity_id": "GSM9421748",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.367008+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_150",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.367625+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_151",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.367637+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421749_152",
+      "entity_type": "samples",
+      "entity_id": "GSM9421749",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.367763+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421749_153",
+      "entity_type": "samples",
+      "entity_id": "GSM9421749",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.367774+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421749_154",
+      "entity_type": "samples",
+      "entity_id": "GSM9421749",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.367785+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_155",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368378+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_156",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368388+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_157",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368506+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_158",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368515+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_159",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368529+00:00",
+      "notes": "Sample GSM9421750 (FO_HCM7_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_160",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368540+00:00",
+      "notes": "Sample GSM9421750 (FO_HCM7_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_161",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368557+00:00",
+      "notes": "Sample GSM9421750 (FO_HCM7_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_162",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368567+00:00",
+      "notes": "Sample GSM9421750 (FO_HCM7_F_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_163",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368581+00:00",
+      "notes": "Sample GSM9421750 (FO_HCM7_F_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421750_164",
+      "entity_type": "samples",
+      "entity_id": "GSM9421750",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368594+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421750_165",
+      "entity_type": "samples",
+      "entity_id": "GSM9421750",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368603+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421750_166",
+      "entity_type": "samples",
+      "entity_id": "GSM9421750",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.368614+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_167",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.369217+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_168",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.369228+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421751_169",
+      "entity_type": "samples",
+      "entity_id": "GSM9421751",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.369376+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421751_170",
+      "entity_type": "samples",
+      "entity_id": "GSM9421751",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.369389+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421751_171",
+      "entity_type": "samples",
+      "entity_id": "GSM9421751",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.369401+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_172",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370002+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_173",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370012+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_174",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370133+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_175",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370142+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_176",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370157+00:00",
+      "notes": "Sample GSM9421752 (FO_HCM7_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_177",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370168+00:00",
+      "notes": "Sample GSM9421752 (FO_HCM7_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_178",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370178+00:00",
+      "notes": "Sample GSM9421752 (FO_HCM7_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_179",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370191+00:00",
+      "notes": "Sample GSM9421752 (FO_HCM7_LR_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_180",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370201+00:00",
+      "notes": "Sample GSM9421752 (FO_HCM7_LR_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421752_181",
+      "entity_type": "samples",
+      "entity_id": "GSM9421752",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370214+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421752_182",
+      "entity_type": "samples",
+      "entity_id": "GSM9421752",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370224+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421752_183",
+      "entity_type": "samples",
+      "entity_id": "GSM9421752",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370235+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_184",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370817+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_185",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370828+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421753_186",
+      "entity_type": "samples",
+      "entity_id": "GSM9421753",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370949+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421753_187",
+      "entity_type": "samples",
+      "entity_id": "GSM9421753",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370958+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421753_188",
+      "entity_type": "samples",
+      "entity_id": "GSM9421753",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.370970+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_189",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371599+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_190",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371612+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_191",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371730+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_192",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371740+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_193",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "control_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371750+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_194",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "vehicle",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371764+00:00",
+      "notes": "Sample GSM9421754 (FO_HCM7_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_195",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371778+00:00",
+      "notes": "Sample GSM9421754 (FO_HCM7_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_196",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371787+00:00",
+      "notes": "Sample GSM9421754 (FO_HCM7_VEH_1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421754_197",
+      "entity_type": "samples",
+      "entity_id": "GSM9421754",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371801+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421754_198",
+      "entity_type": "samples",
+      "entity_id": "GSM9421754",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371810+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421754_199",
+      "entity_type": "samples",
+      "entity_id": "GSM9421754",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.371822+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_200",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372426+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_HCM7_201",
+      "entity_type": "biological_sources",
+      "entity_id": "source_HCM7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372437+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421755_202",
+      "entity_type": "samples",
+      "entity_id": "GSM9421755",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372553+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421755_203",
+      "entity_type": "samples",
+      "entity_id": "GSM9421755",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372563+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9421755_204",
+      "entity_type": "samples",
+      "entity_id": "GSM9421755",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372573+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE315127_01_bulk_205",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE315127_01_bulk",
+      "field_path": "rna_seq_modality",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "rna_seq_modality",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372592+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE315127_01_bulk_206",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE315127_01_bulk",
+      "field_path": "library_strategy",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "library_strategy",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372601+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE315127_01_bulk_207",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE315127_01_bulk",
+      "field_path": "sequencing_platform",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "sequencing_platform",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372737+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE315127_01_counts_208",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE315127_01_counts",
+      "field_path": "input_data_format",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "input_data_format",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372782+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE315127_01_counts_209",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE315127_01_counts",
+      "field_path": "gene_identifier_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "gene_identifier_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372792+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE315127_01_counts_210",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE315127_01_counts",
+      "field_path": "source_file_identifier_or_reference",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "source_file",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.372800+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_211",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373166+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_212",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373198+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13_213",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373218+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_214",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373236+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_215",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373267+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3_216",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373280+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_217",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373296+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_218",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373310+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7_219",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:46.373324+00:00",
+      "notes": null
+    }
+  ],
+  "dnt_reference_evidence": []
+}

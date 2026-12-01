@@ -14,10 +14,14 @@ This index provides the permanent, cryptographically verified record of validate
 | **GSE157676** | `RUN_20261130_200449_GSE157676_1fedf333` | 2026-11-30 | `0e89d1e` | 6 | 1 | 18 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-wave1-results/RUN_20261130_200449_GSE157676_1fedf333.tar.gz) |
 | **GSE274212** | `RUN_20261130_175615_GSE274212_a7c7914e` | 2026-11-30 | `2eb499b` | 8 | 3 | 24 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-wave1-results/RUN_20261130_175615_GSE274212_a7c7914e.tar.gz) |
 | **GSE262517** | `RUN_20261130_180441_GSE262517_9c7bc017` | 2026-11-30 | `2eb499b` | 12 | 2 | 21 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-wave1-results/RUN_20261130_180441_GSE262517_9c7bc017.tar.gz) |
+| **GSE232669** | `RUN_20261201_163906_GSE232669_d99c3eae` | 2026-12-01 | `0e89d1e` | 9 | 2 | 21 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave2-results/RUN_20261201_163906_GSE232669_d99c3eae.tar.gz) |
+| **GSE324518** | `RUN_20261201_165827_GSE324518_5f08fb57` | 2026-12-01 | `0e89d1e` | 12 | 3 | 24 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave2-results/RUN_20261201_165827_GSE324518_5f08fb57.tar.gz) |
+| **GSE315127** | `RUN_20261201_171200_GSE315127_d926c7cd` | 2026-12-01 | `0e89d1e` | 24 | 9 | 42 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave2-results/RUN_20261201_171200_GSE315127_d926c7cd.tar.gz) |
 
 **GitHub Release Tags:**
 - Pilot & GSE335920: [`v2026.11-pilot-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-pilot-results)
-- Wave 1 Controlled Batch: [`v2026.11-wave1-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-wave1-results)  
+- Wave 1 Controlled Batch: [`v2026.11-wave1-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-wave1-results)
+- Wave 2 Controlled Batch: [`v2026.12-wave2-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave2-results)  
 **Repository:** `bioprintingLabsInc/DNT-Organoid-AI`
 
 ---
@@ -251,6 +255,63 @@ This index provides the permanent, cryptographically verified record of validate
 - **Archive SHA-256:** `8485709c9b474001ac0ede8b924082384e9f7d4cfec2687c824fc31e961ec115`
 - **GitHub Release Asset ID:** `814303927` (`RA_kwDOUMi5T84wiUq3`)
 - **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.11-wave1-results/RUN_20261130_180441_GSE262517_9c7bc017.tar.gz)
+
+---
+
+### GSE232669 — Human Brain Organoids, Day 60 (Wave 2)
+
+- **Dataset Accession:** `GSE232669`
+- **Biological System:** Human brain organoids (Day 60; exposed Day 20–60 for 960 h)
+- **Production Run ID:** `RUN_20261201_163906_GSE232669_d99c3eae`
+- **Execution Window:** `2026-12-01T16:39:06+00:00` to `2026-12-01T16:58:23+00:00`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `0e89d1e770177118cafdfd6db2c3ec15a20624b8` (`0e89d1e`)
+- **Overall Status:** `PASSED`
+- **Sample Count:** 9 GSM samples (`GSM7371585`–`GSM7371593`: DMSO control, DEAB 10.0 µM, Montelukast 18.5 µM)
+- **Statistical Model Design:** `~ condition` (2 contrasts; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 526 significant DEGs (`FDR < 0.05`), 9,816 GO BP / 691 KEGG pathway records, 344,545 evidence records
+- **Archive Filename:** `RUN_20261201_163906_GSE232669_d99c3eae.tar.gz` (`47,615,011` bytes)
+- **Archive SHA-256:** `b3052168039a9e37222eb94bd939e1917b061e3c42b795348afa9c64f4eb3531`
+- **GitHub Release Asset ID:** `818551778` (`RA_kwDOUMi5T84wyhvi`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave2-results/RUN_20261201_163906_GSE232669_d99c3eae.tar.gz)
+
+---
+
+### GSE324518 — Human Brain Organoids, Day 30 (Wave 2)
+
+- **Dataset Accession:** `GSE324518`
+- **Biological System:** Human brain organoids (Day 30; exposed Day 14–30 for 384 h; RSEM expected counts rounded to nearest integer)
+- **Production Run ID:** `RUN_20261201_165827_GSE324518_5f08fb57`
+- **Execution Window:** `2026-12-01T16:58:27+00:00` to `2026-12-01T17:12:00+00:00`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `0e89d1e770177118cafdfd6db2c3ec15a20624b8` (`0e89d1e`)
+- **Overall Status:** `PASSED`
+- **Sample Count:** 12 GSM samples (`GSM9578933`–`GSM9578944`: Control, Cholesterol 10 µg/mL, Semaglutide 100 nM, Cholesterol + Semaglutide)
+- **Statistical Model Design:** `~ condition` (3 contrasts; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 361 significant DEGs (`FDR < 0.05`)
+- **Archive Filename:** `RUN_20261201_165827_GSE324518_5f08fb57.tar.gz` (`51,688,634` bytes)
+- **Archive SHA-256:** `70100a2a2fe12ae4d8ed9589d4d9db4865e219343073090dfdc0201faa957fa8`
+- **GitHub Release Asset ID:** `818551775` (`RA_kwDOUMi5T84wyhvf`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave2-results/RUN_20261201_165827_GSE324518_5f08fb57.tar.gz)
+
+---
+
+### GSE315127 — Human Forebrain Organoids, 3 Donors (Wave 2)
+
+- **Dataset Accession:** `GSE315127`
+- **Biological System:** Human forebrain organoids across 3 donors (`HCF13`, `HCM3`, `HCM7`; Day 90, exposed Day 83–90 for 168 h)
+- **Production Run ID:** `RUN_20261201_171200_GSE315127_d926c7cd`
+- **Execution Window:** `2026-12-01T17:12:00+00:00` to `2026-12-01T17:48:45+00:00`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `0e89d1e770177118cafdfd6db2c3ec15a20624b8` (`0e89d1e`)
+- **Overall Status:** `PASSED`
+- **Sample Count:** 24 GSM samples (`GSM9421732`–`GSM9421755`: Vehicle, Exenatide 150 pM, Fentanyl 3 nM, Liraglutide 50 nM across 3 donors)
+- **Statistical Model Design:** `~ condition` (9 donor-stratified contrasts; audited `CollisionDisposition: EXCLUDE_COLLIDING_FEATURES` for 61 symbol collisions, 99.48% retention; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 44,950 GO BP / 3,126 KEGG pathway records, 1,168,648 evidence records
+- **Archive Filename:** `RUN_20261201_171200_GSE315127_d926c7cd.tar.gz` (`169,489,759` bytes)
+- **Archive SHA-256:** `7dc5de60b87393b09f5672bd08c9803332978d8d5d354d5e14066d13cafa6ec1`
+- **GitHub Release Asset ID:** `818551781` (`RA_kwDOUMi5T84wyhvl`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave2-results/RUN_20261201_171200_GSE315127_d926c7cd.tar.gz)
 
 ---
 

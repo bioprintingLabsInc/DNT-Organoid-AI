@@ -1,0 +1,13 @@
+sample_title,matrix_col,gsm,condition,compound,dose,unit,duration,stage,rep
+CTR1,read_count_CTR1,GSM9578933,control,vehicle,0.0,nM,384.0,Day 30,rep1
+CTR2,read_count_CTR2,GSM9578937,control,vehicle,0.0,nM,384.0,Day 30,rep2
+CTR3,read_count_CTR3,GSM9578941,control,vehicle,0.0,nM,384.0,Day 30,rep3
+CHOL1,read_count_CHOL1,GSM9578934,treatment,Cholesterol,10.0,ug/mL,384.0,Day 30,rep1
+CHOL2,read_count_CHOL2,GSM9578938,treatment,Cholesterol,10.0,ug/mL,384.0,Day 30,rep2
+CHOL3,read_count_CHOL3,GSM9578942,treatment,Cholesterol,10.0,ug/mL,384.0,Day 30,rep3
+SEMA1,read_count_SEMA1,GSM9578935,treatment,Semaglutide,100.0,nM,384.0,Day 30,rep1
+SEMA2,read_count_SEMA2,GSM9578939,treatment,Semaglutide,100.0,nM,384.0,Day 30,rep2
+SEMA3,read_count_SEMA3,GSM9578943,treatment,Semaglutide,100.0,nM,384.0,Day 30,rep3
+CHOL_SEMA1,read_count_CHOL_SEMA1,GSM9578936,treatment,Cholesterol + Semaglutide,10.0,ug/mL,384.0,Day 30,rep1
+CHOL_SEMA2,read_count_CHOL_SEMA2,GSM9578940,treatment,Cholesterol + Semaglutide,10.0,ug/mL,384.0,Day 30,rep2
+CHOL_SEMA3,read_count_CHOL_SEMA3,GSM9578944,treatment,Cholesterol + Semaglutide,10.0,ug/mL,384.0,Day 30,rep3
