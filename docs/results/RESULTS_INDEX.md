@@ -24,6 +24,7 @@ This index provides the permanent, cryptographically verified record of validate
 | **GSE304103** | `RUN_20261201_192631_GSE304103_f42cdbf0` | 2026-12-01 | `dc2f763` | 64 | 12 | 49 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave4-results/RUN_20261201_192631_GSE304103_f42cdbf0.tar.gz) |
 | **GSE171566** | `RUN_20261201_203912_GSE171566_de1bd9b3` | 2026-12-01 | `58f5c57` | 158 | 30 | 103 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave5-results/RUN_20261201_203912_GSE171566_de1bd9b3.tar.gz) |
 | **GSE187006** | `RUN_20261202_194608_GSE187006_c8656104` | 2026-12-02 | `3a0c17b` | 12 | 2 | 16 | `limma-trend` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave7-results/RUN_20261202_194608_GSE187006_c8656104.tar.gz) |
+| **GSE186814** | `RUN_20261202_195310_GSE186814_9af277e3` | 2026-12-02 | `3fbe139` | 4 | 1 | 17 | `~ condition` | **PASSED** | [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave8-results/RUN_20261202_195310_GSE186814_9af277e3.tar.gz) |
 
 **GitHub Release Tags:**
 - Pilot & GSE335920: [`v2026.11-pilot-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.11-pilot-results)
@@ -32,7 +33,8 @@ This index provides the permanent, cryptographically verified record of validate
 - Wave 3 Controlled Batch: [`v2026.12-wave3-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave3-results)
 - Wave 4 Controlled Batch: [`v2026.12-wave4-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave4-results)
 - Wave 5 Controlled Batch: [`v2026.12-wave5-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave5-results)
-- Wave 7 Controlled Batch: [`v2026.12-wave7-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave7-results)  
+- Wave 7 Controlled Batch: [`v2026.12-wave7-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave7-results)
+- Wave 8 Controlled Batch: [`v2026.12-wave8-results`](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/v2026.12-wave8-results)  
 **Repository:** `bioprintingLabsInc/DNT-Organoid-AI`
 
 ---
@@ -451,6 +453,25 @@ This index provides the permanent, cryptographically verified record of validate
 - **Archive SHA-256:** `e2ef1c07ea6a3e08d977f1232b57c500d023647f266e685dea158123481e9ecb`
 - **GitHub Release Asset ID:** `823844124` (`RA_kwDOUMi5T84xGt0c`)
 - **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave7-results/RUN_20261202_194608_GSE187006_c8656104.tar.gz)
+
+---
+
+### GSE186814 — Human Forebrain Organoids, scRNA-seq Pseudobulk (Wave 8)
+
+- **Dataset Accession:** `GSE186814`
+- **Biological System:** Human forebrain organoids (`scRNA-seq`, 28,116 cells × 36,601 genes aggregated by donor GSM to pseudobulk)
+- **Production Run ID:** `RUN_20261202_195310_GSE186814_9af277e3`
+- **Execution Window:** `2026-12-02T19:53:10+00:00` to `2026-12-02T20:01:02+00:00`
+- **Pipeline Execution Route:** `SINGLE_CELL_OBJECT_PIPELINE` → `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `3fbe13946149bdc0fcbbc35c79365ed35b49e8ca` (`3fbe139`)
+- **Overall Status:** `PASSED`
+- **Sample Count:** 4 donor GSM pseudobulk samples (`GSM5661545`, `GSM5661547` untreated control; `GSM5661546`, `GSM5661548` Valproic Acid 1 mM 72 h)
+- **Statistical Model Design:** `~ condition` (1 contrast; Stage 8B gated `BLOCKED_INSUFFICIENT_CONTRASTS`)
+- **Scientific Outputs:** 294 significant DEGs (`FDR < 0.05`), 36,283 Stage 8A records, 4,986 GO BP / 348 KEGG pathway records, 153,105 Stage 8D evidence records
+- **Archive Filename:** `RUN_20261202_195310_GSE186814_9af277e3.tar.gz` (`22,004,458` bytes)
+- **Archive SHA-256:** `1876d7085588a7f55f6747983f66645472c9187bb6c818e6f77961dc61529fdb`
+- **GitHub Release Asset ID:** `823867948` (`RA_kwDOUMi5T84xGzos`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave8-results/RUN_20261202_195310_GSE186814_9af277e3.tar.gz)
 
 ---
 
