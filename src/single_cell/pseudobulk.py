@@ -379,6 +379,15 @@ def aggregate_pseudobulk(
     ]
     relationships_list = template_rels
 
+    template_assets = [a for a in template.get("input_data_assets", []) if isinstance(a, dict)]
+    raw_gid_type = template_assets[0].get("gene_identifier_type") if template_assets else None
+    if isinstance(raw_gid_type, dict):
+        gid_type = raw_gid_type.get("normalized_value") or raw_gid_type.get("original_value") or "Ensembl Gene ID"
+    elif raw_gid_type:
+        gid_type = str(raw_gid_type)
+    else:
+        gid_type = "Ensembl Gene ID"
+
     canonical_metadata: dict[str, Any] = {
         "studies": [{
             "study_id": study_id,
@@ -407,7 +416,7 @@ def aggregate_pseudobulk(
             "asset_id": "asset_pseudobulk_raw_counts",
             "assay_ids": ["assay_pseudobulk_bulk_counts"],
             "input_data_format": _reported("raw_counts"),
-            "gene_identifier_type": _reported("Ensembl Gene ID"),
+            "gene_identifier_type": _reported(gid_type),
             "source_file_identifier_or_reference": _reported(str(emitted_path) if emitted_path else "pseudobulk_counts.tsv"),
             "availability": "available",
             "metadata_validation_status": "not_validated",
