@@ -437,6 +437,24 @@ This index provides the permanent, cryptographically verified record of validate
 
 ---
 
+### GSE213302 — Human H9-Derived Neural Stem Cells, 20 Chemicals (Wave 6)
+
+- **Dataset Accession:** `GSE213302`
+- **Biological System:** Human H9-derived neural stem cells (`NSC maintenance`; 8-day / 192 h exposure; RSEM expected counts rounded to nearest integer)
+- **Production Run ID:** `RUN_20261201_233112_GSE213302_5abf5d17`
+- **Execution Window:** `2026-12-01T23:31:12+00:00` to `2026-12-02T18:56:23+00:00`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 42 GSM samples (`GSM6578534`–`GSM6578554`, `GSM6578573`–`GSM6578593`; 20 chemical exposures vs DMSO vehicle)
+- **Statistical Model Design:** `~ condition` (20 contrasts; audited `CollisionDisposition: EXCLUDE_COLLIDING_FEATURES`; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 1,396 significant DEGs (`FDR < 0.05`), 369,980 Stage 8A records, 93,351 GO BP / 6,593 KEGG pathway records, 2,402,329 Stage 8D evidence records
+- **Archive Filename:** `RUN_20261201_233112_GSE213302_5abf5d17.tar.gz` (`331,528,644` bytes)
+- **Archive SHA-256:** `b36ca76454b8aece6cf0cd9cc790fedf38c9c441c1268b9c5fdb0c8accd1bd39`
+- **GitHub Release Asset ID:** `824158544` (`RA_kwDOUMi5T84xH6lQ`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave6-results/RUN_20261201_233112_GSE213302_5abf5d17.tar.gz)
+
+---
+
 ### GSE187006 — Human Forebrain Organoids, VPA `log2(TPM)` (`limma-trend`, Wave 7)
 
 - **Dataset Accession:** `GSE187006`

@@ -94,7 +94,11 @@ def _extract_contrast_context(
             selected_rel = relationships[0]
 
     conditions_by_id = {c.get("condition_id"): c for c in metadata.get("conditions", []) if "condition_id" in c}
-    exposures_by_cid = {e.get("condition_id"): e for e in metadata.get("exposures", []) if "condition_id" in e}
+    from collections import defaultdict
+    exposures_by_cid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for e in metadata.get("exposures", []):
+        if "condition_id" in e:
+            exposures_by_cid[e["condition_id"]].append(e)
     samples = metadata.get("samples", [])
 
     def _extract_val(val: Any) -> Any:
@@ -133,7 +137,8 @@ def _extract_contrast_context(
         context["control_replicate_count"] = len(ctrl_samples) if ctrl_samples else selected_rel.get("control_replicate_count", 3)
 
         trt_cond = conditions_by_id.get(treatment_cid, {})
-        trt_exp = exposures_by_cid.get(treatment_cid, {})
+        trt_exps = exposures_by_cid.get(treatment_cid, [])
+        trt_exp = trt_exps[0] if trt_exps else {}
         context["agent_name"] = _extract_val(
             trt_exp.get("agent_name")
             or trt_cond.get("chemical_agent_name")
@@ -196,9 +201,24 @@ def _extract_contrast_context(
         context["exposure_duration_unit"] = metadata.get("exposure_duration_unit")
         context["developmental_age_or_stage_at_exposure"] = metadata.get("developmental_age_or_stage_at_exposure")
 
-    # Exposures tuple
+    # Exposures tuple (preserving all multi-chemical exposures without overwriting)
     exposures = []
-    if context.get("agent_name"):
+    if "trt_exps" in locals() and trt_exps:
+        for idx, exp_rec in enumerate(trt_exps, start=1):
+            ag_name = _extract_val(exp_rec.get("agent_name"))
+            if ag_name:
+                exposures.append(
+                    ContrastExposure(
+                        exposure_id=str(exp_rec.get("exposure_id") or f"{context['contrast_id']}_exp{idx}"),
+                        agent_name=str(ag_name),
+                        agent_identifier=str(_extract_val(exp_rec.get("agent_identifier")) or ""),
+                        concentration_or_dose=_extract_val(exp_rec.get("concentration_or_dose")),
+                        concentration_or_dose_unit=str(_extract_val(exp_rec.get("concentration_or_dose_unit")) or ""),
+                        exposure_duration=_extract_val(exp_rec.get("exposure_duration")),
+                        exposure_duration_unit=str(_extract_val(exp_rec.get("exposure_duration_unit")) or ""),
+                    )
+                )
+    if not exposures and context.get("agent_name"):
         exposures.append(
             ContrastExposure(
                 exposure_id=f"{context['contrast_id']}_exp1",
@@ -210,6 +230,8 @@ def _extract_contrast_context(
                 exposure_duration_unit=str(context.get("exposure_duration_unit") or ""),
             )
         )
+    if len(exposures) > 1:
+        context["agent_name"] = " + ".join(e.agent_name for e in exposures)
     context["treatment_exposures"] = tuple(exposures)
     return context
 
