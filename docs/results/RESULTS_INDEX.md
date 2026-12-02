@@ -513,6 +513,63 @@ This index provides the permanent, cryptographically verified record of validate
 
 ---
 
+### GSE252522 — Human Neural Organoids, Dexamethasone scRNA-seq Pseudobulk (Wave 10)
+
+- **Dataset Accession:** `GSE252522`
+- **Biological System:** Human `FOK4` and `409b2` hiPSC-derived unguided neural organoids (`scRNA-seq`, 77,585 cells × 58,735 genes aggregated by organoid GSM to pseudobulk; Day 60–70, 10-day exposure)
+- **Production Run ID:** `RUN_20261202_205117_GSE252522_62f3bd64`
+- **Execution Window:** `2026-12-02T20:51:17+00:00` to `2026-12-02T21:05:24+00:00`
+- **Pipeline Execution Route:** `SINGLE_CELL_OBJECT_PIPELINE` → `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `94c7bcc`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 16 organoid GSM pseudobulk samples (`GSM8002515`–`GSM8002522` `FOK4` D70 Dexamethasone 0.1 µM vs DMSO; `GSM8002531`–`GSM8002538` `409b2` D70 Dexamethasone 0.1 µM vs DMSO)
+- **Statistical Model Design:** `~ condition` (2 cell-line-stratified contrasts; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 584 significant DEGs (`FDR < 0.05`), 116,252 Stage 8A records, 9,925 GO BP / 694 KEGG pathway records, 414,155 Stage 8D evidence records
+- **Archive Filename:** `RUN_20261202_205117_GSE252522_62f3bd64.tar.gz` (`58,513,281` bytes)
+- **Archive SHA-256:** `4dba725f6c8edb319a6dfcd6952aa3cf34ce243be5993e119aa218b593f7ce55`
+- **GitHub Release Asset ID:** `824109897` (`RA_kwDOUMi5T84xHutJ`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave10-results/RUN_20261202_205117_GSE252522_62f3bd64.tar.gz)
+
+---
+
+### GSE241071 — Human Brain Organoids, DEAB & Montelukast scRNA-seq Pseudobulk (Wave 11)
+
+- **Dataset Accession:** `GSE241071`
+- **Biological System:** Human iPSC-derived brain organoids (`scRNA-seq`, 91,485 cells × 19,159 genes aggregated by biological replicate GSM to pseudobulk; Day 20–60, 960 h exposure)
+- **Production Run ID:** `RUN_20261202_205454_GSE241071_3c9ce432`
+- **Execution Window:** `2026-12-02T20:54:54+00:00` to `2026-12-02T21:06:41+00:00`
+- **Pipeline Execution Route:** `SINGLE_CELL_OBJECT_PIPELINE` → `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `94c7bcc`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 9 organoid GSM pseudobulk samples (`GSM7714790`–`GSM7714792` 0.1% DMSO; `GSM7714793`–`GSM7714795` DEAB 10 µM; `GSM7714796`–`GSM7714798` Montelukast 18.5 µM)
+- **Statistical Model Design:** `~ condition` (2 contrasts; `CollisionDisposition: EXCLUDE_COLLIDING_FEATURES`; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 399 significant DEGs (`FDR < 0.05`), 32,104 Stage 8A records, 8,736 GO BP / 654 KEGG pathway records, 232,821 Stage 8D evidence records
+- **Archive Filename:** `RUN_20261202_205454_GSE241071_3c9ce432.tar.gz` (`32,949,141` bytes)
+- **Archive SHA-256:** `f6e586843c42d17cf21c4ad0d1ef8b64673b175f0fa08ca5410304017ecf31d5`
+- **GitHub Release Asset ID:** `824110860` (`RA_kwDOUMi5T84xHu8M`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave11-results/RUN_20261202_205454_GSE241071_3c9ce432.tar.gz)
+
+---
+
+### GSE222509 — Human iPSC-Derived Neurons, Valproic Acid Salmon Gene-Summarized Counts (Wave 12)
+
+- **Dataset Accession:** `GSE222509`
+- **Biological System:** Human `I-93-7` iPSC-derived neurons (Day 64 exposed to 200 µg/mL Valproic Acid for 24 h vs Vehicle; Salmon v1.5.2 `NumReads` aggregated to Ensembl 104 genes)
+- **Production Run ID:** `RUN_20261202_210500_GSE222509_ee5690c5`
+- **Execution Window:** `2026-12-02T21:05:00+00:00` to `2026-12-02T21:14:52+00:00`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `caccb16`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 6 GSM samples (`GSM6925115`–`GSM6925117` Vehicle; `GSM6925118`–`GSM6925120` VPA 200 µg/mL 24 h)
+- **Statistical Model Design:** `~ condition` (1 contrast; Stage 8B gated `BLOCKED_INSUFFICIENT_CONTRASTS`)
+- **Scientific Outputs:** 8,226 significant DEGs (`FDR < 0.05`), 59,949 Stage 8A records, 4,948 GO BP / 344 KEGG pathway records, 182,939 Stage 8D evidence records
+- **Archive Filename:** `RUN_20261202_210500_GSE222509_ee5690c5.tar.gz` (`27,129,271` bytes)
+- **Archive SHA-256:** `1dfa718b4823fd74ab595ef8ceede92e57bfd50ebff988346179fbc112bf86f9`
+- **GitHub Release Asset ID:** `824133951` (`RA_kwDOUMi5T84xH0k_`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave12-results/RUN_20261202_210500_GSE222509_ee5690c5.tar.gz)
+
+---
+
 ## 3. Cryptographic Verification Protocol
 
 To unpack and independently verify any backed-up run on another environment:
