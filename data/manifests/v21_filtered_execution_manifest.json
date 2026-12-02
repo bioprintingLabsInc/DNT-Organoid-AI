@@ -1,16 +1,19 @@
 {
-  "generated_at_utc": "2026-12-02T18:24:58.875423+00:00",
+  "generated_at_utc": "2026-12-02T18:50:30.309021+00:00",
   "source_inventory": "DNT_MASTER_INVENTORY_v21_corrected (1).xlsx (Usable_For_Training)",
   "reconciliation_reference": "docs/reports/INVENTORY_PREFLIGHT_SCREENING_REPORT.md (28 candidate datasets, 262 single-chemical N>=2/2 comparisons, 119 chemicals)",
   "summary": {
     "total_usable_datasets": 35,
     "total_usable_gsms": 1620,
     "total_usable_comparisons": 772,
-    "inferential_eligible_stratum_a": {
-      "unique_datasets": 29,
-      "unique_gsms": 1089,
-      "unique_chemicals": 128,
-      "unique_comparisons": 283
+    "screened_single_chemical_eligible": {
+      "unique_datasets": 28,
+      "unique_gsms": 968,
+      "unique_chemicals": 119,
+      "unique_comparisons": 263
+    },
+    "excluded_mixture_or_non_chemical_stratum_a": {
+      "unique_comparisons": 20
     },
     "harvesting_only_stratum_b": {
       "unique_datasets": 6,
@@ -22,7 +25,6 @@
     ]
   },
   "inferential_eligible_datasets": [
-    "GSE126750",
     "GSE129241",
     "GSE157676",
     "GSE166297",
@@ -61,50 +63,6 @@
     "GSE335985"
   ],
   "inferential_eligible_comparisons": [
-    {
-      "dataset_id": "GSE126750",
-      "pair_key": "GSE126750-IL1B-FA",
-      "n_treated_gsms": 3,
-      "n_control_gsms": 0,
-      "treated_gsms": [
-        "GSM3612130 (IL1b_A)",
-        "GSM3612131 (IL1b_B)",
-        "GSM3612132 (IL1b_C)"
-      ],
-      "control_gsms": [],
-      "chemicals": [
-        "Interleukin-1\u03b2"
-      ],
-      "dnt_labels": [
-        "NOT A CHEMICAL EXPOSURE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE126750",
-      "pair_key": "GSE126750-TNFA-IL1A-FA",
-      "n_treated_gsms": 3,
-      "n_control_gsms": 3,
-      "treated_gsms": [
-        "GSM3612127 (TNFa_A)",
-        "GSM3612128 (TNFa_B)",
-        "GSM3612129 (TNFa_C)"
-      ],
-      "control_gsms": [
-        "GSM3612118 (DMSO_A)",
-        "GSM3612119 (DMSO_B)",
-        "GSM3612120 (DMSO_C)"
-      ],
-      "chemicals": [
-        "TNF\u03b1 + IL-1\u03b1"
-      ],
-      "dnt_labels": [
-        "NOT A CHEMICAL EXPOSURE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
     {
       "dataset_id": "GSE129241",
       "pair_key": "GSE129241-VPA-D1-hESiN",
@@ -547,260 +505,6 @@
     },
     {
       "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-0.1X-Acute 48 hou",
-      "n_treated_gsms": 7,
-      "n_control_gsms": 11,
-      "treated_gsms": [
-        "GSM5227305",
-        "GSM5227316",
-        "GSM5227328",
-        "GSM5227337",
-        "GSM5227349",
-        "GSM5227361",
-        "GSM5227368"
-      ],
-      "control_gsms": [
-        "GSM5227302",
-        "GSM5227312",
-        "GSM5227323",
-        "GSM5227332",
-        "GSM5227344",
-        "GSM5227356",
-        "GSM5227367",
-        "GSM5227373",
-        "GSM5227374",
-        "GSM5227375",
-        "GSM5227376"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-1000X-Acute 48 hou",
-      "n_treated_gsms": 18,
-      "n_control_gsms": 11,
-      "treated_gsms": [
-        "GSM5227313",
-        "GSM5227324",
-        "GSM5227333",
-        "GSM5227345",
-        "GSM5227357",
-        "GSM5227372",
-        "GSM5227377",
-        "GSM5227378",
-        "GSM5227379",
-        "GSM5227380",
-        "GSM5227381",
-        "GSM5227382",
-        "GSM5227383",
-        "GSM5227384",
-        "GSM5227385",
-        "GSM5227386",
-        "GSM5227387",
-        "GSM5227388"
-      ],
-      "control_gsms": [
-        "GSM5227302",
-        "GSM5227312",
-        "GSM5227323",
-        "GSM5227332",
-        "GSM5227344",
-        "GSM5227356",
-        "GSM5227367",
-        "GSM5227373",
-        "GSM5227374",
-        "GSM5227375",
-        "GSM5227376"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-1000X-Chronic 15 d",
-      "n_treated_gsms": 10,
-      "n_control_gsms": 4,
-      "treated_gsms": [
-        "GSM5227392",
-        "GSM5227393",
-        "GSM5227394",
-        "GSM5227395",
-        "GSM5227400",
-        "GSM5227401",
-        "GSM5227402",
-        "GSM5227427",
-        "GSM5227428",
-        "GSM5227429"
-      ],
-      "control_gsms": [
-        "GSM5227411",
-        "GSM5227412",
-        "GSM5227413",
-        "GSM5227414"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-100X-Acute 48 hou",
-      "n_treated_gsms": 6,
-      "n_control_gsms": 11,
-      "treated_gsms": [
-        "GSM5227303",
-        "GSM5227325",
-        "GSM5227334",
-        "GSM5227346",
-        "GSM5227358",
-        "GSM5227371"
-      ],
-      "control_gsms": [
-        "GSM5227302",
-        "GSM5227312",
-        "GSM5227323",
-        "GSM5227332",
-        "GSM5227344",
-        "GSM5227356",
-        "GSM5227367",
-        "GSM5227373",
-        "GSM5227374",
-        "GSM5227375",
-        "GSM5227376"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-10X-Acute 48 hou",
-      "n_treated_gsms": 6,
-      "n_control_gsms": 11,
-      "treated_gsms": [
-        "GSM5227314",
-        "GSM5227326",
-        "GSM5227335",
-        "GSM5227347",
-        "GSM5227359",
-        "GSM5227370"
-      ],
-      "control_gsms": [
-        "GSM5227302",
-        "GSM5227312",
-        "GSM5227323",
-        "GSM5227332",
-        "GSM5227344",
-        "GSM5227356",
-        "GSM5227367",
-        "GSM5227373",
-        "GSM5227374",
-        "GSM5227375",
-        "GSM5227376"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-1X-Acute 48 hou",
-      "n_treated_gsms": 7,
-      "n_control_gsms": 11,
-      "treated_gsms": [
-        "GSM5227304",
-        "GSM5227315",
-        "GSM5227327",
-        "GSM5227336",
-        "GSM5227348",
-        "GSM5227360",
-        "GSM5227369"
-      ],
-      "control_gsms": [
-        "GSM5227302",
-        "GSM5227312",
-        "GSM5227323",
-        "GSM5227332",
-        "GSM5227344",
-        "GSM5227356",
-        "GSM5227367",
-        "GSM5227373",
-        "GSM5227374",
-        "GSM5227375",
-        "GSM5227376"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-1X-Chronic 15 d",
-      "n_treated_gsms": 11,
-      "n_control_gsms": 4,
-      "treated_gsms": [
-        "GSM5227389",
-        "GSM5227390",
-        "GSM5227391",
-        "GSM5227396",
-        "GSM5227397",
-        "GSM5227398",
-        "GSM5227399",
-        "GSM5227423",
-        "GSM5227424",
-        "GSM5227425",
-        "GSM5227426"
-      ],
-      "control_gsms": [
-        "GSM5227411",
-        "GSM5227412",
-        "GSM5227413",
-        "GSM5227414"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
       "pair_key": "GSE171566-FNP-BPA0.04X-Acute 48 hou",
       "n_treated_gsms": 5,
       "n_control_gsms": 11,
@@ -956,41 +660,6 @@
     },
     {
       "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-FNP-T3MIXN-Acute 48 hou",
-      "n_treated_gsms": 6,
-      "n_control_gsms": 11,
-      "treated_gsms": [
-        "GSM5227311",
-        "GSM5227322",
-        "GSM5227331",
-        "GSM5227343",
-        "GSM5227355",
-        "GSM5227366"
-      ],
-      "control_gsms": [
-        "GSM5227302",
-        "GSM5227312",
-        "GSM5227323",
-        "GSM5227332",
-        "GSM5227344",
-        "GSM5227356",
-        "GSM5227367",
-        "GSM5227373",
-        "GSM5227374",
-        "GSM5227375",
-        "GSM5227376"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting mixture + triiodothyronine (T3)"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
       "pair_key": "GSE171566-FNP-VITC-Acute 48 hou",
       "n_treated_gsms": 5,
       "n_control_gsms": 11,
@@ -1045,74 +714,6 @@
       ],
       "dnt_labels": [
         "NEGATIVE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-ORG-1000X-Chronic50day",
-      "n_treated_gsms": 12,
-      "n_control_gsms": 4,
-      "treated_gsms": [
-        "GSM5227434",
-        "GSM5227435",
-        "GSM5227436",
-        "GSM5227437",
-        "GSM5227442",
-        "GSM5227443",
-        "GSM5227444",
-        "GSM5227445",
-        "GSM5227450",
-        "GSM5227451",
-        "GSM5227452",
-        "GSM5227453"
-      ],
-      "control_gsms": [
-        "GSM5227466",
-        "GSM5227467",
-        "GSM5227468",
-        "GSM5227469"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE171566",
-      "pair_key": "GSE171566-ORG-1X-Chronic50day",
-      "n_treated_gsms": 12,
-      "n_control_gsms": 4,
-      "treated_gsms": [
-        "GSM5227430",
-        "GSM5227431",
-        "GSM5227432",
-        "GSM5227433",
-        "GSM5227438",
-        "GSM5227439",
-        "GSM5227440",
-        "GSM5227441",
-        "GSM5227446",
-        "GSM5227447",
-        "GSM5227448",
-        "GSM5227449"
-      ],
-      "control_gsms": [
-        "GSM5227466",
-        "GSM5227467",
-        "GSM5227468",
-        "GSM5227469"
-      ],
-      "chemicals": [
-        "MixN endocrine-disrupting chemical mixture"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
       ],
       "rna_seq_type": "Bulk RNA-seq",
       "replicate_stratum": "A"
@@ -2438,25 +2039,6 @@
     },
     {
       "dataset_id": "GSE274212",
-      "pair_key": "GSE274212-DEPPP-100uM-RCVM",
-      "n_treated_gsms": 2,
-      "n_control_gsms": 0,
-      "treated_gsms": [
-        "GSM8445219 (Mix 100 \u03bcM, rep 1)",
-        "GSM8445220 (Mix 100 \u03bcM, rep 2)"
-      ],
-      "control_gsms": [],
-      "chemicals": [
-        "Mixture DEPPP: DEP + DPrP + DPP"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE274212",
       "pair_key": "GSE274212-DPP-100uM-RCVM",
       "n_treated_gsms": 2,
       "n_control_gsms": 2,
@@ -3176,30 +2758,6 @@
       ],
       "dnt_labels": [
         "UNLABELED"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE324518",
-      "pair_key": "GSE324518-CHOLESTEROLSEMAGLUTIDE-D14D30",
-      "n_treated_gsms": 3,
-      "n_control_gsms": 3,
-      "treated_gsms": [
-        "GSM9578936",
-        "GSM9578940",
-        "GSM9578944"
-      ],
-      "control_gsms": [
-        "GSM9578933",
-        "GSM9578937",
-        "GSM9578941"
-      ],
-      "chemicals": [
-        "Cholesterol + semaglutide (co-exposure)"
-      ],
-      "dnt_labels": [
-        "MIXTURE - not a single-compound exposure"
       ],
       "rna_seq_type": "Bulk RNA-seq",
       "replicate_stratum": "A"
@@ -4250,48 +3808,6 @@
     },
     {
       "dataset_id": "GSE63935",
-      "pair_key": "GSE63935-B8-D16",
-      "n_treated_gsms": 2,
-      "n_control_gsms": 1,
-      "treated_gsms": [
-        "GSM1560598",
-        "GSM1560599"
-      ],
-      "control_gsms": [
-        "GSM1560720; GSM1560721; GSM1560722; GSM1560723"
-      ],
-      "chemicals": [
-        "Penicillin\u2013streptomycin (PenStrep 1x)"
-      ],
-      "dnt_labels": [
-        "NOT A CHEMICAL EXPOSURE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE63935",
-      "pair_key": "GSE63935-B8-D21",
-      "n_treated_gsms": 2,
-      "n_control_gsms": 1,
-      "treated_gsms": [
-        "GSM1560742",
-        "GSM1560743"
-      ],
-      "control_gsms": [
-        "GSM1560866; GSM1560867; GSM1560868; GSM1560869"
-      ],
-      "chemicals": [
-        "Penicillin\u2013streptomycin (PenStrep 1x)"
-      ],
-      "dnt_labels": [
-        "NOT A CHEMICAL EXPOSURE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE63935",
       "pair_key": "GSE63935-B9-D16",
       "n_treated_gsms": 2,
       "n_control_gsms": 1,
@@ -4622,48 +4138,6 @@
       ],
       "dnt_labels": [
         "NEGATIVE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE63935",
-      "pair_key": "GSE63935-C16-D16",
-      "n_treated_gsms": 2,
-      "n_control_gsms": 1,
-      "treated_gsms": [
-        "GSM1560614",
-        "GSM1560615"
-      ],
-      "control_gsms": [
-        "GSM1560720; GSM1560721; GSM1560722; GSM1560723"
-      ],
-      "chemicals": [
-        "DMSO"
-      ],
-      "dnt_labels": [
-        "VEHICLE AS TEST ARTICLE - no DNT label"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE63935",
-      "pair_key": "GSE63935-C16-D21",
-      "n_treated_gsms": 2,
-      "n_control_gsms": 1,
-      "treated_gsms": [
-        "GSM1560758",
-        "GSM1560759"
-      ],
-      "control_gsms": [
-        "GSM1560866; GSM1560867; GSM1560868; GSM1560869"
-      ],
-      "chemicals": [
-        "DMSO"
-      ],
-      "dnt_labels": [
-        "VEHICLE AS TEST ARTICLE - no DNT label"
       ],
       "rna_seq_type": "Bulk RNA-seq",
       "replicate_stratum": "A"
@@ -5084,48 +4558,6 @@
       ],
       "dnt_labels": [
         "NEGATIVE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE63935",
-      "pair_key": "GSE63935-C26-D16",
-      "n_treated_gsms": 2,
-      "n_control_gsms": 1,
-      "treated_gsms": [
-        "GSM1560636",
-        "GSM1560637"
-      ],
-      "control_gsms": [
-        "GSM1560720; GSM1560721; GSM1560722; GSM1560723"
-      ],
-      "chemicals": [
-        "Human chorionic gonadotropin (hCG)"
-      ],
-      "dnt_labels": [
-        "NOT A CHEMICAL EXPOSURE"
-      ],
-      "rna_seq_type": "Bulk RNA-seq",
-      "replicate_stratum": "A"
-    },
-    {
-      "dataset_id": "GSE63935",
-      "pair_key": "GSE63935-C26-D21",
-      "n_treated_gsms": 2,
-      "n_control_gsms": 1,
-      "treated_gsms": [
-        "GSM1560780",
-        "GSM1560781"
-      ],
-      "control_gsms": [
-        "GSM1560866; GSM1560867; GSM1560868; GSM1560869"
-      ],
-      "chemicals": [
-        "Human chorionic gonadotropin (hCG)"
-      ],
-      "dnt_labels": [
-        "NOT A CHEMICAL EXPOSURE"
       ],
       "rna_seq_type": "Bulk RNA-seq",
       "replicate_stratum": "A"
@@ -6848,6 +6280,578 @@
       ],
       "dnt_labels": [
         "POSITIVE"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    }
+  ],
+  "excluded_mixture_or_non_chemical_comparisons": [
+    {
+      "dataset_id": "GSE126750",
+      "pair_key": "GSE126750-IL1B-FA",
+      "n_treated_gsms": 3,
+      "n_control_gsms": 0,
+      "treated_gsms": [
+        "GSM3612130 (IL1b_A)",
+        "GSM3612131 (IL1b_B)",
+        "GSM3612132 (IL1b_C)"
+      ],
+      "control_gsms": [],
+      "chemicals": [
+        "Interleukin-1\u03b2"
+      ],
+      "dnt_labels": [
+        "NOT A CHEMICAL EXPOSURE"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE126750",
+      "pair_key": "GSE126750-TNFA-IL1A-FA",
+      "n_treated_gsms": 3,
+      "n_control_gsms": 3,
+      "treated_gsms": [
+        "GSM3612127 (TNFa_A)",
+        "GSM3612128 (TNFa_B)",
+        "GSM3612129 (TNFa_C)"
+      ],
+      "control_gsms": [
+        "GSM3612118 (DMSO_A)",
+        "GSM3612119 (DMSO_B)",
+        "GSM3612120 (DMSO_C)"
+      ],
+      "chemicals": [
+        "TNF\u03b1 + IL-1\u03b1"
+      ],
+      "dnt_labels": [
+        "NOT A CHEMICAL EXPOSURE"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-0.1X-Acute 48 hou",
+      "n_treated_gsms": 7,
+      "n_control_gsms": 11,
+      "treated_gsms": [
+        "GSM5227305",
+        "GSM5227316",
+        "GSM5227328",
+        "GSM5227337",
+        "GSM5227349",
+        "GSM5227361",
+        "GSM5227368"
+      ],
+      "control_gsms": [
+        "GSM5227302",
+        "GSM5227312",
+        "GSM5227323",
+        "GSM5227332",
+        "GSM5227344",
+        "GSM5227356",
+        "GSM5227367",
+        "GSM5227373",
+        "GSM5227374",
+        "GSM5227375",
+        "GSM5227376"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-1000X-Acute 48 hou",
+      "n_treated_gsms": 18,
+      "n_control_gsms": 11,
+      "treated_gsms": [
+        "GSM5227313",
+        "GSM5227324",
+        "GSM5227333",
+        "GSM5227345",
+        "GSM5227357",
+        "GSM5227372",
+        "GSM5227377",
+        "GSM5227378",
+        "GSM5227379",
+        "GSM5227380",
+        "GSM5227381",
+        "GSM5227382",
+        "GSM5227383",
+        "GSM5227384",
+        "GSM5227385",
+        "GSM5227386",
+        "GSM5227387",
+        "GSM5227388"
+      ],
+      "control_gsms": [
+        "GSM5227302",
+        "GSM5227312",
+        "GSM5227323",
+        "GSM5227332",
+        "GSM5227344",
+        "GSM5227356",
+        "GSM5227367",
+        "GSM5227373",
+        "GSM5227374",
+        "GSM5227375",
+        "GSM5227376"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-1000X-Chronic 15 d",
+      "n_treated_gsms": 10,
+      "n_control_gsms": 4,
+      "treated_gsms": [
+        "GSM5227392",
+        "GSM5227393",
+        "GSM5227394",
+        "GSM5227395",
+        "GSM5227400",
+        "GSM5227401",
+        "GSM5227402",
+        "GSM5227427",
+        "GSM5227428",
+        "GSM5227429"
+      ],
+      "control_gsms": [
+        "GSM5227411",
+        "GSM5227412",
+        "GSM5227413",
+        "GSM5227414"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-100X-Acute 48 hou",
+      "n_treated_gsms": 6,
+      "n_control_gsms": 11,
+      "treated_gsms": [
+        "GSM5227303",
+        "GSM5227325",
+        "GSM5227334",
+        "GSM5227346",
+        "GSM5227358",
+        "GSM5227371"
+      ],
+      "control_gsms": [
+        "GSM5227302",
+        "GSM5227312",
+        "GSM5227323",
+        "GSM5227332",
+        "GSM5227344",
+        "GSM5227356",
+        "GSM5227367",
+        "GSM5227373",
+        "GSM5227374",
+        "GSM5227375",
+        "GSM5227376"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-10X-Acute 48 hou",
+      "n_treated_gsms": 6,
+      "n_control_gsms": 11,
+      "treated_gsms": [
+        "GSM5227314",
+        "GSM5227326",
+        "GSM5227335",
+        "GSM5227347",
+        "GSM5227359",
+        "GSM5227370"
+      ],
+      "control_gsms": [
+        "GSM5227302",
+        "GSM5227312",
+        "GSM5227323",
+        "GSM5227332",
+        "GSM5227344",
+        "GSM5227356",
+        "GSM5227367",
+        "GSM5227373",
+        "GSM5227374",
+        "GSM5227375",
+        "GSM5227376"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-1X-Acute 48 hou",
+      "n_treated_gsms": 7,
+      "n_control_gsms": 11,
+      "treated_gsms": [
+        "GSM5227304",
+        "GSM5227315",
+        "GSM5227327",
+        "GSM5227336",
+        "GSM5227348",
+        "GSM5227360",
+        "GSM5227369"
+      ],
+      "control_gsms": [
+        "GSM5227302",
+        "GSM5227312",
+        "GSM5227323",
+        "GSM5227332",
+        "GSM5227344",
+        "GSM5227356",
+        "GSM5227367",
+        "GSM5227373",
+        "GSM5227374",
+        "GSM5227375",
+        "GSM5227376"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-1X-Chronic 15 d",
+      "n_treated_gsms": 11,
+      "n_control_gsms": 4,
+      "treated_gsms": [
+        "GSM5227389",
+        "GSM5227390",
+        "GSM5227391",
+        "GSM5227396",
+        "GSM5227397",
+        "GSM5227398",
+        "GSM5227399",
+        "GSM5227423",
+        "GSM5227424",
+        "GSM5227425",
+        "GSM5227426"
+      ],
+      "control_gsms": [
+        "GSM5227411",
+        "GSM5227412",
+        "GSM5227413",
+        "GSM5227414"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-FNP-T3MIXN-Acute 48 hou",
+      "n_treated_gsms": 6,
+      "n_control_gsms": 11,
+      "treated_gsms": [
+        "GSM5227311",
+        "GSM5227322",
+        "GSM5227331",
+        "GSM5227343",
+        "GSM5227355",
+        "GSM5227366"
+      ],
+      "control_gsms": [
+        "GSM5227302",
+        "GSM5227312",
+        "GSM5227323",
+        "GSM5227332",
+        "GSM5227344",
+        "GSM5227356",
+        "GSM5227367",
+        "GSM5227373",
+        "GSM5227374",
+        "GSM5227375",
+        "GSM5227376"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting mixture + triiodothyronine (T3)"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-ORG-1000X-Chronic50day",
+      "n_treated_gsms": 12,
+      "n_control_gsms": 4,
+      "treated_gsms": [
+        "GSM5227434",
+        "GSM5227435",
+        "GSM5227436",
+        "GSM5227437",
+        "GSM5227442",
+        "GSM5227443",
+        "GSM5227444",
+        "GSM5227445",
+        "GSM5227450",
+        "GSM5227451",
+        "GSM5227452",
+        "GSM5227453"
+      ],
+      "control_gsms": [
+        "GSM5227466",
+        "GSM5227467",
+        "GSM5227468",
+        "GSM5227469"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE171566",
+      "pair_key": "GSE171566-ORG-1X-Chronic50day",
+      "n_treated_gsms": 12,
+      "n_control_gsms": 4,
+      "treated_gsms": [
+        "GSM5227430",
+        "GSM5227431",
+        "GSM5227432",
+        "GSM5227433",
+        "GSM5227438",
+        "GSM5227439",
+        "GSM5227440",
+        "GSM5227441",
+        "GSM5227446",
+        "GSM5227447",
+        "GSM5227448",
+        "GSM5227449"
+      ],
+      "control_gsms": [
+        "GSM5227466",
+        "GSM5227467",
+        "GSM5227468",
+        "GSM5227469"
+      ],
+      "chemicals": [
+        "MixN endocrine-disrupting chemical mixture"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE274212",
+      "pair_key": "GSE274212-DEPPP-100uM-RCVM",
+      "n_treated_gsms": 2,
+      "n_control_gsms": 0,
+      "treated_gsms": [
+        "GSM8445219 (Mix 100 \u03bcM, rep 1)",
+        "GSM8445220 (Mix 100 \u03bcM, rep 2)"
+      ],
+      "control_gsms": [],
+      "chemicals": [
+        "Mixture DEPPP: DEP + DPrP + DPP"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE324518",
+      "pair_key": "GSE324518-CHOLESTEROLSEMAGLUTIDE-D14D30",
+      "n_treated_gsms": 3,
+      "n_control_gsms": 3,
+      "treated_gsms": [
+        "GSM9578936",
+        "GSM9578940",
+        "GSM9578944"
+      ],
+      "control_gsms": [
+        "GSM9578933",
+        "GSM9578937",
+        "GSM9578941"
+      ],
+      "chemicals": [
+        "Cholesterol + semaglutide (co-exposure)"
+      ],
+      "dnt_labels": [
+        "MIXTURE - not a single-compound exposure"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE63935",
+      "pair_key": "GSE63935-B8-D16",
+      "n_treated_gsms": 2,
+      "n_control_gsms": 1,
+      "treated_gsms": [
+        "GSM1560598",
+        "GSM1560599"
+      ],
+      "control_gsms": [
+        "GSM1560720; GSM1560721; GSM1560722; GSM1560723"
+      ],
+      "chemicals": [
+        "Penicillin\u2013streptomycin (PenStrep 1x)"
+      ],
+      "dnt_labels": [
+        "NOT A CHEMICAL EXPOSURE"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE63935",
+      "pair_key": "GSE63935-B8-D21",
+      "n_treated_gsms": 2,
+      "n_control_gsms": 1,
+      "treated_gsms": [
+        "GSM1560742",
+        "GSM1560743"
+      ],
+      "control_gsms": [
+        "GSM1560866; GSM1560867; GSM1560868; GSM1560869"
+      ],
+      "chemicals": [
+        "Penicillin\u2013streptomycin (PenStrep 1x)"
+      ],
+      "dnt_labels": [
+        "NOT A CHEMICAL EXPOSURE"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE63935",
+      "pair_key": "GSE63935-C16-D16",
+      "n_treated_gsms": 2,
+      "n_control_gsms": 1,
+      "treated_gsms": [
+        "GSM1560614",
+        "GSM1560615"
+      ],
+      "control_gsms": [
+        "GSM1560720; GSM1560721; GSM1560722; GSM1560723"
+      ],
+      "chemicals": [
+        "DMSO"
+      ],
+      "dnt_labels": [
+        "VEHICLE AS TEST ARTICLE - no DNT label"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE63935",
+      "pair_key": "GSE63935-C16-D21",
+      "n_treated_gsms": 2,
+      "n_control_gsms": 1,
+      "treated_gsms": [
+        "GSM1560758",
+        "GSM1560759"
+      ],
+      "control_gsms": [
+        "GSM1560866; GSM1560867; GSM1560868; GSM1560869"
+      ],
+      "chemicals": [
+        "DMSO"
+      ],
+      "dnt_labels": [
+        "VEHICLE AS TEST ARTICLE - no DNT label"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE63935",
+      "pair_key": "GSE63935-C26-D16",
+      "n_treated_gsms": 2,
+      "n_control_gsms": 1,
+      "treated_gsms": [
+        "GSM1560636",
+        "GSM1560637"
+      ],
+      "control_gsms": [
+        "GSM1560720; GSM1560721; GSM1560722; GSM1560723"
+      ],
+      "chemicals": [
+        "Human chorionic gonadotropin (hCG)"
+      ],
+      "dnt_labels": [
+        "NOT A CHEMICAL EXPOSURE"
+      ],
+      "rna_seq_type": "Bulk RNA-seq",
+      "replicate_stratum": "A"
+    },
+    {
+      "dataset_id": "GSE63935",
+      "pair_key": "GSE63935-C26-D21",
+      "n_treated_gsms": 2,
+      "n_control_gsms": 1,
+      "treated_gsms": [
+        "GSM1560780",
+        "GSM1560781"
+      ],
+      "control_gsms": [
+        "GSM1560866; GSM1560867; GSM1560868; GSM1560869"
+      ],
+      "chemicals": [
+        "Human chorionic gonadotropin (hCG)"
+      ],
+      "dnt_labels": [
+        "NOT A CHEMICAL EXPOSURE"
       ],
       "rna_seq_type": "Bulk RNA-seq",
       "replicate_stratum": "A"
