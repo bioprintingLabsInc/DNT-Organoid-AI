@@ -448,10 +448,10 @@ This index provides the permanent, cryptographically verified record of validate
 - **Overall Status:** `PASSED`
 - **Sample Count:** 12 GSM samples (`GSM5665702`–`GSM5665713`: 3 controls + 3 VPA 1000 µM per donor line)
 - **Statistical Model Design:** `limma-trend` moderated t-statistic (2 donor-stratified contrasts; `lfc_standard_error` preserved as `None`; Stage 6A/6C `NOT_APPLICABLE`)
-- **Scientific Outputs:** 31,122 Stage 8A records, 8,833 GO BP / 652 KEGG pathway records, 232,776 Stage 8D evidence records
-- **Archive Filename:** `RUN_20261202_194608_GSE187006_c8656104.tar.gz` (`30,267,362` bytes)
-- **Archive SHA-256:** `e2ef1c07ea6a3e08d977f1232b57c500d023647f266e685dea158123481e9ecb`
-- **GitHub Release Asset ID:** `823844124` (`RA_kwDOUMi5T84xGt0c`)
+- **Scientific Outputs:** 31,122 Stage 8A records, 8,833 GO BP / 652 KEGG pathway records, 232,776 Stage 8D evidence records (Stage 8A/8D canonical exposure metadata recovered and verified post-fix; quarantine lifted)
+- **Archive Filename:** `RUN_20261202_194608_GSE187006_c8656104.tar.gz` (`30,597,284` bytes)
+- **Archive SHA-256:** `81b5ea4d84d6858b86e06a16e8262c56d6f69b3a649545ce7b2dfb1780bf0c0e`
+- **GitHub Release Asset ID:** `824014756` (`RA_kwDOUMi5T84xHXek`)
 - **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave7-results/RUN_20261202_194608_GSE187006_c8656104.tar.gz)
 
 ---
@@ -467,11 +467,49 @@ This index provides the permanent, cryptographically verified record of validate
 - **Overall Status:** `PASSED`
 - **Sample Count:** 4 donor GSM pseudobulk samples (`GSM5661545`, `GSM5661547` untreated control; `GSM5661546`, `GSM5661548` Valproic Acid 1 mM 72 h)
 - **Statistical Model Design:** `~ condition` (1 contrast; Stage 8B gated `BLOCKED_INSUFFICIENT_CONTRASTS`)
-- **Scientific Outputs:** 294 significant DEGs (`FDR < 0.05`), 36,283 Stage 8A records, 4,986 GO BP / 348 KEGG pathway records, 153,105 Stage 8D evidence records
-- **Archive Filename:** `RUN_20261202_195310_GSE186814_9af277e3.tar.gz` (`22,004,458` bytes)
-- **Archive SHA-256:** `1876d7085588a7f55f6747983f66645472c9187bb6c818e6f77961dc61529fdb`
-- **GitHub Release Asset ID:** `823867948` (`RA_kwDOUMi5T84xGzos`)
+- **Scientific Outputs:** 294 significant DEGs (`FDR < 0.05`), 36,283 Stage 8A records, 4,986 GO BP / 348 KEGG pathway records, 153,105 Stage 8D evidence records (Stage 8A/8D canonical `study_id` and exposure metadata recovered and verified post-fix; quarantine lifted)
+- **Archive Filename:** `RUN_20261202_195310_GSE186814_9af277e3.tar.gz` (`21,985,684` bytes)
+- **Archive SHA-256:** `f6d4791ed9470a2458b04eaa29ddb205dfa8ca0a09b5b1a13e00731fb6250de8`
+- **GitHub Release Asset ID:** `824015225` (`RA_kwDOUMi5T84xHXl5`)
 - **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave8-results/RUN_20261202_195310_GSE186814_9af277e3.tar.gz)
+
+---
+
+### GSE286054 — Human Cortical Organoids, Methamphetamine scRNA-seq Pseudobulk (Wave 9)
+
+- **Dataset Accession:** `GSE286054`
+- **Biological System:** Human `eSC-H9` cortical organoids (`scRNA-seq`, 33,647 cells × 38,606 genes aggregated by organoid GSM to pseudobulk across `Batch-1` and `Batch-2`)
+- **Production Run ID:** `RUN_20261202_200500_GSE286054_c340049f`
+- **Execution Window:** `2026-12-02T20:05:00+00:00` to `2026-12-02T20:14:56+00:00`
+- **Pipeline Execution Route:** `SINGLE_CELL_OBJECT_PIPELINE` → `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `6b61f21`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 14 organoid GSM pseudobulk samples (8 untreated control vs 6 Methamphetamine 5 µM 168 h, Day 23)
+- **Statistical Model Design:** `~ condition` (1 contrast; Stage 8B gated `BLOCKED_INSUFFICIENT_CONTRASTS`)
+- **Scientific Outputs:** 3 significant DEGs (`FDR < 0.05`), 38,483 Stage 8A records, 5,006 GO BP / 347 KEGG pathway records, 181,835 Stage 8D evidence records (Stage 8A/8D canonical `study_id` and exposure metadata recovered and verified)
+- **Archive Filename:** `RUN_20261202_200500_GSE286054_c340049f.tar.gz` (`26,701,526` bytes)
+- **Archive SHA-256:** `048e58dca9321e6819bc3dc50bad000b778dd435c34033006e545cf1196b247f`
+- **GitHub Release Asset ID:** `824015717` (`RA_kwDOUMi5T84xHXtl`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave9-results/RUN_20261202_200500_GSE286054_c340049f.tar.gz)
+
+---
+
+### GSE316010 — Human Cerebral Organoids, Manganese scRNA-seq Pseudobulk (Wave 9)
+
+- **Dataset Accession:** `GSE316010`
+- **Biological System:** Human `TMOi001-A` cerebral organoids (`scRNA-seq`, 129,656 cells × 38,606 genes aggregated by organoid GSM to pseudobulk, Day 98–100)
+- **Production Run ID:** `RUN_20261202_201508_GSE316010_7618951e`
+- **Execution Window:** `2026-12-02T20:15:08+00:00` to `2026-12-02T20:28:01+00:00`
+- **Pipeline Execution Route:** `SINGLE_CELL_OBJECT_PIPELINE` → `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `6b61f21`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 12 organoid GSM pseudobulk samples (6 untreated control `C1, C4, C5, C12, C13, C14` vs 6 Manganese 250 µM 48 h `M3, M7, M8, M12, M20, M21`)
+- **Statistical Model Design:** `~ condition` (1 contrast; Stage 8B gated `BLOCKED_INSUFFICIENT_CONTRASTS`)
+- **Scientific Outputs:** 88 significant DEGs (`FDR < 0.05`), 38,483 Stage 8A records, 5,004 GO BP / 348 KEGG pathway records, 164,893 Stage 8D evidence records (Stage 8A/8D canonical `study_id` and exposure metadata recovered and verified)
+- **Archive Filename:** `RUN_20261202_201508_GSE316010_7618951e.tar.gz` (`25,656,602` bytes)
+- **Archive SHA-256:** `4e944f40a8dcdd70759e47047f18f150cc662829533cf9cc409ff9ebde1d34dc`
+- **GitHub Release Asset ID:** `824016613` (`RA_kwDOUMi5T84xHX7l`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave9-results/RUN_20261202_201508_GSE316010_7618951e.tar.gz)
 
 ---
 
