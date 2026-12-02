@@ -865,15 +865,15 @@ def test_processed_expression_route_limma_trend_end_to_end(tmp_path: Path):
         output_base_dir=tmp_path / "runs",
         r_binary_path=r_bin,
         enable_processed_execution=True,
-        enable_stage8c=False,
-        enable_stage8d=False,
+        enable_stage8c=True,
+        enable_stage8d=True,
     )
 
     from src.pipeline.preflight import PreflightStatus, run_dataset_preflight
     pf = run_dataset_preflight(config, check_r_packages=False)
     assert pf.overall_status == PreflightStatus.READY
 
-    res = run_governed_pipeline(config=config)
+    res = run_governed_pipeline(config=config, mock_gsea_runner=_mock_gsea_runner)
     assert res.manifest.overall_status == StageStatus.PASSED
     assert res.stage_records["stage_1_routing"].metrics["route"] == "PROCESSED_EXPRESSION_PIPELINE"
     assert res.stage_records["stage_6a_qc"].status == StageStatus.NOT_APPLICABLE
@@ -882,6 +882,8 @@ def test_processed_expression_route_limma_trend_end_to_end(tmp_path: Path):
     assert res.stage_records["stage_7b_deseq2"].metrics["engine"] == "limma-trend"
     assert res.stage_records["stage_7b_deseq2"].metrics["test_statistic"] == "moderated_t"
     assert res.stage_records["stage_8a_cross_study"].status == StageStatus.PASSED
+    assert res.stage_records["stage_8c_pathway"].status == StageStatus.PASSED
+    assert res.stage_records["stage_8d_evidence"].status == StageStatus.PASSED
     de_df = pd.read_csv(res.artifacts["deseq2_results.csv"])
     assert (de_df["analysis_method"] == "limma_trend").all()
     assert (de_df["test_statistic_type"] == "moderated_t").all()
@@ -954,3 +956,78 @@ def test_single_cell_route_gating_and_mixed_format_batch(tmp_path: Path):
     assert report.passed_count == 1
     assert report.dataset_results["GSE_BLOCKED_TPM"].status == "BLOCKED"
     assert report.dataset_results["E-MTAB-15191"].status == "PASSED"
+
+
+def test_single_cell_h5ad_pseudobulk_end_to_end(tmp_path: Path):
+    """Verify opted-in SINGLE_CELL_OBJECT_PIPELINE executes pseudobulk -> BULK_RAW_COUNT_PIPELINE -> Stage 8."""
+    import h5py
+    import numpy as np
+    from scipy import sparse
+
+    h5_path = tmp_path / "sc_test.h5ad"
+    meta = _build_mapper_metadata(
+        study_id="GSE_SC_PB",
+        ctrl_ids=["GSM_SC_C1", "GSM_SC_C2"],
+        trt_ids=["GSM_SC_T1", "GSM_SC_T2"],
+        input_format="H5AD",
+        asset_path=h5_path,
+    )
+    meta["sequencing_assays"][0]["rna_seq_modality"]["original_value"] = "scRNA_seq"
+    meta["sequencing_assays"][0]["rna_seq_modality"]["normalized_value"] = "scRNA_seq"
+
+    ctrl_cid = meta["conditions"][0]["condition_id"]
+    trt_cid = meta["conditions"][1]["condition_id"]
+    n_cells, n_genes = 100, 250
+    gene_ids = [f"ENSG{100000 + i:011d}" for i in range(n_genes)]
+    gene_symbols = [f"GENE_{i}" for i in range(n_genes)]
+    gene_symbols[0] = "MT-CO1"
+    cell_ids = [f"CELL_{j:04d}-1" for j in range(n_cells)]
+    donors = [f"donor_{(j % 2) + 1}" for j in range(n_cells)]
+    cell_types = ["cortical_neuron" for _ in range(n_cells)]
+    conditions = [ctrl_cid if j < 50 else trt_cid for j in range(n_cells)]
+
+    rng = np.random.default_rng(42)
+    raw_counts = rng.poisson(5, size=(n_cells, n_genes)).astype(np.int64)
+    csr = sparse.csr_matrix(raw_counts)
+    with h5py.File(h5_path, "w") as f:
+        xg = f.create_group("X")
+        xg.attrs["encoding-type"] = "csr_matrix"
+        xg.attrs["shape"] = csr.shape
+        xg.create_dataset("data", data=csr.data)
+        xg.create_dataset("indices", data=csr.indices)
+        xg.create_dataset("indptr", data=csr.indptr)
+        obs = f.create_group("obs")
+        obs.attrs["_index"] = "cell_id"
+        obs.create_dataset("cell_id", data=np.array(cell_ids, dtype=object))
+        obs.create_dataset("donor_id", data=np.array(donors, dtype=object))
+        obs.create_dataset("cell_type", data=np.array(cell_types, dtype=object))
+        obs.create_dataset("condition_id", data=np.array(conditions, dtype=object))
+        var = f.create_group("var")
+        var.attrs["_index"] = "gene_id"
+        var.create_dataset("gene_id", data=np.array(gene_ids, dtype=object))
+        var.create_dataset("gene_symbol", data=np.array(gene_symbols, dtype=object))
+
+    config = AnalysisRunConfig(
+        dataset_id="GSE_SC_PB",
+        input_path=h5_path,
+        canonical_metadata=meta,
+        output_base_dir=tmp_path / "runs",
+        enable_single_cell_execution=True,
+        enable_stage8a=True,
+        enable_stage8b=False,
+        enable_stage8c=True,
+        enable_stage8d=True,
+    )
+    res = run_governed_pipeline(
+        config=config,
+        mock_deseq2_runner=_mock_deseq2_runner_factory(gene_ids),
+        mock_gsea_runner=_mock_gsea_runner,
+    )
+    assert res.manifest.overall_status == StageStatus.PASSED
+    assert res.stage_records["stage_1_routing"].metrics["route"] == "SINGLE_CELL_OBJECT_PIPELINE"
+    assert res.stage_records["stage_5_ingestion"].status == StageStatus.PASSED
+    assert "pseudobulk_counts.tsv" in res.artifacts
+    assert res.stage_records["stage_7b_deseq2"].status == StageStatus.PASSED
+    assert res.stage_records["stage_8a_cross_study"].status == StageStatus.PASSED
+    assert res.stage_records["stage_8c_pathway"].status == StageStatus.PASSED
+    assert res.stage_records["stage_8d_evidence"].status == StageStatus.PASSED
