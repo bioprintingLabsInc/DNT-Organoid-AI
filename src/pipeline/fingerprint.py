@@ -166,7 +166,7 @@ def compute_analysis_fingerprint(
     meta_hash = hashlib.sha256(meta_json.encode("utf-8")).hexdigest()
 
     # 3. Scientific Configuration Hash
-    config_dict = {
+    config_dict: dict[str, Any] = {
         "dataset_id": config.dataset_id,
         "design_formula": config.design_formula,
         "enable_stage8a": config.enable_stage8a,
@@ -176,6 +176,14 @@ def compute_analysis_fingerprint(
         "force_route": config.force_route,
         "reference_versions": ref_vers,
     }
+    if config.enable_processed_execution:
+        config_dict["enable_processed_execution"] = True
+    if config.enable_deg_execution:
+        config_dict["enable_deg_execution"] = True
+    if config.enable_single_cell_execution:
+        config_dict["enable_single_cell_execution"] = True
+    if config.enable_raw_read_execution:
+        config_dict["enable_raw_read_execution"] = True
     config_json = json.dumps(config_dict, sort_keys=True, separators=(",", ":"))
     config_hash = hashlib.sha256(config_json.encode("utf-8")).hexdigest()
 

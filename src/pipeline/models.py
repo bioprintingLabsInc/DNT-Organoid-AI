@@ -137,6 +137,10 @@ class AnalysisRunConfig:
     r_binary_path: str = "Rscript"
     timeout_seconds: int = 600
     collision_disposition: dict[str, Any] | None = None
+    enable_processed_execution: bool = False
+    enable_deg_execution: bool = False
+    enable_single_cell_execution: bool = False
+    enable_raw_read_execution: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         d = {
@@ -153,6 +157,14 @@ class AnalysisRunConfig:
         }
         if self.collision_disposition is not None:
             d["collision_disposition"] = self.collision_disposition
+        if self.enable_processed_execution:
+            d["enable_processed_execution"] = True
+        if self.enable_deg_execution:
+            d["enable_deg_execution"] = True
+        if self.enable_single_cell_execution:
+            d["enable_single_cell_execution"] = True
+        if self.enable_raw_read_execution:
+            d["enable_raw_read_execution"] = True
         return d
 
 

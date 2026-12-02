@@ -72,7 +72,8 @@ from src.qc.result import Status as QCStatus
 from src.qc.validator import validate_bulk_counts
 from src.response_builder.builder import build_response_contrasts
 from src.response_builder.models import ContrastStatus
-from src.routing.dispatcher import plan_route_execution
+from src.routing.dispatcher import dispatch_route_execution, plan_route_execution
+from src.routing.router import _ROUTING_EXECUTION_KEYS
 
 
 _CACHED_GENE_REF: GeneReference | None = None
@@ -166,8 +167,8 @@ def run_governed_pipeline(
     if quarantined_labels:
         logger.info(f"Quarantined {len(quarantined_labels)} DNT reference label records from feature generation.")
 
-    # Align input asset source references with config.input_path if valid local file
-    if config.input_path.is_file() and sanitized_metadata.get("input_data_assets"):
+    # Align input asset source references with config.input_path if valid local file or directory
+    if config.input_path.exists() and sanitized_metadata.get("input_data_assets"):
         for asset in sanitized_metadata["input_data_assets"]:
             src_ref = asset.get("source_file_identifier_or_reference")
             if isinstance(src_ref, dict):
@@ -179,8 +180,14 @@ def run_governed_pipeline(
     # 5. Route Planning (Stage 1 / Format Detection)
     t0 = time.perf_counter()
     st1_start = datetime.now(timezone.utc).isoformat()
+    route_plan = None
     if sanitized_metadata.get("input_data_assets"):
-        route_plan = plan_route_execution(sanitized_metadata)
+        route_plan = plan_route_execution(
+            sanitized_metadata,
+            enable_u3_deg_execution=config.enable_deg_execution,
+            enable_u3_processed_execution=config.enable_processed_execution,
+            enable_u4_single_cell_execution=config.enable_single_cell_execution,
+        )
         effective_route = config.force_route or str(route_plan.route)
         plan_status = route_plan.status
     else:
@@ -233,7 +240,7 @@ def run_governed_pipeline(
     t0 = time.perf_counter()
     st3_start = datetime.now(timezone.utc).isoformat()
     val = MetadataValidator()
-    val_res = val.validate(sanitized_metadata)
+    val_res = val.validate({k: v for k, v in sanitized_metadata.items() if k not in _ROUTING_EXECUTION_KEYS})
     st3_dur = time.perf_counter() - t0
     st3_end = datetime.now(timezone.utc).isoformat()
 
@@ -282,6 +289,9 @@ def run_governed_pipeline(
     published_contrast_result: DifferentialExpressionContrastResult | None = None
     processed_dataset: Any = None
     is_raw_reads_input = False
+    is_single_cell_route = False
+    single_cell_dispatch_res: Any = None
+    effective_input_path = config.input_path
 
     try:
         if effective_route == str(Route.DIFFERENTIAL_EXPRESSION_PIPELINE) or config.input_path.suffix.lower() in (".xlsx", ".xls"):
@@ -298,6 +308,22 @@ def run_governed_pipeline(
                 metadata=sanitized_metadata,
             )
             st5_status = StageStatus.PASSED
+        elif effective_route in (str(Route.SINGLE_CELL_COUNT_PIPELINE), str(Route.SINGLE_CELL_OBJECT_PIPELINE)):
+            logger.info(f"Ingesting single-cell/single-nucleus asset via '{effective_route}'.")
+            is_single_cell_route = True
+            if config.enable_single_cell_execution and route_plan is not None and route_plan.status == "READY_FOR_EXECUTION":
+                pb_out = run_dir / "pseudobulk_counts.tsv"
+                single_cell_dispatch_res = dispatch_route_execution(route_plan, output_tsv_path=pb_out)
+                if not single_cell_dispatch_res.is_success:
+                    raise RuntimeError(single_cell_dispatch_res.error_message or "Single-cell pseudobulk execution failed.")
+                raw_matrix = single_cell_dispatch_res.artifacts["count_matrix"]
+                sanitized_metadata = single_cell_dispatch_res.artifacts["metadata"]
+                if single_cell_dispatch_res.emitted_asset_path:
+                    effective_input_path = Path(single_cell_dispatch_res.emitted_asset_path)
+                    created_artifacts[effective_input_path.name] = effective_input_path
+                st5_status = StageStatus.PASSED
+            else:
+                st5_status = StageStatus.BLOCKED
         elif effective_route == str(Route.RAW_READ_PIPELINE) and (
             config.input_path.name.endswith(".fastq")
             or config.input_path.name.endswith(".fastq.gz")
@@ -365,6 +391,24 @@ def run_governed_pipeline(
     contrast_results_list: list[DifferentialExpressionContrastResult] = []
 
     # 8. Route-Specific Execution Handlers
+    if is_single_cell_route and raw_matrix is None:
+        return _finalize_run(
+            run_id=run_id,
+            dataset_id=config.dataset_id,
+            route_name=effective_route,
+            overall_status=StageStatus.BLOCKED,
+            stage_records=stage_records,
+            created_artifacts=created_artifacts,
+            run_dir=run_dir,
+            run_store=run_store,
+            config=config,
+            software_versions=software_versions,
+            input_assets_manifest=input_assets_manifest,
+            start_iso=start_iso,
+            logger=logger,
+            error_message="Single-cell/single-nucleus route is disabled or not READY_FOR_EXECUTION (set enable_single_cell_execution=True).",
+        )
+
     if processed_dataset is not None:
         # PROCESSED_EXPRESSION_PIPELINE: strictly block DESeq2 and mark raw-count QC NOT_APPLICABLE
         stage_records["stage_6a_qc"] = StageExecutionRecord(
@@ -403,70 +447,127 @@ def run_governed_pipeline(
             duration_seconds=0.0,
             metrics={"is_statistically_eligible": processed_dataset.is_statistically_eligible},
         )
-        stage_records["stage_7b_deseq2"] = StageExecutionRecord(
-            stage_id="stage_7b_deseq2",
-            stage_name="Differential Molecular Response (DESeq2)",
-            status=StageStatus.BLOCKED,
-            start_time_utc=st5_end,
-            end_time_utc=st5_end,
-            duration_seconds=0.0,
-            metrics={
-                "reason": "BLOCKED_CONTINUOUS_EXPRESSION_ROUTING",
-                "blocked_engines": list(processed_dataset.blocked_analysis_engines),
-            },
-            warnings=("DESeq2 is strictly blocked for continuous normalized metrics (TPM/FPKM) to prevent invalid dispersion estimates.",),
-        )
-        stage_records["stage_8a_cross_study"] = StageExecutionRecord(
-            stage_id="stage_8a_cross_study",
-            stage_name="Cross-Study Condition Registry",
-            status=StageStatus.SKIPPED,
-            start_time_utc=st5_end,
-            end_time_utc=st5_end,
-            duration_seconds=0.0,
-        )
-        stage_records["stage_8b_coresponse"] = StageExecutionRecord(
-            stage_id="stage_8b_coresponse",
-            stage_name="Gene Co-Response & Network Modules",
-            status=StageStatus.SKIPPED,
-            start_time_utc=st5_end,
-            end_time_utc=st5_end,
-            duration_seconds=0.0,
-        )
-        stage_records["stage_8c_pathway"] = StageExecutionRecord(
-            stage_id="stage_8c_pathway",
-            stage_name="Pathway & Signaling GSEA",
-            status=StageStatus.SKIPPED,
-            start_time_utc=st5_end,
-            end_time_utc=st5_end,
-            duration_seconds=0.0,
-        )
-        stage_records["stage_8d_evidence"] = StageExecutionRecord(
-            stage_id="stage_8d_evidence",
-            stage_name="Compound-Gene-Pathway Evidence",
-            status=StageStatus.SKIPPED,
-            start_time_utc=st5_end,
-            end_time_utc=st5_end,
-            duration_seconds=0.0,
-        )
-        return _finalize_run(
-            run_id=run_id,
-            dataset_id=config.dataset_id,
-            route_name=effective_route,
-            overall_status=StageStatus.BLOCKED,
-            stage_records=stage_records,
-            created_artifacts=created_artifacts,
-            run_dir=run_dir,
-            run_store=run_store,
-            config=config,
-            software_versions=software_versions,
-            input_assets_manifest=input_assets_manifest,
-            start_iso=start_iso,
-            logger=logger,
-            error_message="DESeq2 is strictly blocked for continuous normalized metrics (TPM/FPKM); routes to future U3.3 limma-trend engine.",
-        )
+
+        if config.enable_processed_execution and processed_dataset.is_u3_3_evaluable and processed_dataset.is_statistically_eligible:
+            t0_de = time.perf_counter()
+            st7b_start = datetime.now(timezone.utc).isoformat()
+            if route_plan is not None and route_plan.executor_id == "processed_expression_pipeline_runner" and route_plan.status == "READY_FOR_EXECUTION":
+                dispatch_res = dispatch_route_execution(route_plan, r_binary_path=config.r_binary_path)
+                if not dispatch_res.is_success:
+                    raise RuntimeError(dispatch_res.error_message or "Processed expression limma-trend execution failed.")
+                de_dataset = dispatch_res.artifacts["differential_expression_dataset"]
+            else:
+                from src.differential_expression.limma_runner import run_limma_trend_pipeline
+                de_dataset = run_limma_trend_pipeline(
+                    dataset=processed_dataset,
+                    metadata=sanitized_metadata,
+                    r_binary_path=config.r_binary_path,
+                    allow_python_fallback=False,
+                )
+            st7b_dur = time.perf_counter() - t0_de
+            st7b_end = datetime.now(timezone.utc).isoformat()
+            contrast_results_list.extend(de_dataset.eligible_results)
+            if not contrast_results_list:
+                raise RuntimeError("limma-trend produced zero eligible contrasts.")
+
+            deseq2_csv_path = run_dir / "deseq2_results.csv"
+            de_rows = []
+            for cr in contrast_results_list:
+                trt_sids = cr.treatment_sample_ids
+                ctrl_sids = cr.control_sample_ids
+                for g_res in cr.gene_results:
+                    de_rows.append({
+                        "contrast_id": cr.contrast_id,
+                        "dataset_id": config.dataset_id,
+                        "canonical_gene_id": g_res.canonical_gene_id,
+                        "approved_symbol": g_res.approved_symbol,
+                        "base_mean": g_res.base_mean,
+                        "log2_fold_change": g_res.log2_fold_change,
+                        "lfc_standard_error": g_res.lfc_standard_error,
+                        "wald_statistic": g_res.wald_statistic,
+                        "p_value": g_res.p_value,
+                        "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
+                        "analysis_method": "limma_trend",
+                        "test_statistic_type": "moderated_t",
+                        "treatment_gsm_ids": ";".join(trt_sids),
+                        "control_gsm_ids": ";".join(ctrl_sids),
+                    })
+            pd.DataFrame(de_rows).to_csv(deseq2_csv_path, index=False)
+            created_artifacts["deseq2_results.csv"] = deseq2_csv_path
+
+            sig_count = sum(
+                1 for cr in contrast_results_list for g in cr.gene_results
+                if g.adjusted_p_value_bh is not None and g.adjusted_p_value_bh < 0.05
+            )
+            total_eval = sum(len(cr.gene_results) for cr in contrast_results_list)
+            stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+                stage_id="stage_7b_deseq2",
+                stage_name="Differential Molecular Response (limma-trend)",
+                status=StageStatus.PASSED,
+                start_time_utc=st7b_start,
+                end_time_utc=st7b_end,
+                duration_seconds=st7b_dur,
+                output_files=("deseq2_results.csv",),
+                metrics={
+                    "engine": "limma-trend",
+                    "test_statistic": "moderated_t",
+                    "evaluated_genes": total_eval,
+                    "significant_degs_fdr05": sig_count,
+                    "contrasts_count": len(contrast_results_list),
+                },
+                warnings=("Continuous processed expression (TPM/FPKM) routed to limma-trend; DESeq2 strictly blocked.",),
+            )
+        else:
+            stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+                stage_id="stage_7b_deseq2",
+                stage_name="Differential Molecular Response (DESeq2)",
+                status=StageStatus.BLOCKED,
+                start_time_utc=st5_end,
+                end_time_utc=st5_end,
+                duration_seconds=0.0,
+                metrics={
+                    "reason": "BLOCKED_CONTINUOUS_EXPRESSION_ROUTING",
+                    "blocked_engines": list(processed_dataset.blocked_analysis_engines),
+                },
+                warnings=("DESeq2 is strictly blocked for continuous normalized metrics (TPM/FPKM) to prevent invalid dispersion estimates.",),
+            )
+            for sid, sname in (
+                ("stage_8a_cross_study", "Cross-Study Condition Registry"),
+                ("stage_8b_coresponse", "Gene Co-Response & Network Modules"),
+                ("stage_8c_pathway", "Pathway & Signaling GSEA"),
+                ("stage_8d_evidence", "Compound-Gene-Pathway Evidence"),
+            ):
+                stage_records[sid] = StageExecutionRecord(
+                    stage_id=sid,
+                    stage_name=sname,
+                    status=StageStatus.SKIPPED,
+                    start_time_utc=st5_end,
+                    end_time_utc=st5_end,
+                    duration_seconds=0.0,
+                )
+            return _finalize_run(
+                run_id=run_id,
+                dataset_id=config.dataset_id,
+                route_name=effective_route,
+                overall_status=StageStatus.BLOCKED,
+                stage_records=stage_records,
+                created_artifacts=created_artifacts,
+                run_dir=run_dir,
+                run_store=run_store,
+                config=config,
+                software_versions=software_versions,
+                input_assets_manifest=input_assets_manifest,
+                start_iso=start_iso,
+                logger=logger,
+                error_message="DESeq2 is strictly blocked for continuous normalized metrics (TPM/FPKM); enable_processed_execution=True and n>=2 required for limma-trend.",
+            )
 
     elif is_raw_reads_input:
         # RAW_READ_PIPELINE: dispatches to quantification_bridge for alignment and featureCounts quantification
+        qbridge_state = "RAW_READ_ALIGNMENT_HANDOFF_REQUIRED"
+        if config.enable_raw_read_execution and route_plan is not None and route_plan.status == "READY_FOR_EXECUTION":
+            q_res = dispatch_route_execution(route_plan)
+            qbridge_state = q_res.execution_state
         stage_records["stage_6a_qc"] = StageExecutionRecord(
             stage_id="stage_6a_qc",
             stage_name="Bulk Raw-Count QC",
@@ -474,7 +575,7 @@ def run_governed_pipeline(
             start_time_utc=st5_end,
             end_time_utc=st5_end,
             duration_seconds=0.0,
-            metrics={"reason": "RAW_READ_ALIGNMENT_HANDOFF_REQUIRED"},
+            metrics={"reason": qbridge_state},
             warnings=("Raw reads (FASTQ/SRA) require alignment via quantification_bridge (STAR/featureCounts) before entering raw-count QC.",),
         )
         stage_records["stage_6b_harmonization"] = StageExecutionRecord(
@@ -641,7 +742,7 @@ def run_governed_pipeline(
             assay_id = sanitized_metadata["sequencing_assays"][0].get("assay_id", "assay_1")
 
         qc_result = validate_bulk_counts(
-            path=config.input_path,
+            path=effective_input_path,
             metadata=sanitized_metadata,
             asset_id=asset_id,
             assay_id=assay_id,

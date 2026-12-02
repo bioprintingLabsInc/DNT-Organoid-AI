@@ -124,6 +124,40 @@ class PreflightReport:
         }
 
 
+def _infer_preflight_route(config: AnalysisRunConfig) -> str:
+    """Infer target analytical route for format-aware preflight QC."""
+    if config.force_route:
+        return str(config.force_route)
+    meta = config.canonical_metadata or {}
+    assets = meta.get("input_data_assets", [])
+    if assets and isinstance(assets[0], dict):
+        fmt_obj = assets[0].get("input_data_format")
+        fmt = fmt_obj.get("normalized_value") if isinstance(fmt_obj, dict) else fmt_obj
+        fmt_s = str(fmt or "").strip()
+        if fmt_s == "processed_expression_matrix":
+            return "PROCESSED_EXPRESSION_PIPELINE"
+        if fmt_s == "differential_expression_table":
+            return "DIFFERENTIAL_EXPRESSION_PIPELINE"
+        if fmt_s == "UMI_counts":
+            return "SINGLE_CELL_COUNT_PIPELINE"
+        if fmt_s == "H5AD":
+            return "SINGLE_CELL_OBJECT_PIPELINE"
+        if fmt_s in ("FASTQ", "SRA"):
+            return "RAW_READ_PIPELINE"
+        if fmt_s == "raw_counts":
+            return "BULK_RAW_COUNT_PIPELINE"
+    name_l = config.input_path.name.lower()
+    if name_l.endswith(".h5ad"):
+        return "SINGLE_CELL_OBJECT_PIPELINE"
+    if config.input_path.is_dir():
+        return "SINGLE_CELL_COUNT_PIPELINE"
+    if name_l.endswith((".fastq", ".fastq.gz", ".fq.gz", ".sra")):
+        return "RAW_READ_PIPELINE"
+    if name_l.endswith((".xlsx", ".xls")):
+        return "DIFFERENTIAL_EXPRESSION_PIPELINE"
+    return "BULK_RAW_COUNT_PIPELINE"
+
+
 def run_dataset_preflight(
     config: AnalysisRunConfig,
     min_free_disk_gb: float = 2.0,
@@ -131,6 +165,7 @@ def run_dataset_preflight(
 ) -> PreflightReport:
     """Executes comprehensive automatic preflight verification for a dataset configuration."""
     findings: list[PreflightFinding] = []
+    route_name = _infer_preflight_route(config)
     stage_eligibility: dict[str, StageStatus] = {
         "stage_1_routing": StageStatus.PASSED,
         "stage_3_metadata": StageStatus.PASSED,
@@ -145,14 +180,20 @@ def run_dataset_preflight(
         "stage_8c_pathway": StageStatus.PASSED,
         "stage_8d_evidence": StageStatus.PASSED,
     }
+    if route_name in ("PROCESSED_EXPRESSION_PIPELINE", "DIFFERENTIAL_EXPRESSION_PIPELINE"):
+        stage_eligibility["stage_6a_qc"] = StageStatus.NOT_APPLICABLE
+        stage_eligibility["stage_6c_normalization"] = StageStatus.NOT_APPLICABLE
 
     metadata = config.canonical_metadata or {}
     input_path = config.input_path
 
     # =========================================================================
-    # 1. FILE FORMAT & COUNT DATA SUITABILITY
+    # 1. FILE FORMAT & ROUTE-SPECIFIC INPUT SUITABILITY
     # =========================================================================
     matrix_cols: set[str] = set()
+    is_tabular_matrix_route = route_name in ("BULK_RAW_COUNT_PIPELINE", "PROCESSED_EXPRESSION_PIPELINE")
+    is_single_cell_dir = route_name == "SINGLE_CELL_COUNT_PIPELINE" and input_path.is_dir()
+
     if not input_path.exists():
         findings.append(PreflightFinding(
             category=PreflightCategory.FILE_FORMAT,
@@ -160,15 +201,22 @@ def run_dataset_preflight(
             check_name="input_file_exists",
             message=f"Input file does not exist at '{input_path}'.",
         ))
-    elif not input_path.is_file():
+    elif not input_path.is_file() and not is_single_cell_dir:
         findings.append(PreflightFinding(
             category=PreflightCategory.FILE_FORMAT,
             severity=PreflightSeverity.ERROR,
             check_name="input_file_regular",
             message=f"Input path '{input_path}' is not a regular file.",
         ))
+    elif is_single_cell_dir:
+        if not any(input_path.iterdir()):
+            findings.append(PreflightFinding(
+                category=PreflightCategory.FILE_FORMAT,
+                severity=PreflightSeverity.ERROR,
+                check_name="input_dir_non_empty",
+                message=f"Single-cell input directory '{input_path}' is empty.",
+            ))
     else:
-        # Check size
         if input_path.stat().st_size == 0:
             findings.append(PreflightFinding(
                 category=PreflightCategory.FILE_FORMAT,
@@ -176,8 +224,8 @@ def run_dataset_preflight(
                 check_name="input_file_non_empty",
                 message=f"Input file '{input_path.name}' is empty (0 bytes).",
             ))
-        else:
-            # Peek format and count values
+        elif is_tabular_matrix_route:
+            # Peek format and count/expression values
             try:
                 opener = gzip.open if input_path.suffix.lower() == ".gz" else open
                 with opener(input_path, "rt", encoding="utf-8", errors="replace") as f:
@@ -188,13 +236,11 @@ def run_dataset_preflight(
                         sep = ","
                     else:
                         sep = None
-                    
+
                     if sep:
                         cols = header_line.split(sep)
-                        # First column is usually gene ID
                         matrix_cols = set(cols[1:])
-                    
-                    # Read sample of data rows to verify non-negative numeric counts
+
                     rows_sampled = 0
                     has_negative = False
                     has_float = False
@@ -215,21 +261,22 @@ def run_dataset_preflight(
                                     pass
                         rows_sampled += 1
 
-                    if has_negative:
-                        findings.append(PreflightFinding(
-                            category=PreflightCategory.FILE_FORMAT,
-                            severity=PreflightSeverity.ERROR,
-                            check_name="count_non_negative",
-                            message="Count matrix contains negative values; strictly ineligible for raw-count DESeq2.",
-                        ))
-                    elif has_float:
-                        findings.append(PreflightFinding(
-                            category=PreflightCategory.FILE_FORMAT,
-                            severity=PreflightSeverity.WARNING,
-                            check_name="count_fractional_estimates",
-                            message="Count matrix contains fractional values (e.g. Salmon/RSEM/tximport estimates); requires justified nearest-integer discretization for DESeq2.",
-                            requires_approval=True,
-                        ))
+                    if route_name == "BULK_RAW_COUNT_PIPELINE":
+                        if has_negative:
+                            findings.append(PreflightFinding(
+                                category=PreflightCategory.FILE_FORMAT,
+                                severity=PreflightSeverity.ERROR,
+                                check_name="count_non_negative",
+                                message="Count matrix contains negative values; strictly ineligible for raw-count DESeq2.",
+                            ))
+                        elif has_float:
+                            findings.append(PreflightFinding(
+                                category=PreflightCategory.FILE_FORMAT,
+                                severity=PreflightSeverity.WARNING,
+                                check_name="count_fractional_estimates",
+                                message="Count matrix contains fractional values (e.g. Salmon/RSEM/tximport estimates); requires justified nearest-integer discretization for DESeq2.",
+                                requires_approval=True,
+                            ))
             except Exception as exc:
                 findings.append(PreflightFinding(
                     category=PreflightCategory.FILE_FORMAT,
