@@ -773,3 +773,184 @@ def test_raw_reads_route_planning_and_gating(tmp_path: Path):
     assert res.stage_records["stage_5_ingestion"].status == StageStatus.PASSED
     assert res.stage_records["stage_6a_qc"].status == StageStatus.BLOCKED
     assert "RAW_READ_ALIGNMENT_HANDOFF_REQUIRED" in res.stage_records["stage_6a_qc"].metrics["reason"]
+
+
+def _build_mapper_metadata(
+    study_id: str,
+    ctrl_ids: list[str],
+    trt_ids: list[str],
+    input_format: str | None = None,
+    asset_path: Path | None = None,
+) -> dict:
+    recs = []
+    for i, s_id in enumerate(ctrl_ids):
+        recs.append(RawSampleRecord(
+            sample_id=s_id,
+            attributes={
+                "condition": "control", "control_type": "vehicle", "compound": "DMSO",
+                "dose": "0.0", "dose_unit": "uM", "duration": "72", "duration_unit": "hours",
+                "stage": "Day 42", "species": "Homo sapiens", "cell_line": "H9",
+                "organoid": "forebrain organoid", "region": "cortex", "replicate": f"rep_{i+1}",
+            },
+            source_file="meta.csv", source_locator=f"ctrl_{i+1}",
+        ))
+    for i, s_id in enumerate(trt_ids):
+        recs.append(RawSampleRecord(
+            sample_id=s_id,
+            attributes={
+                "condition": "treatment", "compound": "Valproic Acid",
+                "dose": "1000.0", "dose_unit": "uM", "duration": "72", "duration_unit": "hours",
+                "stage": "Day 42", "species": "Homo sapiens", "cell_line": "H9",
+                "organoid": "forebrain organoid", "region": "cortex", "replicate": f"rep_{i+1}",
+            },
+            source_file="meta.csv", source_locator=f"trt_{i+1}",
+        ))
+    ctx = StudyContext(
+        study_id=study_id, study_title=f"Synthetic {study_id}", source_type="public",
+        public_accessions=({"namespace": "GEO", "identifier": study_id, "url": None},),
+        experiment_id="exp_01",
+    )
+    meta, _ = CanonicalMetadataMapper(target_dose_unit="uM", target_duration_unit="h").map_study(ctx, recs, source_reference="meta.csv")
+    if input_format and asset_path:
+        meta["input_data_assets"][0]["input_data_format"]["original_value"] = input_format
+        meta["input_data_assets"][0]["input_data_format"]["normalized_value"] = input_format
+        meta["input_data_assets"][0]["source_file_identifier_or_reference"]["original_value"] = str(asset_path)
+        meta["input_data_assets"][0]["source_file_identifier_or_reference"]["normalized_value"] = str(asset_path)
+    return meta
+
+
+def test_processed_expression_route_limma_trend_end_to_end(tmp_path: Path):
+    """Verify opted-in PROCESSED_EXPRESSION_PIPELINE executes limma-trend via dispatch_route_execution -> Stage 8."""
+    import pandas as pd
+
+    tpm_path = tmp_path / "gse_log2_tpm.tsv"
+    genes = [f"ENSG0000000000{i}" for i in range(1, 10)]
+    rows = []
+    for idx, g in enumerate(genes):
+        shift = 2.5 if idx < 3 else 0.0
+        rows.append({
+            "gene_id": g,
+            "GSM_C1": -1.2 + idx * 0.3,
+            "GSM_C2": -1.0 + idx * 0.3,
+            "GSM_C3": -1.1 + idx * 0.3,
+            "GSM_T1": -1.2 + idx * 0.3 + shift,
+            "GSM_T2": -1.0 + idx * 0.3 + shift,
+            "GSM_T3": -1.1 + idx * 0.3 + shift,
+        })
+    pd.DataFrame(rows).to_csv(tpm_path, sep="\t", index=False)
+
+    meta = _build_mapper_metadata(
+        study_id="GSE_PROC_LIMMA",
+        ctrl_ids=["GSM_C1", "GSM_C2", "GSM_C3"],
+        trt_ids=["GSM_T1", "GSM_T2", "GSM_T3"],
+        input_format="processed_expression_matrix",
+        asset_path=tpm_path,
+    )
+    meta["processing_provenance"] = {
+        "expression_unit": "TPM",
+        "transformation_scale": "log2",
+        "normalization_method": "tpm",
+        "software_pipeline": "RSEM v1.3.3",
+        "reference_annotation": "Ensembl Release 112",
+    }
+
+    r_bin = r"C:/Users/chari/.r/R-4.4.3/bin/x64/Rscript.exe"
+    if not Path(r_bin).exists():
+        r_bin = "Rscript"
+
+    config = AnalysisRunConfig(
+        dataset_id="GSE_PROC_LIMMA",
+        input_path=tpm_path,
+        canonical_metadata=meta,
+        output_base_dir=tmp_path / "runs",
+        r_binary_path=r_bin,
+        enable_processed_execution=True,
+        enable_stage8c=False,
+        enable_stage8d=False,
+    )
+
+    from src.pipeline.preflight import PreflightStatus, run_dataset_preflight
+    pf = run_dataset_preflight(config, check_r_packages=False)
+    assert pf.overall_status == PreflightStatus.READY
+
+    res = run_governed_pipeline(config=config)
+    assert res.manifest.overall_status == StageStatus.PASSED
+    assert res.stage_records["stage_1_routing"].metrics["route"] == "PROCESSED_EXPRESSION_PIPELINE"
+    assert res.stage_records["stage_6a_qc"].status == StageStatus.NOT_APPLICABLE
+    assert res.stage_records["stage_6c_normalization"].status == StageStatus.NOT_APPLICABLE
+    assert res.stage_records["stage_7b_deseq2"].status == StageStatus.PASSED
+    assert res.stage_records["stage_7b_deseq2"].metrics["engine"] == "limma-trend"
+    assert res.stage_records["stage_7b_deseq2"].metrics["test_statistic"] == "moderated_t"
+    assert res.stage_records["stage_8a_cross_study"].status == StageStatus.PASSED
+    de_df = pd.read_csv(res.artifacts["deseq2_results.csv"])
+    assert (de_df["analysis_method"] == "limma_trend").all()
+    assert (de_df["test_statistic_type"] == "moderated_t").all()
+    assert de_df["lfc_standard_error"].isna().all()
+
+
+def test_single_cell_route_gating_and_mixed_format_batch(tmp_path: Path):
+    """Verify SINGLE_CELL_COUNT_PIPELINE blocks cleanly when disabled and mixed-format batch isolates blocks."""
+    from src.pipeline.batch import BatchExecutionPlan, execute_governed_batch
+
+    # 1. Disabled single-cell UMI route must block cleanly without falling into bulk read_matrix
+    sc_dir = tmp_path / "sc_10x"
+    sc_dir.mkdir()
+    (sc_dir / "matrix.mtx.gz").write_bytes(b"placeholder")
+    sc_cfg = AnalysisRunConfig(
+        dataset_id="GSE_SC_DISABLED",
+        input_path=sc_dir,
+        canonical_metadata={"samples": [{"sample_id": "GSM_SC1", "condition_id": "c1"}]},
+        output_base_dir=tmp_path / "runs",
+        force_route="SINGLE_CELL_COUNT_PIPELINE",
+        enable_single_cell_execution=False,
+    )
+    sc_res = run_governed_pipeline(config=sc_cfg)
+    assert sc_res.manifest.overall_status == StageStatus.BLOCKED
+    assert "Single-cell" in (sc_res.error_message or "")
+
+    # 2. Mixed-format batch: blocked N=1 TPM + eligible published DE table
+    tpm_n1 = Path("tests/fixtures/gse232218_human_brain_organoid_tpm.tsv")
+    blocked_cfg = AnalysisRunConfig(
+        dataset_id="GSE_BLOCKED_TPM",
+        input_path=tpm_n1,
+        canonical_metadata={
+            "study": {"study_id": "GSE_BLOCKED_TPM", "study_title": "N=1 TPM"},
+            "samples": [
+                {"sample_id": "GSM7321024", "condition_id": "cond_vehicle", "biological_replicate_id": "rep1"},
+                {"sample_id": "GSM7321026", "condition_id": "cond_vpa200", "biological_replicate_id": "rep1"},
+            ],
+            "sequencing_assays": [{"assay_id": "a1", "sample_ids": ["GSM7321024", "GSM7321026"], "rna_seq_modality": "bulk_rna_seq"}],
+            "processing_provenance": {"expression_unit": "TPM", "transformation_scale": "linear", "normalization_method": "tpm"},
+        },
+        output_base_dir=tmp_path / "runs",
+        force_route="PROCESSED_EXPRESSION_PIPELINE",
+    )
+
+    deg_fixture = Path("tests/fixtures/vpa_organoid_deg_published.tsv")
+    deg_meta = _build_mapper_metadata(
+        study_id="E-MTAB-15191",
+        ctrl_ids=["AB66C1", "AB66C2", "AB67C1", "AB67C2"],
+        trt_ids=["AB66V1", "AB66V2", "AB67V1", "AB67V2"],
+    )
+    deg_cfg = AnalysisRunConfig(
+        dataset_id="E-MTAB-15191",
+        input_path=deg_fixture,
+        canonical_metadata=deg_meta,
+        output_base_dir=tmp_path / "runs",
+        force_route="DIFFERENTIAL_EXPRESSION_PIPELINE",
+        enable_deg_execution=True,
+        enable_stage8c=False,
+        enable_stage8d=False,
+    )
+
+    plan = BatchExecutionPlan(
+        configs=(blocked_cfg, deg_cfg),
+        continue_on_failure=True,
+        run_preflight=False,
+        output_base_dir=tmp_path / "runs",
+    )
+    report = execute_governed_batch(plan)
+    assert report.blocked_count == 1
+    assert report.passed_count == 1
+    assert report.dataset_results["GSE_BLOCKED_TPM"].status == "BLOCKED"
+    assert report.dataset_results["E-MTAB-15191"].status == "PASSED"
