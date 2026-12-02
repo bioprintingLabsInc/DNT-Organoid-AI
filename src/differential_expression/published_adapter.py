@@ -94,7 +94,13 @@ def _extract_contrast_context(
             selected_rel = relationships[0]
 
     conditions_by_id = {c.get("condition_id"): c for c in metadata.get("conditions", []) if "condition_id" in c}
+    exposures_by_cid = {e.get("condition_id"): e for e in metadata.get("exposures", []) if "condition_id" in e}
     samples = metadata.get("samples", [])
+
+    def _extract_val(val: Any) -> Any:
+        if isinstance(val, dict):
+            return val.get("normalized_value") if val.get("normalized_value") is not None else val.get("original_value")
+        return val
 
     if selected_rel is not None:
         context["relationship_id"] = selected_rel.get("relationship_id", "rel_1")
@@ -127,14 +133,47 @@ def _extract_contrast_context(
         context["control_replicate_count"] = len(ctrl_samples) if ctrl_samples else selected_rel.get("control_replicate_count", 3)
 
         trt_cond = conditions_by_id.get(treatment_cid, {})
-        context["agent_name"] = trt_cond.get("chemical_agent_name") or trt_cond.get("agent_name") or metadata.get("agent_name")
-        context["agent_identifier"] = trt_cond.get("chemical_agent_id") or trt_cond.get("agent_identifier") or metadata.get("agent_identifier")
-        context["vehicle"] = trt_cond.get("vehicle") or metadata.get("vehicle")
-        context["concentration_or_dose"] = trt_cond.get("concentration_or_dose") or trt_cond.get("dose_value") or metadata.get("concentration_or_dose")
-        context["concentration_or_dose_unit"] = trt_cond.get("concentration_or_dose_unit") or trt_cond.get("dose_unit") or metadata.get("concentration_or_dose_unit")
-        context["exposure_duration"] = trt_cond.get("exposure_duration") or metadata.get("exposure_duration")
-        context["exposure_duration_unit"] = trt_cond.get("exposure_duration_unit") or metadata.get("exposure_duration_unit")
-        context["developmental_age_or_stage_at_exposure"] = trt_cond.get("developmental_age_or_stage_at_exposure") or metadata.get("developmental_age_or_stage_at_exposure")
+        trt_exp = exposures_by_cid.get(treatment_cid, {})
+        context["agent_name"] = _extract_val(
+            trt_exp.get("agent_name")
+            or trt_cond.get("chemical_agent_name")
+            or trt_cond.get("agent_name")
+            or metadata.get("agent_name")
+        )
+        context["agent_identifier"] = _extract_val(
+            trt_exp.get("agent_identifier")
+            or trt_cond.get("chemical_agent_id")
+            or trt_cond.get("agent_identifier")
+            or metadata.get("agent_identifier")
+        )
+        context["vehicle"] = _extract_val(trt_exp.get("vehicle") or trt_cond.get("vehicle") or metadata.get("vehicle"))
+        context["concentration_or_dose"] = _extract_val(
+            trt_exp.get("concentration_or_dose")
+            or trt_cond.get("concentration_or_dose")
+            or trt_cond.get("dose_value")
+            or metadata.get("concentration_or_dose")
+        )
+        context["concentration_or_dose_unit"] = _extract_val(
+            trt_exp.get("concentration_or_dose_unit")
+            or trt_cond.get("concentration_or_dose_unit")
+            or trt_cond.get("dose_unit")
+            or metadata.get("concentration_or_dose_unit")
+        )
+        context["exposure_duration"] = _extract_val(
+            trt_exp.get("exposure_duration")
+            or trt_cond.get("exposure_duration")
+            or metadata.get("exposure_duration")
+        )
+        context["exposure_duration_unit"] = _extract_val(
+            trt_exp.get("exposure_duration_unit")
+            or trt_cond.get("exposure_duration_unit")
+            or metadata.get("exposure_duration_unit")
+        )
+        context["developmental_age_or_stage_at_exposure"] = _extract_val(
+            trt_exp.get("developmental_age_or_stage_at_exposure")
+            or trt_cond.get("developmental_age_or_stage_at_exposure")
+            or metadata.get("developmental_age_or_stage_at_exposure")
+        )
     else:
         # Fallback to direct metadata fields
         context["relationship_id"] = metadata.get("relationship_id", "rel_1")

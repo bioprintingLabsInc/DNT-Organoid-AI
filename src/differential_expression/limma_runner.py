@@ -226,14 +226,55 @@ def _extract_contrast_metadata(
         context["control_replicate_count"] = len(set(ctrl_bio))
 
         trt_cond = conditions_by_id.get(treatment_cid, {})
-        context["agent_name"] = trt_cond.get("chemical_agent_name") or trt_cond.get("agent_name") or metadata.get("agent_name")
-        context["agent_identifier"] = trt_cond.get("chemical_agent_id") or trt_cond.get("agent_identifier") or metadata.get("agent_identifier")
-        context["vehicle"] = trt_cond.get("vehicle") or metadata.get("vehicle")
-        context["concentration_or_dose"] = trt_cond.get("concentration_or_dose") or trt_cond.get("dose_value") or metadata.get("concentration_or_dose")
-        context["concentration_or_dose_unit"] = trt_cond.get("concentration_or_dose_unit") or trt_cond.get("dose_unit") or metadata.get("concentration_or_dose_unit")
-        context["exposure_duration"] = trt_cond.get("exposure_duration") or metadata.get("exposure_duration")
-        context["exposure_duration_unit"] = trt_cond.get("exposure_duration_unit") or metadata.get("exposure_duration_unit")
-        context["developmental_age_or_stage_at_exposure"] = trt_cond.get("developmental_age_or_stage_at_exposure") or metadata.get("developmental_age_or_stage_at_exposure")
+        exposures_by_cid = {
+            e.get("condition_id"): e
+            for e in metadata.get("exposures", [])
+            if isinstance(e, dict) and e.get("condition_id")
+        }
+        trt_exp = exposures_by_cid.get(treatment_cid, {})
+        context["agent_name"] = (
+            _extract_val(trt_exp.get("agent_name"))
+            or _extract_val(trt_cond.get("chemical_agent_name"))
+            or _extract_val(trt_cond.get("agent_name"))
+            or _extract_val(metadata.get("agent_name"))
+        )
+        context["agent_identifier"] = (
+            _extract_val(trt_exp.get("agent_identifier"))
+            or _extract_val(trt_cond.get("chemical_agent_id"))
+            or _extract_val(trt_cond.get("agent_identifier"))
+            or _extract_val(metadata.get("agent_identifier"))
+        )
+        context["vehicle"] = _extract_val(trt_cond.get("vehicle")) or _extract_val(metadata.get("vehicle"))
+        dose_val = _extract_val(trt_exp.get("concentration_or_dose"))
+        if dose_val is None:
+            dose_val = _extract_val(trt_cond.get("concentration_or_dose"))
+        if dose_val is None:
+            dose_val = _extract_val(trt_cond.get("dose_value"))
+        if dose_val is None:
+            dose_val = _extract_val(metadata.get("concentration_or_dose"))
+        context["concentration_or_dose"] = dose_val
+        context["concentration_or_dose_unit"] = (
+            _extract_val(trt_exp.get("concentration_or_dose_unit"))
+            or _extract_val(trt_cond.get("concentration_or_dose_unit"))
+            or _extract_val(trt_cond.get("dose_unit"))
+            or _extract_val(metadata.get("concentration_or_dose_unit"))
+        )
+        dur_val = _extract_val(trt_exp.get("exposure_duration"))
+        if dur_val is None:
+            dur_val = _extract_val(trt_cond.get("exposure_duration"))
+        if dur_val is None:
+            dur_val = _extract_val(metadata.get("exposure_duration"))
+        context["exposure_duration"] = dur_val
+        context["exposure_duration_unit"] = (
+            _extract_val(trt_exp.get("exposure_duration_unit"))
+            or _extract_val(trt_cond.get("exposure_duration_unit"))
+            or _extract_val(metadata.get("exposure_duration_unit"))
+        )
+        context["developmental_age_or_stage_at_exposure"] = (
+            _extract_val(trt_exp.get("developmental_age_or_stage_at_exposure"))
+            or _extract_val(trt_cond.get("developmental_age_or_stage_at_exposure"))
+            or _extract_val(metadata.get("developmental_age_or_stage_at_exposure"))
+        )
     else:
         # No verified relationship found - do NOT guess controls or fabricate relationships
         context["relationship_id"] = None

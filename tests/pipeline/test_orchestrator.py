@@ -72,7 +72,7 @@ def _build_synthetic_canonical_metadata(
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -91,7 +91,7 @@ def _build_synthetic_canonical_metadata(
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -114,7 +114,7 @@ def _build_synthetic_canonical_metadata(
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -134,7 +134,7 @@ def _build_synthetic_canonical_metadata(
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -153,7 +153,7 @@ def _build_synthetic_canonical_metadata(
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -172,7 +172,7 @@ def _build_synthetic_canonical_metadata(
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -602,7 +602,7 @@ def test_published_deg_table_route_end_to_end(tmp_path: Path):
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -624,7 +624,7 @@ def test_published_deg_table_route_end_to_end(tmp_path: Path):
                     "dose_unit": "uM",
                     "duration": "24",
                     "duration_unit": "hours",
-                    "stage": "Day 28",
+                    "exposure_start_stage": "Day 28",
                     "species": "Homo sapiens",
                     "cell_line": "H9",
                     "organoid": "cerebral organoid",
@@ -686,6 +686,21 @@ def test_published_deg_table_route_end_to_end(tmp_path: Path):
     df_de = pd.read_csv(deseq2_csv)
     assert "AB66V1" in df_de["treatment_gsm_ids"].iloc[0]
     assert "AB66C1" in df_de["control_gsm_ids"].iloc[0]
+
+    # Verify Stage 8A & Stage 8D canonical metadata propagation
+    reg_df = pd.read_csv(res.artifacts["condition_gene_response_registry.csv"])
+    assert (reg_df["study_id"] == "E-MTAB-15191").all()
+    assert (reg_df["compound_name"] == "Valproic Acid").all()
+    assert (reg_df["dose_value"] == 200.0).all()
+    assert (reg_df["exposure_duration"] == 24.0).all()
+    assert (reg_df["developmental_stage"] == "Day 28").all()
+
+    ev_files = [p for k, p in res.artifacts.items() if k.startswith("chemical_gene_pathway_evidence_")]
+    assert len(ev_files) >= 1
+    ev_df = pd.read_csv(ev_files[0])
+    assert (ev_df["study_id"] == "E-MTAB-15191").all()
+    assert (ev_df["compound_name"] == "Valproic Acid").all()
+    assert (ev_df["dose_value"] == 200.0).all()
 
 
 def test_processed_expression_route_blocks_deseq2(tmp_path: Path):
@@ -811,6 +826,9 @@ def _build_mapper_metadata(
         experiment_id="exp_01",
     )
     meta, _ = CanonicalMetadataMapper(target_dose_unit="uM", target_duration_unit="h").map_study(ctx, recs, source_reference="meta.csv")
+    for exp in meta.get("exposures", []):
+        if isinstance(exp, dict):
+            exp["developmental_age_or_stage_at_exposure"] = {"original_value": "Day 42", "normalized_value": "Day 42", "value_status": "reported", "assertion_provenance_ids": []}
     if input_format and asset_path:
         meta["input_data_assets"][0]["input_data_format"]["original_value"] = input_format
         meta["input_data_assets"][0]["input_data_format"]["normalized_value"] = input_format
@@ -888,6 +906,17 @@ def test_processed_expression_route_limma_trend_end_to_end(tmp_path: Path):
     assert (de_df["analysis_method"] == "limma_trend").all()
     assert (de_df["test_statistic_type"] == "moderated_t").all()
     assert de_df["lfc_standard_error"].isna().all()
+    reg_df = pd.read_csv(res.artifacts["condition_gene_response_registry.csv"])
+    assert (reg_df["study_id"] == "GSE_PROC_LIMMA").all()
+    assert (reg_df["compound_name"] == "Valproic Acid").all()
+    assert (reg_df["dose_value"] == 1000.0).all()
+    assert (reg_df["exposure_duration"] == 72.0).all()
+    assert (reg_df["developmental_stage"] == "Day 42").all()
+    ev_files = [p for k, p in res.artifacts.items() if k.startswith("chemical_gene_pathway_evidence_")]
+    assert len(ev_files) >= 1
+    ev_df = pd.read_csv(ev_files[0])
+    assert (ev_df["compound_name"] == "Valproic Acid").all()
+    assert (ev_df["dose_value"] == 1000.0).all()
 
 
 def test_single_cell_route_gating_and_mixed_format_batch(tmp_path: Path):
@@ -1031,3 +1060,15 @@ def test_single_cell_h5ad_pseudobulk_end_to_end(tmp_path: Path):
     assert res.stage_records["stage_8a_cross_study"].status == StageStatus.PASSED
     assert res.stage_records["stage_8c_pathway"].status == StageStatus.PASSED
     assert res.stage_records["stage_8d_evidence"].status == StageStatus.PASSED
+    import pandas as pd
+    reg_df = pd.read_csv(res.artifacts["condition_gene_response_registry.csv"])
+    assert (reg_df["study_id"] == "GSE_SC_PB").all()
+    assert (reg_df["compound_name"] == "Valproic Acid").all()
+    assert (reg_df["dose_value"] == 1000.0).all()
+    assert (reg_df["exposure_duration"] == 72.0).all()
+    assert (reg_df["developmental_stage"] == "Day 42").all()
+    ev_files = [p for k, p in res.artifacts.items() if k.startswith("chemical_gene_pathway_evidence_")]
+    assert len(ev_files) >= 1
+    ev_df = pd.read_csv(ev_files[0])
+    assert (ev_df["compound_name"] == "Valproic Acid").all()
+    assert (ev_df["dose_value"] == 1000.0).all()

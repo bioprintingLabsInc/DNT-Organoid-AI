@@ -359,6 +359,18 @@ def aggregate_pseudobulk(
             "metadata_validation_status": "not_validated",
         })
 
+    # Preserve original study_id from template if caller left default "pseudobulk_study"
+    if study_id == "pseudobulk_study":
+        t_studies = template.get("studies", [])
+        if t_studies and isinstance(t_studies[0], dict) and t_studies[0].get("study_id"):
+            study_id = str(t_studies[0]["study_id"])
+
+    # Preserve exposures from template without fabrication
+    template_exposures = [
+        dict(e) for e in template.get("exposures", [])
+        if isinstance(e, dict)
+    ]
+
     # Treatment Control Relationships
     # NEVER infer control status or fabricate relationships! Only preserve verified relationships from template.
     template_rels = [
@@ -382,7 +394,7 @@ def aggregate_pseudobulk(
         "biological_sources": sources_list,
         "organoid_contexts": contexts_list,
         "samples": samples_list,
-        "exposures": [],
+        "exposures": template_exposures,
         "treatment_control_relationships": relationships_list,
         "sample_comparison_exceptions": [],
         "sequencing_assays": [{
