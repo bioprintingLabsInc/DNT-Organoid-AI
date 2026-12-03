@@ -588,6 +588,25 @@ This index provides the permanent, cryptographically verified record of validate
 
 ---
 
+### GSE63935 — Human H1-Derived 3D Neural Constructs, 66-Chemical Screen `log2(TPM+1)` (`limma-trend`, Wave 13)
+
+- **Dataset Accession:** `GSE63935`
+- **Biological System:** Human H1 hESC-derived 3D neural constructs (`NPC + EC + MSC + MG` on PEG hydrogels; Day 16 and Day 21; RSEM `log2(TPM+1)`)
+- **Production Run ID:** `RUN_20261202_213655_GSE63935_9e2bbdec`
+- **Execution Window:** `2026-12-02T21:36:55+00:00` to `2026-12-03T21:18:08+00:00`
+- **Pipeline Execution Route:** `PROCESSED_EXPRESSION_PIPELINE` (`limma-trend`, DESeq2 blocked)
+- **Execution Git SHA:** `a12670a`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 272 GSM samples (66 chemicals × Day 16 & Day 21, 2 replicates/arm vs 4 untreated controls/day: `GSM1560720`–`723`, `GSM1560866`–`869`; 2 `T35` Kainate comparisons excluded as absent from author `Dataset S7`/`S8`; missing `exposure_duration` preserved as `unknown`)
+- **Statistical Model Design:** `limma-trend` moderated t-statistic (132 contrasts; `lfc_standard_error` preserved as `None`; Stage 6A/6C `NOT_APPLICABLE`)
+- **Scientific Outputs:** 2,483,976 Stage 8A records, 659,400 GO BP / 45,585 KEGG pathway records, 16,678,089 Stage 8D evidence records
+- **Archive Filename:** `RUN_20261202_213655_GSE63935_9e2bbdec.tar.gz` (`2,222,780,428` bytes, SHA-256 `7fedac0fe53877cea1072a19a741a93a33e4cb1008c980a46553eaf27afff788`, split into 2 GitHub Release parts `< 2 GiB`)
+  - `part00`: `1,200,000,000` bytes, SHA-256 `92295c64a30ef2e1659cb8103db38ce2feeb3036f6d60c9f09f9ef4056d1a43c`, Asset ID `829141519` (`RA_kwDOUMi5T84xa7IP`)
+  - `part01`: `1,022,780,428` bytes, SHA-256 `d6bdb369c6eaf62c10cd362e3fe76170c601ff3c2d781352ef24c4a37f6c25b1`, Asset ID `829141505` (`RA_kwDOUMi5T84xa7IB`)
+- **GitHub Release Download URLs:** [part00](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave13-results/RUN_20261202_213655_GSE63935_9e2bbdec.tar.gz.part00) | [part01](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave13-results/RUN_20261202_213655_GSE63935_9e2bbdec.tar.gz.part01)
+
+---
+
 ## 3. Cryptographic Verification Protocol
 
 To unpack and independently verify any backed-up run on another environment:
