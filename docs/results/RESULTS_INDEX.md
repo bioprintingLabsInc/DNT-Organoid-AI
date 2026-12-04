@@ -607,6 +607,51 @@ This index provides the permanent, cryptographically verified record of validate
 
 ---
 
+### GSE129241 — Human hES-Derived Induced Neurons, VPA `log2(FPKM+1)` (`limma-trend`, Wave 14)
+
+- **Dataset Accession:** `GSE129241`
+- **Biological System:** Human `hES-iN` directly reprogrammed neurons (Day 1, Day 21, and Day 50–56 exposed to 1 mM Valproic Acid [Chanda et al., *Cell Stem Cell* 2019, PMID `31155484`, Fig. 5A] vs H2O vehicle for 72–96 h; Cuffdiff `log2(FPKM+1)`)
+- **Production Run ID:** `RUN_20261204_214650_GSE129241_28d28990`
+- **Execution Window:** `2026-12-04T21:46:50+00:00` to `2026-12-04T21:58:28+00:00`
+- **Pipeline Execution Route:** `PROCESSED_EXPRESSION_PIPELINE` (`limma-trend`, DESeq2 blocked)
+- **Execution Git SHA:** `548ad77`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 22 GSM samples (`GSM3703362`–`369` Day 1 4v4; `GSM3723486`–`493` Day 21 4v4; `GSM3703370`–`375` Day 50–56 3v3; exact duration range `72–96 h` preserved as `exposure_duration=NaN`)
+- **Statistical Model Design:** `limma-trend` moderated t-statistic (3 stage-stratified contrasts; `CollisionDisposition: EXCLUDE_COLLIDING_FEATURES`; `lfc_standard_error` preserved as `None`; Stage 6A/6C `NOT_APPLICABLE`)
+- **Scientific Outputs:** 66,591 Stage 8A records, 1,044 KEGG pathway records (0 GO BP pathways), 88,487 Stage 8D evidence records (memory-bounded per-contrast streaming)
+- **Archive Filename:** `RUN_20261204_214650_GSE129241_28d28990.tar.gz` (`16,630,970` bytes)
+- **Archive SHA-256:** `7b051eaa7d20ad309d3e6f2762e6d160ac6ac1ffb8c03ea714e91064cc5c2843`
+- **GitHub Release Asset ID:** `834134959` (`RA_kwDOUMi5T84xt-Ov`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave14-results/RUN_20261204_214650_GSE129241_28d28990.tar.gz)
+
+---
+
+### GSE294524 — Human H1 Brain Organoids, Propofol Raw Gene Counts (Wave 14)
+
+- **Dataset Accession:** `GSE294524`
+- **Biological System:** Human `H1 ESC` brain organoids (Batch 1 Day 47/60 and Batch 2 Day 77/90 exposed to 50 µM Propofol for 72 h vs DMSO vehicle; CLC Genomics Workbench v23.0.2 `Total gene reads`, intersected `21,507` Ensembl genes across both batches)
+- **Production Run ID:** `RUN_20261204_214522_GSE294524_0abf6924`
+- **Execution Window:** `2026-12-04T21:45:22+00:00` to `2026-12-04T21:55:27+00:00`
+- **Pipeline Execution Route:** `BULK_RAW_COUNT_PIPELINE`
+- **Execution Git SHA:** `548ad77`
+- **Overall Status:** `PASSED`
+- **Sample Count:** 20 GSM samples (`GSM8908456`–`465` Batch 1 Day 47/60 5v5; `GSM8908466`–`475` Batch 2 Day 77/90 5v5)
+- **Statistical Model Design:** `~ condition` (2 batch-stratified contrasts; Stage 8B gated `BLOCKED_HETEROGENEOUS_CONDITIONS`)
+- **Scientific Outputs:** 4,220 significant DEGs (`FDR < 0.05`), 43,002 Stage 8A records, 10,004 GO BP / 696 KEGG pathway records, 303,754 Stage 8D evidence records (memory-bounded per-contrast streaming)
+- **Archive Filename:** `RUN_20261204_214522_GSE294524_0abf6924.tar.gz` (`42,599,460` bytes)
+- **Archive SHA-256:** `48d84bc55dc35f75389697a76a526b1226680c0a1d76d9fb17adbebb3ed49fdd`
+- **GitHub Release Asset ID:** `834135845` (`RA_kwDOUMi5T84xt-cl`)
+- **GitHub Release Download URL:** [Download Archive](https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/download/v2026.12-wave14-results/RUN_20261204_214522_GSE294524_0abf6924.tar.gz)
+
+---
+
+### Deferred / Unsupported v21 Candidate Datasets
+
+- **`GSE210682` (Methadone, 2 contrasts):** GEO `GSE210682_ProcessedData_Counts.csv.gz` omits all gene identifiers (14 unlabeled numeric count columns only, with no GSM supplementary files); cannot be mapped without fabrication and requires FASTQ/SRA recovery (`RAW_READ_PIPELINE`).
+- **`GSE209962` (5 contrasts):** `Expression profiling by array` (**microarray**); unsupported by RNA-seq pipelines.
+
+---
+
 ## 3. Cryptographic Verification Protocol
 
 To unpack and independently verify any backed-up run on another environment:
