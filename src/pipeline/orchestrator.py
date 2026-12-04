@@ -1279,9 +1279,11 @@ def run_governed_pipeline(
             duration_seconds=0.0,
         )
 
-    # 17. Stage 8D: Compound-Gene-Pathway Evidence Synthesis
+    # 17. Stage 8D: Compound-Gene-Pathway Evidence Synthesis (memory-bounded per-contrast streaming)
     evidence_dataset: Any = None
     if config.enable_stage8d and registry is not None:
+        import gc
+
         t0 = time.perf_counter()
         st8d_start = datetime.now(timezone.utc).isoformat()
 
@@ -1291,32 +1293,50 @@ def run_governed_pipeline(
             pathway_results_all = list(all_go_results) + list(all_kegg_results)
             pw_status = PathwayEvidenceStatus.AVAILABLE if pathway_results_all else PathwayEvidenceStatus.NOT_AVAILABLE
 
-        ev_dataset, ev_qc = build_stage8d_evidence_pipeline(
-            registry=registry,
-            pathway_results=pathway_results_all if pathway_results_all else None,
-            pathway_status=pw_status,
-            contrast_id=None,
-            dataset_id=config.dataset_id,
-        )
-        evidence_dataset = ev_dataset
+        distinct_cids = sorted(list({r.contrast_id for r in registry.records}))
         ev_csv_path = run_dir / "chemical_gene_pathway_evidence.csv"
-        export_evidence_to_csv(ev_dataset, ev_csv_path)
-        created_artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
+        total_evidence_records = 0
+        all_qc_valid = True
 
-        # Export separate per-contrast evidence CSVs
-        distinct_cids = sorted(list({r.contrast_id for r in ev_dataset.records}))
-        for c_id in distinct_cids:
-            c_records = tuple(r for r in ev_dataset.records if r.contrast_id == c_id)
-            c_cg = tuple(cg for cg in ev_dataset.chemical_gene_records if cg.exposure.contrast_id == c_id)
-            c_cp = tuple(cp for cp in ev_dataset.chemical_pathway_records if cp.exposure.contrast_id == c_id)
-            if c_records:
-                c_dataset = ChemicalGenePathwayEvidenceDataset(
+        if len(distinct_cids) <= 1:
+            ev_dataset, ev_qc = build_stage8d_evidence_pipeline(
+                registry=registry,
+                pathway_results=pathway_results_all if pathway_results_all else None,
+                pathway_status=pw_status,
+                contrast_id=None,
+                dataset_id=config.dataset_id,
+            )
+            evidence_dataset = ev_dataset
+            export_evidence_to_csv(ev_dataset, ev_csv_path)
+            created_artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
+            total_evidence_records = len(ev_dataset.records)
+            all_qc_valid = bool(ev_qc.is_valid)
+
+            for c_id in distinct_cids:
+                safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
+                if len(safe_cid) > 40:
+                    cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
+                    safe_cid = f"{safe_cid[:31]}_{cid_hash}"
+                c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
+                export_evidence_to_csv(ev_dataset, c_ev_path)
+                created_artifacts[c_ev_path.name] = c_ev_path
+        else:
+            pw_by_cid: dict[str, list[Any]] = {}
+            for pw in pathway_results_all:
+                pw_by_cid.setdefault(pw.contrast_id, []).append(pw)
+
+            if ev_csv_path.exists():
+                ev_csv_path.unlink()
+
+            for idx, c_id in enumerate(distinct_cids):
+                c_pw = pw_by_cid.get(c_id, [])
+                c_pw_status = PathwayEvidenceStatus.AVAILABLE if c_pw else PathwayEvidenceStatus.NOT_AVAILABLE
+                c_dataset, c_qc = build_stage8d_evidence_pipeline(
+                    registry=registry,
+                    pathway_results=c_pw if c_pw else None,
+                    pathway_status=c_pw_status,
+                    contrast_id=c_id,
                     dataset_id=config.dataset_id,
-                    records=c_records,
-                    chemical_gene_records=c_cg,
-                    chemical_pathway_records=c_cp,
-                    created_at=ev_dataset.created_at,
-                    analysis_version=ev_dataset.analysis_version,
                 )
                 safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
                 if len(safe_cid) > 40:
@@ -1325,6 +1345,22 @@ def run_governed_pipeline(
                 c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
                 export_evidence_to_csv(c_dataset, c_ev_path)
                 created_artifacts[c_ev_path.name] = c_ev_path
+
+                # Stream-append per-contrast CSV into master evidence CSV without holding all contrasts in RAM
+                with open(c_ev_path, "r", encoding="utf-8") as src_f, open(
+                    ev_csv_path, "w" if idx == 0 else "a", encoding="utf-8"
+                ) as dst_f:
+                    if idx > 0:
+                        next(src_f, None)
+                    for line in src_f:
+                        dst_f.write(line)
+
+                total_evidence_records += len(c_dataset.records)
+                all_qc_valid = all_qc_valid and bool(c_qc.is_valid)
+                del c_dataset, c_qc
+                gc.collect()
+
+            created_artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
 
         st8d_dur = time.perf_counter() - t0
         st8d_end = datetime.now(timezone.utc).isoformat()
@@ -1338,13 +1374,13 @@ def run_governed_pipeline(
             duration_seconds=st8d_dur,
             output_files=("chemical_gene_pathway_evidence.csv",),
             metrics={
-                "total_evidence_records": len(ev_dataset.records),
+                "total_evidence_records": total_evidence_records,
                 "pathway_evidence_status": str(pw_status),
-                "is_qc_valid": ev_qc.is_valid,
+                "is_qc_valid": all_qc_valid,
                 "contrasts_evaluated": len(distinct_cids),
             },
         )
-        logger.info(f"Stage 8D Evidence Synthesis finished: {len(ev_dataset.records)} evidence records across {len(distinct_cids)} contrasts.")
+        logger.info(f"Stage 8D Evidence Synthesis finished: {total_evidence_records} evidence records across {len(distinct_cids)} contrasts.")
     else:
         stage_records["stage_8d_evidence"] = StageExecutionRecord(
             stage_id="stage_8d_evidence",

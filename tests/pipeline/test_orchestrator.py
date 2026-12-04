@@ -230,59 +230,62 @@ def _mock_deseq2_runner_factory(canonical_genes: list[str]):
     """Construct a deterministic mock DESeq2 runner that emulates Stage 7B output."""
     def mock_runner(contrast_dataset):
         from src.response_builder.models import Status as BuildStatus
-        c = contrast_dataset.contrasts[0]
-        results = []
-        for i, g_id in enumerate(canonical_genes):
-            lfc = 1.8 if i < 15 else (-1.5 if i < 30 else 0.05)
-            stat = 4.2 if i < 15 else (-3.8 if i < 30 else 0.2)
-            p_val = 0.0001 if i < 30 else 0.65
-            padj = 0.002 if i < 30 else 0.75
-            results.append(
-                GeneDifferentialExpressionResult(
-                    canonical_gene_id=g_id,
-                    approved_symbol=f"SYM_{g_id[-4:]}",
-                    base_mean=250.0,
-                    log2_fold_change=lfc,
-                    lfc_standard_error=0.25,
-                    wald_statistic=stat,
-                    p_value=p_val,
-                    adjusted_p_value_bh=padj,
+        crs = []
+        for c in contrast_dataset.contrasts:
+            results = []
+            for i, g_id in enumerate(canonical_genes):
+                lfc = 1.8 if i < 15 else (-1.5 if i < 30 else 0.05)
+                stat = 4.2 if i < 15 else (-3.8 if i < 30 else 0.2)
+                p_val = 0.0001 if i < 30 else 0.65
+                padj = 0.002 if i < 30 else 0.75
+                results.append(
+                    GeneDifferentialExpressionResult(
+                        canonical_gene_id=g_id,
+                        approved_symbol=f"SYM_{g_id[-4:]}",
+                        base_mean=250.0,
+                        log2_fold_change=lfc,
+                        lfc_standard_error=0.25,
+                        wald_statistic=stat,
+                        p_value=p_val,
+                        adjusted_p_value_bh=padj,
+                    )
+                )
+            crs.append(
+                DifferentialExpressionContrastResult(
+                    contrast_id=c.contrast_id,
+                    study_id=c.study_id,
+                    experiment_id=c.experiment_id,
+                    cohort_id=c.cohort_id,
+                    relationship_id=c.relationship_id,
+                    treatment_condition_id=c.treatment_condition_id,
+                    matched_control_condition_ids=c.matched_control_condition_ids,
+                    treatment_sample_ids=c.treatment_sample_ids,
+                    control_sample_ids=c.control_sample_ids,
+                    treatment_biological_replicate_ids=c.treatment_biological_replicate_ids,
+                    control_biological_replicate_ids=c.control_biological_replicate_ids,
+                    treatment_replicate_count=c.treatment_replicate_count,
+                    control_replicate_count=c.control_replicate_count,
+                    treatment_exposures=c.treatment_exposures,
+                    agent_name=c.agent_name,
+                    agent_identifier=c.agent_identifier,
+                    vehicle=c.vehicle,
+                    concentration_or_dose=c.concentration_or_dose,
+                    concentration_or_dose_unit=c.concentration_or_dose_unit,
+                    developmental_age_or_stage_at_exposure=c.developmental_age_or_stage_at_exposure,
+                    exposure_duration=c.exposure_duration,
+                    exposure_duration_unit=c.exposure_duration_unit,
+                    organoid_context_ids=c.organoid_context_ids,
+                    biological_source_ids=c.biological_source_ids,
+                    gene_results=tuple(results),
+                    excluded_genes=(),
+                    status=ContrastStatus.ELIGIBLE,
+                    total_input_genes_count=len(results),
                 )
             )
-        cr = DifferentialExpressionContrastResult(
-            contrast_id=c.contrast_id,
-            study_id=c.study_id,
-            experiment_id=c.experiment_id,
-            cohort_id=c.cohort_id,
-            relationship_id=c.relationship_id,
-            treatment_condition_id=c.treatment_condition_id,
-            matched_control_condition_ids=c.matched_control_condition_ids,
-            treatment_sample_ids=c.treatment_sample_ids,
-            control_sample_ids=c.control_sample_ids,
-            treatment_biological_replicate_ids=c.treatment_biological_replicate_ids,
-            control_biological_replicate_ids=c.control_biological_replicate_ids,
-            treatment_replicate_count=c.treatment_replicate_count,
-            control_replicate_count=c.control_replicate_count,
-            treatment_exposures=c.treatment_exposures,
-            agent_name=c.agent_name,
-            agent_identifier=c.agent_identifier,
-            vehicle=c.vehicle,
-            concentration_or_dose=c.concentration_or_dose,
-            concentration_or_dose_unit=c.concentration_or_dose_unit,
-            developmental_age_or_stage_at_exposure=c.developmental_age_or_stage_at_exposure,
-            exposure_duration=c.exposure_duration,
-            exposure_duration_unit=c.exposure_duration_unit,
-            organoid_context_ids=c.organoid_context_ids,
-            biological_source_ids=c.biological_source_ids,
-            gene_results=tuple(results),
-            excluded_genes=(),
-            status=ContrastStatus.ELIGIBLE,
-            total_input_genes_count=len(results),
-        )
         return DifferentialExpressionDataset(
             status=BuildStatus.PASS,
             findings=(),
-            contrast_results=(cr,),
+            contrast_results=tuple(crs),
             source_asset_id="asset_synth",
             reference_identity="ensembl_112",
             builder_version="1.0.0",
@@ -1072,3 +1075,49 @@ def test_single_cell_h5ad_pseudobulk_end_to_end(tmp_path: Path):
     ev_df = pd.read_csv(ev_files[0])
     assert (ev_df["compound_name"] == "Valproic Acid").all()
     assert (ev_df["dose_value"] == 1000.0).all()
+
+
+def test_multi_contrast_memory_bounded_stage8d(tmp_path: Path):
+    """Verify multi-contrast Stage 8D executes per-contrast streaming and produces exact master + per-contrast CSVs."""
+    gene_ids = ["ENSG00000141510", "ENSG00000171862", "ENSG00000134057"]
+    samples = [f"GSM_MC{i}" for i in range(1, 10)]
+    counts_path = tmp_path / "counts.tsv"
+    rows = ["Geneid\t" + "\t".join(samples)]
+    for g in gene_ids:
+        rows.append(f"{g}\t" + "\t".join(["100"] * len(samples)))
+    counts_path.write_text("\n".join(rows), encoding="utf-8")
+
+    recs = []
+    for i, s in enumerate(samples[:3]):
+        recs.append(RawSampleRecord(sample_id=s, attributes={"condition": "control", "control_type": "vehicle", "compound": "DMSO", "dose": "0.0", "dose_unit": "uM", "duration": "24", "duration_unit": "hours", "exposure_start_stage": "Day 14", "species": "Homo sapiens", "cell_line": "H9", "organoid": "forebrain organoid", "region": "cortex", "replicate": s}, source_file="m.csv", source_locator=s))
+    for i, s in enumerate(samples[3:6]):
+        recs.append(RawSampleRecord(sample_id=s, attributes={"condition": "treatment", "compound": "Valproic Acid", "dose": "100.0", "dose_unit": "uM", "duration": "24", "duration_unit": "hours", "exposure_start_stage": "Day 14", "species": "Homo sapiens", "cell_line": "H9", "organoid": "forebrain organoid", "region": "cortex", "replicate": s}, source_file="m.csv", source_locator=s))
+    for i, s in enumerate(samples[6:9]):
+        recs.append(RawSampleRecord(sample_id=s, attributes={"condition": "treatment", "compound": "Valproic Acid", "dose": "500.0", "dose_unit": "uM", "duration": "24", "duration_unit": "hours", "exposure_start_stage": "Day 14", "species": "Homo sapiens", "cell_line": "H9", "organoid": "forebrain organoid", "region": "cortex", "replicate": s}, source_file="m.csv", source_locator=s))
+
+    ctx = StudyContext(study_id="GSE_MC_8D", study_title="Multi-contrast Stage 8D test", source_type="public", experiment_id="exp_mc")
+    meta, _ = CanonicalMetadataMapper(target_dose_unit="uM", target_duration_unit="h").map_study(ctx, recs, source_reference="m.csv")
+
+    config = AnalysisRunConfig(
+        dataset_id="GSE_MC_8D",
+        input_path=counts_path,
+        canonical_metadata=meta,
+        output_base_dir=tmp_path / "runs",
+        enable_stage8a=True,
+        enable_stage8b=False,
+        enable_stage8c=True,
+        enable_stage8d=True,
+    )
+    res = run_governed_pipeline(config=config, mock_deseq2_runner=_mock_deseq2_runner_factory(gene_ids), mock_gsea_runner=_mock_gsea_runner)
+    assert res.manifest.overall_status == StageStatus.PASSED
+    s8d = res.stage_records["stage_8d_evidence"]
+    assert s8d.status == StageStatus.PASSED
+    assert s8d.metrics["contrasts_evaluated"] == 2
+    assert s8d.metrics["is_qc_valid"] is True
+
+    master_df = pd.read_csv(res.artifacts["chemical_gene_pathway_evidence.csv"])
+    assert len(master_df) == s8d.metrics["total_evidence_records"]
+    assert set(master_df["dose_value"].dropna().unique()) == {100.0, 500.0}
+    per_c_files = [p for k, p in res.artifacts.items() if k.startswith("chemical_gene_pathway_evidence_")]
+    assert len(per_c_files) == 2
+    assert sum(len(pd.read_csv(p)) for p in per_c_files) == len(master_df)
