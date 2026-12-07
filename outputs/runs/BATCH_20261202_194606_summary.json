@@ -1,0 +1,80 @@
+{
+  "batch_id": "BATCH_20261202_194606",
+  "total_datasets": 1,
+  "passed_count": 1,
+  "blocked_count": 0,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "dataset_results": {
+    "GSE187006": {
+      "dataset_id": "GSE187006",
+      "status": "PASSED",
+      "run_id": "RUN_20261202_194608_GSE187006_c8656104",
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261202_194608_GSE187006_c8656104",
+      "preflight_report": {
+        "dataset_id": "GSE187006",
+        "overall_status": "REVIEW_REQUIRED",
+        "findings": [
+          {
+            "category": "DESIGN_VALIDITY",
+            "severity": "WARNING",
+            "check_name": "unmodeled_batch_covariates",
+            "message": "Sample metadata records 2 distinct biological donors, but design formula '~ condition' does not model donor. Explicit approval required.",
+            "requires_approval": true,
+            "context": {}
+          },
+          {
+            "category": "STAGE_ELIGIBILITY",
+            "severity": "INFO",
+            "check_name": "stage_8b_heterogeneous_gating",
+            "message": "Stage 8B within-study co-expression is ELIGIBILITY: BLOCKED (4 heterogeneous experimental conditions detected). Prevents Simpson's paradox and bimodal mean-shift false positives.",
+            "requires_approval": false,
+            "context": {
+              "conditions_count": 4
+            }
+          }
+        ],
+        "stage_eligibility": {
+          "stage_1_routing": "PASSED",
+          "stage_3_metadata": "PASSED",
+          "stage_5_ingestion": "PASSED",
+          "stage_6a_qc": "NOT_APPLICABLE",
+          "stage_6b_harmonization": "PASSED",
+          "stage_6c_normalization": "NOT_APPLICABLE",
+          "stage_7a_contrasts": "PASSED",
+          "stage_7b_deseq2": "PASSED",
+          "stage_8a_cross_study": "PASSED",
+          "stage_8b_coresponse": "BLOCKED",
+          "stage_8c_pathway": "PASSED",
+          "stage_8d_evidence": "PASSED"
+        },
+        "summary_message": "Preflight REVIEW REQUIRED: 1 scientific issue(s) require explicit approval (unmodeled_batch_covariates).",
+        "has_approval_required_findings": true,
+        "approval_required_checks": [
+          "unmodeled_batch_covariates"
+        ],
+        "advisory_checks": []
+      },
+      "stage_statuses": {
+        "stage_1_routing": "PASSED",
+        "stage_3_metadata": "PASSED",
+        "stage_5_ingestion": "PASSED",
+        "stage_6a_qc": "NOT_APPLICABLE",
+        "stage_6b_harmonization": "PASSED",
+        "stage_6c_normalization": "NOT_APPLICABLE",
+        "stage_7a_contrasts": "PASSED",
+        "stage_7b_deseq2": "PASSED",
+        "stage_8a_cross_study": "PASSED",
+        "stage_8b_coresponse": "BLOCKED",
+        "stage_8c_pathway": "PASSED",
+        "stage_8d_evidence": "PASSED"
+      },
+      "duration_seconds": 676.2609488000162,
+      "error_message": null
+    }
+  },
+  "start_time_utc": "2026-12-02T19:46:06.433642+00:00",
+  "end_time_utc": "2026-12-02T19:57:22.695842+00:00",
+  "duration_seconds": 676.2621619999409,
+  "overall_success": true
+}

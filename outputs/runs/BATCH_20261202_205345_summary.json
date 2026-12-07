@@ -1,0 +1,70 @@
+{
+  "batch_id": "BATCH_20261202_205345",
+  "total_datasets": 1,
+  "passed_count": 0,
+  "blocked_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "dataset_results": {
+    "GSE241071": {
+      "dataset_id": "GSE241071",
+      "status": "BLOCKED",
+      "run_id": "RUN_20261202_205347_GSE241071_ef01c945",
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261202_205347_GSE241071_ef01c945",
+      "preflight_report": {
+        "dataset_id": "GSE241071",
+        "overall_status": "READY",
+        "findings": [
+          {
+            "category": "STAGE_ELIGIBILITY",
+            "severity": "INFO",
+            "check_name": "stage_8b_heterogeneous_gating",
+            "message": "Stage 8B within-study co-expression is ELIGIBILITY: BLOCKED (3 heterogeneous experimental conditions detected). Prevents Simpson's paradox and bimodal mean-shift false positives.",
+            "requires_approval": false,
+            "context": {
+              "conditions_count": 3
+            }
+          }
+        ],
+        "stage_eligibility": {
+          "stage_1_routing": "PASSED",
+          "stage_3_metadata": "PASSED",
+          "stage_5_ingestion": "PASSED",
+          "stage_6a_qc": "PASSED",
+          "stage_6b_harmonization": "PASSED",
+          "stage_6c_normalization": "PASSED",
+          "stage_7a_contrasts": "PASSED",
+          "stage_7b_deseq2": "PASSED",
+          "stage_8a_cross_study": "PASSED",
+          "stage_8b_coresponse": "BLOCKED",
+          "stage_8c_pathway": "PASSED",
+          "stage_8d_evidence": "PASSED"
+        },
+        "summary_message": "Preflight READY: All checks passed. Dataset is fully eligible for production pipeline execution.",
+        "has_approval_required_findings": false,
+        "approval_required_checks": [],
+        "advisory_checks": []
+      },
+      "stage_statuses": {
+        "stage_1_routing": "PASSED",
+        "stage_3_metadata": "PASSED",
+        "stage_5_ingestion": "PASSED",
+        "stage_6a_qc": "PASSED",
+        "stage_6b_harmonization": "PASSED",
+        "stage_6c_normalization": "PASSED",
+        "stage_7a_contrasts": "BLOCKED",
+        "stage_7b_deseq2": "BLOCKED",
+        "stage_8a_cross_study": "SKIPPED",
+        "stage_8b_coresponse": "SKIPPED",
+        "stage_8c_pathway": "SKIPPED",
+        "stage_8d_evidence": "SKIPPED"
+      },
+      "duration_seconds": 31.014073599944822,
+      "error_message": "Inferential analysis gated by biological replication requirement (n >= 2)."
+    }
+  },
+  "start_time_utc": "2026-12-02T20:53:45.650498+00:00",
+  "end_time_utc": "2026-12-02T20:54:16.665101+00:00",
+  "duration_seconds": 31.01458899991121,
+  "overall_success": true
+}

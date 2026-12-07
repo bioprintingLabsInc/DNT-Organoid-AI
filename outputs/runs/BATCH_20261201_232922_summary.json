@@ -1,0 +1,59 @@
+{
+  "batch_id": "BATCH_20261201_232922",
+  "total_datasets": 1,
+  "passed_count": 0,
+  "blocked_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "dataset_results": {
+    "GSE213302": {
+      "dataset_id": "GSE213302",
+      "status": "BLOCKED",
+      "run_id": "RUN_20261201_232923_GSE213302_78f7db97",
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261201_232923_GSE213302_78f7db97",
+      "preflight_report": {
+        "dataset_id": "GSE213302",
+        "overall_status": "READY",
+        "findings": [
+          {
+            "category": "STAGE_ELIGIBILITY",
+            "severity": "INFO",
+            "check_name": "stage_8b_heterogeneous_gating",
+            "message": "Stage 8B within-study co-expression is ELIGIBILITY: BLOCKED (21 heterogeneous experimental conditions detected). Prevents Simpson's paradox and bimodal mean-shift false positives.",
+            "requires_approval": false,
+            "context": {
+              "conditions_count": 21
+            }
+          }
+        ],
+        "stage_eligibility": {
+          "stage_1_routing": "PASSED",
+          "stage_3_metadata": "PASSED",
+          "stage_5_ingestion": "PASSED",
+          "stage_6a_qc": "PASSED",
+          "stage_6b_harmonization": "PASSED",
+          "stage_6c_normalization": "PASSED",
+          "stage_7a_contrasts": "PASSED",
+          "stage_7b_deseq2": "PASSED",
+          "stage_8a_cross_study": "PASSED",
+          "stage_8b_coresponse": "BLOCKED",
+          "stage_8c_pathway": "PASSED",
+          "stage_8d_evidence": "PASSED"
+        },
+        "summary_message": "Preflight READY: All checks passed. Dataset is fully eligible for production pipeline execution.",
+        "has_approval_required_findings": false,
+        "approval_required_checks": [],
+        "advisory_checks": []
+      },
+      "stage_statuses": {
+        "stage_1_routing": "BLOCKED"
+      },
+      "duration_seconds": 1.5682329999981448,
+      "error_message": "Route planning blocked: route 'MANUAL_REVIEW' requires manual review or is ineligible."
+    }
+  },
+  "start_time_utc": "2026-12-01T23:29:22.158845+00:00",
+  "end_time_utc": "2026-12-01T23:29:23.729993+00:00",
+  "duration_seconds": 1.5703391000279225,
+  "overall_success": true
+}
