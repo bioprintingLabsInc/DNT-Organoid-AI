@@ -1,0 +1,106 @@
+{
+  "run_id": "RUN_20261202_213655_GSE63935_9e2bbdec",
+  "dataset_id": "GSE63935",
+  "route_name": "PROCESSED_EXPRESSION_PIPELINE",
+  "overall_status": "PASSED",
+  "completed_at_utc": "2026-12-03T21:17:27.457245+00:00",
+  "stages": [
+    {
+      "stage_id": "stage_1_routing",
+      "stage_name": "Route Planning & Modality Detection",
+      "status": "PASSED",
+      "metrics": {
+        "route": "PROCESSED_EXPRESSION_PIPELINE"
+      }
+    },
+    {
+      "stage_id": "stage_3_metadata",
+      "stage_name": "Canonical Metadata Validation",
+      "status": "PASSED",
+      "metrics": {
+        "is_valid": true
+      }
+    },
+    {
+      "stage_id": "stage_5_ingestion",
+      "stage_name": "Input Parsing & Matrix Construction",
+      "status": "PASSED",
+      "metrics": {
+        "genes_count": 19084,
+        "samples_count": 272
+      }
+    },
+    {
+      "stage_id": "stage_6a_qc",
+      "stage_name": "Bulk Raw-Count QC",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "stage_id": "stage_6b_harmonization",
+      "stage_name": "Gene Harmonization (Ensembl 112)",
+      "status": "PASSED",
+      "metrics": {
+        "harmonized_genes": 19084
+      }
+    },
+    {
+      "stage_id": "stage_6c_normalization",
+      "stage_name": "Cohort Normalization",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "stage_id": "stage_7a_contrasts",
+      "stage_name": "Treatment-Control Contrast Pairing",
+      "status": "PASSED",
+      "metrics": {
+        "is_statistically_eligible": true
+      }
+    },
+    {
+      "stage_id": "stage_7b_deseq2",
+      "stage_name": "Differential Expression (limma-trend)",
+      "status": "PASSED",
+      "metrics": {
+        "engine": "limma-trend",
+        "test_statistic": "moderated_t",
+        "contrasts_count": 132
+      }
+    },
+    {
+      "stage_id": "stage_8a_cross_study",
+      "stage_name": "Cross-Study Condition Registry",
+      "status": "PASSED",
+      "metrics": {
+        "total_records": 2483976
+      }
+    },
+    {
+      "stage_id": "stage_8b_coresponse",
+      "stage_name": "Gene Co-Response & Networks",
+      "status": "BLOCKED",
+      "metrics": {
+        "eligibility": "BLOCKED_EMPTY_EXPRESSION_MATRIX"
+      }
+    },
+    {
+      "stage_id": "stage_8c_pathway",
+      "stage_name": "Pathway Enrichment (clusterProfiler GSEA)",
+      "status": "PASSED",
+      "metrics": {
+        "contrasts_evaluated": 132,
+        "go_pathways": 659400,
+        "kegg_pathways": 45585
+      }
+    },
+    {
+      "stage_id": "stage_8d_evidence",
+      "stage_name": "Compound-Gene-Pathway Evidence",
+      "status": "PASSED",
+      "metrics": {
+        "total_evidence_records": 16678089,
+        "contrasts_evaluated": 132,
+        "is_qc_valid": true
+      }
+    }
+  ]
+}

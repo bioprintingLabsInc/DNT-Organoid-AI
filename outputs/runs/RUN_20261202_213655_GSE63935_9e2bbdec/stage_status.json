@@ -1,0 +1,14 @@
+{
+  "stage_1_routing": "PASSED",
+  "stage_3_metadata": "PASSED",
+  "stage_5_ingestion": "PASSED",
+  "stage_6a_qc": "NOT_APPLICABLE",
+  "stage_6b_harmonization": "PASSED",
+  "stage_6c_normalization": "NOT_APPLICABLE",
+  "stage_7a_contrasts": "PASSED",
+  "stage_7b_deseq2": "PASSED",
+  "stage_8a_cross_study": "PASSED",
+  "stage_8b_coresponse": "BLOCKED",
+  "stage_8c_pathway": "PASSED",
+  "stage_8d_evidence": "PASSED"
+}
