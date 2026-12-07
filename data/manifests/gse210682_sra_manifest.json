@@ -26,7 +26,8 @@
     "estimated_uncompressed_fastq_peak_per_sample_gb": 25.0,
     "estimated_sorted_bam_total_gb": 63.0,
     "star_index_extracted_gb": 30.0,
-    "recommended_execution_strategy": "Per-sample or 2-batch Colab NVMe streaming with intermediate Drive sync and raw/trimmed FASTQ cleanup after BAM+RSeQC checkpointing"
+    "recommended_execution_strategy": "Per-sample or 2-batch Colab NVMe streaming with intermediate Drive sync and raw/trimmed FASTQ cleanup after BAM+RSeQC checkpointing",
+    "total_ena_fastq_gz_gb": 62.51
   },
   "contrasts": [
     {
@@ -86,7 +87,13 @@
       "avg_read_length": 202,
       "spots": 53027824,
       "bases": 10711620448,
-      "sra_size_mb": 3275.0
+      "sra_size_mb": 3275.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/041/SRR20950141/SRR20950141_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/041/SRR20950141/SRR20950141_2.fastq.gz",
+      "fastq_1_md5": "b8721f1958e6f0b1cf1e73f6419175f4",
+      "fastq_2_md5": "29cfe2d31fc484ff9e235385e36c10e8",
+      "fastq_1_bytes": 2209732338,
+      "fastq_2_bytes": 2214252084
     },
     {
       "gsm_accession": "GSM6435444",
@@ -109,7 +116,13 @@
       "avg_read_length": 202,
       "spots": 70880427,
       "bases": 14317846254,
-      "sra_size_mb": 4240.0
+      "sra_size_mb": 4240.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/040/SRR20950140/SRR20950140_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/040/SRR20950140/SRR20950140_2.fastq.gz",
+      "fastq_1_md5": "3c73aac6fb914164695b1557dbac4317",
+      "fastq_2_md5": "c27b1501b067a1eec77f3aa586814334",
+      "fastq_1_bytes": 2950555413,
+      "fastq_2_bytes": 2957514211
     },
     {
       "gsm_accession": "GSM6435445",
@@ -132,7 +145,13 @@
       "avg_read_length": 202,
       "spots": 61165307,
       "bases": 12355392014,
-      "sra_size_mb": 3670.0
+      "sra_size_mb": 3670.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/039/SRR20950139/SRR20950139_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/039/SRR20950139/SRR20950139_2.fastq.gz",
+      "fastq_1_md5": "1135c11efb5c0b86efe498dc110118d0",
+      "fastq_2_md5": "0f4838fc6f340e4c78d8fa999a344dcd",
+      "fastq_1_bytes": 2562219563,
+      "fastq_2_bytes": 2566849856
     },
     {
       "gsm_accession": "GSM6435446",
@@ -155,7 +174,13 @@
       "avg_read_length": 202,
       "spots": 48989519,
       "bases": 9895882838,
-      "sra_size_mb": 2928.0
+      "sra_size_mb": 2928.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/038/SRR20950138/SRR20950138_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/038/SRR20950138/SRR20950138_2.fastq.gz",
+      "fastq_1_md5": "7f60caf17bc7b5645d83d568c40e5cd9",
+      "fastq_2_md5": "d40b5aa62e838cd5553399bb8f908006",
+      "fastq_1_bytes": 2053607153,
+      "fastq_2_bytes": 2056985708
     },
     {
       "gsm_accession": "GSM6435447",
@@ -178,7 +203,13 @@
       "avg_read_length": 202,
       "spots": 51701050,
       "bases": 10443612100,
-      "sra_size_mb": 3103.0
+      "sra_size_mb": 3103.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/037/SRR20950137/SRR20950137_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/037/SRR20950137/SRR20950137_2.fastq.gz",
+      "fastq_1_md5": "d04b5f13646674e42eb5c12f80bd6dd5",
+      "fastq_2_md5": "f95319426d86d319ce8c4a64663fca3d",
+      "fastq_1_bytes": 2173060404,
+      "fastq_2_bytes": 2176369071
     },
     {
       "gsm_accession": "GSM6435448",
@@ -201,7 +232,13 @@
       "avg_read_length": 202,
       "spots": 61240851,
       "bases": 12370651902,
-      "sra_size_mb": 3666.0
+      "sra_size_mb": 3666.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/036/SRR20950136/SRR20950136_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/036/SRR20950136/SRR20950136_2.fastq.gz",
+      "fastq_1_md5": "c8fade7059793eb755cf8b5a50558d05",
+      "fastq_2_md5": "13e497841f051af84b9625270305c766",
+      "fastq_1_bytes": 2563765987,
+      "fastq_2_bytes": 2568609688
     },
     {
       "gsm_accession": "GSM6435449",
@@ -224,7 +261,13 @@
       "avg_read_length": 202,
       "spots": 61916417,
       "bases": 12507116234,
-      "sra_size_mb": 3712.0
+      "sra_size_mb": 3712.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/035/SRR20950135/SRR20950135_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/035/SRR20950135/SRR20950135_2.fastq.gz",
+      "fastq_1_md5": "92d7daefea07cd050f6631da61ff1bf2",
+      "fastq_2_md5": "474ad1c8e2241014e14f57cf333fa949",
+      "fastq_1_bytes": 2588111937,
+      "fastq_2_bytes": 2593157825
     },
     {
       "gsm_accession": "GSM6435450",
@@ -247,7 +290,13 @@
       "avg_read_length": 202,
       "spots": 51663388,
       "bases": 10436004376,
-      "sra_size_mb": 3087.0
+      "sra_size_mb": 3087.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/034/SRR20950134/SRR20950134_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/034/SRR20950134/SRR20950134_2.fastq.gz",
+      "fastq_1_md5": "4135ebfc79a067b3328803c31f5cc823",
+      "fastq_2_md5": "0f5200ef37e9a69241baf0d2a7bf7dbf",
+      "fastq_1_bytes": 2162705184,
+      "fastq_2_bytes": 2166534825
     },
     {
       "gsm_accession": "GSM6435451",
@@ -270,7 +319,13 @@
       "avg_read_length": 202,
       "spots": 49157790,
       "bases": 9929873580,
-      "sra_size_mb": 2931.0
+      "sra_size_mb": 2931.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/033/SRR20950133/SRR20950133_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/033/SRR20950133/SRR20950133_2.fastq.gz",
+      "fastq_1_md5": "0ac62329bbf96b728661fab811cc5adc",
+      "fastq_2_md5": "e33d460ae2ac3839d626520cdb10f7d6",
+      "fastq_1_bytes": 2055202571,
+      "fastq_2_bytes": 2059035218
     },
     {
       "gsm_accession": "GSM6435452",
@@ -293,7 +348,13 @@
       "avg_read_length": 202,
       "spots": 61469059,
       "bases": 12416749918,
-      "sra_size_mb": 3647.0
+      "sra_size_mb": 3647.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/032/SRR20950132/SRR20950132_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/032/SRR20950132/SRR20950132_2.fastq.gz",
+      "fastq_1_md5": "77b38924bca8bf13aa18b0f85bf44b20",
+      "fastq_2_md5": "f2b1ee1420081dc9a64ead235317697d",
+      "fastq_1_bytes": 2572271043,
+      "fastq_2_bytes": 2576169667
     },
     {
       "gsm_accession": "GSM6435453",
@@ -316,7 +377,13 @@
       "avg_read_length": 202,
       "spots": 47984184,
       "bases": 9692805168,
-      "sra_size_mb": 2868.0
+      "sra_size_mb": 2868.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/031/SRR20950131/SRR20950131_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/031/SRR20950131/SRR20950131_2.fastq.gz",
+      "fastq_1_md5": "3ed42aff949cc86758cac1389d211dbf",
+      "fastq_2_md5": "23cc595b501adad406c0048029a7037a",
+      "fastq_1_bytes": 2011727815,
+      "fastq_2_bytes": 2014774583
     },
     {
       "gsm_accession": "GSM6435454",
@@ -339,7 +406,13 @@
       "avg_read_length": 202,
       "spots": 64898931,
       "bases": 13109584062,
-      "sra_size_mb": 3879.0
+      "sra_size_mb": 3879.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/030/SRR20950130/SRR20950130_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/030/SRR20950130/SRR20950130_2.fastq.gz",
+      "fastq_1_md5": "e6429250037635db9395dd99206002ad",
+      "fastq_2_md5": "f7a6f865b62d106791c04133a3e39f6f",
+      "fastq_1_bytes": 2714851393,
+      "fastq_2_bytes": 2717706335
     },
     {
       "gsm_accession": "GSM6435455",
@@ -362,7 +435,13 @@
       "avg_read_length": 202,
       "spots": 47920838,
       "bases": 9680009276,
-      "sra_size_mb": 2842.0
+      "sra_size_mb": 2842.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/029/SRR20950129/SRR20950129_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/029/SRR20950129/SRR20950129_2.fastq.gz",
+      "fastq_1_md5": "89bcd7e2f6ca5cbc1310c6a21b40da82",
+      "fastq_2_md5": "0734013095740191186529780a5fab5a",
+      "fastq_1_bytes": 2012279119,
+      "fastq_2_bytes": 2015518090
     },
     {
       "gsm_accession": "GSM6435456",
@@ -385,7 +464,14 @@
       "avg_read_length": 202,
       "spots": 69183967,
       "bases": 13975161334,
-      "sra_size_mb": 4115.0
+      "sra_size_mb": 4115.0,
+      "fastq_1_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/028/SRR20950128/SRR20950128_1.fastq.gz",
+      "fastq_2_url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR209/028/SRR20950128/SRR20950128_2.fastq.gz",
+      "fastq_1_md5": "beea449eb17fe754765de103cdc77bd8",
+      "fastq_2_md5": "30cfb0efbb0ffb765f70edb4365a1c6b",
+      "fastq_1_bytes": 2898107345,
+      "fastq_2_bytes": 2903203872
     }
-  ]
+  ],
+  "download_method": "Direct ENA HTTPS (curl -C - --retry 5) with MD5 verification"
 }
