@@ -1,0 +1,121 @@
+{
+  "stage_1_routing": {
+    "duration_seconds": 0.10462970001390204,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Route Planning & Modality Detection",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_3_metadata": {
+    "duration_seconds": 0.08196229999884963,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Metadata Validation & Schema Invariants",
+    "status": "PASSED",
+    "warnings": [
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred."
+    ]
+  },
+  "stage_5_ingestion": {
+    "duration_seconds": 0.9896983000217006,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Input Parsing & Matrix Construction",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6a_qc": {
+    "duration_seconds": 3.5810686000040732,
+    "errors": [],
+    "output_files": [
+      "qc_report.json"
+    ],
+    "stage_name": "Bulk Raw-Count QC",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6b_harmonization": {
+    "duration_seconds": 2.3205009999801405,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Harmonization (Ensembl 112)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6c_normalization": {
+    "duration_seconds": 19.129908599948976,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Cohort Normalization (DESeq2 Size Factors)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7a_contrasts": {
+    "duration_seconds": 0.006159599986858666,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Treatment-Control Contrast Pairing",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7b_deseq2": {
+    "duration_seconds": 136.57000170001993,
+    "errors": [],
+    "output_files": [
+      "deseq2_results.csv",
+      "excluded_genes_audit.csv"
+    ],
+    "stage_name": "Differential Molecular Response (DESeq2)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8a_cross_study": {
+    "duration_seconds": 6.305564999987837,
+    "errors": [],
+    "output_files": [
+      "condition_gene_response_registry.csv"
+    ],
+    "stage_name": "Cross-Study Condition Registry",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8b_coresponse": {
+    "duration_seconds": 0.28222870000172406,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Co-Response & Network Modules",
+    "status": "BLOCKED",
+    "warnings": [
+      "Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE234766_01_control_vehicle_day_83_h1_h1', 'cond_exp_GSE234766_01_control_vehicle_day_83_h9_h9', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h1_h1', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h9_h9']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis."
+    ]
+  },
+  "stage_8c_pathway": {
+    "duration_seconds": 425.9114053999656,
+    "errors": [],
+    "output_files": [
+      "gsea_go_bp_results.csv",
+      "gsea_kegg_results.csv",
+      "statistically_eligible_universe.csv"
+    ],
+    "stage_name": "Pathway & Signaling GSEA",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8d_evidence": {
+    "duration_seconds": 66.27762319997419,
+    "errors": [],
+    "output_files": [
+      "chemical_gene_pathway_evidence.csv"
+    ],
+    "stage_name": "Compound-Gene-Pathway Evidence",
+    "status": "PASSED",
+    "warnings": []
+  }
+}

@@ -1,0 +1,18 @@
+2026-12-01 11:58:45,771 [INFO] Initialized governed pipeline run 'RUN_20261201_175845_GSE234766_bf7087a4' for dataset 'GSE234766'.
+2026-12-01 11:58:45,953 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE234766\GSE234766_counttable_justified.txt.gz' (SHA-256: 23bd6ff6e1aa...).
+2026-12-01 11:58:46,060 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-01 11:58:46,143 [INFO] Metadata validation completed: PASSED (7 findings).
+2026-12-01 11:58:46,143 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE234766\GSE234766_counttable_justified.txt.gz'.
+2026-12-01 11:58:51,010 [INFO] Stage 6A QC finished: PASSED.
+2026-12-01 11:58:53,331 [INFO] Stage 6B Gene Harmonization finished: 36029 canonical genes.
+2026-12-01 11:59:12,462 [INFO] Stage 6C Normalization finished: 12 samples normalized.
+2026-12-01 11:59:12,468 [INFO] Stage 7A Contrast Pairing finished: 2 eligible contrasts.
+2026-12-01 11:59:12,469 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-01 12:01:31,328 [INFO] Stage 7B DESeq2 finished: 210 significant DEGs (FDR < 0.05).
+2026-12-01 12:01:37,635 [INFO] Stage 8A Condition Registry created: 71722 gene records.
+2026-12-01 12:01:37,917 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE234766_01_control_vehicle_day_83_h1_h1', 'cond_exp_GSE234766_01_control_vehicle_day_83_h9_h9', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h1_h1', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h9_h9']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-01 12:01:37,917 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE234766_exp_GSE234766_01_cond_exp_GSE234766_01_dopamine_1_0uM_day_83_h1_h1_vs_cond_exp_GSE234766_01_control_vehicle_day_83_h1_h1.
+2026-12-01 12:05:03,405 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE234766_exp_GSE234766_01_cond_exp_GSE234766_01_dopamine_1_0uM_day_83_h9_h9_vs_cond_exp_GSE234766_01_control_vehicle_day_83_h9_h9.
+2026-12-01 12:08:44,166 [INFO] Stage 8C GSEA finished across 2 contrasts: 9773 GO BP pathways, 690 KEGG pathways.
+2026-12-01 12:09:50,444 [INFO] Stage 8D Evidence Synthesis finished: 313456 evidence records across 2 contrasts.
+2026-12-01 12:09:52,026 [INFO] Run 'RUN_20261201_175845_GSE234766_bf7087a4' finalized with overall status 'PASSED'. Manifest and 15 artifacts saved.

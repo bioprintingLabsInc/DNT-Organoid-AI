@@ -1,0 +1,327 @@
+{
+  "artifacts": {
+    "chemical_gene_pathway_evidence.csv": "45b952c9c7b4f03e7bab28fe1693f25d61473637e725ff16c3c316876449bdfb",
+    "chemical_gene_pathway_evidence_contrast_GSE234766_exp_GSE23476_a45d894a.csv": "5505c016378f1d2bfebc7a7cb0fadeffd7b94a26cfb8b583a85656eefc34d932",
+    "chemical_gene_pathway_evidence_contrast_GSE234766_exp_GSE23476_bf39c07b.csv": "5b19fc70f0500907fae1ba236b45bddce1c3272644df55f922090660d494e1f4",
+    "condition_gene_response_registry.csv": "f60640c518c971b8d1c4e52c6e11a2ba46a5fdf12aa610ab1fd6a70c5ab2f3ae",
+    "deseq2_results.csv": "2c2c83dd10d90d26ff85c0b21cb0caf2cd3c1e2aba93f8923e23705ea794c118",
+    "excluded_genes_audit.csv": "3ae00602d7ffccae5da03cae074ab48f8c8446b17100858b90f5588b2257dcbf",
+    "gsea_go_bp_contrast_GSE234766_exp_GSE23476_a45d894a.csv": "80d6018ebed63ac2306d5e83520230c3139b27f85a23bbd5fe186b612b6fe55e",
+    "gsea_go_bp_contrast_GSE234766_exp_GSE23476_bf39c07b.csv": "11c96de1f678ad44d306656d024acf09110a376fd268e0a812568c8a9786bcd6",
+    "gsea_go_bp_results.csv": "d2a3fcf20813bdcf3d6e174af23321fa4a6c9a660010c91253aea62ed58afc70",
+    "gsea_kegg_contrast_GSE234766_exp_GSE23476_a45d894a.csv": "69bd5432606efae1d5ddcaba18d8998b13c7d87b60835ac272fe62117273e613",
+    "gsea_kegg_contrast_GSE234766_exp_GSE23476_bf39c07b.csv": "8b5d320ca45e2fed1fe75c5fadd69c9a203600953f6e0078622b1509cca482b7",
+    "gsea_kegg_results.csv": "df74e6be687733842fc86e5eb15d9cffdb0760d01662e7e97155236cecb39f61",
+    "qc_report.json": "7d5fde891dc403901e3351966c1ba2315fa68b7de3648aa54e2b48b5bdcc0bf4",
+    "retained_non_entrez_genes.csv": "ea96942156056c5ff2a149f99ece996096accbe42b3a247a696cd6e8569e6eba",
+    "statistically_eligible_universe.csv": "95330db00086e39d6237e61742db9fbae94193eb2bb70bc721f4792ac9d04a34"
+  },
+  "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261201_175845_GSE234766_bf7087a4",
+  "dataset_id": "GSE234766",
+  "end_time_utc": "2026-12-01T18:09:50.444671+00:00",
+  "git_commit_sha": "797f0fe2150bbceb22d1d7d53e2db3923a5c6e5a",
+  "input_assets": [
+    {
+      "path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE234766\\GSE234766_counttable_justified.txt.gz",
+      "sha256": "23bd6ff6e1aa4c75fbd6d0c25f62488d27fb68ae8e775fbb16a9ec1349083ef9",
+      "size_bytes": 572814
+    }
+  ],
+  "overall_status": "PASSED",
+  "parameters": {
+    "analysis_fingerprint": "c7d8b4c023f7c5daa9ffa1b0eb1e864063b2858aa5d0e4e75d18d46a4a29676e",
+    "collision_disposition": {
+      "decision": "EXCLUDE_COLLIDING_FEATURES",
+      "rationale": "GSE234766 author-supplied count matrix uses HGNC/alias gene symbols (53,825 rows after dropping 28 Excel-date-corrupted rows). Harmonization to Ensembl 112/HGNC 2026-09-24 yields 36,029 mapped rows, of which 83 canonical Ensembl IDs collide due to historical alias/ORF or sense/antisense symbols. Per normalizer policy, all 83 colliding groups are deterministically excluded without summing, retaining 99.54% of mapped genes.",
+      "review_date": "2026-12-01",
+      "reviewer": "Antigravity Scientific Governance Audit"
+    },
+    "dataset_id": "GSE234766",
+    "design_formula": "~ condition",
+    "enable_stage8a": true,
+    "enable_stage8b": true,
+    "enable_stage8c": true,
+    "enable_stage8d": true,
+    "fingerprint_breakdown": {
+      "code_version": "797f0fe2150bbceb22d1d7d53e2db3923a5c6e5a",
+      "created_at_utc": "2026-12-01T18:09:52.018833+00:00",
+      "dataset_id": "GSE234766",
+      "details": {
+        "design_formula": "~ condition",
+        "input_path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE234766\\GSE234766_counttable_justified.txt.gz",
+        "stages_enabled": {
+          "stage8a": true,
+          "stage8b": true,
+          "stage8c": true,
+          "stage8d": true
+        }
+      },
+      "fingerprint_hash": "c7d8b4c023f7c5daa9ffa1b0eb1e864063b2858aa5d0e4e75d18d46a4a29676e",
+      "input_file_sha256": "23bd6ff6e1aa4c75fbd6d0c25f62488d27fb68ae8e775fbb16a9ec1349083ef9",
+      "metadata_sha256": "5ce7e70986a155ff94ddd38695785e40353a4e1b9f5ed33df0fd10513406a911",
+      "reference_versions": {
+        "clusterprofiler_version": "4.14.6",
+        "deseq2_version": "1.46.0",
+        "ensembl_release": "112",
+        "genome_assembly": "GRCh38.p14",
+        "org_hs_eg_db_version": "3.20.0"
+      },
+      "scientific_config_sha256": "b4f0006352c96e08a2b7a4e1cf6633596daa835771e4c5a2c80d0c4c6d54e9bc"
+    },
+    "force_route": null,
+    "input_path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE234766\\GSE234766_counttable_justified.txt.gz",
+    "output_base_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs",
+    "run_id": null
+  },
+  "route_name": "BULK_RAW_COUNT_PIPELINE",
+  "run_id": "RUN_20261201_175845_GSE234766_bf7087a4",
+  "software_versions": {
+    "bioconductor_version": "unknown",
+    "deseq2_version": "unknown",
+    "git_commit_sha": "797f0fe2150bbceb22d1d7d53e2db3923a5c6e5a",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.14.6",
+    "r_version": "unknown"
+  },
+  "stages": [
+    {
+      "duration_seconds": 0.10462970001390204,
+      "end_time_utc": "2026-12-01T17:58:46.060323+00:00",
+      "errors": [],
+      "metrics": {
+        "plan_status": "READY_FOR_EXECUTION",
+        "route": "BULK_RAW_COUNT_PIPELINE"
+      },
+      "output_files": [],
+      "stage_id": "stage_1_routing",
+      "stage_name": "Route Planning & Modality Detection",
+      "start_time_utc": "2026-12-01T17:58:45.955693+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 0.08196229999884963,
+      "end_time_utc": "2026-12-01T17:58:46.143297+00:00",
+      "errors": [],
+      "metrics": {
+        "findings_count": 7,
+        "is_valid": true
+      },
+      "output_files": [],
+      "stage_id": "stage_3_metadata",
+      "stage_name": "Metadata Validation & Schema Invariants",
+      "start_time_utc": "2026-12-01T17:58:46.061334+00:00",
+      "status": "PASSED",
+      "warnings": [
+        "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+        "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+        "Reported metadata has no provenance reference.",
+        "Reported metadata has no provenance reference.",
+        "Reported metadata has no provenance reference.",
+        "Reported metadata has no provenance reference.",
+        "Biological metadata is explicitly marked 'unknown'; no value was inferred."
+      ]
+    },
+    {
+      "duration_seconds": 0.9896983000217006,
+      "end_time_utc": "2026-12-01T17:58:47.133344+00:00",
+      "errors": [],
+      "metrics": {
+        "genes_count": 53825,
+        "sample_ids": [
+          "GSM7474343",
+          "GSM7474344",
+          "GSM7474345",
+          "GSM7474349",
+          "GSM7474350",
+          "GSM7474351",
+          "GSM7474352",
+          "GSM7474353",
+          "GSM7474354",
+          "GSM7474358",
+          "GSM7474359",
+          "GSM7474360"
+        ],
+        "samples_count": 12
+      },
+      "output_files": [],
+      "stage_id": "stage_5_ingestion",
+      "stage_name": "Input Parsing & Matrix Construction",
+      "start_time_utc": "2026-12-01T17:58:46.143642+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 3.5810686000040732,
+      "end_time_utc": "2026-12-01T17:58:50.714472+00:00",
+      "errors": [],
+      "metrics": {
+        "number_of_genes": 53825,
+        "number_of_samples": 12,
+        "qc_status": "PASS"
+      },
+      "output_files": [
+        "qc_report.json"
+      ],
+      "stage_id": "stage_6a_qc",
+      "stage_name": "Bulk Raw-Count QC",
+      "start_time_utc": "2026-12-01T17:58:47.133398+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 2.3205009999801405,
+      "end_time_utc": "2026-12-01T17:58:53.331744+00:00",
+      "errors": [],
+      "metrics": {
+        "canonical_genes": 36029,
+        "total_genes": 53825,
+        "unmapped_genes": 17774
+      },
+      "output_files": [],
+      "stage_id": "stage_6b_harmonization",
+      "stage_name": "Gene Harmonization (Ensembl 112)",
+      "start_time_utc": "2026-12-01T17:58:51.011236+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 19.129908599948976,
+      "end_time_utc": "2026-12-01T17:59:12.462214+00:00",
+      "errors": [],
+      "metrics": {
+        "number_of_cohorts": 2,
+        "size_factors": {
+          "GSM7474343": 2.79319289806623,
+          "GSM7474344": 2.11197449756366,
+          "GSM7474345": 2.67892649408305,
+          "GSM7474349": 2.67340220046937,
+          "GSM7474350": 2.99578342926805,
+          "GSM7474351": 0.00806449472316296,
+          "GSM7474352": 0.957858628336759,
+          "GSM7474353": 0.907935969045876,
+          "GSM7474354": 0.942402879655699,
+          "GSM7474358": 1.03980076619117,
+          "GSM7474359": 1.00399075997848,
+          "GSM7474360": 1.20065468926754
+        }
+      },
+      "output_files": [],
+      "stage_id": "stage_6c_normalization",
+      "stage_name": "Cohort Normalization (DESeq2 Size Factors)",
+      "start_time_utc": "2026-12-01T17:58:53.332304+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 0.006159599986858666,
+      "end_time_utc": "2026-12-01T17:59:12.468780+00:00",
+      "errors": [],
+      "metrics": {
+        "eligible_contrasts": 2,
+        "total_contrasts": 2
+      },
+      "output_files": [],
+      "stage_id": "stage_7a_contrasts",
+      "stage_name": "Treatment-Control Contrast Pairing",
+      "start_time_utc": "2026-12-01T17:59:12.462617+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 136.57000170001993,
+      "end_time_utc": "2026-12-01T18:01:29.039239+00:00",
+      "errors": [],
+      "metrics": {
+        "contrasts_count": 2,
+        "evaluated_genes": 71722,
+        "excluded_genes": 35928,
+        "significant_degs_fdr05": 210
+      },
+      "output_files": [
+        "deseq2_results.csv",
+        "excluded_genes_audit.csv"
+      ],
+      "stage_id": "stage_7b_deseq2",
+      "stage_name": "Differential Molecular Response (DESeq2)",
+      "start_time_utc": "2026-12-01T17:59:12.469227+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 6.305564999987837,
+      "end_time_utc": "2026-12-01T18:01:37.634867+00:00",
+      "errors": [],
+      "metrics": {
+        "total_records": 71722
+      },
+      "output_files": [
+        "condition_gene_response_registry.csv"
+      ],
+      "stage_id": "stage_8a_cross_study",
+      "stage_name": "Cross-Study Condition Registry",
+      "start_time_utc": "2026-12-01T18:01:31.329297+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 0.28222870000172406,
+      "end_time_utc": "2026-12-01T18:01:37.917557+00:00",
+      "errors": [],
+      "metrics": {
+        "eligibility": "BLOCKED_HETEROGENEOUS_CONDITIONS",
+        "inferred_edges": 0,
+        "reason": "Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE234766_01_control_vehicle_day_83_h1_h1', 'cond_exp_GSE234766_01_control_vehicle_day_83_h9_h9', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h1_h1', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h9_h9']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis."
+      },
+      "output_files": [],
+      "stage_id": "stage_8b_coresponse",
+      "stage_name": "Gene Co-Response & Network Modules",
+      "start_time_utc": "2026-12-01T18:01:37.635329+00:00",
+      "status": "BLOCKED",
+      "warnings": [
+        "Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE234766_01_control_vehicle_day_83_h1_h1', 'cond_exp_GSE234766_01_control_vehicle_day_83_h9_h9', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h1_h1', 'cond_exp_GSE234766_01_dopamine_1.0uM_day_83_h9_h9']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis."
+      ]
+    },
+    {
+      "duration_seconds": 425.9114053999656,
+      "end_time_utc": "2026-12-01T18:08:43.829312+00:00",
+      "errors": [],
+      "metrics": {
+        "contrasts_evaluated": 2,
+        "eligible_universe": 38012,
+        "go_pathways": 9773,
+        "kegg_pathways": 690
+      },
+      "output_files": [
+        "gsea_go_bp_results.csv",
+        "gsea_kegg_results.csv",
+        "statistically_eligible_universe.csv"
+      ],
+      "stage_id": "stage_8c_pathway",
+      "stage_name": "Pathway & Signaling GSEA",
+      "start_time_utc": "2026-12-01T18:01:37.917901+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 66.27762319997419,
+      "end_time_utc": "2026-12-01T18:09:50.444266+00:00",
+      "errors": [],
+      "metrics": {
+        "contrasts_evaluated": 2,
+        "is_qc_valid": true,
+        "pathway_evidence_status": "AVAILABLE",
+        "total_evidence_records": 313456
+      },
+      "output_files": [
+        "chemical_gene_pathway_evidence.csv"
+      ],
+      "stage_id": "stage_8d_evidence",
+      "stage_name": "Compound-Gene-Pathway Evidence",
+      "start_time_utc": "2026-12-01T18:08:44.166642+00:00",
+      "status": "PASSED",
+      "warnings": []
+    }
+  ],
+  "start_time_utc": "2026-12-01T17:58:45.768523+00:00"
+}

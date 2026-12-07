@@ -1,0 +1,25 @@
+2026-12-01 11:12:00,502 [INFO] Initialized governed pipeline run 'RUN_20261201_171200_GSE315127_d926c7cd' for dataset 'GSE315127'.
+2026-12-01 11:12:00,570 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE315127\GSE315127_counttable_justified.txt.gz' (SHA-256: 6984a738e8b1...).
+2026-12-01 11:12:00,661 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-01 11:12:00,742 [INFO] Metadata validation completed: PASSED (16 findings).
+2026-12-01 11:12:00,743 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE315127\GSE315127_counttable_justified.txt.gz'.
+2026-12-01 11:12:04,326 [INFO] Stage 6A QC finished: PASSED.
+2026-12-01 11:12:04,754 [INFO] Stage 6B Gene Harmonization finished: 23569 canonical genes.
+2026-12-01 11:12:31,826 [INFO] Stage 6C Normalization finished: 24 samples normalized.
+2026-12-01 11:12:31,835 [INFO] Stage 7A Contrast Pairing finished: 9 eligible contrasts.
+2026-12-01 11:12:31,836 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-01 11:15:53,597 [INFO] Stage 7B DESeq2 finished: 45701 significant DEGs (FDR < 0.05).
+2026-12-01 11:16:02,580 [INFO] Stage 8A Condition Registry created: 210996 gene records.
+2026-12-01 11:16:02,722 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13', 'cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3', 'cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7', 'cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcf13_hcf13', 'cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm3_hcm3', 'cond_exp_GSE315127_01_exenatide_0.00015uM_day_90_hcm7_hcm7', 'cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcf13_hcf13', 'cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm3_hcm3', 'cond_exp_GSE315127_01_fentanyl_0.003uM_day_90_hcm7_hcm7', 'cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcf13_hcf13', 'cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm3_hcm3', 'cond_exp_GSE315127_01_liraglutide_0.05uM_day_90_hcm7_hcm7']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-01 11:16:02,723 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13.
+2026-12-01 11:17:52,711 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13.
+2026-12-01 11:19:41,068 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13.
+2026-12-01 11:21:30,344 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7.
+2026-12-01 11:24:53,253 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7.
+2026-12-01 11:29:09,557 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7.
+2026-12-01 11:32:52,193 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3.
+2026-12-01 11:36:31,589 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3.
+2026-12-01 11:40:05,347 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3.
+2026-12-01 11:43:38,762 [INFO] Stage 8C GSEA finished across 9 contrasts: 44950 GO BP pathways, 3126 KEGG pathways.
+2026-12-01 11:48:38,057 [INFO] Stage 8D Evidence Synthesis finished: 1168648 evidence records across 9 contrasts.
+2026-12-01 11:48:45,332 [INFO] Run 'RUN_20261201_171200_GSE315127_d926c7cd' finalized with overall status 'PASSED'. Manifest and 36 artifacts saved.
