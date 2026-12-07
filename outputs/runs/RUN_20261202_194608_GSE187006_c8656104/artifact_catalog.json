@@ -1,0 +1,122 @@
+{
+  "run_id": "RUN_20261202_194608_GSE187006_c8656104",
+  "dataset_id": "GSE187006",
+  "git_commit_sha": "3a0c17b1b51263b3697f93d11042f950b2906e0b",
+  "created_at_utc": "2026-12-02T20:42:11.824461+00:00",
+  "total_artifacts": 16,
+  "total_size_bytes": 342524823,
+  "artifacts": [
+    {
+      "filename": "chemical_gene_pathway_evidence.csv",
+      "relative_path": "chemical_gene_pathway_evidence.csv",
+      "sha256_checksum": "d9a34898e35408156d68d37a461047828c0ceefe13a396d2f165a569cdbd9531",
+      "size_bytes": 155895968,
+      "modified_time_utc": "2026-12-02T20:39:39.519787+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_rel_GSE187006_U1M_VPA_vs_NC.csv",
+      "relative_path": "chemical_gene_pathway_evidence_rel_GSE187006_U1M_VPA_vs_NC.csv",
+      "sha256_checksum": "3dd7d93cf085c872a41ab19ab5f0bbb172c900c15fb51e02c48ffee630b5d10b",
+      "size_bytes": 77132007,
+      "modified_time_utc": "2026-12-02T20:39:43.704020+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_rel_GSE187006_U2F_VPA_vs_NC.csv",
+      "relative_path": "chemical_gene_pathway_evidence_rel_GSE187006_U2F_VPA_vs_NC.csv",
+      "sha256_checksum": "aa09b365853b1c0c71c84041b0acb19fd880dc0794da9ee7f125a8a5aa95b584",
+      "size_bytes": 78764723,
+      "modified_time_utc": "2026-12-02T20:39:47.553194+00:00"
+    },
+    {
+      "filename": "condition_gene_response_registry.csv",
+      "relative_path": "condition_gene_response_registry.csv",
+      "sha256_checksum": "c091a564241547c67e560f28cf42832efa9047e0b0f7130120fd36c226d5d521",
+      "size_bytes": 11949489,
+      "modified_time_utc": "2026-12-02T20:39:22.952566+00:00"
+    },
+    {
+      "filename": "deseq2_results.csv",
+      "relative_path": "deseq2_results.csv",
+      "sha256_checksum": "a323d7127fb10f35c262a683ea9fd70827a35711ce70f249cd4241a242e8e05a",
+      "size_bytes": 6474414,
+      "modified_time_utc": "2026-12-02T19:47:23.140695+00:00"
+    },
+    {
+      "filename": "execution.log",
+      "relative_path": "execution.log",
+      "sha256_checksum": "531b2cac3bf975619dba6d22e7d7bd4d72803de5b477b245790dd0f5492da77e",
+      "size_bytes": 1424,
+      "modified_time_utc": "2026-12-02T19:57:21.914863+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_rel_GSE187006_U1M_VPA_vs_NC.csv",
+      "relative_path": "gsea_go_bp_rel_GSE187006_U1M_VPA_vs_NC.csv",
+      "sha256_checksum": "3a2f166e92264ca1aa798da62fccbd62cbdb4d306fd649cdce5bdecc9aecb6ea",
+      "size_bytes": 1969014,
+      "modified_time_utc": "2026-12-02T19:52:19.601400+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_rel_GSE187006_U2F_VPA_vs_NC.csv",
+      "relative_path": "gsea_go_bp_rel_GSE187006_U2F_VPA_vs_NC.csv",
+      "sha256_checksum": "f98e0b14efd3cee9de53d0fadd3f7c51fd865353f31e2ebd371b4ee95136877e",
+      "size_bytes": 1984943,
+      "modified_time_utc": "2026-12-02T19:56:10.213436+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_results.csv",
+      "relative_path": "gsea_go_bp_results.csv",
+      "sha256_checksum": "72b689af31495845dcb24be2022e7881187e3cbc21261c2c02223eab26ed1f0a",
+      "size_bytes": 3953721,
+      "modified_time_utc": "2026-12-02T19:56:10.448663+00:00"
+    },
+    {
+      "filename": "gsea_kegg_rel_GSE187006_U1M_VPA_vs_NC.csv",
+      "relative_path": "gsea_kegg_rel_GSE187006_U1M_VPA_vs_NC.csv",
+      "sha256_checksum": "780045fe15850024a768a33bf6c229d3bdd54e833a644404cbf6dc042b6fdcf4",
+      "size_bytes": 151141,
+      "modified_time_utc": "2026-12-02T19:52:19.607949+00:00"
+    },
+    {
+      "filename": "gsea_kegg_rel_GSE187006_U2F_VPA_vs_NC.csv",
+      "relative_path": "gsea_kegg_rel_GSE187006_U2F_VPA_vs_NC.csv",
+      "sha256_checksum": "3a99c1ac7fef768a1a0b625f9e5d151149a64223633c6c5b08607b8c771527ec",
+      "size_bytes": 147521,
+      "modified_time_utc": "2026-12-02T19:56:10.228869+00:00"
+    },
+    {
+      "filename": "gsea_kegg_results.csv",
+      "relative_path": "gsea_kegg_results.csv",
+      "sha256_checksum": "1934327d83a041184981dcf3920df8c75966c721c9ef96ddb2f80690bf21d7d4",
+      "size_bytes": 298426,
+      "modified_time_utc": "2026-12-02T19:56:10.471863+00:00"
+    },
+    {
+      "filename": "retained_non_entrez_genes.csv",
+      "relative_path": "retained_non_entrez_genes.csv",
+      "sha256_checksum": "50135c56ff859f86f31e28705ae0550bde5ff227e80d8ab0e96855acacf5447e",
+      "size_bytes": 2144,
+      "modified_time_utc": "2026-12-02T19:56:10.878040+00:00"
+    },
+    {
+      "filename": "run_manifest.json",
+      "relative_path": "run_manifest.json",
+      "sha256_checksum": "31f916cf1f93cf69a0da7614f6cf89988583d1ce0a5d96e6f56185ed67fd4699",
+      "size_bytes": 11323,
+      "modified_time_utc": "2026-12-02T19:57:21.904121+00:00"
+    },
+    {
+      "filename": "stage_status.json",
+      "relative_path": "stage_status.json",
+      "sha256_checksum": "82219e40b21d2f6e539158cfd885df88bb17fdca181a827e739bff8161e0fc06",
+      "size_bytes": 3267,
+      "modified_time_utc": "2026-12-02T19:57:21.907137+00:00"
+    },
+    {
+      "filename": "statistically_eligible_universe.csv",
+      "relative_path": "statistically_eligible_universe.csv",
+      "sha256_checksum": "bf2622b7b24ce67a4520f6d95bac5b0903762d012815ffcfd0dbd2758a0b9c01",
+      "size_bytes": 3785298,
+      "modified_time_utc": "2026-12-02T19:56:10.868111+00:00"
+    }
+  ]
+}

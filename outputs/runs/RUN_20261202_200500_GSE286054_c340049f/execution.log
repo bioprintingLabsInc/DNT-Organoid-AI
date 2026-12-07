@@ -1,0 +1,17 @@
+2026-12-02 14:05:00,825 [INFO] Initialized governed pipeline run 'RUN_20261202_200500_GSE286054_c340049f' for dataset 'GSE286054'.
+2026-12-02 14:05:03,979 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE286054\GSE286054_raw_umi.h5ad' (SHA-256: b2606abb945b...).
+2026-12-02 14:05:04,112 [INFO] Route planning completed: SINGLE_CELL_OBJECT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-02 14:05:04,209 [INFO] Metadata validation completed: PASSED (2 findings).
+2026-12-02 14:05:04,210 [INFO] Ingesting single-cell/single-nucleus asset via 'SINGLE_CELL_OBJECT_PIPELINE'.
+2026-12-02 14:06:32,075 [INFO] Stage 6A QC finished: PASSED.
+2026-12-02 14:06:34,841 [INFO] Stage 6B Gene Harmonization finished: 38483 canonical genes.
+2026-12-02 14:06:50,845 [INFO] Stage 6C Normalization finished: 14 samples normalized.
+2026-12-02 14:06:50,848 [INFO] Stage 7A Contrast Pairing finished: 1 eligible contrasts.
+2026-12-02 14:06:50,848 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-02 14:09:07,714 [INFO] Stage 7B DESeq2 finished: 3 significant DEGs (FDR < 0.05).
+2026-12-02 14:09:11,816 [INFO] Stage 8A Condition Registry created: 38483 gene records.
+2026-12-02 14:09:11,817 [INFO] Stage 8B co-response network learning blocked: dataset has only 1 contrast.
+2026-12-02 14:09:11,817 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_pseudobulk_study_exp_sc_pseudobulk_cond_exp_GSE286054_01_meth_5uM_vs_cond_exp_GSE286054_01_control.
+2026-12-02 14:14:09,541 [INFO] Stage 8C GSEA finished across 1 contrasts: 5006 GO BP pathways, 347 KEGG pathways.
+2026-12-02 14:14:53,569 [INFO] Stage 8D Evidence Synthesis finished: 181835 evidence records across 1 contrasts.
+2026-12-02 14:14:56,909 [INFO] Run 'RUN_20261202_200500_GSE286054_c340049f' finalized with overall status 'PASSED'. Manifest and 13 artifacts saved.

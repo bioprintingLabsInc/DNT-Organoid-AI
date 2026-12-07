@@ -1,0 +1,12 @@
+2026-12-02 13:46:08,098 [INFO] Initialized governed pipeline run 'RUN_20261202_194608_GSE187006_c8656104' for dataset 'GSE187006'.
+2026-12-02 13:46:18,444 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE187006\GSE187006_Processed_data_justified.tsv.gz' (SHA-256: c93563822cd8...).
+2026-12-02 13:46:18,578 [INFO] Route planning completed: PROCESSED_EXPRESSION_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-02 13:46:18,678 [INFO] Metadata validation completed: PASSED (3 findings).
+2026-12-02 13:46:18,679 [INFO] Ingesting processed continuous expression matrix.
+2026-12-02 13:47:24,490 [INFO] Stage 8A Condition Registry created: 31122 gene records.
+2026-12-02 13:47:24,493 [INFO] Stage 8B co-response network learning blocked: Expression matrix is empty.
+2026-12-02 13:47:24,493 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast rel_GSE187006_U1M_VPA_vs_NC.
+2026-12-02 13:52:19,608 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast rel_GSE187006_U2F_VPA_vs_NC.
+2026-12-02 13:56:10,882 [INFO] Stage 8C GSEA finished across 2 contrasts: 8833 GO BP pathways, 652 KEGG pathways.
+2026-12-02 13:57:21,190 [INFO] Stage 8D Evidence Synthesis finished: 232776 evidence records across 2 contrasts.
+2026-12-02 13:57:21,915 [INFO] Run 'RUN_20261202_194608_GSE187006_c8656104' finalized with overall status 'PASSED'. Manifest and 13 artifacts saved.

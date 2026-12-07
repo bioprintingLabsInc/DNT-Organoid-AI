@@ -1,0 +1,318 @@
+{
+  "artifacts": {
+    "chemical_gene_pathway_evidence.csv": "48ef9383d029815a0e05766c391b2d0337c28209616485f6e6e8a143d51291e8",
+    "chemical_gene_pathway_evidence_contrast_pseudobulk_study_exp_s_170e666b.csv": "48ef9383d029815a0e05766c391b2d0337c28209616485f6e6e8a143d51291e8",
+    "condition_gene_response_registry.csv": "c4927a305bb9d8644000a6bbbd67d2e31acfad2bbc6b9c477a3aba84d6c08620",
+    "deseq2_results.csv": "2a8a40b18d96bd98a79bebeb4839cbb631af48814160a0f8a7f0906229096d62",
+    "excluded_genes_audit.csv": "d3c6e35271772cf14a3db960acf43e3f776394d9fa49fce1136ff9156a77fa44",
+    "gsea_go_bp_contrast_pseudobulk_study_exp_s_170e666b.csv": "88395cec5f44dcb026d963d8c6d792ff830dcd2f90001f964fc9d4c30abca424",
+    "gsea_go_bp_results.csv": "88395cec5f44dcb026d963d8c6d792ff830dcd2f90001f964fc9d4c30abca424",
+    "gsea_kegg_contrast_pseudobulk_study_exp_s_170e666b.csv": "a488afcf50d9e6074d34d8f1ea55fbbc74285bbb2abe716a8ee1e866d4953721",
+    "gsea_kegg_results.csv": "a488afcf50d9e6074d34d8f1ea55fbbc74285bbb2abe716a8ee1e866d4953721",
+    "pseudobulk_counts.tsv": "758a4633b045bb15d0fc8d44f62974033342daf927260246c718b23c09cde03f",
+    "qc_report.json": "9f69945d243441914ed6ede36ba36de70d9e2b6e5e9a5a804d4df69061b5d572",
+    "retained_non_entrez_genes.csv": "fdacc8bba9eb9427be139d02d724aa5dcf5f1bdb4168e5ec0433e0440e7a415e",
+    "statistically_eligible_universe.csv": "e733f45574207b1d94aaf1a320b09b49703021d61849faf3acd0e32e2fb39516"
+  },
+  "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261202_200500_GSE286054_c340049f",
+  "dataset_id": "GSE286054",
+  "end_time_utc": "2026-12-02T20:14:53.569514+00:00",
+  "git_commit_sha": "3fbe13946149bdc0fcbbc35c79365ed35b49e8ca",
+  "input_assets": [
+    {
+      "path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE286054\\GSE286054_raw_umi.h5ad",
+      "sha256": "b2606abb945be2f5f8a9aeb26f2cbbd423333b726c7c81d76814e53a3b939b6d",
+      "size_bytes": 1051011640
+    }
+  ],
+  "overall_status": "PASSED",
+  "parameters": {
+    "analysis_fingerprint": "67aa4ca2f127ede5959e270aac7bbacd4bf1ceecc570f740fb2bb8385dd26bd7",
+    "dataset_id": "GSE286054",
+    "design_formula": "~ condition",
+    "enable_single_cell_execution": true,
+    "enable_stage8a": true,
+    "enable_stage8b": true,
+    "enable_stage8c": true,
+    "enable_stage8d": true,
+    "fingerprint_breakdown": {
+      "code_version": "3fbe13946149bdc0fcbbc35c79365ed35b49e8ca",
+      "created_at_utc": "2026-12-02T20:14:56.891635+00:00",
+      "dataset_id": "GSE286054",
+      "details": {
+        "design_formula": "~ condition",
+        "input_path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE286054\\GSE286054_raw_umi.h5ad",
+        "stages_enabled": {
+          "stage8a": true,
+          "stage8b": true,
+          "stage8c": true,
+          "stage8d": true
+        }
+      },
+      "fingerprint_hash": "67aa4ca2f127ede5959e270aac7bbacd4bf1ceecc570f740fb2bb8385dd26bd7",
+      "input_file_sha256": "b2606abb945be2f5f8a9aeb26f2cbbd423333b726c7c81d76814e53a3b939b6d",
+      "metadata_sha256": "8a8f0bd2aea695542094c8a6e71bbe7e5da9c8206484960bbfba7ec967b458f4",
+      "reference_versions": {
+        "clusterprofiler_version": "4.14.6",
+        "deseq2_version": "1.46.0",
+        "ensembl_release": "112",
+        "genome_assembly": "GRCh38.p14",
+        "org_hs_eg_db_version": "3.20.0"
+      },
+      "scientific_config_sha256": "c8d9f528e3ad9c5322680edb80ccd1be42de890a8cce6ccc5a64813de70449e9"
+    },
+    "force_route": null,
+    "input_path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE286054\\GSE286054_raw_umi.h5ad",
+    "output_base_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs",
+    "run_id": null
+  },
+  "route_name": "SINGLE_CELL_OBJECT_PIPELINE",
+  "run_id": "RUN_20261202_200500_GSE286054_c340049f",
+  "software_versions": {
+    "bioconductor_version": "unknown",
+    "deseq2_version": "unknown",
+    "git_commit_sha": "3fbe13946149bdc0fcbbc35c79365ed35b49e8ca",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.14.6",
+    "r_version": "unknown"
+  },
+  "stages": [
+    {
+      "duration_seconds": 0.13124070002231747,
+      "end_time_utc": "2026-12-02T20:05:04.112442+00:00",
+      "errors": [],
+      "metrics": {
+        "plan_status": "READY_FOR_EXECUTION",
+        "route": "SINGLE_CELL_OBJECT_PIPELINE"
+      },
+      "output_files": [],
+      "stage_id": "stage_1_routing",
+      "stage_name": "Route Planning & Modality Detection",
+      "start_time_utc": "2026-12-02T20:05:03.981200+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 0.09691820002626628,
+      "end_time_utc": "2026-12-02T20:05:04.209744+00:00",
+      "errors": [],
+      "metrics": {
+        "findings_count": 2,
+        "is_valid": true
+      },
+      "output_files": [],
+      "stage_id": "stage_3_metadata",
+      "stage_name": "Metadata Validation & Schema Invariants",
+      "start_time_utc": "2026-12-02T20:05:04.112821+00:00",
+      "status": "PASSED",
+      "warnings": [
+        "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+        "Biological metadata is explicitly marked 'unknown'; no value was inferred."
+      ]
+    },
+    {
+      "duration_seconds": 75.10531249991618,
+      "end_time_utc": "2026-12-02T20:06:19.315627+00:00",
+      "errors": [],
+      "metrics": {
+        "genes_count": 38606,
+        "sample_ids": [
+          "pb_GSM8717067_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717068_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717069_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717070_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717071_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717072_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717073_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717074_cortical_organoid_cond_exp_GSE286054_01_control",
+          "pb_GSM8717075_cortical_organoid_cond_exp_GSE286054_01_meth_5uM",
+          "pb_GSM8717076_cortical_organoid_cond_exp_GSE286054_01_meth_5uM",
+          "pb_GSM8717077_cortical_organoid_cond_exp_GSE286054_01_meth_5uM",
+          "pb_GSM8717078_cortical_organoid_cond_exp_GSE286054_01_meth_5uM",
+          "pb_GSM8717079_cortical_organoid_cond_exp_GSE286054_01_meth_5uM",
+          "pb_GSM8717080_cortical_organoid_cond_exp_GSE286054_01_meth_5uM"
+        ],
+        "samples_count": 14
+      },
+      "output_files": [],
+      "stage_id": "stage_5_ingestion",
+      "stage_name": "Input Parsing & Matrix Construction",
+      "start_time_utc": "2026-12-02T20:05:04.210309+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 12.694491800037213,
+      "end_time_utc": "2026-12-02T20:06:32.010179+00:00",
+      "errors": [],
+      "metrics": {
+        "number_of_genes": 38606,
+        "number_of_samples": 14,
+        "qc_status": "PASS"
+      },
+      "output_files": [
+        "qc_report.json"
+      ],
+      "stage_id": "stage_6a_qc",
+      "stage_name": "Bulk Raw-Count QC",
+      "start_time_utc": "2026-12-02T20:06:19.315675+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 2.764445799984969,
+      "end_time_utc": "2026-12-02T20:06:34.840990+00:00",
+      "errors": [],
+      "metrics": {
+        "canonical_genes": 38483,
+        "total_genes": 38606,
+        "unmapped_genes": 123
+      },
+      "output_files": [],
+      "stage_id": "stage_6b_harmonization",
+      "stage_name": "Gene Harmonization (Ensembl 112)",
+      "start_time_utc": "2026-12-02T20:06:32.076536+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 16.003553699934855,
+      "end_time_utc": "2026-12-02T20:06:50.845275+00:00",
+      "errors": [],
+      "metrics": {
+        "number_of_cohorts": 1,
+        "size_factors": {
+          "pb_GSM8717067_cortical_organoid_cond_exp_GSE286054_01_control": 1.16175531299915,
+          "pb_GSM8717068_cortical_organoid_cond_exp_GSE286054_01_control": 0.489082199932507,
+          "pb_GSM8717069_cortical_organoid_cond_exp_GSE286054_01_control": 1.4229860026243,
+          "pb_GSM8717070_cortical_organoid_cond_exp_GSE286054_01_control": 3.43546114855489,
+          "pb_GSM8717071_cortical_organoid_cond_exp_GSE286054_01_control": 1.56314935004679,
+          "pb_GSM8717072_cortical_organoid_cond_exp_GSE286054_01_control": 1.01991469349677,
+          "pb_GSM8717073_cortical_organoid_cond_exp_GSE286054_01_control": 0.934457728664647,
+          "pb_GSM8717074_cortical_organoid_cond_exp_GSE286054_01_control": 0.322953366086929,
+          "pb_GSM8717075_cortical_organoid_cond_exp_GSE286054_01_meth_5uM": 0.567125780702588,
+          "pb_GSM8717076_cortical_organoid_cond_exp_GSE286054_01_meth_5uM": 1.21429035827188,
+          "pb_GSM8717077_cortical_organoid_cond_exp_GSE286054_01_meth_5uM": 0.664773260554569,
+          "pb_GSM8717078_cortical_organoid_cond_exp_GSE286054_01_meth_5uM": 2.0157222439879,
+          "pb_GSM8717079_cortical_organoid_cond_exp_GSE286054_01_meth_5uM": 0.435982632443505,
+          "pb_GSM8717080_cortical_organoid_cond_exp_GSE286054_01_meth_5uM": 2.03790969717796
+        }
+      },
+      "output_files": [],
+      "stage_id": "stage_6c_normalization",
+      "stage_name": "Cohort Normalization (DESeq2 Size Factors)",
+      "start_time_utc": "2026-12-02T20:06:34.841715+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 0.0022607999853789806,
+      "end_time_utc": "2026-12-02T20:06:50.848056+00:00",
+      "errors": [],
+      "metrics": {
+        "eligible_contrasts": 1,
+        "total_contrasts": 1
+      },
+      "output_files": [],
+      "stage_id": "stage_7a_contrasts",
+      "stage_name": "Treatment-Control Contrast Pairing",
+      "start_time_utc": "2026-12-02T20:06:50.845792+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 133.85057580005378,
+      "end_time_utc": "2026-12-02T20:09:04.699126+00:00",
+      "errors": [],
+      "metrics": {
+        "contrasts_count": 1,
+        "evaluated_genes": 38483,
+        "excluded_genes": 123,
+        "significant_degs_fdr05": 3
+      },
+      "output_files": [
+        "deseq2_results.csv",
+        "excluded_genes_audit.csv"
+      ],
+      "stage_id": "stage_7b_deseq2",
+      "stage_name": "Differential Molecular Response (DESeq2)",
+      "start_time_utc": "2026-12-02T20:06:50.848541+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 4.10222789994441,
+      "end_time_utc": "2026-12-02T20:09:11.816657+00:00",
+      "errors": [],
+      "metrics": {
+        "total_records": 38483
+      },
+      "output_files": [
+        "condition_gene_response_registry.csv"
+      ],
+      "stage_id": "stage_8a_cross_study",
+      "stage_name": "Cross-Study Condition Registry",
+      "start_time_utc": "2026-12-02T20:09:07.714428+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 2.180004958063364e-05,
+      "end_time_utc": "2026-12-02T20:09:11.817193+00:00",
+      "errors": [],
+      "metrics": {
+        "eligibility": "BLOCKED_INSUFFICIENT_CONTRASTS",
+        "reason": "Empirical data-adaptive co-response network learning requires multiple independent contrasts across varied conditions."
+      },
+      "output_files": [],
+      "stage_id": "stage_8b_coresponse",
+      "stage_name": "Gene Co-Response & Network Modules",
+      "start_time_utc": "2026-12-02T20:09:11.817173+00:00",
+      "status": "BLOCKED",
+      "warnings": [
+        "Stage 8B co-response network learning blocked for single-contrast dataset."
+      ]
+    },
+    {
+      "duration_seconds": 297.3469947000267,
+      "end_time_utc": "2026-12-02T20:14:09.165054+00:00",
+      "errors": [],
+      "metrics": {
+        "contrasts_evaluated": 1,
+        "eligible_universe": 34439,
+        "go_pathways": 5006,
+        "kegg_pathways": 347
+      },
+      "output_files": [
+        "gsea_go_bp_results.csv",
+        "gsea_kegg_results.csv",
+        "statistically_eligible_universe.csv"
+      ],
+      "stage_id": "stage_8c_pathway",
+      "stage_name": "Pathway & Signaling GSEA",
+      "start_time_utc": "2026-12-02T20:09:11.817464+00:00",
+      "status": "PASSED",
+      "warnings": []
+    },
+    {
+      "duration_seconds": 44.024610799970105,
+      "end_time_utc": "2026-12-02T20:14:53.568984+00:00",
+      "errors": [],
+      "metrics": {
+        "contrasts_evaluated": 1,
+        "is_qc_valid": true,
+        "pathway_evidence_status": "AVAILABLE",
+        "total_evidence_records": 181835
+      },
+      "output_files": [
+        "chemical_gene_pathway_evidence.csv"
+      ],
+      "stage_id": "stage_8d_evidence",
+      "stage_name": "Compound-Gene-Pathway Evidence",
+      "start_time_utc": "2026-12-02T20:14:09.544366+00:00",
+      "status": "PASSED",
+      "warnings": []
+    }
+  ],
+  "start_time_utc": "2026-12-02T20:05:00.821547+00:00"
+}
