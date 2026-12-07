@@ -1,0 +1,20 @@
+2026-12-01 12:31:30,607 [INFO] Initialized governed pipeline run 'RUN_20261201_183130_GSE348515_4fbbc616' for dataset 'GSE348515'.
+2026-12-01 12:31:30,706 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE348515\GSE348515_counttable_justified.txt.gz' (SHA-256: a94ae9660adc...).
+2026-12-01 12:31:30,860 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-01 12:31:30,964 [INFO] Metadata validation completed: PASSED (7 findings).
+2026-12-01 12:31:30,966 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE348515\GSE348515_counttable_justified.txt.gz'.
+2026-12-01 12:38:35,129 [INFO] Stage 6A QC finished: PASSED.
+2026-12-01 12:38:35,990 [INFO] Stage 6B Gene Harmonization finished: 52085 canonical genes.
+2026-12-01 12:38:56,735 [INFO] Stage 6C Normalization finished: 108 samples normalized.
+2026-12-01 12:38:56,749 [INFO] Stage 7A Contrast Pairing finished: 4 eligible contrasts.
+2026-12-01 12:38:56,749 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-01 12:51:51,222 [INFO] Stage 7B DESeq2 finished: 15773 significant DEGs (FDR < 0.05).
+2026-12-01 12:52:09,741 [INFO] Stage 8A Condition Registry created: 208340 gene records.
+2026-12-01 12:52:12,444 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE348515_01_control', 'cond_exp_GSE348515_01_rotenone_0.06uM', 'cond_exp_GSE348515_01_rotenone_0.25uM', 'cond_exp_GSE348515_01_rotenone_0.5uM', 'cond_exp_GSE348515_01_rotenone_1.0uM']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-01 12:52:12,445 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_0_06uM_vs_cond_exp_GSE348515_01_control.
+2026-12-01 12:56:08,509 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_0_25uM_vs_cond_exp_GSE348515_01_control.
+2026-12-01 13:00:06,147 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_0_5uM_vs_cond_exp_GSE348515_01_control.
+2026-12-01 13:06:11,563 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_1_0uM_vs_cond_exp_GSE348515_01_control.
+2026-12-01 13:12:42,407 [INFO] Stage 8C GSEA finished across 4 contrasts: 20042 GO BP pathways, 1388 KEGG pathways.
+2026-12-01 13:14:46,109 [INFO] Stage 8D Evidence Synthesis finished: 728282 evidence records across 4 contrasts.
+2026-12-01 13:14:52,366 [INFO] Run 'RUN_20261201_183130_GSE348515_4fbbc616' finalized with overall status 'PASSED'. Manifest and 21 artifacts saved.
