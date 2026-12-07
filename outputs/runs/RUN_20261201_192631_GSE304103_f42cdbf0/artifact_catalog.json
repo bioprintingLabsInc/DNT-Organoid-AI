@@ -1,0 +1,353 @@
+{
+  "run_id": "RUN_20261201_192631_GSE304103_f42cdbf0",
+  "dataset_id": "GSE304103",
+  "git_commit_sha": "dc2f763dc6b0817e9b0a55f67e609126026f6cc9",
+  "created_at_utc": "2026-12-01T20:31:03.516390+00:00",
+  "total_artifacts": 49,
+  "total_size_bytes": 4660497676,
+  "artifacts": [
+    {
+      "filename": "canonical_metadata.json",
+      "relative_path": "canonical_metadata.json",
+      "sha256_checksum": "ef0af04e5fe7ca307b90eb5360e0cd1760aa2e194c1b99b4f7b76e5d4b749ef0",
+      "size_bytes": 368483,
+      "modified_time_utc": "2026-12-01T19:56:03.811682+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence.csv",
+      "relative_path": "chemical_gene_pathway_evidence.csv",
+      "sha256_checksum": "0b6a413f9c57f2c9d0e94d43b65481fecfe164705971b7d10f2a3c14929268ea",
+      "size_bytes": 1872711384,
+      "modified_time_utc": "2026-12-01T20:28:34.124259+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_0b649084.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_0b649084.csv",
+      "sha256_checksum": "db9fa1b87681b3fa22c258e4d3f227869d037fb2aa37b739ef5112324f236b4e",
+      "size_bytes": 153208945,
+      "modified_time_utc": "2026-12-01T20:29:31.760074+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_1063c6d0.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_1063c6d0.csv",
+      "sha256_checksum": "18bbe1ce6f6f742d0aaa9ca10879b5ffda9692ecf37e5fdc446ca80857030888",
+      "size_bytes": 167039201,
+      "modified_time_utc": "2026-12-01T20:28:48.227169+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_464ba0ed.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_464ba0ed.csv",
+      "sha256_checksum": "3a954eeb13a1ffee85ac474fe550937c480ba9ec673bac192a504891dfa2441b",
+      "size_bytes": 153893809,
+      "modified_time_utc": "2026-12-01T20:29:24.029189+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_71e89a97.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_71e89a97.csv",
+      "sha256_checksum": "43295edd18b6e7bce4f7b69fcc8251d8780948f60d234442969d9e03e34af7ec",
+      "size_bytes": 151978749,
+      "modified_time_utc": "2026-12-01T20:29:15.330324+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_88622528.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_88622528.csv",
+      "sha256_checksum": "dcaa05ebab8170f90b3826d58b35da03246a9143a7d9cfd278955345a88e781d",
+      "size_bytes": 165706787,
+      "modified_time_utc": "2026-12-01T20:29:02.030844+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_a5509269.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_a5509269.csv",
+      "sha256_checksum": "6514e0d95ac695b6f4c434e931ee712103df1142a575cf854789d4ec19946c9c",
+      "size_bytes": 152076521,
+      "modified_time_utc": "2026-12-01T20:29:53.768804+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_ad764b8f.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_ad764b8f.csv",
+      "sha256_checksum": "c2c0b76d3251b9b96526eba6a48443707cf93a026d7bce4aede9f48dacd164bd",
+      "size_bytes": 156659704,
+      "modified_time_utc": "2026-12-01T20:29:41.018004+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_ca9b574c.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_ca9b574c.csv",
+      "sha256_checksum": "4d6cef2f9b7a1cdc6e05179e97acedb10ee172984dbec5d269ddeb62b9257694",
+      "size_bytes": 154564423,
+      "modified_time_utc": "2026-12-01T20:28:41.315426+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_d4e5289b.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_d4e5289b.csv",
+      "sha256_checksum": "dba1410d5a3a39d78739d83000c9295d4d862b1083f2b8f8318c2d24aca43b9e",
+      "size_bytes": 151934451,
+      "modified_time_utc": "2026-12-01T20:30:04.291169+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_d4fd784c.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_d4fd784c.csv",
+      "sha256_checksum": "3b484640a7f1bfc7eaf55c6b3686e121d0b59b73614d40b9f58d50200c59205f",
+      "size_bytes": 154796274,
+      "modified_time_utc": "2026-12-01T20:28:55.073245+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_f37d9fb0.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_f37d9fb0.csv",
+      "sha256_checksum": "06f359c1c50d5b03fbdc184a989d2c5697f95b90869661ba4919d1a69249d92b",
+      "size_bytes": 159278104,
+      "modified_time_utc": "2026-12-01T20:29:08.838515+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_f66e34a4.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE304103_exp_GSE30410_f66e34a4.csv",
+      "sha256_checksum": "21bc763634bf3f7532345699b5426133c0ca2a75bbc89e3c359987ddf504d292",
+      "size_bytes": 151582798,
+      "modified_time_utc": "2026-12-01T20:29:47.501218+00:00"
+    },
+    {
+      "filename": "condition_gene_response_registry.csv",
+      "relative_path": "condition_gene_response_registry.csv",
+      "sha256_checksum": "0da281527ece4f791483021687380116dc97a8fc080dbcee023389ec3c83d658",
+      "size_bytes": 550816529,
+      "modified_time_utc": "2026-12-01T19:56:33.746816+00:00"
+    },
+    {
+      "filename": "deseq2_results.csv",
+      "relative_path": "deseq2_results.csv",
+      "sha256_checksum": "c3bae08289d6b7696f3f9bf1799b294124565dd33cf7e49b49d3896b7b540760",
+      "size_bytes": 236768169,
+      "modified_time_utc": "2026-12-01T19:56:03.780685+00:00"
+    },
+    {
+      "filename": "excluded_genes_audit.csv",
+      "relative_path": "excluded_genes_audit.csv",
+      "sha256_checksum": "5886f82f314dd98bd60cd66ddaf689b3edfb40f2f0fe388199bdb5033dd07268",
+      "size_bytes": 1018524,
+      "modified_time_utc": "2026-12-01T19:56:03.802937+00:00"
+    },
+    {
+      "filename": "execution.log",
+      "relative_path": "execution.log",
+      "sha256_checksum": "65d1784040983b6b7545ce49050c910960e40af4f7f651e842cd98a234f135d6",
+      "size_bytes": 6655,
+      "modified_time_utc": "2026-12-01T20:30:13.606278+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_0b649084.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_0b649084.csv",
+      "sha256_checksum": "cdf92a9213875855f25516bf4685281288f47c3a0012932b3669471839d2ce2e",
+      "size_bytes": 2703528,
+      "modified_time_utc": "2026-12-01T20:13:22.635656+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_1063c6d0.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_1063c6d0.csv",
+      "sha256_checksum": "d286ff0a1778f8861e35b69a3353a5c8970491d017238c1aa339202b717ea200",
+      "size_bytes": 2915591,
+      "modified_time_utc": "2026-12-01T20:06:28.806871+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_464ba0ed.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_464ba0ed.csv",
+      "sha256_checksum": "60969ecce9a05f70ae468304c69b7ff1e5484295f27a890424efc2c2ae9de844",
+      "size_bytes": 2707564,
+      "modified_time_utc": "2026-12-01T20:20:36.988521+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_71e89a97.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_71e89a97.csv",
+      "sha256_checksum": "22241210ed0d68c580e179d69aa4040f3d621f4ccf0edc175d22ffa003f3ea70",
+      "size_bytes": 2757352,
+      "modified_time_utc": "2026-12-01T20:11:03.444520+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_88622528.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_88622528.csv",
+      "sha256_checksum": "4c34b4ca98c7cf192015f85c158753f6d0ef28fa8ba99163c77a366e553239ce",
+      "size_bytes": 2904950,
+      "modified_time_utc": "2026-12-01T20:08:51.797382+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_a5509269.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_a5509269.csv",
+      "sha256_checksum": "8994afbe6b89eff8c6a1d15190b980593e1b0c1bec384e3537e16f6290f769ac",
+      "size_bytes": 2689114,
+      "modified_time_utc": "2026-12-01T20:25:15.327095+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_ad764b8f.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_ad764b8f.csv",
+      "sha256_checksum": "1219d0eb2d3c0525e5f8b7e6e41d88e20edaef3167276ed4513cb1f790758542",
+      "size_bytes": 2725494,
+      "modified_time_utc": "2026-12-01T20:22:53.873528+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_ca9b574c.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_ca9b574c.csv",
+      "sha256_checksum": "0df0621aeb6bc672cb981b1a752565512478aa101046d0857f636166f3f3340f",
+      "size_bytes": 2790816,
+      "modified_time_utc": "2026-12-01T19:58:29.113596+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_d4e5289b.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_d4e5289b.csv",
+      "sha256_checksum": "fe0636e0fb17e10f8f142148f586cb5edb0022d3232de0964a18c7c1fac020a7",
+      "size_bytes": 2693902,
+      "modified_time_utc": "2026-12-01T20:17:57.365863+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_d4fd784c.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_d4fd784c.csv",
+      "sha256_checksum": "8e66e9cd34a0ed5504b496ae7fe24f2b6af5812790b061f93c50754218ba6660",
+      "size_bytes": 2796510,
+      "modified_time_utc": "2026-12-01T20:00:54.351436+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_f37d9fb0.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_f37d9fb0.csv",
+      "sha256_checksum": "2c0ebec28f921ff00d3bb99623aff4a60ac4b118557cd836c55add1d68cfced2",
+      "size_bytes": 2841769,
+      "modified_time_utc": "2026-12-01T20:03:45.691704+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_f66e34a4.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE304103_exp_GSE30410_f66e34a4.csv",
+      "sha256_checksum": "e334b6c6fd4ada528e42a4448231c2cc022109f8dd8ac47fcaa14db6791b4757",
+      "size_bytes": 2680807,
+      "modified_time_utc": "2026-12-01T20:15:29.858691+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_results.csv",
+      "relative_path": "gsea_go_bp_results.csv",
+      "sha256_checksum": "bc281bef1d292dfd2b9e8b1f41cc30409617036aa92e9f8ff9e553b814f9dd63",
+      "size_bytes": 33204801,
+      "modified_time_utc": "2026-12-01T20:25:15.863110+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_0b649084.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_0b649084.csv",
+      "sha256_checksum": "002df82314ff8232153c4a1416bd70c8a601a4d73b7a6f0822e667ba4e9cd46a",
+      "size_bytes": 202513,
+      "modified_time_utc": "2026-12-01T20:13:22.643646+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_1063c6d0.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_1063c6d0.csv",
+      "sha256_checksum": "f6921d51113d2e38da0190ee2cde71ca455e5bc294572cdc7829588ea2a5963f",
+      "size_bytes": 227393,
+      "modified_time_utc": "2026-12-01T20:06:28.810922+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_464ba0ed.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_464ba0ed.csv",
+      "sha256_checksum": "6f9152f0388c12223969dd28193d1bdf51436fc092b1e5e4fa99c5443ba229d5",
+      "size_bytes": 200847,
+      "modified_time_utc": "2026-12-01T20:20:36.993115+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_71e89a97.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_71e89a97.csv",
+      "sha256_checksum": "5d549bede71ce0c4fd10a4ae9f834b940c00880cc9dc0b135497348e8ab08fc3",
+      "size_bytes": 204754,
+      "modified_time_utc": "2026-12-01T20:11:03.452892+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_88622528.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_88622528.csv",
+      "sha256_checksum": "f322317ed6e1e1fe14e026331bb1755c016faa212796eea7352665e2d512cdb0",
+      "size_bytes": 221181,
+      "modified_time_utc": "2026-12-01T20:08:51.804652+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_a5509269.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_a5509269.csv",
+      "sha256_checksum": "6ab9d64fbb244722c558179d1093d0470f74e27fc24915aa1bff216322e2995e",
+      "size_bytes": 205620,
+      "modified_time_utc": "2026-12-01T20:25:15.333184+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_ad764b8f.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_ad764b8f.csv",
+      "sha256_checksum": "df8839c4a33fdc653adb714cdfc3a319484decf053ea45174ad2d47c375f2069",
+      "size_bytes": 203215,
+      "modified_time_utc": "2026-12-01T20:22:53.882141+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_ca9b574c.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_ca9b574c.csv",
+      "sha256_checksum": "c065c84cd9b141e839bcf0fd86366203aa905dc19271e6facd189baf3060d257",
+      "size_bytes": 206124,
+      "modified_time_utc": "2026-12-01T19:58:29.113596+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_d4e5289b.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_d4e5289b.csv",
+      "sha256_checksum": "5ee6e08fce94c3d2b1ca2f2e6942992ff0583556ddf39f06c806054a29fa1a1b",
+      "size_bytes": 198409,
+      "modified_time_utc": "2026-12-01T20:17:57.371896+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_d4fd784c.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_d4fd784c.csv",
+      "sha256_checksum": "aac6947faf4ec144e3815fe2525b77f843e68e24dd17d552129cd14ab316e933",
+      "size_bytes": 205444,
+      "modified_time_utc": "2026-12-01T20:00:54.356730+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_f37d9fb0.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_f37d9fb0.csv",
+      "sha256_checksum": "219369593c3c062cce114bfd6b75ec903e4ce91f7a54e4b117f1059cc82148f1",
+      "size_bytes": 215047,
+      "modified_time_utc": "2026-12-01T20:03:45.697762+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE304103_exp_GSE30410_f66e34a4.csv",
+      "relative_path": "gsea_kegg_contrast_GSE304103_exp_GSE30410_f66e34a4.csv",
+      "sha256_checksum": "5591f55abfca19043cafff0a0c68482553b33f2bacecdf100a23f8417d144981",
+      "size_bytes": 201908,
+      "modified_time_utc": "2026-12-01T20:15:29.864779+00:00"
+    },
+    {
+      "filename": "gsea_kegg_results.csv",
+      "relative_path": "gsea_kegg_results.csv",
+      "sha256_checksum": "fd7cdc8252c13a8ea8f31bda69338db324b895423b505b4d3c996249da83c75e",
+      "size_bytes": 2489859,
+      "modified_time_utc": "2026-12-01T20:25:15.909932+00:00"
+    },
+    {
+      "filename": "qc_report.json",
+      "relative_path": "qc_report.json",
+      "sha256_checksum": "338630675967bfe93cb326a65f5cfdf42633d10799eebe18479aa9085b710501",
+      "size_bytes": 5487411,
+      "modified_time_utc": "2026-12-01T19:27:09.746927+00:00"
+    },
+    {
+      "filename": "retained_non_entrez_genes.csv",
+      "relative_path": "retained_non_entrez_genes.csv",
+      "sha256_checksum": "10b781fdcc6dd533249bae47e184bca4a4cd40986553e8511c61de3f3452791b",
+      "size_bytes": 8679249,
+      "modified_time_utc": "2026-12-01T20:25:17.059368+00:00"
+    },
+    {
+      "filename": "run_manifest.json",
+      "relative_path": "run_manifest.json",
+      "sha256_checksum": "da70a1adabeabab798ad375e1d52ad4785b7d83f9213c99ca37f16a5847ebfa7",
+      "size_bytes": 23882,
+      "modified_time_utc": "2026-12-01T20:30:13.579575+00:00"
+    },
+    {
+      "filename": "stage_status.json",
+      "relative_path": "stage_status.json",
+      "sha256_checksum": "ba30a4067115533ba9540a41100cf4e2ae556895c683fff11123767f1e421553",
+      "size_bytes": 5750,
+      "modified_time_utc": "2026-12-01T20:30:13.580587+00:00"
+    },
+    {
+      "filename": "statistically_eligible_universe.csv",
+      "relative_path": "statistically_eligible_universe.csv",
+      "sha256_checksum": "859c9a637540ee43d5eb2b7328f9147764aa3601e9719b82617c1ed39cd52450",
+      "size_bytes": 40497362,
+      "modified_time_utc": "2026-12-01T20:25:16.870064+00:00"
+    }
+  ]
+}
