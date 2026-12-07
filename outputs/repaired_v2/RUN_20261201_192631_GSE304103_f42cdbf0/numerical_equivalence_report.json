@@ -3,13 +3,48 @@
   "run_id": "RUN_20261201_192631_GSE304103_f42cdbf0",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 724500,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 724500,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 724500,
+    "rep_rows": 724500,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 724500,
+    "rep_rows": 724500,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 12,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 12,
+    "sample_unavailable_fields": {
+      "contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__10000_0uM_168_0h_2bpa_1w_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_1w_168_0h": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__10000_0uM_24_0h_2bpa_24h_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_24h_24_0h": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__20000_0uM_168_0h_2bpa_1w_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_1w_168_0h": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "b3e9c1bd8d43ea0250b3272e5d3e824b24c49742a611e9774221cc558b2e9fd6",
-    "condition_gene_response_registry.v2.csv": "b90a00e041fed954883b500356c4af7744f9f45ced517186bf8d0d3d658aaef3"
+    "condition_gene_response_registry.v2.csv": "51aaf159cd095ea3cc56313dc1319dc48e5d22127f45854f7948f6fb1568923f"
   }
 }

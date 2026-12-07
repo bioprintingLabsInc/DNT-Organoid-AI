@@ -3,13 +3,53 @@
   "run_id": "RUN_20261204_214650_GSE129241_28d28990",
   "analysis_method": "limma_trend",
   "test_statistic_type": "moderated_t",
-  "stage7b_rows": 66591,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 66591,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 66591,
+    "rep_rows": 66591,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 66591,
+    "rep_rows": 66591,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 3,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {
+      "model_type": 3
+    },
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 3,
+    "sample_unavailable_fields": {
+      "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_1": [
+        "exposure_duration",
+        "cell_type",
+        "donor_id"
+      ],
+      "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_21": [
+        "exposure_duration",
+        "cell_type",
+        "donor_id"
+      ],
+      "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_50_56": [
+        "exposure_duration",
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "297ac836be6c4e143ba9c18e178f0ae63ecb37dee7319212bab6f717945cc664",
-    "condition_gene_response_registry.v2.csv": "8036e7334887a4bc8683b21c96bf1d4ac96a04582fc3572e356a17ce7e364e8e"
+    "condition_gene_response_registry.v2.csv": "f129d37163bb3f66aa4cfa6b7da0451d71c4c95bff69c64e1042fdae63749e25"
   }
 }

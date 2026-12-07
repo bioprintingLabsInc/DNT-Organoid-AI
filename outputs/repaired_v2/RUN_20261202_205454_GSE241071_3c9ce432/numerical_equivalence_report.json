@@ -3,13 +3,44 @@
   "run_id": "RUN_20261202_205454_GSE241071_3c9ce432",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 32104,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 32104,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 32104,
+    "rep_rows": 32104,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 32104,
+    "rep_rows": 32104,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 2,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 2,
+    "sample_unavailable_fields": {
+      "contrast_GSE241071_exp_sc_pseudobulk_cond_exp_GSE241071_01_deab_vs_cond_exp_GSE241071_01_control": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE241071_exp_sc_pseudobulk_cond_exp_GSE241071_01_mtk_vs_cond_exp_GSE241071_01_control": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "707880039001397009236cf3f41158bcd530a9748580b6cef748cc2b10b05f9e",
-    "condition_gene_response_registry.v2.csv": "5c9b6868c2fba482633d37896a58391001503d683c6aaa5ef47f28edaa953c62"
+    "condition_gene_response_registry.v2.csv": "3ddcd82a988e9333bffeeb4cebaa9038043ca4643418fabf78d647d16556b746"
   }
 }

@@ -1060,9 +1060,9 @@ def run_governed_pipeline(
         for _cr in contrast_results_list:
             _b_ids = getattr(_cr, "biological_source_ids", ()) or ()
             _o_ids = getattr(_cr, "organoid_context_ids", ()) or ()
-            _ctypes = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("cell_type")) for bid in _b_ids) if x})
-            _donors = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("donor_id")) for bid in _b_ids) if x})
-            _lines = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("cell_line")) for bid in _b_ids) if x})
+            _ctypes = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("cell_type") or _bios_map.get(bid, {}).get("source_material_type")) for bid in _b_ids) if x})
+            _donors = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("donor_id") or _bios_map.get(bid, {}).get("donor_identifier")) for bid in _b_ids) if x})
+            _lines = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("cell_line") or _bios_map.get(bid, {}).get("cell_line_or_source_identifier")) for bid in _b_ids) if x})
             _models = sorted({x for x in (_val_str(_orgs_map.get(oid, {}).get("organoid_type")) for oid in _o_ids) if x})
             _cmeta_map[_cr.contrast_id] = {
                 "cell_type": "; ".join(_ctypes) if _ctypes else None,

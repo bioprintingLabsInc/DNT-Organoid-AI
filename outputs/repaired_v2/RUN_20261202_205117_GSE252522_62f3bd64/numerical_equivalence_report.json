@@ -3,13 +3,44 @@
   "run_id": "RUN_20261202_205117_GSE252522_62f3bd64",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 116252,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 116252,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 116252,
+    "rep_rows": 116252,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 116252,
+    "rep_rows": 116252,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 2,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 2,
+    "sample_unavailable_fields": {
+      "contrast_GSE252522_exp_sc_pseudobulk_cond_exp_GSE252522_01_dexamethasone_0_1uM_409b2_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE252522_exp_sc_pseudobulk_cond_exp_GSE252522_01_dexamethasone_0_1uM_fok4_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "33e050166c4054a5345aab653ff66855d60d5547edb48d0f63cc0fb2dfa326ce",
-    "condition_gene_response_registry.v2.csv": "87c78f7a79bab8d629a4b39cedd726ee9c2d3ba408a6902bd2f3275a0e1f81c7"
+    "condition_gene_response_registry.v2.csv": "9a1d32214e1ac873ef94618710f7c4656ae78b6874cfc75506af27f597556756"
   }
 }

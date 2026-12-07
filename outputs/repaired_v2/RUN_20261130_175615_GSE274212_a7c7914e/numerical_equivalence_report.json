@@ -3,13 +3,48 @@
   "run_id": "RUN_20261130_175615_GSE274212_a7c7914e",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 102369,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 102369,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 102369,
+    "rep_rows": 102369,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 102369,
+    "rep_rows": 102369,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 3,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 3,
+    "sample_unavailable_fields": {
+      "contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_diethyl_phthalate__dep__100_0uM_vs_cond_exp_GSE274212_01_control": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100_0uM_vs_cond_exp_GSE274212_01_control": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100_0uM_vs_cond_exp_GSE274212_01_control": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "5c9f31d3c663c924c78e6e036cea02a17da98a532c9fdec29c94371fb7920d88",
-    "condition_gene_response_registry.v2.csv": "964fad3c1d751510cbcb336705e8527b8290929e700cb21fae11c5dfe1381635"
+    "condition_gene_response_registry.v2.csv": "a23c0a6a85271209ff4061086e2029925e5ae03482b97cab17cfc8d5189c630d"
   }
 }

@@ -3,13 +3,229 @@
   "run_id": "RUN_20261201_203912_GSE171566_de1bd9b3",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 725100,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 725100,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 725100,
+    "rep_rows": 725100,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 725100,
+    "rep_rows": 725100,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 30,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+        "field": "dose_original",
+        "orig": "0.04",
+        "canonical": "0.04X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "0.04",
+        "canonical": "0.04X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "0.04",
+        "canonical": "0.04X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "0.04",
+        "canonical": "0.04X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_0_1X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "0.1",
+        "canonical": "0.1X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_0_1X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "0.1",
+        "canonical": "0.1X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1000_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+        "field": "dose_original",
+        "orig": "1000.0",
+        "canonical": "1000.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1000_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1000.0",
+        "canonical": "1000.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1000_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "1000.0",
+        "canonical": "1000.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1000_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1000.0",
+        "canonical": "1000.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_100_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "100.0",
+        "canonical": "100.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_100_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "100.0",
+        "canonical": "100.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_10_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "10.0",
+        "canonical": "10.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_10_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "10.0",
+        "canonical": "10.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn_1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn___t3_1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_mixn___t3_1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      },
+      {
+        "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+        "field": "dose_original",
+        "orig": "1.0",
+        "canonical": "1.0X"
+      }
+    ],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 30,
+    "sample_unavailable_fields": {
+      "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "e59a23ae0adc3660313db0f89759e0501f72c99d6bbcba439b37aadff5bb0164",
-    "condition_gene_response_registry.v2.csv": "c119ec780955040bdeaade9807dec05c73b768d401cc38b24388706de2f023de"
+    "condition_gene_response_registry.v2.csv": "45d75b661a0cedb935c063cd911b9cd2fcd13ce3d55319087b0f597e4e524a5b"
   }
 }

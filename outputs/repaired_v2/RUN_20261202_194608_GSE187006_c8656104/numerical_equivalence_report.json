@@ -3,13 +3,59 @@
   "run_id": "RUN_20261202_194608_GSE187006_c8656104",
   "analysis_method": "limma_trend",
   "test_statistic_type": "moderated_t",
-  "stage7b_rows": 31122,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 31122,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 31122,
+    "rep_rows": 31122,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 31122,
+    "rep_rows": 31122,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 2,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {
+      "model_type": 2
+    },
+    "conflicting_values": [
+      {
+        "contrast_id": "rel_GSE187006_U1M_VPA_vs_NC",
+        "field": "dose_original",
+        "orig": "1000.0 uM",
+        "canonical": "1000.0"
+      },
+      {
+        "contrast_id": "rel_GSE187006_U2F_VPA_vs_NC",
+        "field": "dose_original",
+        "orig": "1000.0 uM",
+        "canonical": "1000.0"
+      }
+    ],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 2,
+    "sample_unavailable_fields": {
+      "rel_GSE187006_U1M_VPA_vs_NC": [
+        "cell_type",
+        "donor_id"
+      ],
+      "rel_GSE187006_U2F_VPA_vs_NC": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "a323d7127fb10f35c262a683ea9fd70827a35711ce70f249cd4241a242e8e05a",
-    "condition_gene_response_registry.v2.csv": "407976165945242cdeb9c6407eac27db37320d3f9b5aea5b65e85454b8034d56"
+    "condition_gene_response_registry.v2.csv": "7ebbbfab36c750abdecd01bff9828ba22cd69c0141e99399c62f2294d4224f9d"
   }
 }

@@ -3,13 +3,48 @@
   "run_id": "RUN_20261201_180953_GSE234767_c7be6e34",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 143444,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 143444,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 143444,
+    "rep_rows": 143444,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 143444,
+    "rep_rows": 143444,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 4,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 4,
+    "sample_unavailable_fields": {
+      "contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_cocaine_1_0uM_day_83_no_ros_vs_cond_exp_GSE234767_01_control_vehicle_day_83_no_ros": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_cocaine___ros_inhibitor_1_0uM_day_83_plus_ros_vs_cond_exp_GSE234767_01_control_vehicle_vehicle___ros_inhibitor_day_83_plus_ros": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_dopamine_1_0uM_day_83_no_ros_vs_cond_exp_GSE234767_01_control_vehicle_day_83_no_ros": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "439ad71baad8a8f1235f089fd52c14cf00ecea2fd863ea7023a1d7a0240176f2",
-    "condition_gene_response_registry.v2.csv": "14436628752e7f3f363ec61fc3ae214297c60f94e9a7ca6c65ff7876aa540ae1"
+    "condition_gene_response_registry.v2.csv": "6c1ae76dabee0f135927b2ed19319477b2614982986b56303551bd5c89b9ce9a"
   }
 }

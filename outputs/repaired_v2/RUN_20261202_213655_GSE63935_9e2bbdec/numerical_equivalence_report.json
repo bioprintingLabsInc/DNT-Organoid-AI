@@ -3,13 +3,54 @@
   "run_id": "RUN_20261202_213655_GSE63935_9e2bbdec",
   "analysis_method": "limma_trend",
   "test_statistic_type": "moderated_t",
-  "stage7b_rows": 2483976,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 2483976,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 2483976,
+    "rep_rows": 2483976,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 2483976,
+    "rep_rows": 2483976,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 132,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {
+      "developmental_stage": 132,
+      "model_type": 132
+    },
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 132,
+    "sample_unavailable_fields": {
+      "rel_cond_exp_GSE63935_01_2_imidazolidinethione_500.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16": [
+        "exposure_duration",
+        "cell_type",
+        "donor_id"
+      ],
+      "rel_cond_exp_GSE63935_01_2_imidazolidinethione_500.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21": [
+        "exposure_duration",
+        "cell_type",
+        "donor_id"
+      ],
+      "rel_cond_exp_GSE63935_01_4_hydroxy_tamoxifen_0.01ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16": [
+        "exposure_duration",
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "9e7405bde1d3bf63bee369d13cf199939201035e033f520988770c9a69d7e7b7",
-    "condition_gene_response_registry.v2.csv": "1cfa5f3e0d331175a870c7820bac3d1a14204caa3f7eb8942b5c08ba4445e82f"
+    "condition_gene_response_registry.v2.csv": "7d540af94856620c6414705bea998e063eeb62c685a88112c788c84352429000"
   }
 }

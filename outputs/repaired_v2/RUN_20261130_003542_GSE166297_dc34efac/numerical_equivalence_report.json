@@ -3,13 +3,48 @@
   "run_id": "RUN_20261130_003542_GSE166297_dc34efac",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 579520,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 579520,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 579520,
+    "rep_rows": 579520,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 579520,
+    "rep_rows": 579520,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 10,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 10,
+    "sample_unavailable_fields": {
+      "contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_acrylamide_450_0uM_vs_cond_exp_GSE166297_01_control": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_acrylamide_6_5uM_vs_cond_exp_GSE166297_01_control": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_chlorpyrifos_0_3uM_vs_cond_exp_GSE166297_01_control": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "be185069c41cfe35e3b77ee26d8e9889925117921507ccacc11ee171d5815c54",
-    "condition_gene_response_registry.v2.csv": "d910bbf8fda2694ec1f7cf94d3c78d515c09704fcce5d06134050a5d0edf604d"
+    "condition_gene_response_registry.v2.csv": "fe060b81cc3fbd04bf7bc0dc2ac078228fe034f02ca87305911d3e5172853812"
   }
 }

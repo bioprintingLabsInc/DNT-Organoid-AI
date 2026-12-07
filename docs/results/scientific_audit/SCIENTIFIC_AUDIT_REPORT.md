@@ -61,3 +61,12 @@
 | **GSE63935** | `RUN_20261202_213655_GSE63935_9e2bbdec` | `tpm_log2_continuous` | `limma_trend` | 140 / 132 | 132 | 0 | `PASS_WITH_LIMITATIONS` |
 | **GSE294524** | `RUN_20261204_214522_GSE294524_0abf6924` | `excel_integer_raw_counts` | `deseq2_wald` | 2 / 2 | 0 | 0 | `PASS` |
 | **GSE129241** | `RUN_20261204_214650_GSE129241_28d28990` | `fpkm_log2_continuous` | `limma_trend` | 3 / 3 | 0 | 0 | `PASS_WITH_LIMITATIONS` |
+
+## 4. Independent Full-File Verification & 271-Comparison Design Fidelity Audit
+- **Full-File Row-by-Row Verification (`repair_stage8a_stage7b_metadata_v2.py`):** Verified all **7,671,191** Stage 7B rows and **7,671,191** Stage 8A rows independently across all 26 runs with **0** row-count mismatches, **0** contrast/gene ID mismatches, **0** statistical value mismatches, and **0** unmatched `contrast_id`s.
+- **Metadata Completeness & Conflict Audit:**
+  - **0 conflicts** in `compound_name`, normalized `dose_value`, `dose_unit`, `developmental_stage`, or `exposure_duration`.
+  - **45 formatting-only `dose_original` differences** (`GSE324518` [1], `GSE315127` [9], `GSE171566` [30], `GSE187006` [2], `GSE186814` [1], `GSE286054` [1], `GSE316010` [1], e.g. `100.0 nM` vs `0.1 uM`, `'0.04X'` vs `'0.04'`, `'1000.0 uM'` vs `'1000.0'`).
+  - **Filled missing fields in `v2`:** `GSE63935` (`developmental_stage` [132], `model_type` [132]), `GSE129241` (`model_type` [3]), `GSE187006` (`model_type` [2]), plus `cell_line` / `donor_id` / `cell_type` via `cell_line_or_source_identifier`, `donor_identifier`, and `source_material_type` across `biological_sources`.
+  - **Genuinely unavailable fields preserved as empty:** `exposure_duration` in `GSE63935` (132 contrasts) and `GSE129241` (3 contrasts).
+- **271-Comparison DE Sample-Pairing Audit:** Cross-checked `treatment_gsm_ids` and `control_gsm_ids` in original `deseq2_results.csv` against `canonical_metadata.json` across all **271 contrasts** (`0` replicate/GSM count mismatches), confirming concentration, exposure duration, developmental age, and biological conditions were respected in the original DE and pathway calculations.

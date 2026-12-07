@@ -3,13 +3,103 @@
   "run_id": "RUN_20261201_171200_GSE315127_d926c7cd",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 210996,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 210996,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 210996,
+    "rep_rows": 210996,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 210996,
+    "rep_rows": 210996,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 9,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+        "field": "dose_original",
+        "orig": "0.00015",
+        "canonical": "0.15"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+        "field": "dose_original",
+        "orig": "0.00015",
+        "canonical": "0.15"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+        "field": "dose_original",
+        "orig": "0.00015",
+        "canonical": "0.15"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+        "field": "dose_original",
+        "orig": "0.003",
+        "canonical": "3.0"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+        "field": "dose_original",
+        "orig": "0.003",
+        "canonical": "3.0"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+        "field": "dose_original",
+        "orig": "0.003",
+        "canonical": "3.0"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13",
+        "field": "dose_original",
+        "orig": "0.05",
+        "canonical": "50.0"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3",
+        "field": "dose_original",
+        "orig": "0.05",
+        "canonical": "50.0"
+      },
+      {
+        "contrast_id": "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7",
+        "field": "dose_original",
+        "orig": "0.05",
+        "canonical": "50.0"
+      }
+    ],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 9,
+    "sample_unavailable_fields": {
+      "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "298b25e7555bb5d89be0a218f8c6f04762cf68bad8664498fafbded416cb0795",
-    "condition_gene_response_registry.v2.csv": "96ea86f529f33ee532efcbc83ba2338427c98c6002f4676b927c2c2dfaa33ad8"
+    "condition_gene_response_registry.v2.csv": "c73f7fda5a794420beeab5eb7c533855db39a86ae0d4f89bb85545ca945a4da6"
   }
 }

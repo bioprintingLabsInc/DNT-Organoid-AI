@@ -3,13 +3,40 @@
   "run_id": "RUN_20261130_200449_GSE157676_1fedf333",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 22431,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 22431,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 22431,
+    "rep_rows": 22431,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 22431,
+    "rep_rows": 22431,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 1,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 1,
+    "sample_unavailable_fields": {
+      "contrast_GSE157676_exp_GSE157676_01_cond_exp_GSE157676_01_valproic_acid_1000_0uM_vs_cond_exp_GSE157676_01_control": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "05b99738cb87bc3859e4de23401b5fe71981d1d2afc230e4c6207648c4b6e289",
-    "condition_gene_response_registry.v2.csv": "c6d8d8040f33e73a5b1dc035c3b4f7b7dcdb5f0dfe90009fd79a699fde9a295e"
+    "condition_gene_response_registry.v2.csv": "032505a0b8c096bd7d0aa3ff9b2a19eb2828a6921d93d4411d9608708928b93c"
   }
 }

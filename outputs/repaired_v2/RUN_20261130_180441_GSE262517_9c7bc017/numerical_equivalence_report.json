@@ -3,13 +3,44 @@
   "run_id": "RUN_20261130_180441_GSE262517_9c7bc017",
   "analysis_method": "deseq2_wald",
   "test_statistic_type": "wald",
-  "stage7b_rows": 68246,
-  "stage7b_stat_mismatches": 0,
-  "stage8a_rows": 68246,
-  "stage8a_stat_mismatches": 0,
+  "stage7b_verification": {
+    "orig_rows": 68246,
+    "rep_rows": 68246,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
+  "stage8a_verification": {
+    "orig_rows": 68246,
+    "rep_rows": 68246,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "mismatch_examples": [],
+    "passed": true
+  },
   "numerically_equivalent": true,
+  "metadata_completeness_audit": {
+    "total_contrasts_in_registry": 2,
+    "unmatched_contrast_ids": [],
+    "filled_contrasts_by_field": {},
+    "conflicting_values": [],
+    "contrasts_with_genuinely_unavailable_canonical_fields": 2,
+    "sample_unavailable_fields": {
+      "contrast_GSE262517_exp_GSE262517_01_cond_exp_GSE262517_01_methotrexate_0_5uM_day_25_vs_cond_exp_GSE262517_01_control_vehicle_day_25": [
+        "cell_type",
+        "donor_id"
+      ],
+      "contrast_GSE262517_exp_GSE262517_01_cond_exp_GSE262517_01_methotrexate_0_5uM_day_45_vs_cond_exp_GSE262517_01_control_vehicle_day_45": [
+        "cell_type",
+        "donor_id"
+      ]
+    }
+  },
   "v2_sha256": {
     "deseq2_results.v2.csv": "b287d6fa5f6c8583575c0db2c6f73e498e2f408d6111f46f8a2be5462e6f32b0",
-    "condition_gene_response_registry.v2.csv": "9fb00249216cc6c9cfe718aeb92f7ec6f88085645bccda14ff429c567197fc94"
+    "condition_gene_response_registry.v2.csv": "edc83853cbdc8327cadc5fea55900618bff788efcb8b61414a363ad53d082fc4"
   }
 }
