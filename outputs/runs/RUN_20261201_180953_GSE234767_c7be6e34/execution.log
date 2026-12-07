@@ -1,0 +1,20 @@
+2026-12-01 12:09:53,892 [INFO] Initialized governed pipeline run 'RUN_20261201_180953_GSE234767_c7be6e34' for dataset 'GSE234767'.
+2026-12-01 12:09:53,985 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE234767\GSE234767_counttable_justified.txt.gz' (SHA-256: fb1d13f71394...).
+2026-12-01 12:09:54,133 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-01 12:09:54,279 [INFO] Metadata validation completed: PASSED (8 findings).
+2026-12-01 12:09:54,280 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE234767\GSE234767_counttable_justified.txt.gz'.
+2026-12-01 12:10:03,090 [INFO] Stage 6A QC finished: PASSED.
+2026-12-01 12:10:03,792 [INFO] Stage 6B Gene Harmonization finished: 36029 canonical genes.
+2026-12-01 12:10:21,851 [INFO] Stage 6C Normalization finished: 18 samples normalized.
+2026-12-01 12:10:21,855 [INFO] Stage 7A Contrast Pairing finished: 4 eligible contrasts.
+2026-12-01 12:10:21,855 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-01 12:14:46,097 [INFO] Stage 7B DESeq2 finished: 2702 significant DEGs (FDR < 0.05).
+2026-12-01 12:14:58,918 [INFO] Stage 8A Condition Registry created: 143444 gene records.
+2026-12-01 12:14:59,336 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE234767_01_cocaine_1.0uM_day_83_no_ros', 'cond_exp_GSE234767_01_cocaine___ros_inhibitor_1.0uM_day_83_plus_ros', 'cond_exp_GSE234767_01_control_vehicle_day_83_no_ros', 'cond_exp_GSE234767_01_control_vehicle_vehicle___ros_inhibitor_day_83_plus_ros', 'cond_exp_GSE234767_01_dopamine_1.0uM_day_83_no_ros', 'cond_exp_GSE234767_01_dopamine___ros_inhibitor_1.0uM_day_83_plus_ros']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-01 12:14:59,337 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_cocaine___ros_inhibitor_1_0uM_day_83_plus_ros_vs_cond_exp_GSE234767_01_control_vehicle_vehicle___ros_inhibitor_day_83_plus_ros.
+2026-12-01 12:18:37,046 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_dopamine___ros_inhibitor_1_0uM_day_83_plus_ros_vs_cond_exp_GSE234767_01_control_vehicle_vehicle___ros_inhibitor_day_83_plus_ros.
+2026-12-01 12:21:55,114 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_cocaine_1_0uM_day_83_no_ros_vs_cond_exp_GSE234767_01_control_vehicle_day_83_no_ros.
+2026-12-01 12:25:35,464 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_dopamine_1_0uM_day_83_no_ros_vs_cond_exp_GSE234767_01_control_vehicle_day_83_no_ros.
+2026-12-01 12:29:07,568 [INFO] Stage 8C GSEA finished across 4 contrasts: 19839 GO BP pathways, 1391 KEGG pathways.
+2026-12-01 12:31:23,635 [INFO] Stage 8D Evidence Synthesis finished: 620936 evidence records across 4 contrasts.
+2026-12-01 12:31:26,720 [INFO] Run 'RUN_20261201_180953_GSE234767_c7be6e34' finalized with overall status 'PASSED'. Manifest and 21 artifacts saved.
