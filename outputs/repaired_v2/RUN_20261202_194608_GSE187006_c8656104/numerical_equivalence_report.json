@@ -9,6 +9,8 @@
     "row_count_equal": true,
     "id_mismatches": 0,
     "stat_mismatches": 0,
+    "missing_orig_columns": [],
+    "missing_rep_columns": [],
     "passed": true
   },
   "stage8a_verification": {
@@ -17,7 +19,11 @@
     "row_count_equal": true,
     "id_mismatches": 0,
     "stat_mismatches": 0,
-    "passed": true
+    "missing_orig_columns": [],
+    "missing_rep_columns": [],
+    "passed": true,
+    "all_rows_metadata_checked": 31122,
+    "metadata_mismatches": 0
   },
   "numerically_equivalent": true,
   "metadata_completeness_audit": {
@@ -63,6 +69,10 @@
     "row_count_equal": true,
     "id_mismatches": 0,
     "stat_mismatches": 0,
-    "passed": true
+    "missing_orig_columns": [],
+    "missing_rep_columns": [],
+    "passed": true,
+    "all_rows_metadata_checked": 232776,
+    "metadata_mismatches": 0
   }
 }

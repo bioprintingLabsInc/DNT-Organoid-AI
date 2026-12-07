@@ -388,12 +388,20 @@ def aggregate_pseudobulk(
     else:
         gid_type = "Ensembl Gene ID"
 
+    study_entry: dict[str, Any] = {
+        "study_id": study_id,
+        "source_type": "public",
+        "metadata_validation_status": "not_validated",
+    }
+    t_studies = template.get("studies", [])
+    if t_studies and isinstance(t_studies[0], dict):
+        if t_studies[0].get("public_accessions"):
+            study_entry["public_accessions"] = list(t_studies[0]["public_accessions"])
+        if t_studies[0].get("source_type"):
+            study_entry["source_type"] = t_studies[0]["source_type"]
+
     canonical_metadata: dict[str, Any] = {
-        "studies": [{
-            "study_id": study_id,
-            "source_type": "public",
-            "metadata_validation_status": "not_validated",
-        }],
+        "studies": [study_entry],
         "experiments": [{
             "experiment_id": "exp_sc_pseudobulk",
             "study_id": study_id,
@@ -430,7 +438,7 @@ def aggregate_pseudobulk(
         if isinstance(records, list):
             for r in records:
                 if isinstance(r, dict):
-                    ent_id = r.get("sample_id") or r.get("condition_id") or r.get("study_id") or r.get("assay_id") or r.get("asset_id") or r.get("experiment_id") or r.get("biological_source_id") or r.get("organoid_context_id") or r.get("relationship_id")
+                    ent_id = r.get("sample_id") or r.get("exposure_id") or r.get("condition_id") or r.get("study_id") or r.get("assay_id") or r.get("asset_id") or r.get("experiment_id") or r.get("biological_source_id") or r.get("organoid_context_id") or r.get("relationship_id")
                     for k, v in r.items():
                         if isinstance(v, dict) and "value_status" in v:
                             prov_id = f"prov_pb_{len(canonical_metadata['provenance']) + 1}"

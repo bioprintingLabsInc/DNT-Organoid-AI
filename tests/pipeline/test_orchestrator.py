@@ -272,6 +272,8 @@ def _mock_deseq2_runner_factory(canonical_genes: list[str]):
                     concentration_or_dose=c.concentration_or_dose,
                     concentration_or_dose_unit=c.concentration_or_dose_unit,
                     developmental_age_or_stage_at_exposure=c.developmental_age_or_stage_at_exposure,
+                    treatment_collection_age_or_stage=c.treatment_collection_age_or_stage,
+                    control_collection_age_or_stage=c.control_collection_age_or_stage,
                     exposure_duration=c.exposure_duration,
                     exposure_duration_unit=c.exposure_duration_unit,
                     organoid_context_ids=c.organoid_context_ids,

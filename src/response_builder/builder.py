@@ -1431,21 +1431,30 @@ def extract_canonical_contrast_context(
 
     selected_rel: dict[str, Any] | None = None
     if contrast_id and relationships:
+        exact_matches: list[dict[str, Any]] = []
         for r in relationships:
             rid = r.get("relationship_id", "")
             cid = r.get("contrast_id", "")
-            if rid == contrast_id or cid == contrast_id or f"contrast_{study_id}_{exp_id}_{rid}" == contrast_id or (rid and contrast_id.endswith(rid)):
-                selected_rel = r
-                break
-        if selected_rel is None:
-            for r in relationships:
-                t_cids = r.get("treatment_condition_ids") or ([r["treatment_condition_id"]] if r.get("treatment_condition_id") else [])
-                c_cids = r.get("matched_control_condition_ids") or r.get("control_condition_ids") or ([r["control_condition_id"]] if r.get("control_condition_id") else [])
-                if t_cids and c_cids:
-                    derived = f"contrast_{study_id}_{exp_id}_{t_cids[0]}_vs_{'_'.join(c_cids)}"
-                    if derived == contrast_id or f"rel_{t_cids[0]}_vs_{'_'.join(c_cids)}" == contrast_id:
-                        selected_rel = r
-                        break
+            t_cids = r.get("treatment_condition_ids") or ([r["treatment_condition_id"]] if r.get("treatment_condition_id") else [])
+            c_cids = r.get("matched_control_condition_ids") or r.get("control_condition_ids") or ([r["control_condition_id"]] if r.get("control_condition_id") else [])
+            candidates = {rid, cid}
+            if rid:
+                rid_core = rid[4:] if rid.startswith("rel_") else rid
+                candidates.add(f"contrast_{study_id}_{exp_id}_{rid}")
+                candidates.add(f"contrast_{study_id}_{exp_id}_{rid_core}")
+                candidates.add(f"contrast_{study_id}_exp_sc_pseudobulk_{rid_core}")
+            if t_cids and c_cids:
+                candidates.add(f"contrast_{study_id}_{exp_id}_{t_cids[0]}_vs_{'_'.join(c_cids)}")
+                candidates.add(f"rel_{t_cids[0]}_vs_{'_'.join(c_cids)}")
+            candidates.discard("")
+            if contrast_id in candidates:
+                exact_matches.append(r)
+        if len(exact_matches) > 1:
+            raise ValueError(
+                f"Ambiguous contrast_id '{contrast_id}' matched {len(exact_matches)} relationships."
+            )
+        if len(exact_matches) == 1:
+            selected_rel = exact_matches[0]
     elif relationships:
         selected_rel = relationships[0]
 

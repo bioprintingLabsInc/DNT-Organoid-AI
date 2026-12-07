@@ -1148,7 +1148,11 @@ def run_governed_pipeline(
             metrics={"total_records": len(registry.records), "is_qc_valid": reg_qc.is_valid},
             errors=reg_qc.findings if not reg_qc.is_valid else (),
         )
-        logger.info(f"Stage 8A Condition Registry created: {len(registry.records)} gene records.")
+        if not reg_qc.is_valid:
+            logger.error("Stage 8A QC failed; blocking downstream Stage 8D consumption of invalid registry records.")
+            registry = None
+        else:
+            logger.info(f"Stage 8A Condition Registry created: {len(registry.records)} gene records.")
     else:
         stage_records["stage_8a_cross_study"] = StageExecutionRecord(
             stage_id="stage_8a_cross_study",

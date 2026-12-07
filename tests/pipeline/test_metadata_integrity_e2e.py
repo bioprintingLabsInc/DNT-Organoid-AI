@@ -12,7 +12,7 @@ from src.differential_expression.models import ContrastStatus as DEContrastStatu
 from src.differential_expression.models import DifferentialExpressionContrastResult, GeneDifferentialExpressionResult
 from src.features.cross_study.qc import audit_registry_qc
 from src.features.cross_study.registry import build_condition_gene_response_registry
-from tests.pipeline.test_orchestrator import _mock_gsea_runner as _mock_gsea
+from tests.pipeline.test_orchestrator import _mock_deseq2_runner_factory, _mock_gsea_runner as _mock_gsea
 from src.metadata.mapper import CanonicalMetadataMapper, RawSampleRecord, StudyContext
 from src.pipeline.models import AnalysisRunConfig, StageStatus
 from src.pipeline.orchestrator import run_governed_pipeline
@@ -364,3 +364,207 @@ def test_deliberate_failures_cannot_pass(tmp_path: Path, monkeypatch: pytest.Mon
     )
     assert res_8d.stage_records["stage_8d_evidence"].status == StageStatus.FAILED
     assert res_8d.manifest.overall_status == StageStatus.FAILED
+
+
+def test_raw_counts_fastq_adapter_and_sc_pseudobulk_routes_preserve_metadata(tmp_path: Path) -> None:
+    """Verify RAW_COUNT, featureCounts FASTQ-derived counts, and SC pseudobulk preserve full metadata."""
+    # 1. featureCounts -> convert_featurecounts_to_matrix -> RAW_COUNT_PIPELINE
+    raw_fc = tmp_path / "featurecounts_raw.txt"
+    fc_lines = [
+        "# Program:featureCounts v2.0.6",
+        "Geneid\tChr\tStart\tEnd\tStrand\tLength\tGSM_C1.bam\tGSM_C2.bam\tGSM_C3.bam\tGSM_T1.bam\tGSM_T2.bam\tGSM_T3.bam",
+        "ENSG00000000003\tchrX\t100\t200\t-\t100\t120\t110\t115\t350\t360\t355",
+        "ENSG00000000005\tchrX\t300\t400\t+\t100\t200\t210\t195\t205\t198\t202",
+    ]
+    raw_fc.write_text("\n".join(fc_lines) + "\n", encoding="utf-8")
+
+    from src.quantification_bridge.adapter import convert_featurecounts_to_matrix
+
+    fc_tsv = tmp_path / "fc_counts.tsv"
+    convert_featurecounts_to_matrix(
+        raw_featurecounts_path=raw_fc,
+        output_matrix_path=fc_tsv,
+        approved_runs=("GSM_C1", "GSM_C2", "GSM_C3", "GSM_T1", "GSM_T2", "GSM_T3"),
+    )
+    meta_fc = _realistic_canonical_metadata(
+        "GSE_FC_RAW",
+        "raw_counts",
+        fc_tsv,
+        exposure_age="Day 14",
+        collection_age_trt="Day 21",
+        collection_age_ctrl="Day 21",
+    )
+    res_fc = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="GSE_FC_RAW",
+            input_path=fc_tsv,
+            canonical_metadata=meta_fc,
+            output_base_dir=tmp_path / "runs_fc",
+            force_route="RAW_COUNT_PIPELINE",
+            enable_stage8c=True,
+            enable_stage8d=True,
+        ),
+        mock_deseq2_runner=_mock_deseq2_runner_factory(["ENSG00000000003", "ENSG00000000005"]),
+        mock_gsea_runner=_mock_gsea,
+    )
+    assert res_fc.manifest.overall_status == StageStatus.PASSED
+    assert res_fc.stage_records["stage_3b_metadata_integrity"].status == StageStatus.PASSED
+    assert res_fc.stage_records["stage_8a_cross_study"].status == StageStatus.PASSED
+    reg_fc = pd.read_csv(res_fc.artifacts["condition_gene_response_registry.csv"])
+    assert (reg_fc["model_type"] == "forebrain organoid").all()
+    assert (reg_fc["cell_line"] == "H9").all()
+    assert (reg_fc["exposure_age"] == "Day 14").all()
+    assert (reg_fc["collection_age"] == "Day 21").all()
+    assert (reg_fc["analysis_method"] == "deseq2_wald").all()
+
+    # 2. Single-cell pseudobulk route -> RAW_COUNT_PIPELINE
+    import numpy as np
+    from src.single_cell.models import PseudobulkConfig, SingleCellMatrix, SingleCellQCConfig
+    from src.single_cell.pseudobulk import aggregate_pseudobulk
+    from src.single_cell.qc import evaluate_single_cell_qc
+
+    meta_sc_tmpl = _realistic_canonical_metadata(
+        "GSE_SC_PB_META",
+        "raw_counts",
+        fc_tsv,
+        exposure_age="Day 14",
+        collection_age_trt="Day 21",
+        collection_age_ctrl="Day 21",
+    )
+    meta_sc_tmpl["species"] = {"original_value": "Homo sapiens", "normalized_value": "Homo sapiens", "value_status": "reported"}
+    meta_sc_tmpl["source_material_type"] = {"original_value": "iPSC", "normalized_value": "iPSC", "value_status": "reported"}
+    meta_sc_tmpl["developmental_age_or_stage_at_collection"] = {"original_value": "Day 21", "normalized_value": "Day 21", "value_status": "reported"}
+    meta_sc_tmpl["collection_time_relative_to_exposure"] = {"original_value": "48 hours", "normalized_value": "48 hours", "value_status": "reported"}
+    meta_sc_tmpl["biological_sources"] = [
+        {
+            "biological_source_id": f"source_{d}",
+            "species": {"original_value": "Homo sapiens", "normalized_value": "Homo sapiens", "value_status": "reported"},
+            "source_material_type": {"original_value": "iPSC", "normalized_value": "iPSC", "value_status": "reported"},
+            "cell_line_or_source_identifier": {"original_value": "H9", "normalized_value": "H9", "value_status": "reported"},
+            "donor_identifier": {"original_value": d, "normalized_value": d, "value_status": "reported"},
+            "metadata_validation_status": "validated",
+        }
+        for d in ("d1", "d2", "d3", "d4")
+    ]
+    ctrl_cid = next(c["condition_id"] for c in meta_sc_tmpl["conditions"] if c["treatment_control_status"]["normalized_value"] == "control")
+    trt_cid = next(c["condition_id"] for c in meta_sc_tmpl["conditions"] if c["treatment_control_status"]["normalized_value"] == "treatment")
+
+    cell_ids = ("c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8")
+    sc_mat = SingleCellMatrix(
+        gene_ids=("ENSG00000000003", "ENSG00000000005"),
+        cell_ids=cell_ids,
+        matrix=np.array([
+            [10, 12, 11, 9, 40, 42, 38, 41],
+            [20, 18, 19, 21, 20, 18, 22, 19],
+        ], dtype=np.int64),
+    )
+    obs_df = pd.DataFrame(
+        {
+            "donor_id": ["d1", "d1", "d2", "d2", "d3", "d3", "d4", "d4"],
+            "cell_type": ["forebrain_organoid"] * 8,
+            "condition_id": [ctrl_cid, ctrl_cid, ctrl_cid, ctrl_cid, trt_cid, trt_cid, trt_cid, trt_cid],
+        },
+        index=list(cell_ids),
+    )
+    sc_qc = evaluate_single_cell_qc(
+        sc_mat,
+        obs_df,
+        config=SingleCellQCConfig(min_counts=10, min_genes=1),
+    )
+    pb_tsv = tmp_path / "pb_counts.tsv"
+    pb_res = aggregate_pseudobulk(
+        matrix=sc_mat,
+        qc_result=sc_qc,
+        config=PseudobulkConfig(min_cells_per_sample=2),
+        output_tsv_path=pb_tsv,
+        metadata_template=meta_sc_tmpl,
+    )
+    assert pb_res.metadata["studies"][0]["study_id"] == "GSE_SC_PB_META"
+    pb_res.metadata["input_data_assets"][0]["input_data_format"]["original_value"] = "raw_counts"
+    pb_res.metadata["input_data_assets"][0]["input_data_format"]["normalized_value"] = "raw_counts"
+    pb_res.metadata["input_data_assets"][0]["source_file_identifier_or_reference"]["original_value"] = str(pb_tsv)
+    pb_res.metadata["input_data_assets"][0]["source_file_identifier_or_reference"]["normalized_value"] = str(pb_tsv)
+    res_pb = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="GSE_SC_PB_META",
+            input_path=pb_tsv,
+            canonical_metadata=pb_res.metadata,
+            output_base_dir=tmp_path / "runs_pb",
+            force_route="RAW_COUNT_PIPELINE",
+            enable_stage8c=True,
+            enable_stage8d=True,
+        ),
+        mock_deseq2_runner=_mock_deseq2_runner_factory(["ENSG00000000003", "ENSG00000000005"]),
+        mock_gsea_runner=_mock_gsea,
+    )
+    assert res_pb.manifest.overall_status == StageStatus.PASSED
+    reg_pb = pd.read_csv(res_pb.artifacts["condition_gene_response_registry.csv"])
+    assert (reg_pb["study_id"] == "GSE_SC_PB_META").all()
+    assert (reg_pb["compound_name"] == "Valproic Acid").all()
+    assert (reg_pb["model_type"] == "forebrain organoid").all()
+
+
+def test_failed_stage8a_qc_prevents_downstream_stage8d_consumption(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Confirm failed Stage 8A QC blocks Stage 8D from consuming invalid registry records."""
+    deg_path = tmp_path / "pub_fail8a.csv"
+    pd.DataFrame({"gene": ["ENSG00000000003"], "log2FoldChange": [1.5], "pvalue": [0.001], "padj": [0.01]}).to_csv(
+        deg_path, index=False
+    )
+    meta = _realistic_canonical_metadata("GSE_FAIL8A", "differential_expression_table", deg_path)
+
+    import src.pipeline.orchestrator as orch_mod
+    from src.features.cross_study.qc import RegistryQCSummary
+
+    monkeypatch.setattr(
+        orch_mod,
+        "audit_registry_qc",
+        lambda *a, **kw: RegistryQCSummary(
+            is_valid=False,
+            total_contrasts_evaluated=1,
+            total_records_evaluated=1,
+            numerical_mismatches_count=0,
+            gene_identity_mismatches_count=0,
+            direction_mismatches_count=0,
+            context_mismatches_count=1,
+            leakage_violations_count=0,
+            findings=("Forced Stage 8A metadata loss",),
+        ),
+    )
+
+    res = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="GSE_FAIL8A",
+            input_path=deg_path,
+            canonical_metadata=meta,
+            output_base_dir=tmp_path / "r8a",
+            force_route="DIFFERENTIAL_EXPRESSION_PIPELINE",
+            enable_deg_execution=True,
+            enable_stage8c=True,
+            enable_stage8d=True,
+        ),
+        mock_gsea_runner=_mock_gsea,
+    )
+    assert res.stage_records["stage_8a_cross_study"].status == StageStatus.FAILED
+    assert res.stage_records["stage_8d_evidence"].status == StageStatus.SKIPPED
+    assert res.evidence_dataset is None
+    assert res.manifest.overall_status == StageStatus.FAILED
+
+
+def test_ambiguous_contrast_id_raises_in_shared_extractor() -> None:
+    from src.response_builder.builder import extract_canonical_contrast_context
+
+    meta = {
+        "studies": [{"study_id": "S1"}],
+        "experiments": [{"experiment_id": "E1"}],
+        "samples": [],
+        "conditions": [],
+        "exposures": [],
+        "treatment_control_relationships": [
+            {"relationship_id": "rel_dup", "treatment_condition_ids": ["c1"], "matched_control_condition_ids": ["c0"]},
+            {"relationship_id": "rel_dup", "treatment_condition_ids": ["c2"], "matched_control_condition_ids": ["c0"]},
+        ],
+    }
+    with pytest.raises(ValueError, match="Ambiguous contrast_id"):
+        extract_canonical_contrast_context(meta, contrast_id="rel_dup")
