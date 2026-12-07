@@ -1,0 +1,18 @@
+2026-11-29 12:26:54,301 [INFO] Initialized governed pipeline run 'RUN_20261129_182654_GSE232218_3bf07923' for dataset 'GSE232218'.
+2026-11-29 12:26:54,519 [INFO] Verified input asset 'data\raw\GSE232218\GSE232218_gene_expected_count.txt.gz' (SHA-256: 8a1c28c9f43e...).
+2026-11-29 12:26:54,630 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-11-29 12:26:54,717 [INFO] Metadata validation completed: PASSED (5 findings).
+2026-11-29 12:26:54,718 [INFO] Reading raw count matrix from 'data\raw\GSE232218\GSE232218_gene_expected_count.txt.gz'.
+2026-11-29 12:27:03,852 [INFO] Stage 6A QC finished: PASSED.
+2026-11-29 12:27:04,904 [INFO] Stage 6B Gene Harmonization finished: 60207 canonical genes.
+2026-11-29 12:27:17,502 [INFO] Stage 6C Normalization finished: 15 samples normalized.
+2026-11-29 12:27:17,507 [INFO] Stage 7A Contrast Pairing finished: 3 eligible contrasts.
+2026-11-29 12:27:17,507 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-11-29 12:34:07,471 [INFO] Stage 7B DESeq2 finished: 4233 significant DEGs (FDR < 0.05).
+2026-11-29 12:34:26,500 [INFO] Stage 8A Condition Registry created: 180621 gene records.
+2026-11-29 12:36:47,785 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_chir99021_10_0uM_vs_cond_exp_GSE232218_01_control.
+2026-11-29 12:41:06,345 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_200_0uM_vs_cond_exp_GSE232218_01_control.
+2026-11-29 12:45:16,566 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_400_0uM_vs_cond_exp_GSE232218_01_control.
+2026-11-29 12:49:51,400 [INFO] Stage 8C GSEA finished across 3 contrasts: 14658 GO BP pathways, 1043 KEGG pathways.
+2026-11-29 12:51:48,676 [INFO] Stage 8D Evidence Synthesis finished: 540568 evidence records across 3 contrasts.
+2026-11-29 12:51:51,009 [INFO] Run 'RUN_20261129_182654_GSE232218_3bf07923' finalized with overall status 'PASSED'. Manifest and 18 artifacts saved.
