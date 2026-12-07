@@ -1,0 +1,15 @@
+{
+  "dataset_id": "GSE171566",
+  "run_id": "RUN_20261201_203912_GSE171566_de1bd9b3",
+  "analysis_method": "deseq2_wald",
+  "test_statistic_type": "wald",
+  "stage7b_rows": 725100,
+  "stage7b_stat_mismatches": 0,
+  "stage8a_rows": 725100,
+  "stage8a_stat_mismatches": 0,
+  "numerically_equivalent": true,
+  "v2_sha256": {
+    "deseq2_results.v2.csv": "e59a23ae0adc3660313db0f89759e0501f72c99d6bbcba439b37aadff5bb0164",
+    "condition_gene_response_registry.v2.csv": "c119ec780955040bdeaade9807dec05c73b768d401cc38b24388706de2f023de"
+  }
+}

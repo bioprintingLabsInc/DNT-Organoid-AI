@@ -985,6 +985,8 @@ def run_governed_pipeline(
                     "wald_statistic": g_res.wald_statistic,
                     "p_value": g_res.p_value,
                     "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
+                    "analysis_method": "deseq2_wald",
+                    "test_statistic_type": "wald",
                     "treatment_gsm_ids": ";".join(trt_sids),
                     "control_gsm_ids": ";".join(ctrl_sids),
                 })
@@ -1045,7 +1047,34 @@ def run_governed_pipeline(
         t0 = time.perf_counter()
         st8a_start = datetime.now(timezone.utc).isoformat()
 
-        registry = build_condition_gene_response_registry(contrast_results_list)
+        # Build contrast-level biological & model metadata map from canonical metadata
+        def _val_str(obj: Any) -> str | None:
+            if isinstance(obj, dict):
+                v = obj.get("normalized_value") if obj.get("normalized_value") is not None else obj.get("original_value")
+                return str(v) if v is not None and str(v).strip() else None
+            return str(obj) if obj is not None and str(obj).strip() else None
+
+        _bios_map = {b.get("biological_source_id"): b for b in sanitized_metadata.get("biological_sources", [])}
+        _orgs_map = {o.get("organoid_context_id"): o for o in sanitized_metadata.get("organoid_contexts", [])}
+        _cmeta_map: dict[str, dict[str, Any]] = {}
+        for _cr in contrast_results_list:
+            _b_ids = getattr(_cr, "biological_source_ids", ()) or ()
+            _o_ids = getattr(_cr, "organoid_context_ids", ()) or ()
+            _ctypes = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("cell_type")) for bid in _b_ids) if x})
+            _donors = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("donor_id")) for bid in _b_ids) if x})
+            _lines = sorted({x for x in (_val_str(_bios_map.get(bid, {}).get("cell_line")) for bid in _b_ids) if x})
+            _models = sorted({x for x in (_val_str(_orgs_map.get(oid, {}).get("organoid_type")) for oid in _o_ids) if x})
+            _cmeta_map[_cr.contrast_id] = {
+                "cell_type": "; ".join(_ctypes) if _ctypes else None,
+                "donor_id": "; ".join(_donors) if _donors else None,
+                "cell_line": "; ".join(_lines) if _lines else None,
+                "model_type": "; ".join(_models) if _models else (_o_ids[0] if _o_ids else None),
+            }
+
+        registry = build_condition_gene_response_registry(
+            contrast_results_list,
+            contrast_metadata_map=_cmeta_map,
+        )
         reg_csv_path = run_dir / "condition_gene_response_registry.csv"
         export_registry_to_csv(registry, reg_csv_path)
         created_artifacts["condition_gene_response_registry.csv"] = reg_csv_path

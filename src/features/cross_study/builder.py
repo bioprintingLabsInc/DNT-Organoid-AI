@@ -119,6 +119,7 @@ def build_condition_gene_response_record(
     model_type: str | None = None,
     cross_study_status: CrossStudyStatus = CrossStudyStatus.SINGLE_STUDY_ONLY,
     registry_version: str = "1.0.0",
+    contrast_meta: dict[str, Any] | None = None,
 ) -> ConditionGeneResponseRecord:
     """Construct an immutable ConditionGeneResponseRecord from a Stage 7 gene result and contrast."""
     ind_study_id = normalize_independent_study_id(contrast.study_id, study_family_id)
@@ -141,6 +142,10 @@ def build_condition_gene_response_record(
     # Direction and estimate status
     direction = derive_response_direction(gene_result.log2_fold_change)
     est_status, missing_reason = derive_estimate_status(gene_result)
+    cmeta = contrast_meta or {}
+    is_limma = bool(gene_result.result_notes and "analysis_method=limma_trend" in gene_result.result_notes)
+    eff_method = cmeta.get("analysis_method") or ("limma_trend" if is_limma else "deseq2_wald")
+    eff_stat = cmeta.get("test_statistic_type") or ("moderated_t" if is_limma else "wald")
 
     return ConditionGeneResponseRecord(
         canonical_ensembl_gene_id=gene_result.canonical_gene_id,
@@ -184,6 +189,11 @@ def build_condition_gene_response_record(
         de_version=contrast.de_version,
         registry_version=registry_version,
         input_hashes=dict(contrast.input_hashes),
+        cell_type=cmeta.get("cell_type"),
+        donor_id=cmeta.get("donor_id"),
+        cell_line=cmeta.get("cell_line"),
+        analysis_method=eff_method,
+        test_statistic_type=eff_stat,
     )
 
 
@@ -193,6 +203,7 @@ def build_records_for_contrast(
     model_type: str | None = None,
     cross_study_status: CrossStudyStatus = CrossStudyStatus.SINGLE_STUDY_ONLY,
     registry_version: str = "1.0.0",
+    contrast_meta: dict[str, Any] | None = None,
 ) -> tuple[ConditionGeneResponseRecord, ...]:
     """Convert all gene results in a Stage 7 contrast into ConditionGeneResponseRecord objects."""
     records = []
@@ -204,6 +215,7 @@ def build_records_for_contrast(
             model_type=model_type,
             cross_study_status=cross_study_status,
             registry_version=registry_version,
+            contrast_meta=contrast_meta,
         )
         records.append(rec)
     return tuple(records)

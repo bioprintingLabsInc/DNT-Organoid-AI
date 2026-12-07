@@ -1,0 +1,15 @@
+{
+  "dataset_id": "GSE63935",
+  "run_id": "RUN_20261202_213655_GSE63935_9e2bbdec",
+  "analysis_method": "limma_trend",
+  "test_statistic_type": "moderated_t",
+  "stage7b_rows": 2483976,
+  "stage7b_stat_mismatches": 0,
+  "stage8a_rows": 2483976,
+  "stage8a_stat_mismatches": 0,
+  "numerically_equivalent": true,
+  "v2_sha256": {
+    "deseq2_results.v2.csv": "9e7405bde1d3bf63bee369d13cf199939201035e033f520988770c9a69d7e7b7",
+    "condition_gene_response_registry.v2.csv": "1cfa5f3e0d331175a870c7820bac3d1a14204caa3f7eb8942b5c08ba4445e82f"
+  }
+}

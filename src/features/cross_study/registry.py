@@ -35,6 +35,7 @@ def build_condition_gene_response_registry(
     registry_version: str = "1.0.0",
     study_family_map: dict[str, str] | None = None,
     model_type_map: dict[str, str] | None = None,
+    contrast_metadata_map: dict[str, dict[str, Any]] | None = None,
 ) -> ConditionGeneResponseRegistry:
     """Build a complete, deterministic ConditionGeneResponseRegistry from Stage 7 contrast results.
 
@@ -68,6 +69,7 @@ def build_condition_gene_response_registry(
 
     family_map = study_family_map or {}
     model_map = model_type_map or {}
+    cmeta_map = contrast_metadata_map or {}
 
     # 1. First pass: Determine independent study count per compound
     compound_to_studies: dict[str, set[str]] = defaultdict(set)
@@ -90,7 +92,8 @@ def build_condition_gene_response_registry(
             cross_status = CrossStudyStatus.MULTI_STUDY_CONTEXT_UNDER_REVIEW
 
         fam_id = family_map.get(c.study_id)
-        mod_type = model_map.get(c.contrast_id)
+        cmeta = cmeta_map.get(c.contrast_id, {})
+        mod_type = model_map.get(c.contrast_id) or cmeta.get("model_type")
 
         contrast_records = build_records_for_contrast(
             contrast=c,
@@ -98,6 +101,7 @@ def build_condition_gene_response_registry(
             model_type=mod_type,
             cross_study_status=cross_status,
             registry_version=registry_version,
+            contrast_meta=cmeta,
         )
         all_records.extend(contrast_records)
 

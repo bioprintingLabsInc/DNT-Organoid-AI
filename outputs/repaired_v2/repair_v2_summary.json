@@ -1,0 +1,392 @@
+[
+  {
+    "dataset_id": "GSE232218",
+    "run_id": "RUN_20261129_182654_GSE232218_3bf07923",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 180621,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 180621,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "38a8206be7a89f2f00ebd2bbe4ddb09403a1bc0a6267c6ef8e098902d6c07452",
+      "condition_gene_response_registry.v2.csv": "4887ebca3680715d1a5fff5fcd2f891f9026dc9afe80862c1153f0fec790a653"
+    }
+  },
+  {
+    "dataset_id": "GSE166297",
+    "run_id": "RUN_20261130_003542_GSE166297_dc34efac",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 579520,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 579520,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "be185069c41cfe35e3b77ee26d8e9889925117921507ccacc11ee171d5815c54",
+      "condition_gene_response_registry.v2.csv": "d910bbf8fda2694ec1f7cf94d3c78d515c09704fcce5d06134050a5d0edf604d"
+    }
+  },
+  {
+    "dataset_id": "GSE335920",
+    "run_id": "RUN_20261130_073716_GSE335920_21ee6bf8",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 1124388,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 1124388,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "83a21abe4033604b14c770e736871f38b1264771ffd0825874f3cea2563716fc",
+      "condition_gene_response_registry.v2.csv": "372918024673bab1d8519446dcadd2b1cf8c27592b867e234c6ea7504af497f2"
+    }
+  },
+  {
+    "dataset_id": "GSE274212",
+    "run_id": "RUN_20261130_175615_GSE274212_a7c7914e",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 102369,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 102369,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "5c9f31d3c663c924c78e6e036cea02a17da98a532c9fdec29c94371fb7920d88",
+      "condition_gene_response_registry.v2.csv": "964fad3c1d751510cbcb336705e8527b8290929e700cb21fae11c5dfe1381635"
+    }
+  },
+  {
+    "dataset_id": "GSE262517",
+    "run_id": "RUN_20261130_180441_GSE262517_9c7bc017",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 68246,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 68246,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "b287d6fa5f6c8583575c0db2c6f73e498e2f408d6111f46f8a2be5462e6f32b0",
+      "condition_gene_response_registry.v2.csv": "9fb00249216cc6c9cfe718aeb92f7ec6f88085645bccda14ff429c567197fc94"
+    }
+  },
+  {
+    "dataset_id": "GSE157676",
+    "run_id": "RUN_20261130_200449_GSE157676_1fedf333",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 22431,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 22431,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "05b99738cb87bc3859e4de23401b5fe71981d1d2afc230e4c6207648c4b6e289",
+      "condition_gene_response_registry.v2.csv": "c6d8d8040f33e73a5b1dc035c3b4f7b7dcdb5f0dfe90009fd79a699fde9a295e"
+    }
+  },
+  {
+    "dataset_id": "GSE232669",
+    "run_id": "RUN_20261201_163906_GSE232669_d99c3eae",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 116252,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 116252,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "3643a80602d75c70dfbb6703c391a6f8cdfdf0ce6b9473bd49dae71264d2e47d",
+      "condition_gene_response_registry.v2.csv": "8169f55c7fad11faa6cc9bbb1fef4fbe33e570e823abcf5445e7019549f64c92"
+    }
+  },
+  {
+    "dataset_id": "GSE324518",
+    "run_id": "RUN_20261201_165827_GSE324518_5f08fb57",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 52623,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 52623,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "5b85e58d00e335c40d40cadd1dd97b56643b08c7a8a6c4465fe28413911b8b58",
+      "condition_gene_response_registry.v2.csv": "8e8e1a7bc5a6794edfcee87154ec475297cd3ebae8d3f94dfdc00a5b97e73de8"
+    }
+  },
+  {
+    "dataset_id": "GSE315127",
+    "run_id": "RUN_20261201_171200_GSE315127_d926c7cd",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 210996,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 210996,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "298b25e7555bb5d89be0a218f8c6f04762cf68bad8664498fafbded416cb0795",
+      "condition_gene_response_registry.v2.csv": "96ea86f529f33ee532efcbc83ba2338427c98c6002f4676b927c2c2dfaa33ad8"
+    }
+  },
+  {
+    "dataset_id": "GSE234766",
+    "run_id": "RUN_20261201_175845_GSE234766_bf7087a4",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 71722,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 71722,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "c228e0f8990fb4a83f5e81fdf8441d1c1907a1faa10be683a9981153c44d73d3",
+      "condition_gene_response_registry.v2.csv": "3beda823741ca8c2b234481d3a6683b10897809ddaf13fed7b3540af112bd9ee"
+    }
+  },
+  {
+    "dataset_id": "GSE234767",
+    "run_id": "RUN_20261201_180953_GSE234767_c7be6e34",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 143444,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 143444,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "439ad71baad8a8f1235f089fd52c14cf00ecea2fd863ea7023a1d7a0240176f2",
+      "condition_gene_response_registry.v2.csv": "14436628752e7f3f363ec61fc3ae214297c60f94e9a7ca6c65ff7876aa540ae1"
+    }
+  },
+  {
+    "dataset_id": "GSE348515",
+    "run_id": "RUN_20261201_183130_GSE348515_4fbbc616",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 208340,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 208340,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "83c90d041475a445a032c1947467cb2ef132d010e7597dbd3f45c73c3bf6e031",
+      "condition_gene_response_registry.v2.csv": "44ad5e136651fe23cf02694c7389aae48ee4fd41fd2fdc38df3352cf7bed4282"
+    }
+  },
+  {
+    "dataset_id": "GSE275931",
+    "run_id": "RUN_20261201_192039_GSE275931_49f470c7",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 24414,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 24414,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "50d8ddd595d715688fcec66ff9d8dc07fc39470bd4b3e2b4079c7dd6099ca362",
+      "condition_gene_response_registry.v2.csv": "3610173dc593519c793c17127b2666398e4d3dc3870d1cab5ef483e37a5b5ad2"
+    }
+  },
+  {
+    "dataset_id": "GSE304103",
+    "run_id": "RUN_20261201_192631_GSE304103_f42cdbf0",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 724500,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 724500,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "b3e9c1bd8d43ea0250b3272e5d3e824b24c49742a611e9774221cc558b2e9fd6",
+      "condition_gene_response_registry.v2.csv": "b90a00e041fed954883b500356c4af7744f9f45ced517186bf8d0d3d658aaef3"
+    }
+  },
+  {
+    "dataset_id": "GSE171566",
+    "run_id": "RUN_20261201_203912_GSE171566_de1bd9b3",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 725100,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 725100,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "e59a23ae0adc3660313db0f89759e0501f72c99d6bbcba439b37aadff5bb0164",
+      "condition_gene_response_registry.v2.csv": "c119ec780955040bdeaade9807dec05c73b768d401cc38b24388706de2f023de"
+    }
+  },
+  {
+    "dataset_id": "GSE213302",
+    "run_id": "RUN_20261201_233112_GSE213302_5abf5d17",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 369980,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 369980,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "01e8167b09167eb7babdaefb9db390dbbe3a68992c1b2d0a63af608add5cad0f",
+      "condition_gene_response_registry.v2.csv": "cd1ba76aa219e64aa729911d435fbc04d85192091e98b26eaa36a18e733565ba"
+    }
+  },
+  {
+    "dataset_id": "GSE187006",
+    "run_id": "RUN_20261202_194608_GSE187006_c8656104",
+    "analysis_method": "limma_trend",
+    "test_statistic_type": "moderated_t",
+    "stage7b_rows": 31122,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 31122,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "a323d7127fb10f35c262a683ea9fd70827a35711ce70f249cd4241a242e8e05a",
+      "condition_gene_response_registry.v2.csv": "407976165945242cdeb9c6407eac27db37320d3f9b5aea5b65e85454b8034d56"
+    }
+  },
+  {
+    "dataset_id": "GSE186814",
+    "run_id": "RUN_20261202_195310_GSE186814_9af277e3",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 36283,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 36283,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "ae059d0201b8d76c7e21a915d6a124c2d3e535027d0ed2f08599fdb99e1db572",
+      "condition_gene_response_registry.v2.csv": "6ae34394dcfff13074119b85e18f42bd3286f11beb9624995504bebfbce04da2"
+    }
+  },
+  {
+    "dataset_id": "GSE286054",
+    "run_id": "RUN_20261202_200500_GSE286054_c340049f",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 38483,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 38483,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "ec9f4c7613203baa0246263af5e55d05767cec1ca103be3a0bf253a42f2e73bd",
+      "condition_gene_response_registry.v2.csv": "cdba4a81358084bbe1087392d22918c0d89982faf327fdbfa04d67c58308e8ec"
+    }
+  },
+  {
+    "dataset_id": "GSE316010",
+    "run_id": "RUN_20261202_201508_GSE316010_7618951e",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 38483,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 38483,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "666d5572ccbbf5fbd4fe2706c414c2588c9469b2cddb4fa7d00c34795c2aee40",
+      "condition_gene_response_registry.v2.csv": "f79c3c8dedac81af299c0340fac2fbf7f0a0ec0174424ffd19352fb95cd5c766"
+    }
+  },
+  {
+    "dataset_id": "GSE252522",
+    "run_id": "RUN_20261202_205117_GSE252522_62f3bd64",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 116252,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 116252,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "33e050166c4054a5345aab653ff66855d60d5547edb48d0f63cc0fb2dfa326ce",
+      "condition_gene_response_registry.v2.csv": "87c78f7a79bab8d629a4b39cedd726ee9c2d3ba408a6902bd2f3275a0e1f81c7"
+    }
+  },
+  {
+    "dataset_id": "GSE241071",
+    "run_id": "RUN_20261202_205454_GSE241071_3c9ce432",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 32104,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 32104,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "707880039001397009236cf3f41158bcd530a9748580b6cef748cc2b10b05f9e",
+      "condition_gene_response_registry.v2.csv": "5c9b6868c2fba482633d37896a58391001503d683c6aaa5ef47f28edaa953c62"
+    }
+  },
+  {
+    "dataset_id": "GSE222509",
+    "run_id": "RUN_20261202_210500_GSE222509_ee5690c5",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 59949,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 59949,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "a04a8c9f1d03fab3e4239c53bc96c07078d0c24b5842449bb4816dba935ba888",
+      "condition_gene_response_registry.v2.csv": "28d9e69b403308e229a29abb7c7fd932a680547a73e129664d2759fb69d56f90"
+    }
+  },
+  {
+    "dataset_id": "GSE63935",
+    "run_id": "RUN_20261202_213655_GSE63935_9e2bbdec",
+    "analysis_method": "limma_trend",
+    "test_statistic_type": "moderated_t",
+    "stage7b_rows": 2483976,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 2483976,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "9e7405bde1d3bf63bee369d13cf199939201035e033f520988770c9a69d7e7b7",
+      "condition_gene_response_registry.v2.csv": "1cfa5f3e0d331175a870c7820bac3d1a14204caa3f7eb8942b5c08ba4445e82f"
+    }
+  },
+  {
+    "dataset_id": "GSE294524",
+    "run_id": "RUN_20261204_214522_GSE294524_0abf6924",
+    "analysis_method": "deseq2_wald",
+    "test_statistic_type": "wald",
+    "stage7b_rows": 43002,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 43002,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "f19e2550a6b921c3dc1808ceef2acbbd6e8ccbbddf941a93d04aa138a558aefc",
+      "condition_gene_response_registry.v2.csv": "a3c8ed6ccb31b9ea9038019b4e50b69b130e9a409f98747349b5ed683d0bca61"
+    }
+  },
+  {
+    "dataset_id": "GSE129241",
+    "run_id": "RUN_20261204_214650_GSE129241_28d28990",
+    "analysis_method": "limma_trend",
+    "test_statistic_type": "moderated_t",
+    "stage7b_rows": 66591,
+    "stage7b_stat_mismatches": 0,
+    "stage8a_rows": 66591,
+    "stage8a_stat_mismatches": 0,
+    "numerically_equivalent": true,
+    "v2_sha256": {
+      "deseq2_results.v2.csv": "297ac836be6c4e143ba9c18e178f0ae63ecb37dee7319212bab6f717945cc664",
+      "condition_gene_response_registry.v2.csv": "8036e7334887a4bc8683b21c96bf1d4ac96a04582fc3572e356a17ce7e364e8e"
+    }
+  }
+]

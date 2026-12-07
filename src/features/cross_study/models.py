@@ -117,6 +117,13 @@ class ConditionGeneResponseRecord:
     registry_version: str = "1.0.0"
     input_hashes: dict[str, str] = field(default_factory=dict)
 
+    # Extended Biological & Method Context (Stage 8A completeness)
+    cell_type: str | None = None
+    donor_id: str | None = None
+    cell_line: str | None = None
+    analysis_method: str | None = None
+    test_statistic_type: str | None = None
+
     def to_dict(self) -> dict[str, Any]:
         """Convert record to dictionary with primitive types for serialization."""
         return {
