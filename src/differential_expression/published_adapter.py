@@ -30,6 +30,7 @@ from src.features.cross_study.models import ResponseDirection
 from src.gene_harmonization.models import GeneIdentifierType, GeneMappingStatus
 from src.gene_harmonization.reference import GeneReference
 from src.ingestion.deg_table_reader import DegTableData, DegTableRow, read_deg_table
+from src.response_builder.builder import extract_canonical_contrast_context
 from src.response_builder.models import ContrastExposure, ContrastStatus, Finding, Severity
 
 
@@ -51,136 +52,25 @@ def _extract_contrast_context(
     metadata: dict[str, Any],
     contrast_id: str | None = None,
 ) -> dict[str, Any]:
-    """Extract study, condition, and exposure context from canonical or simplified metadata."""
-    context: dict[str, Any] = {}
-
+    """Extract canonical experimental and exposure context via shared response_builder helper."""
+    normalized_meta = dict(metadata)
+    if "treatment_control_relationships" not in normalized_meta and "relationships" in normalized_meta:
+        normalized_meta["treatment_control_relationships"] = normalized_meta["relationships"]
+    context = extract_canonical_contrast_context(normalized_meta, contrast_id=contrast_id)
     dataset = metadata.get("dataset", {})
-    studies = metadata.get("studies", [])
     cohorts = metadata.get("cohorts", [])
-    experiments = metadata.get("experiments", [])
+    if dataset.get("study_id"):
+        context["study_id"] = dataset["study_id"]
+    elif metadata.get("study_id") and context["study_id"] == "study_1":
+        context["study_id"] = metadata["study_id"]
+    if dataset.get("cohort_id"):
+        context["cohort_id"] = dataset["cohort_id"]
+    elif cohorts and isinstance(cohorts[0], dict) and cohorts[0].get("cohort_id"):
+        context["cohort_id"] = cohorts[0]["cohort_id"]
+    elif metadata.get("cohort_id"):
+        context["cohort_id"] = metadata["cohort_id"]
 
-    context["study_id"] = (
-        dataset.get("study_id")
-        or (studies[0].get("study_id") if studies else None)
-        or metadata.get("study_id")
-        or "published_study"
-    )
-    context["cohort_id"] = (
-        dataset.get("cohort_id")
-        or (cohorts[0].get("cohort_id") if cohorts else None)
-        or metadata.get("cohort_id")
-        or "cohort_1"
-    )
-    context["experiment_id"] = (
-        (experiments[0].get("experiment_id") if experiments else None)
-        or metadata.get("experiment_id")
-        or "exp_1"
-    )
-
-    relationships = metadata.get("relationships") or metadata.get("treatment_control_relationships", [])
-    selected_rel = None
-    if contrast_id:
-        for r in relationships:
-            if r.get("relationship_id") == contrast_id or r.get("contrast_id") == contrast_id:
-                selected_rel = r
-                break
-    if selected_rel is None and relationships:
-        # Pick first treatment_control relationship
-        for r in relationships:
-            if r.get("relationship_type") == "treatment_control":
-                selected_rel = r
-                break
-        if selected_rel is None:
-            selected_rel = relationships[0]
-
-    conditions_by_id = {c.get("condition_id"): c for c in metadata.get("conditions", []) if "condition_id" in c}
-    from collections import defaultdict
-    exposures_by_cid: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for e in metadata.get("exposures", []):
-        if "condition_id" in e:
-            exposures_by_cid[e["condition_id"]].append(e)
-    samples = metadata.get("samples", [])
-
-    def _extract_val(val: Any) -> Any:
-        if isinstance(val, dict):
-            return val.get("normalized_value") if val.get("normalized_value") is not None else val.get("original_value")
-        return val
-
-    if selected_rel is not None:
-        context["relationship_id"] = selected_rel.get("relationship_id", "rel_1")
-        context["contrast_id"] = contrast_id or selected_rel.get("relationship_id", "contrast_1")
-        treatment_cid = selected_rel.get("treatment_condition_id")
-        if not treatment_cid and selected_rel.get("treatment_condition_ids"):
-            treatment_cid = selected_rel["treatment_condition_ids"][0]
-        if not treatment_cid:
-            treatment_cid = "treatment"
-
-        ctrl_cids = tuple(
-            selected_rel.get("matched_control_condition_ids")
-            or selected_rel.get("control_condition_ids")
-            or ()
-        )
-        context["treatment_condition_id"] = treatment_cid
-        context["matched_control_condition_ids"] = ctrl_cids
-
-        trt_samples = [s.get("sample_id") for s in samples if s.get("condition_id") == treatment_cid]
-        ctrl_samples = [s.get("sample_id") for s in samples if s.get("condition_id") in ctrl_cids]
-        context["treatment_sample_ids"] = tuple(trt_samples)
-        context["control_sample_ids"] = tuple(ctrl_samples)
-
-        trt_bio = [s.get("biological_replicate_id") or s.get("sample_id") for s in samples if s.get("condition_id") == treatment_cid]
-        ctrl_bio = [s.get("biological_replicate_id") or s.get("sample_id") for s in samples if s.get("condition_id") in ctrl_cids]
-        context["treatment_biological_replicate_ids"] = tuple(trt_bio)
-        context["control_biological_replicate_ids"] = tuple(ctrl_bio)
-
-        context["treatment_replicate_count"] = len(trt_samples) if trt_samples else selected_rel.get("treatment_replicate_count", 3)
-        context["control_replicate_count"] = len(ctrl_samples) if ctrl_samples else selected_rel.get("control_replicate_count", 3)
-
-        trt_cond = conditions_by_id.get(treatment_cid, {})
-        trt_exps = exposures_by_cid.get(treatment_cid, [])
-        trt_exp = trt_exps[0] if trt_exps else {}
-        context["agent_name"] = _extract_val(
-            trt_exp.get("agent_name")
-            or trt_cond.get("chemical_agent_name")
-            or trt_cond.get("agent_name")
-            or metadata.get("agent_name")
-        )
-        context["agent_identifier"] = _extract_val(
-            trt_exp.get("agent_identifier")
-            or trt_cond.get("chemical_agent_id")
-            or trt_cond.get("agent_identifier")
-            or metadata.get("agent_identifier")
-        )
-        context["vehicle"] = _extract_val(trt_exp.get("vehicle") or trt_cond.get("vehicle") or metadata.get("vehicle"))
-        context["concentration_or_dose"] = _extract_val(
-            trt_exp.get("concentration_or_dose")
-            or trt_cond.get("concentration_or_dose")
-            or trt_cond.get("dose_value")
-            or metadata.get("concentration_or_dose")
-        )
-        context["concentration_or_dose_unit"] = _extract_val(
-            trt_exp.get("concentration_or_dose_unit")
-            or trt_cond.get("concentration_or_dose_unit")
-            or trt_cond.get("dose_unit")
-            or metadata.get("concentration_or_dose_unit")
-        )
-        context["exposure_duration"] = _extract_val(
-            trt_exp.get("exposure_duration")
-            or trt_cond.get("exposure_duration")
-            or metadata.get("exposure_duration")
-        )
-        context["exposure_duration_unit"] = _extract_val(
-            trt_exp.get("exposure_duration_unit")
-            or trt_cond.get("exposure_duration_unit")
-            or metadata.get("exposure_duration_unit")
-        )
-        context["developmental_age_or_stage_at_exposure"] = _extract_val(
-            trt_exp.get("developmental_age_or_stage_at_exposure")
-            or trt_cond.get("developmental_age_or_stage_at_exposure")
-            or metadata.get("developmental_age_or_stage_at_exposure")
-        )
-    else:
-        # Fallback to direct metadata fields
+    if context["relationship_id"] is None:
         context["relationship_id"] = metadata.get("relationship_id", "rel_1")
         context["contrast_id"] = contrast_id or metadata.get("contrast_id", "contrast_1")
         context["treatment_condition_id"] = metadata.get("treatment_condition_id", "treatment")
@@ -201,38 +91,8 @@ def _extract_contrast_context(
         context["exposure_duration_unit"] = metadata.get("exposure_duration_unit")
         context["developmental_age_or_stage_at_exposure"] = metadata.get("developmental_age_or_stage_at_exposure")
 
-    # Exposures tuple (preserving all multi-chemical exposures without overwriting)
-    exposures = []
-    if "trt_exps" in locals() and trt_exps:
-        for idx, exp_rec in enumerate(trt_exps, start=1):
-            ag_name = _extract_val(exp_rec.get("agent_name"))
-            if ag_name:
-                exposures.append(
-                    ContrastExposure(
-                        exposure_id=str(exp_rec.get("exposure_id") or f"{context['contrast_id']}_exp{idx}"),
-                        agent_name=str(ag_name),
-                        agent_identifier=str(_extract_val(exp_rec.get("agent_identifier")) or ""),
-                        concentration_or_dose=_extract_val(exp_rec.get("concentration_or_dose")),
-                        concentration_or_dose_unit=str(_extract_val(exp_rec.get("concentration_or_dose_unit")) or ""),
-                        exposure_duration=_extract_val(exp_rec.get("exposure_duration")),
-                        exposure_duration_unit=str(_extract_val(exp_rec.get("exposure_duration_unit")) or ""),
-                    )
-                )
-    if not exposures and context.get("agent_name"):
-        exposures.append(
-            ContrastExposure(
-                exposure_id=f"{context['contrast_id']}_exp1",
-                agent_name=str(context["agent_name"]),
-                agent_identifier=str(context.get("agent_identifier") or ""),
-                concentration_or_dose=context.get("concentration_or_dose"),
-                concentration_or_dose_unit=str(context.get("concentration_or_dose_unit") or ""),
-                exposure_duration=context.get("exposure_duration"),
-                exposure_duration_unit=str(context.get("exposure_duration_unit") or ""),
-            )
-        )
-    if len(exposures) > 1:
-        context["agent_name"] = " + ".join(e.agent_name for e in exposures)
-    context["treatment_exposures"] = tuple(exposures)
+    if len(context.get("treatment_exposures", ())) > 1:
+        context["agent_name"] = " + ".join(e.agent_name for e in context["treatment_exposures"])
     return context
 
 
@@ -450,6 +310,7 @@ def ingest_published_deg_table(
     provenance_info = {
         "source_pipeline": "published_deg_table_ingestion_v2_u3",
         "analysis_method": metadata.get("published_analysis_method", "unspecified"),
+        "test_statistic_type": metadata.get("published_test_statistic_type", "unspecified"),
         "source_file": str(path_p),
         "sheet_name": table_data.sheet_name,
         "columns_discovered": table_data.column_mapping,
@@ -478,9 +339,18 @@ def ingest_published_deg_table(
         vehicle=ctx["vehicle"],
         concentration_or_dose=ctx["concentration_or_dose"],
         concentration_or_dose_unit=ctx["concentration_or_dose_unit"],
-        exposure_duration=ctx["exposure_duration"],
-        exposure_duration_unit=ctx["exposure_duration_unit"],
-        developmental_age_or_stage_at_exposure=ctx["developmental_age_or_stage_at_exposure"],
+        exposure_duration=ctx.get("exposure_duration"),
+        exposure_duration_unit=ctx.get("exposure_duration_unit"),
+        exposure_start_time_or_stage=ctx.get("exposure_start_time_or_stage"),
+        developmental_age_or_stage_at_exposure=ctx.get("developmental_age_or_stage_at_exposure"),
+        washout_or_recovery_duration=ctx.get("washout_or_recovery_duration"),
+        washout_or_recovery_duration_unit=ctx.get("washout_or_recovery_duration_unit"),
+        treatment_collection_age_or_stage=ctx.get("treatment_collection_age_or_stage"),
+        control_collection_age_or_stage=ctx.get("control_collection_age_or_stage"),
+        treatment_collection_age_normalized=ctx.get("treatment_collection_age_normalized"),
+        control_collection_age_normalized=ctx.get("control_collection_age_normalized"),
+        biological_source_ids=ctx.get("biological_source_ids", ()),
+        organoid_context_ids=ctx.get("organoid_context_ids", ()),
         design_formula=metadata.get(
             "published_design_formula",
             "unspecified",

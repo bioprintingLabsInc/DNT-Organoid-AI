@@ -118,6 +118,8 @@ class ConditionGeneResponseRecord:
     input_hashes: dict[str, str] = field(default_factory=dict)
 
     # Extended Biological & Method Context (Stage 8A completeness)
+    exposure_age: str | None = None
+    collection_age: str | None = None
     cell_type: str | None = None
     donor_id: str | None = None
     cell_line: str | None = None
@@ -144,7 +146,14 @@ class ConditionGeneResponseRecord:
             "exposure_duration": self.exposure_duration,
             "exposure_duration_unit": self.exposure_duration_unit,
             "developmental_stage": self.developmental_stage,
+            "exposure_age": self.exposure_age,
+            "collection_age": self.collection_age,
             "model_type": self.model_type,
+            "cell_type": self.cell_type,
+            "donor_id": self.donor_id,
+            "cell_line": self.cell_line,
+            "analysis_method": self.analysis_method,
+            "test_statistic_type": self.test_statistic_type,
             "biological_source_ids": list(self.biological_source_ids),
             "organoid_context_ids": list(self.organoid_context_ids),
             "treatment_replicate_count": self.treatment_replicate_count,

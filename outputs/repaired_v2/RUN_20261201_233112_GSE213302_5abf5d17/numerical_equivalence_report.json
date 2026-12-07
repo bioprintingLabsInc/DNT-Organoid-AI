@@ -9,7 +9,6 @@
     "row_count_equal": true,
     "id_mismatches": 0,
     "stat_mismatches": 0,
-    "mismatch_examples": [],
     "passed": true
   },
   "stage8a_verification": {
@@ -18,7 +17,6 @@
     "row_count_equal": true,
     "id_mismatches": 0,
     "stat_mismatches": 0,
-    "mismatch_examples": [],
     "passed": true
   },
   "numerically_equivalent": true,
@@ -45,6 +43,15 @@
   },
   "v2_sha256": {
     "deseq2_results.v2.csv": "01e8167b09167eb7babdaefb9db390dbbe3a68992c1b2d0a63af608add5cad0f",
-    "condition_gene_response_registry.v2.csv": "2bbe96afc9d1df48249b4e82bbf41a1567e6c23609109eeb6334a2efdc9d0c7a"
+    "condition_gene_response_registry.v2.csv": "b5b13a51e9a0f7bcc1e97a16ff11698ccd857e9fcb81dda18fe7af5d1e781a0d",
+    "chemical_gene_pathway_evidence.v2.csv": "fa79c33c882bc933699db840cb27407fee5c053f6f6e7d28567320f5f2e608a9"
+  },
+  "stage8d_verification": {
+    "orig_rows": 2402329,
+    "rep_rows": 2402329,
+    "row_count_equal": true,
+    "id_mismatches": 0,
+    "stat_mismatches": 0,
+    "passed": true
   }
 }

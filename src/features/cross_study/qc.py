@@ -73,8 +73,10 @@ class RegistryQCSummary:
 def audit_registry_qc(
     registry: ConditionGeneResponseRegistry,
     contrasts: Sequence[DifferentialExpressionContrastResult],
+    canonical_metadata: dict[str, Any] | None = None,
+    contrast_metadata_map: dict[str, dict[str, Any]] | None = None,
 ) -> RegistryQCSummary:
-    """Audit the integrity of a ConditionGeneResponseRegistry against its upstream Stage 7 contrasts."""
+    """Audit the integrity of a ConditionGeneResponseRegistry against its upstream Stage 7 contrasts and metadata."""
     findings: list[str] = []
     num_mismatches = 0
     id_mismatches = 0
@@ -83,6 +85,7 @@ def audit_registry_qc(
     leak_violations = 0
 
     contrast_map = {c.contrast_id: c for c in contrasts}
+    cmeta_map = contrast_metadata_map or {}
 
     # Group registry records by contrast_id
     records_by_contrast: dict[str, list[ConditionGeneResponseRecord]] = {}
@@ -173,6 +176,60 @@ def audit_registry_qc(
             if rec.treatment_replicate_count != contrast.treatment_replicate_count:
                 ctx_mismatches += 1
                 findings.append(f"Replicate count mismatch for contrast {cid}")
+
+        # 4b. Contrast-level metadata completeness & fidelity check (once per contrast)
+        if recs:
+            sample_rec = recs[0]
+            cmeta = cmeta_map.get(cid, {})
+            if contrast.agent_name and sample_rec.compound_name in ("UNKNOWN_COMPOUND", "", None):
+                ctx_mismatches += 1
+                findings.append(f"Contrast {cid}: compound_name lost in Stage 8A (upstream={contrast.agent_name}).")
+            if contrast.concentration_or_dose is not None and sample_rec.dose_original is None:
+                ctx_mismatches += 1
+                findings.append(f"Contrast {cid}: dose lost in Stage 8A (upstream={contrast.concentration_or_dose}).")
+            if contrast.concentration_or_dose_unit and sample_rec.dose_unit != contrast.concentration_or_dose_unit:
+                ctx_mismatches += 1
+                findings.append(
+                    f"Contrast {cid}: dose_unit mismatch ({sample_rec.dose_unit} != {contrast.concentration_or_dose_unit})."
+                )
+            if contrast.exposure_duration is not None and sample_rec.exposure_duration is None:
+                ctx_mismatches += 1
+                findings.append(f"Contrast {cid}: exposure_duration lost in Stage 8A.")
+            if contrast.exposure_duration_unit and sample_rec.exposure_duration_unit != contrast.exposure_duration_unit:
+                ctx_mismatches += 1
+                findings.append(f"Contrast {cid}: exposure_duration_unit mismatch.")
+            if contrast.developmental_age_or_stage_at_exposure and sample_rec.exposure_age != contrast.developmental_age_or_stage_at_exposure:
+                ctx_mismatches += 1
+                findings.append(
+                    f"Contrast {cid}: exposure_age mismatch ({sample_rec.exposure_age} != {contrast.developmental_age_or_stage_at_exposure})."
+                )
+            if contrast.treatment_collection_age_or_stage and sample_rec.collection_age != contrast.treatment_collection_age_or_stage:
+                ctx_mismatches += 1
+                findings.append(
+                    f"Contrast {cid}: collection_age mismatch ({sample_rec.collection_age} != {contrast.treatment_collection_age_or_stage})."
+                )
+            for field_name in ("model_type", "cell_type", "donor_id", "cell_line"):
+                expected_val = cmeta.get(field_name)
+                if expected_val and getattr(sample_rec, field_name) != expected_val:
+                    ctx_mismatches += 1
+                    findings.append(
+                        f"Contrast {cid}: {field_name} lost or mismatched ({getattr(sample_rec, field_name)} != {expected_val})."
+                    )
+            if not sample_rec.analysis_method or not sample_rec.test_statistic_type:
+                ctx_mismatches += 1
+                findings.append(f"Contrast {cid}: analysis_method or test_statistic_type missing in Stage 8A.")
+
+            # Verify no biological_sources / organoid_contexts from canonical_metadata were silently dropped
+            if canonical_metadata and contrast.biological_source_ids:
+                bios = {b.get("biological_source_id"): b for b in canonical_metadata.get("biological_sources", []) if isinstance(b, dict)}
+                for bid in contrast.biological_source_ids:
+                    b = bios.get(bid, {})
+                    cl = b.get("cell_line_or_source_identifier") or b.get("cell_line")
+                    cl_val = cl.get("normalized_value") or cl.get("original_value") if isinstance(cl, dict) else cl
+                    if cl_val and str(cl_val).strip() and not sample_rec.cell_line:
+                        ctx_mismatches += 1
+                        findings.append(f"Contrast {cid}: cell_line '{cl_val}' present in canonical_metadata but missing in Stage 8A.")
+                        break
 
     # 5. DNT Label Leakage Audit
     # Verify that no record contains DNT label fields or references external toxicity classification

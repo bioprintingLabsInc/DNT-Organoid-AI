@@ -17,6 +17,10 @@ _ROUTING_EXECUTION_KEYS = {
     "provenance_overrides",
     "sheet_name",
     "output_tsv_path",
+    "published_analysis_method",
+    "published_test_statistic_type",
+    "published_design_formula",
+    "published_design_rationale",
 }
 
 

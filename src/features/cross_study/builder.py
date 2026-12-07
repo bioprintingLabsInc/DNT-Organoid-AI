@@ -125,9 +125,13 @@ def build_condition_gene_response_record(
     ind_study_id = normalize_independent_study_id(contrast.study_id, study_family_id)
     fam_id = study_family_id.strip() if study_family_id and study_family_id.strip() else contrast.study_id
 
-    # Compound context
-    comp_id = contrast.agent_identifier or contrast.agent_name or "UNKNOWN_COMPOUND"
-    comp_name = contrast.agent_name or contrast.agent_identifier or "UNKNOWN_COMPOUND"
+    # Compound context (preserving multi-chemical mixtures without flattening)
+    if len(contrast.treatment_exposures) > 1:
+        comp_id = " + ".join(e.agent_identifier or e.agent_name for e in contrast.treatment_exposures)
+        comp_name = " + ".join(e.agent_name for e in contrast.treatment_exposures)
+    else:
+        comp_id = contrast.agent_identifier or contrast.agent_name or "UNKNOWN_COMPOUND"
+        comp_name = contrast.agent_name or contrast.agent_identifier or "UNKNOWN_COMPOUND"
 
     # Exposure context
     dose_val = _parse_dose_value(contrast.concentration_or_dose)
@@ -137,15 +141,40 @@ def build_condition_gene_response_record(
     dur_val = _parse_duration_value(contrast.exposure_duration)
     dur_unit = contrast.exposure_duration_unit
 
-    dev_stage = contrast.developmental_age_or_stage_at_exposure or contrast.treatment_collection_age_or_stage
+    # Preserve exposure age and collection age separately (never substitute one for the other)
+    exposure_age = contrast.developmental_age_or_stage_at_exposure
+    collection_age = contrast.treatment_collection_age_or_stage
+    dev_stage = exposure_age
 
     # Direction and estimate status
     direction = derive_response_direction(gene_result.log2_fold_change)
     est_status, missing_reason = derive_estimate_status(gene_result)
     cmeta = contrast_meta or {}
     is_limma = bool(gene_result.result_notes and "analysis_method=limma_trend" in gene_result.result_notes)
-    eff_method = cmeta.get("analysis_method") or ("limma_trend" if is_limma else "deseq2_wald")
-    eff_stat = cmeta.get("test_statistic_type") or ("moderated_t" if is_limma else "wald")
+    is_published = contrast.de_version == "published_v1" or (
+        isinstance(contrast.r_environment_info, dict)
+        and contrast.r_environment_info.get("source_pipeline") == "published_deg_table_ingestion_v2_u3"
+    )
+    if is_published:
+        pub_method = (
+            contrast.r_environment_info.get("analysis_method")
+            if isinstance(contrast.r_environment_info, dict)
+            else None
+        )
+        pub_stat = (
+            contrast.r_environment_info.get("test_statistic_type")
+            if isinstance(contrast.r_environment_info, dict)
+            else None
+        )
+        eff_method = cmeta.get("analysis_method") or (
+            pub_method if pub_method and pub_method != "unspecified" else "published_unspecified"
+        )
+        eff_stat = cmeta.get("test_statistic_type") or (
+            pub_stat if pub_stat and pub_stat != "unspecified" else "published_unspecified"
+        )
+    else:
+        eff_method = cmeta.get("analysis_method") or ("limma_trend" if is_limma else "deseq2_wald")
+        eff_stat = cmeta.get("test_statistic_type") or ("moderated_t" if is_limma else "wald")
 
     return ConditionGeneResponseRecord(
         canonical_ensembl_gene_id=gene_result.canonical_gene_id,
@@ -165,6 +194,8 @@ def build_condition_gene_response_record(
         exposure_duration=dur_val,
         exposure_duration_unit=dur_unit,
         developmental_stage=dev_stage,
+        exposure_age=exposure_age,
+        collection_age=collection_age,
         model_type=model_type or (contrast.organoid_context_ids[0] if contrast.organoid_context_ids else None),
         biological_source_ids=contrast.biological_source_ids,
         organoid_context_ids=contrast.organoid_context_ids,

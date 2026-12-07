@@ -9,7 +9,19 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from src.response_builder.builder import extract_metadata_value
 from src.response_builder.models import ContrastStatus, Finding, MolecularResponseContrast, Severity
+
+
+def _clean_meta_str(raw: Any) -> str | None:
+    """Extract governed string value from scalar or value_record dict, ignoring unknown/missing sentinels."""
+    val = extract_metadata_value(raw)
+    if val is None:
+        return None
+    s = str(val).strip()
+    if not s or s.lower() in {"unknown", "missing", "missing_not_reported", "not_applicable", "none", "null", "nan"}:
+        return None
+    return s
 
 
 def matrix_rank(matrix: Sequence[Sequence[float]], tol: float = 1e-9) -> int:
@@ -53,9 +65,9 @@ def resolve_sample_biological_source(
     if sample_meta:
         src_candidates: dict[str, str] = {}
         for key in ("biological_source_id", "cell_line_id", "donor_id", "source_id"):
-            val = sample_meta.get(key)
-            if val is not None and str(val).strip() != "":
-                src_candidates[key] = str(val).strip()
+            val = _clean_meta_str(sample_meta.get(key))
+            if val is not None:
+                src_candidates[key] = val
 
         unique_vals = set(src_candidates.values())
         if len(unique_vals) > 1:
@@ -93,9 +105,9 @@ def resolve_sample_batch(
     if sample_meta:
         batch_candidates: dict[str, str] = {}
         for key in ("experimental_batch_id", "batch_id", "sequencing_batch_id", "processing_batch_id", "library_prep_batch_id"):
-            val = sample_meta.get(key)
-            if val is not None and str(val).strip() != "":
-                batch_candidates[key] = str(val).strip()
+            val = _clean_meta_str(sample_meta.get(key))
+            if val is not None:
+                batch_candidates[key] = val
 
         unique_batches = set(batch_candidates.values())
         if len(unique_batches) > 1:
@@ -194,8 +206,10 @@ class DesignResolver:
 
         # Helper to get bio replicate ID
         def get_bio_rep(sid: str, is_trt: bool) -> str:
-            if sid in meta_by_id and meta_by_id[sid].get("biological_replicate_id"):
-                return str(meta_by_id[sid]["biological_replicate_id"]).strip()
+            if sid in meta_by_id:
+                rep_val = _clean_meta_str(meta_by_id[sid].get("biological_replicate_id"))
+                if rep_val is not None:
+                    return rep_val
             # Fallback to contrast bio replicate tuples if 1:1 length
             if is_trt:
                 idx = contrast.treatment_sample_ids.index(sid) if sid in contrast.treatment_sample_ids else -1

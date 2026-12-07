@@ -38,6 +38,7 @@ from src.features.coresponse.within_study import (
     analyze_within_study_coexpression,
 )
 from src.features.cross_study.models import ConditionGeneResponseRegistry
+from src.features.cross_study.qc import audit_registry_qc
 from src.features.cross_study.registry import build_condition_gene_response_registry
 from src.features.cross_study.serialization import export_registry_to_csv
 from src.features.pathway.pipeline import (
@@ -50,6 +51,7 @@ from src.gene_harmonization.config import load_config as load_harmonization_conf
 from src.gene_harmonization.harmonizer import harmonize_bulk_counts
 from src.gene_harmonization.reference import GeneReference
 from src.ingestion.models import Route
+from src.metadata.integrity import MetadataIntegrityChecker
 from src.metadata.validator import MetadataValidator
 from src.normalization.normalizer import normalize_bulk_dataset
 from src.normalization.provenance_gate import ingest_processed_expression_matrix
@@ -280,6 +282,45 @@ def run_governed_pipeline(
             start_iso=start_iso,
             logger=logger,
             error_message="Canonical metadata validation failed.",
+        )
+
+    # 6b. Deep Experimental Design Integrity Gate (Stage 3B)
+    t0_int = time.perf_counter()
+    st3b_start = datetime.now(timezone.utc).isoformat()
+    int_checker = MetadataIntegrityChecker(min_biological_replicates=2)
+    int_res = int_checker.check({k: v for k, v in sanitized_metadata.items() if k not in _ROUTING_EXECUTION_KEYS})
+    st3b_dur = time.perf_counter() - t0_int
+    st3b_end = datetime.now(timezone.utc).isoformat()
+    int_warnings = tuple(f.message for f in int_res.findings if f.severity.lower() == "warning")
+    int_errors = tuple(f.message for f in int_res.findings if f.severity.lower() == "error")
+    stage_records["stage_3b_metadata_integrity"] = StageExecutionRecord(
+        stage_id="stage_3b_metadata_integrity",
+        stage_name="Experimental Design & Metadata Integrity",
+        status=StageStatus.PASSED if int_res.is_valid else StageStatus.FAILED,
+        start_time_utc=st3b_start,
+        end_time_utc=st3b_end,
+        duration_seconds=st3b_dur,
+        metrics={"is_valid": int_res.is_valid, "findings_count": len(int_res.findings)},
+        warnings=int_warnings,
+        errors=int_errors,
+    )
+    if not int_res.is_valid:
+        logger.error("Pipeline halting early due to Stage 3B experimental design integrity errors.")
+        return _finalize_run(
+            run_id=run_id,
+            dataset_id=config.dataset_id,
+            route_name=effective_route,
+            overall_status=StageStatus.FAILED,
+            stage_records=stage_records,
+            created_artifacts=created_artifacts,
+            run_dir=run_dir,
+            run_store=run_store,
+            config=config,
+            software_versions=software_versions,
+            input_assets_manifest=input_assets_manifest,
+            start_iso=start_iso,
+            logger=logger,
+            error_message="Canonical metadata failed Stage 3B experimental design integrity check.",
         )
 
     # 7. Ingestion & Format Parsing (Stage 5)
@@ -712,6 +753,13 @@ def run_governed_pipeline(
         de_rows = []
         trt_sids = published_contrast_result.treatment_sample_ids
         ctrl_sids = published_contrast_result.control_sample_ids
+        pub_env = published_contrast_result.r_environment_info if isinstance(published_contrast_result.r_environment_info, dict) else {}
+        pub_method = pub_env.get("analysis_method") or "published_unspecified"
+        if pub_method == "unspecified":
+            pub_method = "published_unspecified"
+        pub_stat = pub_env.get("test_statistic_type") or "published_unspecified"
+        if pub_stat == "unspecified":
+            pub_stat = "published_unspecified"
         for g_res in published_contrast_result.gene_results:
             de_rows.append({
                 "contrast_id": published_contrast_result.contrast_id,
@@ -724,6 +772,8 @@ def run_governed_pipeline(
                 "wald_statistic": g_res.wald_statistic,
                 "p_value": g_res.p_value,
                 "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
+                "analysis_method": pub_method,
+                "test_statistic_type": pub_stat,
                 "treatment_gsm_ids": ";".join(trt_sids),
                 "control_gsm_ids": ";".join(ctrl_sids),
             })
@@ -1075,6 +1125,12 @@ def run_governed_pipeline(
             contrast_results_list,
             contrast_metadata_map=_cmeta_map,
         )
+        reg_qc = audit_registry_qc(
+            registry,
+            contrast_results_list,
+            canonical_metadata=sanitized_metadata,
+            contrast_metadata_map=_cmeta_map,
+        )
         reg_csv_path = run_dir / "condition_gene_response_registry.csv"
         export_registry_to_csv(registry, reg_csv_path)
         created_artifacts["condition_gene_response_registry.csv"] = reg_csv_path
@@ -1084,12 +1140,13 @@ def run_governed_pipeline(
         stage_records["stage_8a_cross_study"] = StageExecutionRecord(
             stage_id="stage_8a_cross_study",
             stage_name="Cross-Study Condition Registry",
-            status=StageStatus.PASSED,
+            status=StageStatus.PASSED if reg_qc.is_valid else StageStatus.FAILED,
             start_time_utc=st8a_start,
             end_time_utc=st8a_end,
             duration_seconds=st8a_dur,
             output_files=("condition_gene_response_registry.csv",),
-            metrics={"total_records": len(registry.records)},
+            metrics={"total_records": len(registry.records), "is_qc_valid": reg_qc.is_valid},
+            errors=reg_qc.findings if not reg_qc.is_valid else (),
         )
         logger.info(f"Stage 8A Condition Registry created: {len(registry.records)} gene records.")
     else:
@@ -1397,7 +1454,7 @@ def run_governed_pipeline(
         stage_records["stage_8d_evidence"] = StageExecutionRecord(
             stage_id="stage_8d_evidence",
             stage_name="Compound-Gene-Pathway Evidence",
-            status=StageStatus.PASSED,
+            status=StageStatus.PASSED if all_qc_valid else StageStatus.FAILED,
             start_time_utc=st8d_start,
             end_time_utc=st8d_end,
             duration_seconds=st8d_dur,
@@ -1408,6 +1465,7 @@ def run_governed_pipeline(
                 "is_qc_valid": all_qc_valid,
                 "contrasts_evaluated": len(distinct_cids),
             },
+            errors=() if all_qc_valid else ("Stage 8D evidence QC validation failed.",),
         )
         logger.info(f"Stage 8D Evidence Synthesis finished: {total_evidence_records} evidence records across {len(distinct_cids)} contrasts.")
     else:

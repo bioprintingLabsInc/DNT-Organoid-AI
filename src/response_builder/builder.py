@@ -1402,3 +1402,248 @@ def build_response_contrasts(
     """Public functional entrypoint to build molecular-response contrasts from normalized data and metadata."""
     builder = ResponseContrastBuilder(metadata=metadata, normalized=normalized)
     return builder.build_dataset()
+
+
+def extract_canonical_contrast_context(
+    metadata: dict[str, Any],
+    contrast_id: str | None = None,
+) -> dict[str, Any]:
+    """Shared canonical contrast-metadata extractor across all DE and ingestion routes.
+
+    Extracts chemical exposures (preserving multi-chemical mixtures), dose/duration with
+    canonical units, exposure age and collection age separately (never substituting one for
+    the other), biological source IDs, organoid context IDs, and verified sample/replicate IDs.
+    """
+    studies = metadata.get("studies", [])
+    experiments = metadata.get("experiments", [])
+    samples = [s for s in metadata.get("samples", []) if isinstance(s, dict)]
+    conditions_by_id = {
+        c.get("condition_id"): c
+        for c in metadata.get("conditions", [])
+        if isinstance(c, dict) and c.get("condition_id")
+    }
+    relationships = [
+        r for r in metadata.get("treatment_control_relationships", []) if isinstance(r, dict)
+    ]
+
+    study_id = studies[0].get("study_id", "study_1") if studies and isinstance(studies[0], dict) else "study_1"
+    exp_id = experiments[0].get("experiment_id", "exp_1") if experiments and isinstance(experiments[0], dict) else "exp_1"
+
+    selected_rel: dict[str, Any] | None = None
+    if contrast_id and relationships:
+        for r in relationships:
+            rid = r.get("relationship_id", "")
+            cid = r.get("contrast_id", "")
+            if rid == contrast_id or cid == contrast_id or f"contrast_{study_id}_{exp_id}_{rid}" == contrast_id or (rid and contrast_id.endswith(rid)):
+                selected_rel = r
+                break
+        if selected_rel is None:
+            for r in relationships:
+                t_cids = r.get("treatment_condition_ids") or ([r["treatment_condition_id"]] if r.get("treatment_condition_id") else [])
+                c_cids = r.get("matched_control_condition_ids") or r.get("control_condition_ids") or ([r["control_condition_id"]] if r.get("control_condition_id") else [])
+                if t_cids and c_cids:
+                    derived = f"contrast_{study_id}_{exp_id}_{t_cids[0]}_vs_{'_'.join(c_cids)}"
+                    if derived == contrast_id or f"rel_{t_cids[0]}_vs_{'_'.join(c_cids)}" == contrast_id:
+                        selected_rel = r
+                        break
+    elif relationships:
+        selected_rel = relationships[0]
+
+    context: dict[str, Any] = {
+        "study_id": study_id,
+        "experiment_id": exp_id,
+        "cohort_id": f"cohort_{study_id}",
+        "relationship_id": None,
+        "contrast_id": contrast_id or "unverified_contrast",
+        "treatment_condition_id": None,
+        "matched_control_condition_ids": (),
+        "treatment_sample_ids": (),
+        "control_sample_ids": (),
+        "treatment_biological_replicate_ids": (),
+        "control_biological_replicate_ids": (),
+        "treatment_replicate_count": 0,
+        "control_replicate_count": 0,
+        "treatment_exposures": (),
+        "agent_name": None,
+        "agent_identifier": None,
+        "vehicle": None,
+        "concentration_or_dose": None,
+        "concentration_or_dose_unit": None,
+        "exposure_start_time_or_stage": None,
+        "developmental_age_or_stage_at_exposure": None,
+        "exposure_duration": None,
+        "exposure_duration_unit": None,
+        "washout_or_recovery_duration": None,
+        "washout_or_recovery_duration_unit": None,
+        "treatment_collection_age_or_stage": None,
+        "control_collection_age_or_stage": None,
+        "treatment_collection_age_normalized": None,
+        "control_collection_age_normalized": None,
+        "biological_source_ids": (),
+        "organoid_context_ids": (),
+    }
+
+    if selected_rel is None:
+        return context
+
+    rel_id = selected_rel.get("relationship_id", "rel_1")
+    raw_trt = selected_rel.get("treatment_condition_ids") or ([selected_rel["treatment_condition_id"]] if selected_rel.get("treatment_condition_id") else [])
+    raw_ctrl = selected_rel.get("matched_control_condition_ids") or selected_rel.get("control_condition_ids") or ([selected_rel["control_condition_id"]] if selected_rel.get("control_condition_id") else [])
+    trt_cids = [str(x) for x in raw_trt if x]
+    ctrl_cids = tuple(str(x) for x in raw_ctrl if x)
+    treatment_cid = trt_cids[0] if trt_cids else None
+
+    context["relationship_id"] = rel_id
+    context["contrast_id"] = contrast_id or rel_id
+    context["treatment_condition_id"] = treatment_cid
+    context["matched_control_condition_ids"] = ctrl_cids
+
+    trt_sample_objs = [s for s in samples if s.get("condition_id") == treatment_cid]
+    ctrl_sample_objs = [s for s in samples if s.get("condition_id") in ctrl_cids]
+    all_sample_objs = trt_sample_objs + ctrl_sample_objs
+
+    context["treatment_sample_ids"] = tuple(s["sample_id"] for s in trt_sample_objs if s.get("sample_id"))
+    context["control_sample_ids"] = tuple(s["sample_id"] for s in ctrl_sample_objs if s.get("sample_id"))
+
+    trt_bio = [str(v).strip() for s in trt_sample_objs if (v := extract_metadata_value(s.get("biological_replicate_id")))]
+    ctrl_bio = [str(v).strip() for s in ctrl_sample_objs if (v := extract_metadata_value(s.get("biological_replicate_id")))]
+    context["treatment_biological_replicate_ids"] = tuple(trt_bio)
+    context["control_biological_replicate_ids"] = tuple(ctrl_bio)
+    context["treatment_replicate_count"] = len(set(trt_bio))
+    context["control_replicate_count"] = len(set(ctrl_bio))
+
+    context["biological_source_ids"] = tuple(
+        sorted({str(s["biological_source_id"]).strip() for s in all_sample_objs if s.get("biological_source_id")})
+    )
+    context["organoid_context_ids"] = tuple(
+        sorted({str(s["organoid_context_id"]).strip() for s in all_sample_objs if s.get("organoid_context_id")})
+    )
+
+    # Separately preserve treatment & control collection ages without substituting exposure age
+    trt_col_norm: set[str] = set()
+    trt_col_rep: set[str] = set()
+    for s in trt_sample_objs:
+        na, ra, _ = resolve_developmental_age(s.get("developmental_age_or_stage_at_collection"))
+        if na:
+            trt_col_norm.add(na)
+        if ra:
+            trt_col_rep.add(ra)
+
+    ctrl_col_norm: set[str] = set()
+    ctrl_col_rep: set[str] = set()
+    for s in ctrl_sample_objs:
+        na, ra, _ = resolve_developmental_age(s.get("developmental_age_or_stage_at_collection"))
+        if na:
+            ctrl_col_norm.add(na)
+        if ra:
+            ctrl_col_rep.add(ra)
+
+    context["treatment_collection_age_or_stage"] = "; ".join(sorted(trt_col_rep)) if trt_col_rep else None
+    context["control_collection_age_or_stage"] = "; ".join(sorted(ctrl_col_rep)) if ctrl_col_rep else None
+    context["treatment_collection_age_normalized"] = "; ".join(sorted(trt_col_norm)) if trt_col_norm else None
+    context["control_collection_age_normalized"] = "; ".join(sorted(ctrl_col_norm)) if ctrl_col_norm else None
+
+    exposures_by_cid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for e in metadata.get("exposures", []):
+        if isinstance(e, dict) and e.get("condition_id"):
+            exposures_by_cid[str(e["condition_id"])].append(e)
+
+    trt_exps = exposures_by_cid.get(treatment_cid or "", [])
+    trt_cond = conditions_by_id.get(treatment_cid or "", {})
+    trt_exp = trt_exps[0] if trt_exps else {}
+
+    def _first_nonempty(*vals: Any) -> Any:
+        for v in vals:
+            ev = extract_metadata_value(v)
+            if ev is not None and str(ev).strip() != "":
+                return ev
+        return None
+
+    context["agent_name"] = _first_nonempty(
+        trt_exp.get("agent_name"),
+        trt_cond.get("chemical_agent_name"),
+        trt_cond.get("agent_name"),
+        metadata.get("agent_name"),
+    )
+    context["agent_identifier"] = _first_nonempty(
+        trt_exp.get("agent_identifier"),
+        trt_cond.get("chemical_agent_id"),
+        trt_cond.get("agent_identifier"),
+        metadata.get("agent_identifier"),
+    )
+    context["vehicle"] = _first_nonempty(
+        trt_exp.get("vehicle"),
+        trt_cond.get("vehicle"),
+        metadata.get("vehicle"),
+    )
+    context["concentration_or_dose"] = _first_nonempty(
+        trt_exp.get("concentration_or_dose"),
+        trt_cond.get("concentration_or_dose"),
+        trt_cond.get("dose_value"),
+        metadata.get("concentration_or_dose"),
+    )
+    dose_unit = _first_nonempty(
+        trt_exp.get("concentration_or_dose_unit"),
+        trt_cond.get("concentration_or_dose_unit"),
+        trt_cond.get("dose_unit"),
+        metadata.get("concentration_or_dose_unit"),
+    )
+    context["concentration_or_dose_unit"] = canonicalize_concentration_unit(str(dose_unit)) if dose_unit else None
+
+    context["exposure_duration"] = _first_nonempty(
+        trt_exp.get("exposure_duration"),
+        trt_cond.get("exposure_duration"),
+        metadata.get("exposure_duration"),
+    )
+    dur_unit = _first_nonempty(
+        trt_exp.get("exposure_duration_unit"),
+        trt_cond.get("exposure_duration_unit"),
+        metadata.get("exposure_duration_unit"),
+    )
+    context["exposure_duration_unit"] = canonicalize_duration_unit(str(dur_unit)) if dur_unit else None
+
+    context["exposure_start_time_or_stage"] = _first_nonempty(
+        trt_exp.get("exposure_start_time_or_stage"),
+        trt_cond.get("exposure_start_time_or_stage"),
+    )
+    context["developmental_age_or_stage_at_exposure"] = _first_nonempty(
+        trt_exp.get("developmental_age_or_stage_at_exposure"),
+        trt_cond.get("developmental_age_or_stage_at_exposure"),
+        metadata.get("developmental_age_or_stage_at_exposure"),
+    )
+    context["washout_or_recovery_duration"] = _first_nonempty(
+        trt_exp.get("washout_or_recovery_duration"),
+    )
+    context["washout_or_recovery_duration_unit"] = _first_nonempty(
+        trt_exp.get("washout_or_recovery_duration_unit"),
+    )
+
+    contrast_exposures: list[ContrastExposure] = []
+    for idx, exp_rec in enumerate(trt_exps, start=1):
+        ag_name = extract_metadata_value(exp_rec.get("agent_name"))
+        if ag_name is None or str(ag_name).strip() == "":
+            continue
+        du = extract_metadata_value(exp_rec.get("concentration_or_dose_unit"))
+        tu = extract_metadata_value(exp_rec.get("exposure_duration_unit"))
+        contrast_exposures.append(
+            ContrastExposure(
+                exposure_id=str(exp_rec.get("exposure_id") or f"{context['contrast_id']}_exp{idx}"),
+                agent_name=str(ag_name),
+                agent_identifier=str(extract_metadata_value(exp_rec.get("agent_identifier")) or ""),
+                concentration_or_dose=extract_metadata_value(exp_rec.get("concentration_or_dose")),
+                concentration_or_dose_unit=canonicalize_concentration_unit(str(du)) if du else None,
+                exposure_duration=extract_metadata_value(exp_rec.get("exposure_duration")),
+                exposure_duration_unit=canonicalize_duration_unit(str(tu)) if tu else None,
+                exposure_start_time_or_stage=(
+                    str(v) if (v := extract_metadata_value(exp_rec.get("exposure_start_time_or_stage"))) is not None else None
+                ),
+                developmental_age_or_stage_at_exposure=(
+                    str(v) if (v := extract_metadata_value(exp_rec.get("developmental_age_or_stage_at_exposure"))) is not None else None
+                ),
+                vehicle=(
+                    str(v) if (v := extract_metadata_value(exp_rec.get("vehicle"))) is not None else None
+                ),
+            )
+        )
+    context["treatment_exposures"] = tuple(contrast_exposures)
+    return context
