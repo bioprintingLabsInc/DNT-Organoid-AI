@@ -1,0 +1,118 @@
+{
+  "stage_1_routing": {
+    "duration_seconds": 0.03761620004661381,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Route Planning & Modality Detection",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_3_metadata": {
+    "duration_seconds": 0.027742200007196516,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Metadata Validation & Schema Invariants",
+    "status": "PASSED",
+    "warnings": [
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred."
+    ]
+  },
+  "stage_5_ingestion": {
+    "duration_seconds": 0.19304610003018752,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Input Parsing & Matrix Construction",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6a_qc": {
+    "duration_seconds": 0.4041896000271663,
+    "errors": [],
+    "output_files": [
+      "qc_report.json"
+    ],
+    "stage_name": "Bulk Raw-Count QC",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6b_harmonization": {
+    "duration_seconds": 0.9790682999882847,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Harmonization (Ensembl 112)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6c_normalization": {
+    "duration_seconds": 7.9165600999840535,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Cohort Normalization (DESeq2 Size Factors)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7a_contrasts": {
+    "duration_seconds": 0.0032325999927707016,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Treatment-Control Contrast Pairing",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7b_deseq2": {
+    "duration_seconds": 23.643597300047986,
+    "errors": [],
+    "output_files": [
+      "deseq2_results.csv",
+      "excluded_genes_audit.csv"
+    ],
+    "stage_name": "Differential Molecular Response (DESeq2)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8a_cross_study": {
+    "duration_seconds": 0.9299812999670394,
+    "errors": [],
+    "output_files": [
+      "condition_gene_response_registry.csv"
+    ],
+    "stage_name": "Cross-Study Condition Registry",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8b_coresponse": {
+    "duration_seconds": 6.799993570894003e-06,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Co-Response & Network Modules",
+    "status": "BLOCKED",
+    "warnings": [
+      "Stage 8B co-response network learning blocked for single-contrast dataset."
+    ]
+  },
+  "stage_8c_pathway": {
+    "duration_seconds": 114.8733332999982,
+    "errors": [],
+    "output_files": [
+      "gsea_go_bp_results.csv",
+      "gsea_kegg_results.csv",
+      "statistically_eligible_universe.csv"
+    ],
+    "stage_name": "Pathway & Signaling GSEA",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8d_evidence": {
+    "duration_seconds": 13.130994400009513,
+    "errors": [],
+    "output_files": [
+      "chemical_gene_pathway_evidence.csv"
+    ],
+    "stage_name": "Compound-Gene-Pathway Evidence",
+    "status": "PASSED",
+    "warnings": []
+  }
+}

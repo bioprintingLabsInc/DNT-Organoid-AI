@@ -1,0 +1,19 @@
+2026-11-30 11:56:15,228 [INFO] Initialized governed pipeline run 'RUN_20261130_175615_GSE274212_a7c7914e' for dataset 'GSE274212'.
+2026-11-30 11:56:15,286 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE274212\GSE274212_counttable_justified.txt.gz' (SHA-256: 519416c8db12...).
+2026-11-30 11:56:15,323 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-11-30 11:56:15,354 [INFO] Metadata validation completed: PASSED (6 findings).
+2026-11-30 11:56:15,354 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE274212\GSE274212_counttable_justified.txt.gz'.
+2026-11-30 11:56:16,780 [INFO] Stage 6A QC finished: PASSED.
+2026-11-30 11:56:17,127 [INFO] Stage 6B Gene Harmonization finished: 34123 canonical genes.
+2026-11-30 11:56:24,107 [INFO] Stage 6C Normalization finished: 8 samples normalized.
+2026-11-30 11:56:24,108 [INFO] Stage 7A Contrast Pairing finished: 3 eligible contrasts.
+2026-11-30 11:56:24,109 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-11-30 11:57:49,967 [INFO] Stage 7B DESeq2 finished: 11869 significant DEGs (FDR < 0.05).
+2026-11-30 11:57:53,894 [INFO] Stage 8A Condition Registry created: 102369 gene records.
+2026-11-30 11:57:53,971 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE274212_01_control', 'cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM', 'cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM', 'cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-11-30 11:57:53,971 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_diethyl_phthalate__dep__100_0uM_vs_cond_exp_GSE274212_01_control.
+2026-11-30 11:59:57,187 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100_0uM_vs_cond_exp_GSE274212_01_control.
+2026-11-30 12:01:52,272 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100_0uM_vs_cond_exp_GSE274212_01_control.
+2026-11-30 12:03:54,740 [INFO] Stage 8C GSEA finished across 3 contrasts: 14183 GO BP pathways, 1023 KEGG pathways.
+2026-11-30 12:04:37,876 [INFO] Stage 8D Evidence Synthesis finished: 448889 evidence records across 3 contrasts.
+2026-11-30 12:04:39,288 [INFO] Run 'RUN_20261130_175615_GSE274212_a7c7914e' finalized with overall status 'PASSED'. Manifest and 18 artifacts saved.

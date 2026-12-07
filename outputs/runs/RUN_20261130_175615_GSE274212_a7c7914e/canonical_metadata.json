@@ -1,0 +1,1715 @@
+{
+  "studies": [
+    {
+      "study_id": "GSE274212",
+      "source_type": "public",
+      "study_title": {
+        "original_value": "Potential developmental neurotoxicity of short-chain di-n-alkyl phthalates and their mixtures to neurospheres derived from human neural progenitor cell lines",
+        "normalized_value": "Potential developmental neurotoxicity of short-chain di-n-alkyl phthalates and their mixtures to neurospheres derived from human neural progenitor cell lines",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_studies_GSE274212_1"
+        ]
+      },
+      "public_accessions": [
+        {
+          "namespace": "GSE",
+          "identifier": "GSE274212",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274212"
+        }
+      ],
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_GSE274212_01",
+      "study_id": "GSE274212",
+      "experiment_title": {
+        "original_value": "Potential developmental neurotoxicity of short-chain di-n-alkyl phthalates and their mixtures to neurospheres derived from human neural progenitor cell lines",
+        "normalized_value": "Potential developmental neurotoxicity of short-chain di-n-alkyl phthalates and their mixtures to neurospheres derived from human neural progenitor cell lines",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_experiments_exp_GSE274212_01_2"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "cond_exp_GSE274212_01_control",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_label": {
+        "original_value": "Vehicle Control",
+        "normalized_value": "Vehicle Control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_control_7"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_control_6"
+        ]
+      },
+      "metadata_validation_status": "valid",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_control_8"
+        ]
+      }
+    },
+    {
+      "condition_id": "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_label": {
+        "original_value": "Diethyl phthalate (DEP) 100.0 uM",
+        "normalized_value": "Diethyl phthalate (DEP) 100.0 uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_23"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_22"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_label": {
+        "original_value": "Dipentyl phthalate (DPP) 100.0 uM",
+        "normalized_value": "Dipentyl phthalate (DPP) 100.0 uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_40"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_39"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_label": {
+        "original_value": "Dipropyl phthalate (DPrP) 100.0 uM",
+        "normalized_value": "Dipropyl phthalate (DPrP) 100.0 uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_57"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_56"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "biological_sources": [
+    {
+      "biological_source_id": "source_ReNcell_VM",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_ReNcell_VM_3"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "ReNcell VM",
+        "normalized_value": "ReNcell VM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_ReNcell_VM_4"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "organoid_contexts": [
+    {
+      "organoid_context_id": "ctx_Neurosphere",
+      "organoid_type": {
+        "original_value": "Neurosphere",
+        "normalized_value": "Neurosphere",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_organoid_contexts_ctx_Neurosphere_5"
+        ]
+      },
+      "brain_region_or_model_identity": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM8445221",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_control",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 1",
+        "normalized_value": "rep 1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445221_12"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445221_13"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445221_14"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM8445222",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_control",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 2",
+        "normalized_value": "rep 2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445222_17"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445222_18"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445222_19"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM8445213",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 1",
+        "normalized_value": "rep 1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445213_29"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445213_30"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445213_31"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM8445214",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 2",
+        "normalized_value": "rep 2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445214_34"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445214_35"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445214_36"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM8445215",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 1",
+        "normalized_value": "rep 1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445215_46"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445215_47"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445215_48"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM8445216",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 2",
+        "normalized_value": "rep 2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445216_51"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445216_52"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445216_53"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM8445217",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 1",
+        "normalized_value": "rep 1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445217_63"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445217_64"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445217_65"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM8445218",
+      "experiment_id": "exp_GSE274212_01",
+      "condition_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "biological_source_id": "source_ReNcell_VM",
+      "organoid_context_id": "ctx_Neurosphere",
+      "biological_replicate_id": {
+        "original_value": "rep 2",
+        "normalized_value": "rep 2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445218_68"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Neurospheres day 4",
+        "normalized_value": "Neurospheres day 4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445218_69"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "144.0 hours",
+        "normalized_value": "144.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8445218_70"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "exposures": [
+    {
+      "exposure_id": "exp_cond_exp_GSE274212_01_control",
+      "condition_id": "cond_exp_GSE274212_01_control",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_control_9"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "144.0",
+        "normalized_value": 144.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_control_10"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_control_11"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "condition_id": "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Diethyl phthalate (DEP)",
+        "normalized_value": "Diethyl phthalate (DEP)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_24"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "100.0",
+        "normalized_value": 100.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_25"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "uM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_26"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "144.0",
+        "normalized_value": 144.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_27"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_28"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "condition_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Dipentyl phthalate (DPP)",
+        "normalized_value": "Dipentyl phthalate (DPP)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_41"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "100.0",
+        "normalized_value": 100.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_42"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "uM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_43"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "144.0",
+        "normalized_value": 144.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_44"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_45"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "condition_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "after 4-day neurosphere formation",
+        "normalized_value": "after 4-day neurosphere formation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Dipropyl phthalate (DPrP)",
+        "normalized_value": "Dipropyl phthalate (DPrP)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_58"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "100.0",
+        "normalized_value": 100.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_59"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "uM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_60"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "144.0",
+        "normalized_value": 144.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_61"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_62"
+        ]
+      }
+    }
+  ],
+  "treatment_control_relationships": [
+    {
+      "relationship_id": "rel_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_vs_cond_exp_GSE274212_01_control",
+      "treatment_condition_ids": [
+        "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE274212_01_control"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_vs_cond_exp_GSE274212_01_control_77"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_vs_cond_exp_GSE274212_01_control",
+      "treatment_condition_ids": [
+        "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE274212_01_control"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_vs_cond_exp_GSE274212_01_control_78"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_vs_cond_exp_GSE274212_01_control",
+      "treatment_condition_ids": [
+        "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE274212_01_control"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_vs_cond_exp_GSE274212_01_control_79"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "sample_comparison_exceptions": [],
+  "sequencing_assays": [
+    {
+      "assay_id": "assay_exp_GSE274212_01_bulk",
+      "sample_ids": [
+        "GSM8445221",
+        "GSM8445222",
+        "GSM8445213",
+        "GSM8445214",
+        "GSM8445215",
+        "GSM8445216",
+        "GSM8445217",
+        "GSM8445218"
+      ],
+      "rna_seq_modality": {
+        "original_value": "bulk_rna_seq",
+        "normalized_value": "bulk_rna_seq",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE274212_01_bulk_71"
+        ]
+      },
+      "library_strategy": {
+        "original_value": "polyA",
+        "normalized_value": "polyA",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE274212_01_bulk_72"
+        ]
+      },
+      "sequencing_platform": {
+        "original_value": "Illumina NovaSeq 6000",
+        "normalized_value": "Illumina NovaSeq 6000",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE274212_01_bulk_73"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "input_data_assets": [
+    {
+      "asset_id": "asset_exp_GSE274212_01_counts",
+      "assay_ids": [
+        "assay_exp_GSE274212_01_bulk"
+      ],
+      "input_data_format": {
+        "original_value": "raw_counts",
+        "normalized_value": "raw_counts",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE274212_01_counts_74"
+        ]
+      },
+      "gene_identifier_type": {
+        "original_value": "Entrez Gene ID",
+        "normalized_value": "Entrez Gene ID",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE274212_01_counts_75"
+        ]
+      },
+      "source_file_identifier_or_reference": {
+        "original_value": "source_metadata",
+        "normalized_value": "source_metadata",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE274212_01_counts_76"
+        ]
+      },
+      "availability": "available",
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "prov_studies_GSE274212_1",
+      "entity_type": "studies",
+      "entity_id": "GSE274212",
+      "field_path": "study_title",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.686643+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_experiments_exp_GSE274212_01_2",
+      "entity_type": "experiments",
+      "entity_id": "exp_GSE274212_01",
+      "field_path": "experiment_title",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.686669+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_3",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.687963+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_4",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.687972+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_organoid_contexts_ctx_Neurosphere_5",
+      "entity_type": "organoid_contexts",
+      "entity_id": "ctx_Neurosphere",
+      "field_path": "organoid_type",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "organoid",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688025+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_control_6",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_control",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688035+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_control_7",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_control",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688039+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_control_8",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_control",
+      "field_path": "control_type",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688045+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_control_9",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_control",
+      "field_path": "vehicle",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688053+00:00",
+      "notes": "Sample GSM8445221 (vehicle control, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_control_10",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_control",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688059+00:00",
+      "notes": "Sample GSM8445221 (vehicle control, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_control_11",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_control",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688064+00:00",
+      "notes": "Sample GSM8445221 (vehicle control, rep 1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445221_12",
+      "entity_type": "samples",
+      "entity_id": "GSM8445221",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688071+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445221_13",
+      "entity_type": "samples",
+      "entity_id": "GSM8445221",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688076+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445221_14",
+      "entity_type": "samples",
+      "entity_id": "GSM8445221",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688084+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_15",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688345+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_16",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688351+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445222_17",
+      "entity_type": "samples",
+      "entity_id": "GSM8445222",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688404+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445222_18",
+      "entity_type": "samples",
+      "entity_id": "GSM8445222",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688411+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445222_19",
+      "entity_type": "samples",
+      "entity_id": "GSM8445222",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688419+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_20",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688850+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_21",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688868+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_22",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688922+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_23",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688927+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_24",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "field_path": "agent_name",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688936+00:00",
+      "notes": "Sample GSM8445213 (DEP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_25",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "field_path": "concentration_or_dose",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688943+00:00",
+      "notes": "Sample GSM8445213 (DEP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_26",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688947+00:00",
+      "notes": "Sample GSM8445213 (DEP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_27",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688952+00:00",
+      "notes": "Sample GSM8445213 (DEP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_28",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688956+00:00",
+      "notes": "Sample GSM8445213 (DEP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445213_29",
+      "entity_type": "samples",
+      "entity_id": "GSM8445213",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688962+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445213_30",
+      "entity_type": "samples",
+      "entity_id": "GSM8445213",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688966+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445213_31",
+      "entity_type": "samples",
+      "entity_id": "GSM8445213",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.688971+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_32",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689194+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_33",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689200+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445214_34",
+      "entity_type": "samples",
+      "entity_id": "GSM8445214",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689247+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445214_35",
+      "entity_type": "samples",
+      "entity_id": "GSM8445214",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689252+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445214_36",
+      "entity_type": "samples",
+      "entity_id": "GSM8445214",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689258+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_37",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689471+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_38",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689476+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_39",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689519+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_40",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689523+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_41",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "field_path": "agent_name",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689530+00:00",
+      "notes": "Sample GSM8445215 (DPP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_42",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "field_path": "concentration_or_dose",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689535+00:00",
+      "notes": "Sample GSM8445215 (DPP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_43",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689539+00:00",
+      "notes": "Sample GSM8445215 (DPP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_44",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689542+00:00",
+      "notes": "Sample GSM8445215 (DPP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_45",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689546+00:00",
+      "notes": "Sample GSM8445215 (DPP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445215_46",
+      "entity_type": "samples",
+      "entity_id": "GSM8445215",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689551+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445215_47",
+      "entity_type": "samples",
+      "entity_id": "GSM8445215",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689554+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445215_48",
+      "entity_type": "samples",
+      "entity_id": "GSM8445215",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689560+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_49",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689770+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_50",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689774+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445216_51",
+      "entity_type": "samples",
+      "entity_id": "GSM8445216",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689817+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445216_52",
+      "entity_type": "samples",
+      "entity_id": "GSM8445216",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689821+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445216_53",
+      "entity_type": "samples",
+      "entity_id": "GSM8445216",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.689826+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_54",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690031+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_55",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690035+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_56",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690078+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_57",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690081+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_58",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "field_path": "agent_name",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690087+00:00",
+      "notes": "Sample GSM8445217 (DProP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_59",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "field_path": "concentration_or_dose",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690092+00:00",
+      "notes": "Sample GSM8445217 (DProP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_60",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690096+00:00",
+      "notes": "Sample GSM8445217 (DProP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_61",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690099+00:00",
+      "notes": "Sample GSM8445217 (DProP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_62",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690103+00:00",
+      "notes": "Sample GSM8445217 (DProP 100 uM, rep 1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445217_63",
+      "entity_type": "samples",
+      "entity_id": "GSM8445217",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690108+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445217_64",
+      "entity_type": "samples",
+      "entity_id": "GSM8445217",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690112+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445217_65",
+      "entity_type": "samples",
+      "entity_id": "GSM8445217",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690117+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_66",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690345+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_ReNcell_VM_67",
+      "entity_type": "biological_sources",
+      "entity_id": "source_ReNcell_VM",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690350+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445218_68",
+      "entity_type": "samples",
+      "entity_id": "GSM8445218",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690393+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445218_69",
+      "entity_type": "samples",
+      "entity_id": "GSM8445218",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690397+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8445218_70",
+      "entity_type": "samples",
+      "entity_id": "GSM8445218",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690401+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE274212_01_bulk_71",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE274212_01_bulk",
+      "field_path": "rna_seq_modality",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "rna_seq_modality",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690408+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE274212_01_bulk_72",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE274212_01_bulk",
+      "field_path": "library_strategy",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "library_strategy",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690412+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE274212_01_bulk_73",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE274212_01_bulk",
+      "field_path": "sequencing_platform",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "sequencing_platform",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690415+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE274212_01_counts_74",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE274212_01_counts",
+      "field_path": "input_data_format",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "input_data_format",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690420+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE274212_01_counts_75",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE274212_01_counts",
+      "field_path": "gene_identifier_type",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "gene_identifier_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690424+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE274212_01_counts_76",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE274212_01_counts",
+      "field_path": "source_file_identifier_or_reference",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "source_file",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690427+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_vs_cond_exp_GSE274212_01_control_77",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE274212_01_diethyl_phthalate__dep__100.0uM_vs_cond_exp_GSE274212_01_control",
+      "field_path": "matching_basis",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690487+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_vs_cond_exp_GSE274212_01_control_78",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100.0uM_vs_cond_exp_GSE274212_01_control",
+      "field_path": "matching_basis",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690504+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_vs_cond_exp_GSE274212_01_control_79",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100.0uM_vs_cond_exp_GSE274212_01_control",
+      "field_path": "matching_basis",
+      "source_kind": "public_repository",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-11-30T15:56:13.690512+00:00",
+      "notes": null
+    }
+  ],
+  "dnt_reference_evidence": []
+}

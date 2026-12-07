@@ -1,0 +1,122 @@
+{
+  "run_id": "RUN_20261130_200449_GSE157676_1fedf333",
+  "dataset_id": "GSE157676",
+  "git_commit_sha": "0e89d1e770177118cafdfd6db2c3ec15a20624b8",
+  "created_at_utc": "2026-11-30T20:07:44.126279+00:00",
+  "total_artifacts": 16,
+  "total_size_bytes": 257650166,
+  "artifacts": [
+    {
+      "filename": "canonical_metadata.json",
+      "relative_path": "canonical_metadata.json",
+      "sha256_checksum": "431413c9067190826ed5b7cff7737c8d20d98f8ad53cd23560c1279f5d6d7507",
+      "size_bytes": 43824,
+      "modified_time_utc": "2026-11-30T20:05:23.361679+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence.csv",
+      "relative_path": "chemical_gene_pathway_evidence.csv",
+      "sha256_checksum": "72c3b394de0dd463182ac7c798fd0e7d291b85bef906cd7e9d6799993fcdda4f",
+      "size_bytes": 114019349,
+      "modified_time_utc": "2026-11-30T20:07:27.542605+00:00"
+    },
+    {
+      "filename": "chemical_gene_pathway_evidence_contrast_GSE157676_exp_GSE15767_d6df9db0.csv",
+      "relative_path": "chemical_gene_pathway_evidence_contrast_GSE157676_exp_GSE15767_d6df9db0.csv",
+      "sha256_checksum": "72c3b394de0dd463182ac7c798fd0e7d291b85bef906cd7e9d6799993fcdda4f",
+      "size_bytes": 114019349,
+      "modified_time_utc": "2026-11-30T20:07:32.374683+00:00"
+    },
+    {
+      "filename": "condition_gene_response_registry.csv",
+      "relative_path": "condition_gene_response_registry.csv",
+      "sha256_checksum": "2eddf8485becd924b3f647ec7f4a1d09dd54962653c5cd2f0cfb24952e163ecd",
+      "size_bytes": 13929601,
+      "modified_time_utc": "2026-11-30T20:05:24.294290+00:00"
+    },
+    {
+      "filename": "deseq2_results.csv",
+      "relative_path": "deseq2_results.csv",
+      "sha256_checksum": "2954e537e6b0c795e67549843a1bdaa6677315a5cc289dc2c0350b4ed64c9fce",
+      "size_bytes": 6150959,
+      "modified_time_utc": "2026-11-30T20:05:23.345323+00:00"
+    },
+    {
+      "filename": "excluded_genes_audit.csv",
+      "relative_path": "excluded_genes_audit.csv",
+      "sha256_checksum": "c122f01611b08d240c68b76c38cda2a81c297f4a4e72d8fa349b9d69c9f87969",
+      "size_bytes": 456199,
+      "modified_time_utc": "2026-11-30T20:05:23.361679+00:00"
+    },
+    {
+      "filename": "execution.log",
+      "relative_path": "execution.log",
+      "sha256_checksum": "7c2ed1d88a585f07ad041cc8b706508fcd0d5525637b5dede9a6ec6cefbf9a1c",
+      "size_bytes": 1943,
+      "modified_time_utc": "2026-11-30T20:07:32.985084+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_contrast_GSE157676_exp_GSE15767_d6df9db0.csv",
+      "relative_path": "gsea_go_bp_contrast_GSE157676_exp_GSE15767_d6df9db0.csv",
+      "sha256_checksum": "3a48d00ccea3cec6bcf7c0f8f34f5a59c58f031245c9fc28c91ce5ac158a9609",
+      "size_bytes": 2640947,
+      "modified_time_utc": "2026-11-30T20:07:19.165284+00:00"
+    },
+    {
+      "filename": "gsea_go_bp_results.csv",
+      "relative_path": "gsea_go_bp_results.csv",
+      "sha256_checksum": "3a48d00ccea3cec6bcf7c0f8f34f5a59c58f031245c9fc28c91ce5ac158a9609",
+      "size_bytes": 2640947,
+      "modified_time_utc": "2026-11-30T20:07:19.192658+00:00"
+    },
+    {
+      "filename": "gsea_kegg_contrast_GSE157676_exp_GSE15767_d6df9db0.csv",
+      "relative_path": "gsea_kegg_contrast_GSE157676_exp_GSE15767_d6df9db0.csv",
+      "sha256_checksum": "96f0cc834eaf684fb8001b1602b7c62c1953f639efb6f8c09df4a13dfa0701f2",
+      "size_bytes": 194560,
+      "modified_time_utc": "2026-11-30T20:07:19.165284+00:00"
+    },
+    {
+      "filename": "gsea_kegg_results.csv",
+      "relative_path": "gsea_kegg_results.csv",
+      "sha256_checksum": "96f0cc834eaf684fb8001b1602b7c62c1953f639efb6f8c09df4a13dfa0701f2",
+      "size_bytes": 194560,
+      "modified_time_utc": "2026-11-30T20:07:19.193219+00:00"
+    },
+    {
+      "filename": "qc_report.json",
+      "relative_path": "qc_report.json",
+      "sha256_checksum": "979f0580d444192466d8db99036d0c3110eb718d6d2bf84ae01dceda0c1d73b0",
+      "size_bytes": 775613,
+      "modified_time_utc": "2026-11-30T20:04:50.534855+00:00"
+    },
+    {
+      "filename": "retained_non_entrez_genes.csv",
+      "relative_path": "retained_non_entrez_genes.csv",
+      "sha256_checksum": "ea96942156056c5ff2a149f99ece996096accbe42b3a247a696cd6e8569e6eba",
+      "size_bytes": 194,
+      "modified_time_utc": "2026-11-30T20:07:19.243183+00:00"
+    },
+    {
+      "filename": "run_manifest.json",
+      "relative_path": "run_manifest.json",
+      "sha256_checksum": "e3c08dbabc7daa6250e62b869a351cc8d0539d0987d2d72108e6ef37a0d855d4",
+      "size_bytes": 12509,
+      "modified_time_utc": "2026-11-30T20:07:32.982647+00:00"
+    },
+    {
+      "filename": "stage_status.json",
+      "relative_path": "stage_status.json",
+      "sha256_checksum": "6b9a449eba33ad9b14883a47151a8779769f181ab3e5680d05bc16d63ed78b8e",
+      "size_bytes": 3373,
+      "modified_time_utc": "2026-11-30T20:07:32.984360+00:00"
+    },
+    {
+      "filename": "statistically_eligible_universe.csv",
+      "relative_path": "statistically_eligible_universe.csv",
+      "sha256_checksum": "ee5d37831c5671113ff992752e5af8782ce1dc58d6244ce76321cd1a1bd2b262",
+      "size_bytes": 2566239,
+      "modified_time_utc": "2026-11-30T20:07:19.243183+00:00"
+    }
+  ]
+}

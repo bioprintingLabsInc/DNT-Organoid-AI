@@ -1,0 +1,18 @@
+2026-11-30 12:04:41,070 [INFO] Initialized governed pipeline run 'RUN_20261130_180441_GSE262517_9c7bc017' for dataset 'GSE262517'.
+2026-11-30 12:04:41,121 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE262517\GSE262517_counttable_justified.txt.gz' (SHA-256: d29bcdf844d1...).
+2026-11-30 12:04:41,166 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-11-30 12:04:41,196 [INFO] Metadata validation completed: PASSED (6 findings).
+2026-11-30 12:04:41,196 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE262517\GSE262517_counttable_justified.txt.gz'.
+2026-11-30 12:04:44,058 [INFO] Stage 6A QC finished: PASSED.
+2026-11-30 12:04:44,367 [INFO] Stage 6B Gene Harmonization finished: 34123 canonical genes.
+2026-11-30 12:04:55,986 [INFO] Stage 6C Normalization finished: 12 samples normalized.
+2026-11-30 12:04:55,987 [INFO] Stage 7A Contrast Pairing finished: 2 eligible contrasts.
+2026-11-30 12:04:55,987 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-11-30 12:05:57,211 [INFO] Stage 7B DESeq2 finished: 10263 significant DEGs (FDR < 0.05).
+2026-11-30 12:05:59,713 [INFO] Stage 8A Condition Registry created: 68246 gene records.
+2026-11-30 12:05:59,827 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE262517_01_control_vehicle_day_25', 'cond_exp_GSE262517_01_control_vehicle_day_45', 'cond_exp_GSE262517_01_methotrexate_0.5uM_day_25', 'cond_exp_GSE262517_01_methotrexate_0.5uM_day_45']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-11-30 12:05:59,828 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE262517_exp_GSE262517_01_cond_exp_GSE262517_01_methotrexate_0_5uM_day_45_vs_cond_exp_GSE262517_01_control_vehicle_day_45.
+2026-11-30 12:09:25,532 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE262517_exp_GSE262517_01_cond_exp_GSE262517_01_methotrexate_0_5uM_day_25_vs_cond_exp_GSE262517_01_control_vehicle_day_25.
+2026-11-30 12:13:57,623 [INFO] Stage 8C GSEA finished across 2 contrasts: 9867 GO BP pathways, 693 KEGG pathways.
+2026-11-30 12:15:21,745 [INFO] Stage 8D Evidence Synthesis finished: 329231 evidence records across 2 contrasts.
+2026-11-30 12:15:23,389 [INFO] Run 'RUN_20261130_180441_GSE262517_9c7bc017' finalized with overall status 'PASSED'. Manifest and 15 artifacts saved.
