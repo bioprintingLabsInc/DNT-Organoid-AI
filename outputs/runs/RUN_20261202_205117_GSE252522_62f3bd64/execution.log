@@ -1,0 +1,18 @@
+2026-12-02 14:51:17,731 [INFO] Initialized governed pipeline run 'RUN_20261202_205117_GSE252522_62f3bd64' for dataset 'GSE252522'.
+2026-12-02 14:51:19,776 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE252522\GSE252522_raw_umi.h5ad' (SHA-256: d15ccbdab054...).
+2026-12-02 14:51:19,808 [INFO] Route planning completed: SINGLE_CELL_OBJECT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-02 14:51:19,840 [INFO] Metadata validation completed: PASSED (2 findings).
+2026-12-02 14:51:19,840 [INFO] Ingesting single-cell/single-nucleus asset via 'SINGLE_CELL_OBJECT_PIPELINE'.
+2026-12-02 14:51:52,781 [INFO] Stage 6A QC finished: PASSED.
+2026-12-02 14:51:53,755 [INFO] Stage 6B Gene Harmonization finished: 58126 canonical genes.
+2026-12-02 14:52:06,181 [INFO] Stage 6C Normalization finished: 16 samples normalized.
+2026-12-02 14:52:06,182 [INFO] Stage 7A Contrast Pairing finished: 2 eligible contrasts.
+2026-12-02 14:52:06,182 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-02 14:54:25,218 [INFO] Stage 7B DESeq2 finished: 584 significant DEGs (FDR < 0.05).
+2026-12-02 14:54:29,723 [INFO] Stage 8A Condition Registry created: 116252 gene records.
+2026-12-02 14:54:29,914 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2', 'cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4', 'cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2', 'cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-02 14:54:29,915 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE252522_exp_sc_pseudobulk_cond_exp_GSE252522_01_dexamethasone_0_1uM_409b2_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2.
+2026-12-02 14:58:28,025 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE252522_exp_sc_pseudobulk_cond_exp_GSE252522_01_dexamethasone_0_1uM_fok4_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4.
+2026-12-02 15:03:23,841 [INFO] Stage 8C GSEA finished across 2 contrasts: 9925 GO BP pathways, 694 KEGG pathways.
+2026-12-02 15:05:15,456 [INFO] Stage 8D Evidence Synthesis finished: 414155 evidence records across 2 contrasts.
+2026-12-02 15:05:24,761 [INFO] Run 'RUN_20261202_205117_GSE252522_62f3bd64' finalized with overall status 'PASSED'. Manifest and 16 artifacts saved.

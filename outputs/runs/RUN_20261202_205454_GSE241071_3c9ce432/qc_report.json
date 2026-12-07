@@ -1,0 +1,336 @@
+{
+  "assay_id": "assay_pseudobulk_bulk_counts",
+  "calculation_version": "bulk_raw_count_qc_v1",
+  "conditions": [
+    {
+      "biological_replicate_count": 3,
+      "condition_id": "cond_exp_GSE241071_01_control",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9873495216250862,
+        0.987938321532277,
+        0.9892735081906567
+      ],
+      "evaluable_pairs": 3,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "GSM7714790_brain_organoid",
+          "replicate_b": "GSM7714791_brain_organoid",
+          "sample_a": "pb_GSM7714790_brain_organoid_cond_exp_GSE241071_01_control",
+          "sample_b": "pb_GSM7714791_brain_organoid_cond_exp_GSE241071_01_control",
+          "value": 0.9873495216250862
+        },
+        {
+          "reason": null,
+          "replicate_a": "GSM7714790_brain_organoid",
+          "replicate_b": "GSM7714792_brain_organoid",
+          "sample_a": "pb_GSM7714790_brain_organoid_cond_exp_GSE241071_01_control",
+          "sample_b": "pb_GSM7714792_brain_organoid_cond_exp_GSE241071_01_control",
+          "value": 0.9892735081906567
+        },
+        {
+          "reason": null,
+          "replicate_a": "GSM7714791_brain_organoid",
+          "replicate_b": "GSM7714792_brain_organoid",
+          "sample_a": "pb_GSM7714791_brain_organoid_cond_exp_GSE241071_01_control",
+          "sample_b": "pb_GSM7714792_brain_organoid_cond_exp_GSE241071_01_control",
+          "value": 0.987938321532277
+        }
+      ],
+      "sample_count": 3,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 3,
+      "condition_id": "cond_exp_GSE241071_01_deab",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9840113516585816,
+        0.9867135190999402,
+        0.9901658808355245
+      ],
+      "evaluable_pairs": 3,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "GSM7714793_brain_organoid",
+          "replicate_b": "GSM7714794_brain_organoid",
+          "sample_a": "pb_GSM7714793_brain_organoid_cond_exp_GSE241071_01_deab",
+          "sample_b": "pb_GSM7714794_brain_organoid_cond_exp_GSE241071_01_deab",
+          "value": 0.9867135190999402
+        },
+        {
+          "reason": null,
+          "replicate_a": "GSM7714793_brain_organoid",
+          "replicate_b": "GSM7714795_brain_organoid",
+          "sample_a": "pb_GSM7714793_brain_organoid_cond_exp_GSE241071_01_deab",
+          "sample_b": "pb_GSM7714795_brain_organoid_cond_exp_GSE241071_01_deab",
+          "value": 0.9840113516585816
+        },
+        {
+          "reason": null,
+          "replicate_a": "GSM7714794_brain_organoid",
+          "replicate_b": "GSM7714795_brain_organoid",
+          "sample_a": "pb_GSM7714794_brain_organoid_cond_exp_GSE241071_01_deab",
+          "sample_b": "pb_GSM7714795_brain_organoid_cond_exp_GSE241071_01_deab",
+          "value": 0.9901658808355245
+        }
+      ],
+      "sample_count": 3,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 3,
+      "condition_id": "cond_exp_GSE241071_01_mtk",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9817913604649032,
+        0.9838297163180698,
+        0.9878148188549117
+      ],
+      "evaluable_pairs": 3,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "GSM7714796_brain_organoid",
+          "replicate_b": "GSM7714797_brain_organoid",
+          "sample_a": "pb_GSM7714796_brain_organoid_cond_exp_GSE241071_01_mtk",
+          "sample_b": "pb_GSM7714797_brain_organoid_cond_exp_GSE241071_01_mtk",
+          "value": 0.9878148188549117
+        },
+        {
+          "reason": null,
+          "replicate_a": "GSM7714796_brain_organoid",
+          "replicate_b": "GSM7714798_brain_organoid",
+          "sample_a": "pb_GSM7714796_brain_organoid_cond_exp_GSE241071_01_mtk",
+          "sample_b": "pb_GSM7714798_brain_organoid_cond_exp_GSE241071_01_mtk",
+          "value": 0.9817913604649032
+        },
+        {
+          "reason": null,
+          "replicate_a": "GSM7714797_brain_organoid",
+          "replicate_b": "GSM7714798_brain_organoid",
+          "sample_a": "pb_GSM7714797_brain_organoid_cond_exp_GSE241071_01_mtk",
+          "sample_b": "pb_GSM7714798_brain_organoid_cond_exp_GSE241071_01_mtk",
+          "value": 0.9838297163180698
+        }
+      ],
+      "sample_count": 3,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    }
+  ],
+  "experiment_ids": [
+    "exp_sc_pseudobulk"
+  ],
+  "findings": [],
+  "number_of_genes": 19159,
+  "number_of_samples": 9,
+  "ruleset_checksum": "45d884a4db8cb17f7dde0d62f170f6e62edc625d0fec0b812aad7e9ab65a6bff",
+  "ruleset_version": "0.1.0",
+  "samples": [
+    {
+      "biological_replicate_id": "GSM7714790_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_control",
+      "condition_library_ratio": 1.0,
+      "dataset_library_ratio": 1.0199309278792248,
+      "detected_genes": 19157,
+      "findings": [],
+      "library_size": 24707943,
+      "maximum": 1103465,
+      "median": 187,
+      "minimum": 0,
+      "quantiles": [
+        28.0,
+        187.0,
+        691.0
+      ],
+      "sample_id": "pb_GSM7714790_brain_organoid_cond_exp_GSE241071_01_control",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2,
+      "zero_fraction": 0.00010438958191972441
+    },
+    {
+      "biological_replicate_id": "GSM7714791_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_control",
+      "condition_library_ratio": 0.47094928137077213,
+      "dataset_library_ratio": 0.48033573753254577,
+      "detected_genes": 19148,
+      "findings": [],
+      "library_size": 11636188,
+      "maximum": 453024,
+      "median": 91,
+      "minimum": 0,
+      "quantiles": [
+        13.0,
+        91.0,
+        345.0
+      ],
+      "sample_id": "pb_GSM7714791_brain_organoid_cond_exp_GSE241071_01_control",
+      "technical_replicate_id": null,
+      "zero_count_genes": 11,
+      "zero_fraction": 0.0005741427005584843
+    },
+    {
+      "biological_replicate_id": "GSM7714792_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_control",
+      "condition_library_ratio": 1.7506483239013462,
+      "dataset_library_ratio": 1.7855403693869099,
+      "detected_genes": 19157,
+      "findings": [],
+      "library_size": 43254919,
+      "maximum": 1576230,
+      "median": 339,
+      "minimum": 0,
+      "quantiles": [
+        49.0,
+        339.0,
+        1250.0
+      ],
+      "sample_id": "pb_GSM7714792_brain_organoid_cond_exp_GSE241071_01_control",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2,
+      "zero_fraction": 0.00010438958191972441
+    },
+    {
+      "biological_replicate_id": "GSM7714793_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_deab",
+      "condition_library_ratio": 0.4176464616532013,
+      "dataset_library_ratio": 0.49893920003843945,
+      "detected_genes": 19158,
+      "findings": [],
+      "library_size": 12086859,
+      "maximum": 726053,
+      "median": 92,
+      "minimum": 0,
+      "quantiles": [
+        14.0,
+        92.0,
+        349.0
+      ],
+      "sample_id": "pb_GSM7714793_brain_organoid_cond_exp_GSE241071_01_deab",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1,
+      "zero_fraction": 5.2194790959862204e-05
+    },
+    {
+      "biological_replicate_id": "GSM7714794_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_deab",
+      "condition_library_ratio": 1.0,
+      "dataset_library_ratio": 1.19464486317794,
+      "detected_genes": 19158,
+      "findings": [],
+      "library_size": 28940408,
+      "maximum": 1321237,
+      "median": 223,
+      "minimum": 0,
+      "quantiles": [
+        35.0,
+        223.0,
+        844.0
+      ],
+      "sample_id": "pb_GSM7714794_brain_organoid_cond_exp_GSE241071_01_deab",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1,
+      "zero_fraction": 5.2194790959862204e-05
+    },
+    {
+      "biological_replicate_id": "GSM7714795_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_deab",
+      "condition_library_ratio": 1.7438195066220215,
+      "dataset_library_ratio": 2.083245015895488,
+      "detected_genes": 19159,
+      "findings": [],
+      "library_size": 50466848,
+      "maximum": 1882256,
+      "median": 411,
+      "minimum": 1,
+      "quantiles": [
+        59.0,
+        411.0,
+        1578.5
+      ],
+      "sample_id": "pb_GSM7714795_brain_organoid_cond_exp_GSE241071_01_deab",
+      "technical_replicate_id": null,
+      "zero_count_genes": 0,
+      "zero_fraction": 0.0
+    },
+    {
+      "biological_replicate_id": "GSM7714796_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_mtk",
+      "condition_library_ratio": 1.0,
+      "dataset_library_ratio": 0.4544700594597821,
+      "detected_genes": 19152,
+      "findings": [],
+      "library_size": 11009589,
+      "maximum": 604320,
+      "median": 82,
+      "minimum": 0,
+      "quantiles": [
+        12.0,
+        82.0,
+        312.5
+      ],
+      "sample_id": "pb_GSM7714796_brain_organoid_cond_exp_GSE241071_01_mtk",
+      "technical_replicate_id": null,
+      "zero_count_genes": 7,
+      "zero_fraction": 0.00036536353671903543
+    },
+    {
+      "biological_replicate_id": "GSM7714797_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_mtk",
+      "condition_library_ratio": 2.200364972752389,
+      "dataset_library_ratio": 1.0,
+      "detected_genes": 19158,
+      "findings": [],
+      "library_size": 24225114,
+      "maximum": 1129857,
+      "median": 184,
+      "minimum": 0,
+      "quantiles": [
+        26.0,
+        184.0,
+        713.0
+      ],
+      "sample_id": "pb_GSM7714797_brain_organoid_cond_exp_GSE241071_01_mtk",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1,
+      "zero_fraction": 5.2194790959862204e-05
+    },
+    {
+      "biological_replicate_id": "GSM7714798_brain_organoid",
+      "condition_id": "cond_exp_GSE241071_01_mtk",
+      "condition_library_ratio": 0.9025751097520535,
+      "dataset_library_ratio": 0.4101933637959351,
+      "detected_genes": 19151,
+      "findings": [],
+      "library_size": 9936981,
+      "maximum": 486171,
+      "median": 74,
+      "minimum": 0,
+      "quantiles": [
+        11.0,
+        74.0,
+        282.0
+      ],
+      "sample_id": "pb_GSM7714798_brain_organoid_cond_exp_GSE241071_01_mtk",
+      "technical_replicate_id": null,
+      "zero_count_genes": 8,
+      "zero_fraction": 0.00041755832767889764
+    }
+  ],
+  "source_asset_id": "asset_pseudobulk_raw_counts",
+  "status": "PASS",
+  "study_ids": [
+    "GSE241071"
+  ]
+}

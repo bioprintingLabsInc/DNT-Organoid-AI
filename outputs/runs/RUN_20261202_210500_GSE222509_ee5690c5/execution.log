@@ -1,0 +1,17 @@
+2026-12-02 15:05:00,088 [INFO] Initialized governed pipeline run 'RUN_20261202_210500_GSE222509_ee5690c5' for dataset 'GSE222509'.
+2026-12-02 15:05:00,317 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE222509\GSE222509_counttable_justified.txt.gz' (SHA-256: 2235f86228ef...).
+2026-12-02 15:05:00,432 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-02 15:05:00,522 [INFO] Metadata validation completed: PASSED (2 findings).
+2026-12-02 15:05:00,523 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE222509\GSE222509_counttable_justified.txt.gz'.
+2026-12-02 15:05:05,148 [INFO] Stage 6A QC finished: PASSED.
+2026-12-02 15:05:08,036 [INFO] Stage 6B Gene Harmonization finished: 59949 canonical genes.
+2026-12-02 15:05:26,221 [INFO] Stage 6C Normalization finished: 6 samples normalized.
+2026-12-02 15:05:26,225 [INFO] Stage 7A Contrast Pairing finished: 1 eligible contrasts.
+2026-12-02 15:05:26,225 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-02 15:08:58,860 [INFO] Stage 7B DESeq2 finished: 8226 significant DEGs (FDR < 0.05).
+2026-12-02 15:09:06,349 [INFO] Stage 8A Condition Registry created: 59949 gene records.
+2026-12-02 15:09:06,349 [INFO] Stage 8B co-response network learning blocked: dataset has only 1 contrast.
+2026-12-02 15:09:06,349 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control.
+2026-12-02 15:13:57,804 [INFO] Stage 8C GSEA finished across 1 contrasts: 4948 GO BP pathways, 344 KEGG pathways.
+2026-12-02 15:14:51,093 [INFO] Stage 8D Evidence Synthesis finished: 182939 evidence records across 1 contrasts.
+2026-12-02 15:14:52,391 [INFO] Run 'RUN_20261202_210500_GSE222509_ee5690c5' finalized with overall status 'PASSED'. Manifest and 12 artifacts saved.

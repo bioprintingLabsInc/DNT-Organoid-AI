@@ -1,0 +1,18 @@
+2026-12-02 14:54:54,870 [INFO] Initialized governed pipeline run 'RUN_20261202_205454_GSE241071_3c9ce432' for dataset 'GSE241071'.
+2026-12-02 14:54:56,441 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE241071\GSE241071_raw_umi.h5ad' (SHA-256: 5fba35ec76fe...).
+2026-12-02 14:54:56,473 [INFO] Route planning completed: SINGLE_CELL_OBJECT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-02 14:54:56,506 [INFO] Metadata validation completed: PASSED (2 findings).
+2026-12-02 14:54:56,506 [INFO] Ingesting single-cell/single-nucleus asset via 'SINGLE_CELL_OBJECT_PIPELINE'.
+2026-12-02 14:55:42,105 [INFO] Stage 6A QC finished: PASSED.
+2026-12-02 14:55:43,899 [INFO] Stage 6B Gene Harmonization finished: 16084 canonical genes.
+2026-12-02 14:56:00,466 [INFO] Stage 6C Normalization finished: 9 samples normalized.
+2026-12-02 14:56:00,469 [INFO] Stage 7A Contrast Pairing finished: 2 eligible contrasts.
+2026-12-02 14:56:00,469 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-02 14:57:52,425 [INFO] Stage 7B DESeq2 finished: 399 significant DEGs (FDR < 0.05).
+2026-12-02 14:57:56,274 [INFO] Stage 8A Condition Registry created: 32104 gene records.
+2026-12-02 14:57:56,370 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE241071_01_control', 'cond_exp_GSE241071_01_deab', 'cond_exp_GSE241071_01_mtk']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-02 14:57:56,370 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE241071_exp_sc_pseudobulk_cond_exp_GSE241071_01_deab_vs_cond_exp_GSE241071_01_control.
+2026-12-02 15:02:06,164 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE241071_exp_sc_pseudobulk_cond_exp_GSE241071_01_mtk_vs_cond_exp_GSE241071_01_control.
+2026-12-02 15:05:56,050 [INFO] Stage 8C GSEA finished across 2 contrasts: 8736 GO BP pathways, 654 KEGG pathways.
+2026-12-02 15:06:39,092 [INFO] Stage 8D Evidence Synthesis finished: 232821 evidence records across 2 contrasts.
+2026-12-02 15:06:41,289 [INFO] Run 'RUN_20261202_205454_GSE241071_3c9ce432' finalized with overall status 'PASSED'. Manifest and 16 artifacts saved.
