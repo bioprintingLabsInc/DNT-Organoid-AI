@@ -1,0 +1,139 @@
+{
+  "stage_1_routing": {
+    "duration_seconds": 0.11750190000748262,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Route Planning & Modality Detection",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_3_metadata": {
+    "duration_seconds": 0.09807519998867065,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Metadata Validation & Schema Invariants",
+    "status": "PASSED",
+    "warnings": [
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred."
+    ]
+  },
+  "stage_5_ingestion": {
+    "duration_seconds": 0.935054500005208,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Input Parsing & Matrix Construction",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6a_qc": {
+    "duration_seconds": 3.520068200014066,
+    "errors": [],
+    "output_files": [
+      "qc_report.json"
+    ],
+    "stage_name": "Bulk Raw-Count QC",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6b_harmonization": {
+    "duration_seconds": 1.519795999978669,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Harmonization (Ensembl 112)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6c_normalization": {
+    "duration_seconds": 13.198003400000744,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Cohort Normalization (DESeq2 Size Factors)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7a_contrasts": {
+    "duration_seconds": 0.017439100018236786,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Treatment-Control Contrast Pairing",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7b_deseq2": {
+    "duration_seconds": 520.6696724999929,
+    "errors": [],
+    "output_files": [
+      "deseq2_results.csv",
+      "excluded_genes_audit.csv"
+    ],
+    "stage_name": "Differential Molecular Response (DESeq2)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8a_cross_study": {
+    "duration_seconds": 14.309589499956928,
+    "errors": [],
+    "output_files": [
+      "condition_gene_response_registry.csv"
+    ],
+    "stage_name": "Cross-Study Condition Registry",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8b_coresponse": {
+    "duration_seconds": 0.1901300000026822,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Co-Response & Network Modules",
+    "status": "BLOCKED",
+    "warnings": [
+      "Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE213302_01_control', 'cond_exp_GSE213302_01_gse213302_nsc_ace_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_ao168_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_ao2246_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_bha_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_bht_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_bhtcho_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_bhtcooh_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_bhtq_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_bhtquinol_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_cyc_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_dg_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_dtbp_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_imi_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_imz_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_tbhq_100nm_8d', 'cond_exp_GSE213302_01_gse213302_nsc_tcep_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_tdcipp_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_tep_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_tnbp_1um_8d', 'cond_exp_GSE213302_01_gse213302_nsc_tphp_1um_8d']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis."
+    ]
+  },
+  "stage_8c_pathway": {
+    "duration_seconds": 69003.29397120001,
+    "errors": [],
+    "output_files": [
+      "gsea_go_bp_results.csv",
+      "gsea_kegg_results.csv",
+      "statistically_eligible_universe.csv"
+    ],
+    "stage_name": "Pathway & Signaling GSEA",
+    "status": "PASSED",
+    "warnings": [
+      "Contrast contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_bhtquinol_100nm_8d_vs_cond_exp_GSE213302_01_control: Stage 8C GSEA execution failed (TIMEOUT): R GSEA runner timed out after 7200 seconds."
+    ]
+  },
+  "stage_8d_evidence": {
+    "duration_seconds": 334.25338040001225,
+    "errors": [],
+    "output_files": [
+      "chemical_gene_pathway_evidence.csv"
+    ],
+    "stage_name": "Compound-Gene-Pathway Evidence",
+    "status": "PASSED",
+    "warnings": []
+  }
+}

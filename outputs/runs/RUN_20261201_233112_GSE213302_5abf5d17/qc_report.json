@@ -1,0 +1,3874 @@
+{
+  "assay_id": "assay_exp_GSE213302_01_bulk",
+  "calculation_version": "bulk_raw_count_qc_v1",
+  "conditions": [
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_control",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.992740788505251,
+        0.992740788505251,
+        0.992740788505251
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578534",
+          "sample_b": "GSM6578573",
+          "value": 0.992740788505251
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ace_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9921824347542249,
+        0.9921824347542249,
+        0.9921824347542249
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578535",
+          "sample_b": "GSM6578574",
+          "value": 0.9921824347542249
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ao168_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9940543529564002,
+        0.9940543529564002,
+        0.9940543529564002
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578554",
+          "sample_b": "GSM6578593",
+          "value": 0.9940543529564002
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ao2246_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9940202517358298,
+        0.9940202517358298,
+        0.9940202517358298
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578553",
+          "sample_b": "GSM6578592",
+          "value": 0.9940202517358298
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bha_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9936641671742308,
+        0.9936641671742308,
+        0.9936641671742308
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578549",
+          "sample_b": "GSM6578588",
+          "value": 0.9936641671742308
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bht_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9939456674881697,
+        0.9939456674881697,
+        0.9939456674881697
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578544",
+          "sample_b": "GSM6578583",
+          "value": 0.9939456674881697
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtcho_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9942432128969227,
+        0.9942432128969227,
+        0.9942432128969227
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578548",
+          "sample_b": "GSM6578587",
+          "value": 0.9942432128969227
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtcooh_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9938962294278068,
+        0.9938962294278068,
+        0.9938962294278068
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578547",
+          "sample_b": "GSM6578586",
+          "value": 0.9938962294278068
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtq_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9938659137860046,
+        0.9938659137860046,
+        0.9938659137860046
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578545",
+          "sample_b": "GSM6578584",
+          "value": 0.9938659137860046
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtquinol_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9942115819331896,
+        0.9942115819331896,
+        0.9942115819331896
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578546",
+          "sample_b": "GSM6578585",
+          "value": 0.9942115819331896
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_cyc_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9930497750113068,
+        0.9930497750113068,
+        0.9930497750113068
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578538",
+          "sample_b": "GSM6578577",
+          "value": 0.9930497750113068
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_dg_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9941267042041696,
+        0.9941267042041696,
+        0.9941267042041696
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578552",
+          "sample_b": "GSM6578591",
+          "value": 0.9941267042041696
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_dtbp_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9915596150681805,
+        0.9915596150681805,
+        0.9915596150681805
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578551",
+          "sample_b": "GSM6578590",
+          "value": 0.9915596150681805
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_imi_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9926545674409301,
+        0.9926545674409301,
+        0.9926545674409301
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578536",
+          "sample_b": "GSM6578575",
+          "value": 0.9926545674409301
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_imz_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9926776113058554,
+        0.9926776113058554,
+        0.9926776113058554
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578537",
+          "sample_b": "GSM6578576",
+          "value": 0.9926776113058554
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tbhq_100nm_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9937708117531442,
+        0.9937708117531442,
+        0.9937708117531442
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578550",
+          "sample_b": "GSM6578589",
+          "value": 0.9937708117531442
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tcep_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9922543528925306,
+        0.9922543528925306,
+        0.9922543528925306
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578541",
+          "sample_b": "GSM6578580",
+          "value": 0.9922543528925306
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tdcipp_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9934666100517264,
+        0.9934666100517264,
+        0.9934666100517264
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578543",
+          "sample_b": "GSM6578582",
+          "value": 0.9934666100517264
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tep_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9925694789309626,
+        0.9925694789309626,
+        0.9925694789309626
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578539",
+          "sample_b": "GSM6578578",
+          "value": 0.9925694789309626
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tnbp_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9924836402056001,
+        0.9924836402056001,
+        0.9924836402056001
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578540",
+          "sample_b": "GSM6578579",
+          "value": 0.9924836402056001
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 2,
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tphp_1um_8d",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9935330572753239,
+        0.9935330572753239,
+        0.9935330572753239
+      ],
+      "evaluable_pairs": 1,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "repA",
+          "replicate_b": "repB",
+          "sample_a": "GSM6578542",
+          "sample_b": "GSM6578581",
+          "value": 0.9935330572753239
+        }
+      ],
+      "sample_count": 2,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    }
+  ],
+  "experiment_ids": [
+    "exp_GSE213302_01"
+  ],
+  "findings": [
+    {
+      "entity_id": "AADACL3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14100]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ACSM6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8182]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ADAMDEC1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18007]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ADGRE1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4994]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "AGTR2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8524]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ARL14",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7847]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ARL14EPL",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9181]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ASB10",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4090]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "BIN2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14576]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "BPIFA2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12442]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "BPIFB6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7802]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "C1orf185",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6365]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "C1orf94",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1343]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "C3orf56",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16273]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "C9orf92",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16290]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CCDC105",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17025]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CCL8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1869]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CCR8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17525]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CCRL2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10947]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CD177",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7969]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CD3D",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15642]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CD80",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[143]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CEACAM7",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10801]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CELA1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14361]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CELA3B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18643]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CLEC5A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3362]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CPA3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8938]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CRISP2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6403]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CSF2RB",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2223]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CST4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17534]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CST5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10248]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CST9L",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9364]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT45A2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16577]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT45A8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4773]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT45A9",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13542]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7902]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A10",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7577]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A11",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[351]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2355]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8614]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12830]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3805]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1027]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3177]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A7",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13149]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1955]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CT47A9",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3649]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CTAG2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5244]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CTRB2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15221]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CXorf49",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6302]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CXorf49B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10367]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CYP2A13",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9281]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "CYP3A7-CYP3A51P",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11020]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DCAF8L1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12963]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DDI1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9480]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DEFA1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11223]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DEFA1B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2451]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DEFB112",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1052]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DEFB124",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6687]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DEFB130A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13683]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DEFB130B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16192]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DNAJB8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9102]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DPRX",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11203]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "DYTN",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18909]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ELOA3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7751]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ELOA3D",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8198]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "EPB42",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16730]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ETDC",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4295]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "EVPLL",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13179]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FAM170A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3514]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FAM24A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17034]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FAM25A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3319]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FAM25G",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5711]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FAM71B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14350]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FASLG",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2142]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FGF21",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7841]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FGF6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4575]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FIGLA",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14318]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FMR1NB",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15836]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "FOXN1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7427]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GAGE12B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13928]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GAGE12G",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9422]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GAGE2A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[337]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GATA5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16187]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GH1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9839]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GHRHR",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10622]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GIMAP4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9293]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GIMAP6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2620]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GIMD1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6769]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GK2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10056]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GPR119",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11452]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GUCA2A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12601]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "GYPB",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6438]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "H4C6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8621]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "HBM",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2936]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "HOXA2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11061]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "HOXB13",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3019]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "HOXC11",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11267]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "HOXD12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6967]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "HTR3D",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10693]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "HTR4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15594]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IFNA16",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15689]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IFNA5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5854]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IFNL1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16735]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IL17A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1769]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IL1F10",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2752]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IL2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18147]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IL20",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18640]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IL25",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2333]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "IQCF5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13948]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ITGAD",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7192]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KIR2DS1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5810]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KLK2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15603]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KRT26",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18992]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KRT36",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1527]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KRT39",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3679]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KRT77",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10875]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KRTAP16-1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17463]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KRTAP2-4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9088]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "KRTAP5-3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5131]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LGALS12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7794]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LILRA4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7655]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LIPF",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12227]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC100288562",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18787]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC101928879",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6327]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC101929627",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4463]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC102723407",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4018]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC102723713",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16934]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC102723971",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4326]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC102724971",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4257]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC105369591",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9960]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC105373381",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8959]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC105375816",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16811]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC105379589",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14038]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC107984512",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1403]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC107985805",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14920]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC107987035",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2931]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC107987285",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13019]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC107987386",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2828]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC112267964",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1917]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC112268337",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8470]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LOC388282",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11232]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LY6L",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5426]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LYNX1-SLURP2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5053]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "LYPD2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10619]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEA10-MAGEA5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17339]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEA11",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3256]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEA9B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10973]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEB1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16488]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEB16",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7772]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEB18",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4241]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEB2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13891]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEB3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3391]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEB6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18645]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MAGEC2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3077]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MBD3L4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1346]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MBD3L5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5094]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MMP27",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15315]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MROH2B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14019]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MROH9",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1916]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MS4A15",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7433]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MSMB",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12272]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MYH13",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10732]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "MYH4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3383]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "NCR2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[978]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "NEUROG3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1514]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "NLRP4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[639]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "NLRP5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3037]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ODF1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15248]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OPN4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3163]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR10AC1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16243]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR10G6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11744]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR11H1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11501]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR11H12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[946]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR11H2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1505]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR11H6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9213]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR13D1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13725]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR13H1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4546]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR1D2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5657]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR1D5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6013]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR1I1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8423]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR1J4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17950]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR1L3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4264]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR2T12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6428]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR4F21",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12768]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR4F29",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15121]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR4F6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11824]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR4L1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18377]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR51I1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5591]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR5B12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14488]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR5B3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17353]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR6B1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9015]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR6V1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5925]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR7A17",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[689]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR8K3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15656]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OR8U9",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8400]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "OTOP2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5282]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PAGE1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5777]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PAGE2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12246]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PAGE5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6487]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PATE3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1631]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PDILT",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7190]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PF4V1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[147]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PFN3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6648]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PGA5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10096]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PHGR1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[836]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PIP",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4887]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PNMA6E",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10497]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "POTEH",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13287]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PPDPFL",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17934]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRAMEF14",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16463]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRAMEF26",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13880]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRAMEF7",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12319]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRAMEF8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[392]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRDM9",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2590]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRM1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16544]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PROP1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8407]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRR9",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2745]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRSS1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2425]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRSS2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16651]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PRSS48",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6579]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PSG1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9861]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PSG11",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8659]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PSG2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[220]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PSG3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1438]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PSG6",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13036]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PSG8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7362]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "PYDC5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10563]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "RBMXL3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4685]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "RBMY1A1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11520]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "RBPJL",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15626]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "RDH8",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17485]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "REG4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10538]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "RGSL1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11705]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "RHO",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7468]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "RHOXF2B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "S100A12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2721]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SCGB1C1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13998]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SCGB1C2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8975]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SCGB1D2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[828]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SCN10A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18899]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SCP2D1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4212]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SERPINA12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17813]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SIGLEC7",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[537]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SIRPD",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12455]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SIRPG",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16942]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SLC22A16",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5722]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SMIM28",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5082]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SMIM40",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7147]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SPANXA1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15895]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SPATA19",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8442]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SPATA31D3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3386]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SPATA48",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15670]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SPATC1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12547]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SPINK4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15839]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "SPPL2C",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3182]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TAS2R38",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15946]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TAS2R60",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6321]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TAS2R7",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18742]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TBATA",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1246]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TBPL2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9002]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TEX13A",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[662]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TEX36",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14794]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TEX44",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10074]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TEX48",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13007]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TFAP2D",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17318]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TGIF2LY",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[812]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TLE7",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17552]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TM4SF4",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5247]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TMEM210",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17709]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TMEM244",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16973]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TP53TG3",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15198]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TP53TG3B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7782]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TP53TG3D",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4342]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TP53TG3E",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15691]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TP53TG3F",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9940]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TRIM10",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5352]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TRIM43",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12521]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TRIM60",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12186]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TRIM64B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14916]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "TRIML1",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18233]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "UBE2U",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10366]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L11",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2408]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L12",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17782]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L13",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1896]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L17",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2300]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L18",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3392]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L19",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17555]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L20",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17043]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L21",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1318]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L22",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[15057]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L24",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[18928]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L25",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13986]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L26",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12446]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L27",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7196]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L28",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2653]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L29",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14793]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L30",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6802]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "USP17L5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11526]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "WFDC5",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[7567]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "XAGE1B",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9479]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "XAGE2",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10926]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "ZNF683",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13119]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    }
+  ],
+  "number_of_genes": 18997,
+  "number_of_samples": 42,
+  "ruleset_checksum": "45d884a4db8cb17f7dde0d62f170f6e62edc625d0fec0b812aad7e9ab65a6bff",
+  "ruleset_version": "0.1.0",
+  "samples": [
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_control",
+      "condition_library_ratio": 0.9896225428927161,
+      "dataset_library_ratio": 0.9864047574841145,
+      "detected_genes": 16656,
+      "findings": [],
+      "library_size": 19710330,
+      "maximum": 215412,
+      "median": 271,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        271.0,
+        996.0
+      ],
+      "sample_id": "GSM6578534",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2341,
+      "zero_fraction": 0.12322998368163395
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ace_1um_8d",
+      "condition_library_ratio": 1.0034938837784346,
+      "dataset_library_ratio": 1.0011617461524103,
+      "detected_genes": 16629,
+      "findings": [],
+      "library_size": 20005204,
+      "maximum": 226775,
+      "median": 271,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        271.0,
+        1017.0
+      ],
+      "sample_id": "GSM6578535",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2368,
+      "zero_fraction": 0.12465126072537769
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_imi_1um_8d",
+      "condition_library_ratio": 1.0040680892843175,
+      "dataset_library_ratio": 1.0047533804190674,
+      "detected_genes": 16565,
+      "findings": [],
+      "library_size": 20076972,
+      "maximum": 236254,
+      "median": 270,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        270.0,
+        1000.0
+      ],
+      "sample_id": "GSM6578536",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2432,
+      "zero_fraction": 0.12802021371795547
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_imz_1um_8d",
+      "condition_library_ratio": 0.9960854595588103,
+      "dataset_library_ratio": 0.971873522106657,
+      "detected_genes": 16593,
+      "findings": [],
+      "library_size": 19419967,
+      "maximum": 206836,
+      "median": 263,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        263.0,
+        971.0
+      ],
+      "sample_id": "GSM6578537",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2404,
+      "zero_fraction": 0.1265462967837027
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_cyc_1um_8d",
+      "condition_library_ratio": 0.9933899679167753,
+      "dataset_library_ratio": 0.9766135905382797,
+      "detected_genes": 16722,
+      "findings": [],
+      "library_size": 19514683,
+      "maximum": 205098,
+      "median": 272,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        272.0,
+        998.0
+      ],
+      "sample_id": "GSM6578538",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2275,
+      "zero_fraction": 0.11975575090803811
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tep_1um_8d",
+      "condition_library_ratio": 0.9981080353948635,
+      "dataset_library_ratio": 0.9999767790895702,
+      "detected_genes": 16683,
+      "findings": [],
+      "library_size": 19981526,
+      "maximum": 217813,
+      "median": 271,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        271.0,
+        999.0
+      ],
+      "sample_id": "GSM6578539",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2314,
+      "zero_fraction": 0.12180870663789019
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tnbp_1um_8d",
+      "condition_library_ratio": 0.9985859841856272,
+      "dataset_library_ratio": 1.003715896164496,
+      "detected_genes": 16640,
+      "findings": [],
+      "library_size": 20056241,
+      "maximum": 204746,
+      "median": 278,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        278.0,
+        1018.0
+      ],
+      "sample_id": "GSM6578540",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2357,
+      "zero_fraction": 0.12407222192977839
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tcep_1um_8d",
+      "condition_library_ratio": 1.0064599186141872,
+      "dataset_library_ratio": 1.0000232209104298,
+      "detected_genes": 16676,
+      "findings": [],
+      "library_size": 19982454,
+      "maximum": 207081,
+      "median": 276,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        276.0,
+        1010.0
+      ],
+      "sample_id": "GSM6578541",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2321,
+      "zero_fraction": 0.12217718587145339
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tphp_1um_8d",
+      "condition_library_ratio": 0.9948381860956508,
+      "dataset_library_ratio": 0.9933401528076032,
+      "detected_genes": 16510,
+      "findings": [],
+      "library_size": 19848913,
+      "maximum": 190025,
+      "median": 275,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        275.0,
+        1007.0
+      ],
+      "sample_id": "GSM6578542",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2487,
+      "zero_fraction": 0.130915407695952
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tdcipp_1um_8d",
+      "condition_library_ratio": 0.9982881871925763,
+      "dataset_library_ratio": 1.0037625381656181,
+      "detected_genes": 16433,
+      "findings": [],
+      "library_size": 20057173,
+      "maximum": 217061,
+      "median": 265,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        265.0,
+        999.0
+      ],
+      "sample_id": "GSM6578543",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2564,
+      "zero_fraction": 0.13496867926514713
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bht_100nm_8d",
+      "condition_library_ratio": 1.0071942242102154,
+      "dataset_library_ratio": 1.0135145198251025,
+      "detected_genes": 16458,
+      "findings": [],
+      "library_size": 20252037,
+      "maximum": 207151,
+      "median": 277,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        277.0,
+        1025.0
+      ],
+      "sample_id": "GSM6578544",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2539,
+      "zero_fraction": 0.13365268200242145
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtq_100nm_8d",
+      "condition_library_ratio": 1.0049671032599012,
+      "dataset_library_ratio": 1.003411772300957,
+      "detected_genes": 16495,
+      "findings": [],
+      "library_size": 20050164,
+      "maximum": 208228,
+      "median": 280,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        280.0,
+        1020.0
+      ],
+      "sample_id": "GSM6578545",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2502,
+      "zero_fraction": 0.1317050060535874
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtquinol_100nm_8d",
+      "condition_library_ratio": 1.00895827351711,
+      "dataset_library_ratio": 1.0051444325615218,
+      "detected_genes": 16467,
+      "findings": [],
+      "library_size": 20084786,
+      "maximum": 211978,
+      "median": 277,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        277.0,
+        1013.0
+      ],
+      "sample_id": "GSM6578546",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2530,
+      "zero_fraction": 0.13317892298784018
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtcooh_100nm_8d",
+      "condition_library_ratio": 1.004675176809912,
+      "dataset_library_ratio": 0.9997836551814909,
+      "detected_genes": 16488,
+      "findings": [],
+      "library_size": 19977667,
+      "maximum": 204999,
+      "median": 278,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        278.0,
+        1016.0
+      ],
+      "sample_id": "GSM6578547",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2509,
+      "zero_fraction": 0.1320734852871506
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtcho_100nm_8d",
+      "condition_library_ratio": 1.0058610739503158,
+      "dataset_library_ratio": 1.0027312094541134,
+      "detected_genes": 16484,
+      "findings": [],
+      "library_size": 20036565,
+      "maximum": 205319,
+      "median": 278,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        278.0,
+        1012.0
+      ],
+      "sample_id": "GSM6578548",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2513,
+      "zero_fraction": 0.1322840448491867
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bha_100nm_8d",
+      "condition_library_ratio": 1.0022007526211276,
+      "dataset_library_ratio": 1.0039688739710109,
+      "detected_genes": 16511,
+      "findings": [],
+      "library_size": 20061296,
+      "maximum": 203668,
+      "median": 279,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        279.0,
+        1014.0
+      ],
+      "sample_id": "GSM6578549",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2486,
+      "zero_fraction": 0.13086276780544295
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tbhq_100nm_8d",
+      "condition_library_ratio": 1.0031348127543405,
+      "dataset_library_ratio": 1.010016219605755,
+      "detected_genes": 16451,
+      "findings": [],
+      "library_size": 20182134,
+      "maximum": 209745,
+      "median": 278,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        278.0,
+        1013.0
+      ],
+      "sample_id": "GSM6578550",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2546,
+      "zero_fraction": 0.13402116123598462
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_dtbp_100nm_8d",
+      "condition_library_ratio": 1.0112460854717111,
+      "dataset_library_ratio": 1.0110270798854368,
+      "detected_genes": 16484,
+      "findings": [],
+      "library_size": 20202333,
+      "maximum": 208041,
+      "median": 278,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        278.0,
+        1017.0
+      ],
+      "sample_id": "GSM6578551",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2513,
+      "zero_fraction": 0.1322840448491867
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_dg_100nm_8d",
+      "condition_library_ratio": 0.9984907278015229,
+      "dataset_library_ratio": 1.0035310797373034,
+      "detected_genes": 16493,
+      "findings": [],
+      "library_size": 20052548,
+      "maximum": 204862,
+      "median": 283,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        283.0,
+        1021.0
+      ],
+      "sample_id": "GSM6578552",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2504,
+      "zero_fraction": 0.13181028583460547
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ao2246_100nm_8d",
+      "condition_library_ratio": 1.0036185285035883,
+      "dataset_library_ratio": 0.9998305974530064,
+      "detected_genes": 16525,
+      "findings": [],
+      "library_size": 19978605,
+      "maximum": 205712,
+      "median": 281,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        281.0,
+        1018.0
+      ],
+      "sample_id": "GSM6578553",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2472,
+      "zero_fraction": 0.13012580933831658
+    },
+    {
+      "biological_replicate_id": "repA",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ao168_100nm_8d",
+      "condition_library_ratio": 1.0062452508605555,
+      "dataset_library_ratio": 1.003656592761782,
+      "detected_genes": 16519,
+      "findings": [],
+      "library_size": 20055056,
+      "maximum": 208168,
+      "median": 286,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        286.0,
+        1020.0
+      ],
+      "sample_id": "GSM6578554",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2478,
+      "zero_fraction": 0.13044164868137073
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_control",
+      "condition_library_ratio": 1.0103774571072839,
+      "dataset_library_ratio": 1.0070921865139557,
+      "detected_genes": 16574,
+      "findings": [],
+      "library_size": 20123706,
+      "maximum": 218770,
+      "median": 276,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        276.0,
+        1010.0
+      ],
+      "sample_id": "GSM6578573",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2423,
+      "zero_fraction": 0.12754645470337422
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ace_1um_8d",
+      "condition_library_ratio": 0.9965061162215653,
+      "dataset_library_ratio": 0.9941902182915716,
+      "detected_genes": 16602,
+      "findings": [],
+      "library_size": 19865899,
+      "maximum": 204006,
+      "median": 273,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        273.0,
+        1001.0
+      ],
+      "sample_id": "GSM6578574",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2395,
+      "zero_fraction": 0.12607253776912145
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_imi_1um_8d",
+      "condition_library_ratio": 0.9959319107156824,
+      "dataset_library_ratio": 0.9966116487897352,
+      "detected_genes": 16616,
+      "findings": [],
+      "library_size": 19914284,
+      "maximum": 200243,
+      "median": 270,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        270.0,
+        1000.0
+      ],
+      "sample_id": "GSM6578575",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2381,
+      "zero_fraction": 0.12533557930199504
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_imz_1um_8d",
+      "condition_library_ratio": 1.0039145404411898,
+      "dataset_library_ratio": 0.9795123008268947,
+      "detected_genes": 16569,
+      "findings": [],
+      "library_size": 19572605,
+      "maximum": 198553,
+      "median": 266,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        266.0,
+        983.0
+      ],
+      "sample_id": "GSM6578576",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2428,
+      "zero_fraction": 0.12780965415591936
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_cyc_1um_8d",
+      "condition_library_ratio": 1.0066100320832247,
+      "dataset_library_ratio": 0.989610394159941,
+      "detected_genes": 16587,
+      "findings": [],
+      "library_size": 19774385,
+      "maximum": 196154,
+      "median": 270,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        270.0,
+        997.0
+      ],
+      "sample_id": "GSM6578577",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2410,
+      "zero_fraction": 0.12686213612675687
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tep_1um_8d",
+      "condition_library_ratio": 1.0018919646051365,
+      "dataset_library_ratio": 1.0037677928975042,
+      "detected_genes": 16594,
+      "findings": [],
+      "library_size": 20057278,
+      "maximum": 196883,
+      "median": 273,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        273.0,
+        1004.0
+      ],
+      "sample_id": "GSM6578578",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2403,
+      "zero_fraction": 0.12649365689319367
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tnbp_1um_8d",
+      "condition_library_ratio": 1.0014140158143727,
+      "dataset_library_ratio": 1.0065584558895284,
+      "detected_genes": 16592,
+      "findings": [],
+      "library_size": 20113041,
+      "maximum": 204579,
+      "median": 271,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        271.0,
+        1000.0
+      ],
+      "sample_id": "GSM6578579",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2405,
+      "zero_fraction": 0.1265989366742117
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tcep_1um_8d",
+      "condition_library_ratio": 0.9935400813858127,
+      "dataset_library_ratio": 0.9871860110029081,
+      "detected_genes": 16608,
+      "findings": [],
+      "library_size": 19725941,
+      "maximum": 193291,
+      "median": 269,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        269.0,
+        985.0
+      ],
+      "sample_id": "GSM6578580",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2389,
+      "zero_fraction": 0.12575669842606726
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tphp_1um_8d",
+      "condition_library_ratio": 1.0051618139043492,
+      "dataset_library_ratio": 1.0036482352358298,
+      "detected_genes": 16681,
+      "findings": [],
+      "library_size": 20054889,
+      "maximum": 195708,
+      "median": 282,
+      "minimum": 0,
+      "quantiles": [
+        10.0,
+        282.0,
+        1016.0
+      ],
+      "sample_id": "GSM6578581",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2316,
+      "zero_fraction": 0.12191398641890824
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tdcipp_1um_8d",
+      "condition_library_ratio": 1.0017118128074238,
+      "dataset_library_ratio": 1.007204938046711,
+      "detected_genes": 16498,
+      "findings": [],
+      "library_size": 20125959,
+      "maximum": 220587,
+      "median": 266,
+      "minimum": 0,
+      "quantiles": [
+        8.0,
+        266.0,
+        998.0
+      ],
+      "sample_id": "GSM6578582",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2499,
+      "zero_fraction": 0.13154708638206034
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bht_100nm_8d",
+      "condition_library_ratio": 0.9928057757897847,
+      "dataset_library_ratio": 0.9990357817214401,
+      "detected_genes": 16585,
+      "findings": [],
+      "library_size": 19962723,
+      "maximum": 202881,
+      "median": 271,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        271.0,
+        1005.0
+      ],
+      "sample_id": "GSM6578583",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2412,
+      "zero_fraction": 0.1269674159077749
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtq_100nm_8d",
+      "condition_library_ratio": 0.9950328967400989,
+      "dataset_library_ratio": 0.9934929403928238,
+      "detected_genes": 16563,
+      "findings": [],
+      "library_size": 19851966,
+      "maximum": 201023,
+      "median": 264,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        264.0,
+        986.0
+      ],
+      "sample_id": "GSM6578584",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2434,
+      "zero_fraction": 0.1281254934989735
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtquinol_100nm_8d",
+      "condition_library_ratio": 0.99104172648289,
+      "dataset_library_ratio": 0.9872956096965317,
+      "detected_genes": 16608,
+      "findings": [],
+      "library_size": 19728131,
+      "maximum": 197136,
+      "median": 273,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        273.0,
+        996.0
+      ],
+      "sample_id": "GSM6578585",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2389,
+      "zero_fraction": 0.12575669842606726
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtcooh_100nm_8d",
+      "condition_library_ratio": 0.995324823190088,
+      "dataset_library_ratio": 0.9904788261829778,
+      "detected_genes": 16592,
+      "findings": [],
+      "library_size": 19791738,
+      "maximum": 191306,
+      "median": 275,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        275.0,
+        1006.0
+      ],
+      "sample_id": "GSM6578586",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2405,
+      "zero_fraction": 0.1265989366742117
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bhtcho_100nm_8d",
+      "condition_library_ratio": 0.9941389260496841,
+      "dataset_library_ratio": 0.9910455365056233,
+      "detected_genes": 16614,
+      "findings": [],
+      "library_size": 19803062,
+      "maximum": 200200,
+      "median": 276,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        276.0,
+        1000.0
+      ],
+      "sample_id": "GSM6578587",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2383,
+      "zero_fraction": 0.1254408590830131
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_bha_100nm_8d",
+      "condition_library_ratio": 0.9977992473788723,
+      "dataset_library_ratio": 0.9995596034228823,
+      "detected_genes": 16632,
+      "findings": [],
+      "library_size": 19973190,
+      "maximum": 202066,
+      "median": 277,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        277.0,
+        1013.0
+      ],
+      "sample_id": "GSM6578588",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2365,
+      "zero_fraction": 0.12449334105385061
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_tbhq_100nm_8d",
+      "condition_library_ratio": 0.9968651872456594,
+      "dataset_library_ratio": 1.003703585078363,
+      "detected_genes": 16560,
+      "findings": [],
+      "library_size": 20055995,
+      "maximum": 207587,
+      "median": 274,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        274.0,
+        1008.0
+      ],
+      "sample_id": "GSM6578589",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2437,
+      "zero_fraction": 0.1282834131705006
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_dtbp_100nm_8d",
+      "condition_library_ratio": 0.9887539145282888,
+      "dataset_library_ratio": 0.9885397800719548,
+      "detected_genes": 16615,
+      "findings": [],
+      "library_size": 19752992,
+      "maximum": 207481,
+      "median": 272,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        272.0,
+        978.0
+      ],
+      "sample_id": "GSM6578590",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2382,
+      "zero_fraction": 0.1253882191925041
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_dg_100nm_8d",
+      "condition_library_ratio": 1.001509272198477,
+      "dataset_library_ratio": 1.006564861657923,
+      "detected_genes": 16592,
+      "findings": [],
+      "library_size": 20113169,
+      "maximum": 207448,
+      "median": 280,
+      "minimum": 0,
+      "quantiles": [
+        10.0,
+        280.0,
+        1025.0
+      ],
+      "sample_id": "GSM6578591",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2405,
+      "zero_fraction": 0.1265989366742117
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ao2246_100nm_8d",
+      "condition_library_ratio": 0.9963814714964115,
+      "dataset_library_ratio": 0.9926208550799995,
+      "detected_genes": 16588,
+      "findings": [],
+      "library_size": 19834540,
+      "maximum": 202425,
+      "median": 273,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        273.0,
+        997.0
+      ],
+      "sample_id": "GSM6578592",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2409,
+      "zero_fraction": 0.12680949623624782
+    },
+    {
+      "biological_replicate_id": "repB",
+      "condition_id": "cond_exp_GSE213302_01_gse213302_nsc_ao168_100nm_8d",
+      "condition_library_ratio": 0.9937547491394445,
+      "dataset_library_ratio": 0.9911982240007127,
+      "detected_genes": 16623,
+      "findings": [],
+      "library_size": 19806113,
+      "maximum": 205840,
+      "median": 273,
+      "minimum": 0,
+      "quantiles": [
+        9.0,
+        273.0,
+        1005.0
+      ],
+      "sample_id": "GSM6578593",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2374,
+      "zero_fraction": 0.12496710006843186
+    }
+  ],
+  "source_asset_id": "asset_exp_GSE213302_01_counts",
+  "status": "PASS",
+  "study_ids": [
+    "GSE213302"
+  ]
+}
