@@ -1,0 +1,2087 @@
+{
+  "studies": [
+    {
+      "study_id": "GSE324518",
+      "source_type": "public",
+      "study_title": {
+        "original_value": "Cholesterol and Semaglutide exposure in human brain organoids (Day 14 to Day 30)",
+        "normalized_value": "Cholesterol and Semaglutide exposure in human brain organoids (Day 14 to Day 30)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_studies_GSE324518_1"
+        ]
+      },
+      "public_accessions": [
+        {
+          "namespace": "GSE",
+          "identifier": "GSE324518",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324518"
+        }
+      ],
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_GSE324518_01",
+      "study_id": "GSE324518",
+      "experiment_title": {
+        "original_value": "Cholesterol and Semaglutide exposure in human brain organoids (Day 14 to Day 30)",
+        "normalized_value": "Cholesterol and Semaglutide exposure in human brain organoids (Day 14 to Day 30)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_experiments_exp_GSE324518_01_2"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_label": {
+        "original_value": "Vehicle Control",
+        "normalized_value": "Vehicle Control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_control_7"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_control_6"
+        ]
+      },
+      "metadata_validation_status": "valid",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_control_8"
+        ]
+      }
+    },
+    {
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_label": {
+        "original_value": "Cholesterol 10.0 ug/mL",
+        "normalized_value": "Cholesterol 10.0 ug/mL",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_28"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_27"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_label": {
+        "original_value": "Semaglutide 100.0 nM",
+        "normalized_value": "Semaglutide 100.0 nM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_semaglutide_0.1uM_50"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_semaglutide_0.1uM_49"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_label": {
+        "original_value": "Cholesterol + Semaglutide 10.0 ug/mL",
+        "normalized_value": "Cholesterol + Semaglutide 10.0 ug/mL",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_72"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_71"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "biological_sources": [
+    {
+      "biological_source_id": "source_hESC_hiPSC",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_hESC_hiPSC_3"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "hESC/hiPSC",
+        "normalized_value": "hESC/hiPSC",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_hESC_hiPSC_4"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "organoid_contexts": [
+    {
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "organoid_type": {
+        "original_value": "Brain Organoid",
+        "normalized_value": "Brain Organoid",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_organoid_contexts_ctx_Brain_Organoid_5"
+        ]
+      },
+      "brain_region_or_model_identity": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM9578933",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578933_12"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578933_13"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578933_14"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578937",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578937_17"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578937_18"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578937_19"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578941",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep3",
+        "normalized_value": "rep3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578941_22"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578941_23"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578941_24"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578934",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578934_34"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578934_35"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578934_36"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578938",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578938_39"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578938_40"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578938_41"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578942",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep3",
+        "normalized_value": "rep3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578942_44"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578942_45"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578942_46"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578935",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578935_56"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578935_57"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578935_58"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578939",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578939_61"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578939_62"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578939_63"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578943",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep3",
+        "normalized_value": "rep3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578943_66"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578943_67"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578943_68"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578936",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep1",
+        "normalized_value": "rep1",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578936_78"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578936_79"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578936_80"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578940",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep2",
+        "normalized_value": "rep2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578940_83"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578940_84"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578940_85"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "sample_id": "GSM9578944",
+      "experiment_id": "exp_GSE324518_01",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "biological_source_id": "source_hESC_hiPSC",
+      "organoid_context_id": "ctx_Brain_Organoid",
+      "biological_replicate_id": {
+        "original_value": "rep3",
+        "normalized_value": "rep3",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578944_88"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 30",
+        "normalized_value": "Day 30",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578944_89"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "384.0 hours",
+        "normalized_value": "384.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM9578944_90"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "exposures": [
+    {
+      "exposure_id": "exp_cond_exp_GSE324518_01_control",
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 14 of differentiation",
+        "normalized_value": "day 14 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_control_9"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "384.0",
+        "normalized_value": 384.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_control_10"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_control_11"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 14 of differentiation",
+        "normalized_value": "day 14 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Cholesterol",
+        "normalized_value": "Cholesterol",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_29"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "10.0",
+        "normalized_value": 10.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_30"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "ug/mL",
+        "normalized_value": "ug/mL",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_31"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "384.0",
+        "normalized_value": 384.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_32"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_33"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 14 of differentiation",
+        "normalized_value": "day 14 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Semaglutide",
+        "normalized_value": "Semaglutide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_51"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "100.0",
+        "normalized_value": 0.1,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_52"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "nM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_53"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "384.0",
+        "normalized_value": 384.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_54"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_55"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "day 14 of differentiation",
+        "normalized_value": "day 14 of differentiation",
+        "value_status": "reported",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "valid",
+      "agent_name": {
+        "original_value": "Cholesterol + Semaglutide",
+        "normalized_value": "Cholesterol + Semaglutide",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_73"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "10.0",
+        "normalized_value": 10.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_74"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "ug/mL",
+        "normalized_value": "ug/mL",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_75"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "384.0",
+        "normalized_value": 384.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_76"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_77"
+        ]
+      }
+    }
+  ],
+  "treatment_control_relationships": [
+    {
+      "relationship_id": "rel_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_vs_cond_exp_GSE324518_01_control",
+      "treatment_condition_ids": [
+        "cond_exp_GSE324518_01_cholesterol_10.0ug/mL"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE324518_01_control"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_vs_cond_exp_GSE324518_01_control_97"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE324518_01_semaglutide_0.1uM_vs_cond_exp_GSE324518_01_control",
+      "treatment_condition_ids": [
+        "cond_exp_GSE324518_01_semaglutide_0.1uM"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE324518_01_control"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE324518_01_semaglutide_0.1uM_vs_cond_exp_GSE324518_01_control_98"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_vs_cond_exp_GSE324518_01_control",
+      "treatment_condition_ids": [
+        "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE324518_01_control"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_vs_cond_exp_GSE324518_01_control_99"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "sample_comparison_exceptions": [],
+  "sequencing_assays": [
+    {
+      "assay_id": "assay_exp_GSE324518_01_bulk",
+      "sample_ids": [
+        "GSM9578933",
+        "GSM9578937",
+        "GSM9578941",
+        "GSM9578934",
+        "GSM9578938",
+        "GSM9578942",
+        "GSM9578935",
+        "GSM9578939",
+        "GSM9578943",
+        "GSM9578936",
+        "GSM9578940",
+        "GSM9578944"
+      ],
+      "rna_seq_modality": {
+        "original_value": "bulk_rna_seq",
+        "normalized_value": "bulk_rna_seq",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE324518_01_bulk_91"
+        ]
+      },
+      "library_strategy": {
+        "original_value": "polyA",
+        "normalized_value": "polyA",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE324518_01_bulk_92"
+        ]
+      },
+      "sequencing_platform": {
+        "original_value": "Illumina NovaSeq 6000",
+        "normalized_value": "Illumina NovaSeq 6000",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE324518_01_bulk_93"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "input_data_assets": [
+    {
+      "asset_id": "asset_exp_GSE324518_01_counts",
+      "assay_ids": [
+        "assay_exp_GSE324518_01_bulk"
+      ],
+      "input_data_format": {
+        "original_value": "raw_counts",
+        "normalized_value": "raw_counts",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE324518_01_counts_94"
+        ]
+      },
+      "gene_identifier_type": {
+        "original_value": "Entrez Gene ID",
+        "normalized_value": "Entrez Gene ID",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE324518_01_counts_95"
+        ]
+      },
+      "source_file_identifier_or_reference": {
+        "original_value": "source_metadata",
+        "normalized_value": "source_metadata",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE324518_01_counts_96"
+        ]
+      },
+      "availability": "available",
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "prov_studies_GSE324518_1",
+      "entity_type": "studies",
+      "entity_id": "GSE324518",
+      "field_path": "study_title",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.525283+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_experiments_exp_GSE324518_01_2",
+      "entity_type": "experiments",
+      "entity_id": "exp_GSE324518_01",
+      "field_path": "experiment_title",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.525319+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_3",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530722+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_4",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530761+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_organoid_contexts_ctx_Brain_Organoid_5",
+      "entity_type": "organoid_contexts",
+      "entity_id": "ctx_Brain_Organoid",
+      "field_path": "organoid_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "organoid",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530869+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_control_6",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_control",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530888+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_control_7",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_control",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530899+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_control_8",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_control",
+      "field_path": "control_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530909+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_control_9",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_control",
+      "field_path": "vehicle",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530925+00:00",
+      "notes": "Sample GSM9578933 (CTR1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_control_10",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_control",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530937+00:00",
+      "notes": "Sample GSM9578933 (CTR1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_control_11",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_control",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530947+00:00",
+      "notes": "Sample GSM9578933 (CTR1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578933_12",
+      "entity_type": "samples",
+      "entity_id": "GSM9578933",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530962+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578933_13",
+      "entity_type": "samples",
+      "entity_id": "GSM9578933",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530971+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578933_14",
+      "entity_type": "samples",
+      "entity_id": "GSM9578933",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.530984+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_15",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.531528+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_16",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.531544+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578937_17",
+      "entity_type": "samples",
+      "entity_id": "GSM9578937",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.531657+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578937_18",
+      "entity_type": "samples",
+      "entity_id": "GSM9578937",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.531669+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578937_19",
+      "entity_type": "samples",
+      "entity_id": "GSM9578937",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.531683+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_20",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.532293+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_21",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.532305+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578941_22",
+      "entity_type": "samples",
+      "entity_id": "GSM9578941",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.532419+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578941_23",
+      "entity_type": "samples",
+      "entity_id": "GSM9578941",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.532429+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578941_24",
+      "entity_type": "samples",
+      "entity_id": "GSM9578941",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.532441+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_25",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533032+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_26",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533044+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_27",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533154+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_28",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533164+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_29",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533180+00:00",
+      "notes": "Sample GSM9578934 (CHOL1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_30",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533191+00:00",
+      "notes": "Sample GSM9578934 (CHOL1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_31",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533200+00:00",
+      "notes": "Sample GSM9578934 (CHOL1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_32",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533210+00:00",
+      "notes": "Sample GSM9578934 (CHOL1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_33",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533219+00:00",
+      "notes": "Sample GSM9578934 (CHOL1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578934_34",
+      "entity_type": "samples",
+      "entity_id": "GSM9578934",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533233+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578934_35",
+      "entity_type": "samples",
+      "entity_id": "GSM9578934",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533242+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578934_36",
+      "entity_type": "samples",
+      "entity_id": "GSM9578934",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533254+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_37",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533852+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_38",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533866+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578938_39",
+      "entity_type": "samples",
+      "entity_id": "GSM9578938",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533981+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578938_40",
+      "entity_type": "samples",
+      "entity_id": "GSM9578938",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.533991+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578938_41",
+      "entity_type": "samples",
+      "entity_id": "GSM9578938",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.534003+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_42",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.534575+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_43",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.534585+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578942_44",
+      "entity_type": "samples",
+      "entity_id": "GSM9578942",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.534697+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578942_45",
+      "entity_type": "samples",
+      "entity_id": "GSM9578942",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.534708+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578942_46",
+      "entity_type": "samples",
+      "entity_id": "GSM9578942",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.534719+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_47",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535375+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_48",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535395+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_semaglutide_0.1uM_49",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535556+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_semaglutide_0.1uM_50",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535568+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_51",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535583+00:00",
+      "notes": "Sample GSM9578935 (SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_52",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535594+00:00",
+      "notes": "Sample GSM9578935 (SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_53",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535603+00:00",
+      "notes": "Sample GSM9578935 (SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_54",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535613+00:00",
+      "notes": "Sample GSM9578935 (SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_semaglutide_0.1uM_55",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535622+00:00",
+      "notes": "Sample GSM9578935 (SEMA1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578935_56",
+      "entity_type": "samples",
+      "entity_id": "GSM9578935",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535636+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578935_57",
+      "entity_type": "samples",
+      "entity_id": "GSM9578935",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535644+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578935_58",
+      "entity_type": "samples",
+      "entity_id": "GSM9578935",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.535656+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_59",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.536303+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_60",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.536409+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578939_61",
+      "entity_type": "samples",
+      "entity_id": "GSM9578939",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.536585+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578939_62",
+      "entity_type": "samples",
+      "entity_id": "GSM9578939",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.536596+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578939_63",
+      "entity_type": "samples",
+      "entity_id": "GSM9578939",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.536604+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_64",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.537081+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_65",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.537091+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578943_66",
+      "entity_type": "samples",
+      "entity_id": "GSM9578943",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.537168+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578943_67",
+      "entity_type": "samples",
+      "entity_id": "GSM9578943",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.537173+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578943_68",
+      "entity_type": "samples",
+      "entity_id": "GSM9578943",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.537178+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_69",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538033+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_70",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538049+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_71",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "field_path": "treatment_control_status",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538161+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_72",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "field_path": "condition_label",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538172+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_73",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "field_path": "agent_name",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538179+00:00",
+      "notes": "Sample GSM9578936 (CHOL_SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_74",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "field_path": "concentration_or_dose",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538184+00:00",
+      "notes": "Sample GSM9578936 (CHOL_SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_75",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538188+00:00",
+      "notes": "Sample GSM9578936 (CHOL_SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_76",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "field_path": "exposure_duration",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538192+00:00",
+      "notes": "Sample GSM9578936 (CHOL_SEMA1)"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_77",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538195+00:00",
+      "notes": "Sample GSM9578936 (CHOL_SEMA1)"
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578936_78",
+      "entity_type": "samples",
+      "entity_id": "GSM9578936",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538204+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578936_79",
+      "entity_type": "samples",
+      "entity_id": "GSM9578936",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538208+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578936_80",
+      "entity_type": "samples",
+      "entity_id": "GSM9578936",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538214+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_81",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538436+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_82",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538441+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578940_83",
+      "entity_type": "samples",
+      "entity_id": "GSM9578940",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538482+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578940_84",
+      "entity_type": "samples",
+      "entity_id": "GSM9578940",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538486+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578940_85",
+      "entity_type": "samples",
+      "entity_id": "GSM9578940",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538491+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_86",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "species",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538798+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_hESC_hiPSC_87",
+      "entity_type": "biological_sources",
+      "entity_id": "source_hESC_hiPSC",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538805+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578944_88",
+      "entity_type": "samples",
+      "entity_id": "GSM9578944",
+      "field_path": "biological_replicate_id",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538869+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578944_89",
+      "entity_type": "samples",
+      "entity_id": "GSM9578944",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538875+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM9578944_90",
+      "entity_type": "samples",
+      "entity_id": "GSM9578944",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538882+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE324518_01_bulk_91",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE324518_01_bulk",
+      "field_path": "rna_seq_modality",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "rna_seq_modality",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538894+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE324518_01_bulk_92",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE324518_01_bulk",
+      "field_path": "library_strategy",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "library_strategy",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538899+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE324518_01_bulk_93",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE324518_01_bulk",
+      "field_path": "sequencing_platform",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "sequencing_platform",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538904+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE324518_01_counts_94",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE324518_01_counts",
+      "field_path": "input_data_format",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "input_data_format",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538913+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE324518_01_counts_95",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE324518_01_counts",
+      "field_path": "gene_identifier_type",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "gene_identifier_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538918+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE324518_01_counts_96",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE324518_01_counts",
+      "field_path": "source_file_identifier_or_reference",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "source_file",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.538924+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_vs_cond_exp_GSE324518_01_control_97",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE324518_01_cholesterol_10.0ug/mL_vs_cond_exp_GSE324518_01_control",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.539011+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE324518_01_semaglutide_0.1uM_vs_cond_exp_GSE324518_01_control_98",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE324518_01_semaglutide_0.1uM_vs_cond_exp_GSE324518_01_control",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.539021+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_vs_cond_exp_GSE324518_01_control_99",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL_vs_cond_exp_GSE324518_01_control",
+      "field_path": "matching_basis",
+      "source_kind": "source_file",
+      "source_reference": "source_metadata",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-01T16:23:45.539031+00:00",
+      "notes": null
+    }
+  ],
+  "dnt_reference_evidence": []
+}

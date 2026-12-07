@@ -1,0 +1,120 @@
+{
+  "stage_1_routing": {
+    "duration_seconds": 0.11267929995665327,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Route Planning & Modality Detection",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_3_metadata": {
+    "duration_seconds": 0.07938750000903383,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Metadata Validation & Schema Invariants",
+    "status": "PASSED",
+    "warnings": [
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Reported metadata has no provenance reference.",
+      "Biological metadata is explicitly marked 'unknown'; no value was inferred."
+    ]
+  },
+  "stage_5_ingestion": {
+    "duration_seconds": 0.29541950003476813,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Input Parsing & Matrix Construction",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6a_qc": {
+    "duration_seconds": 1.523200399999041,
+    "errors": [],
+    "output_files": [
+      "qc_report.json"
+    ],
+    "stage_name": "Bulk Raw-Count QC",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6b_harmonization": {
+    "duration_seconds": 0.32919440005207434,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Harmonization (Ensembl 112)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_6c_normalization": {
+    "duration_seconds": 10.192865700053517,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Cohort Normalization (DESeq2 Size Factors)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7a_contrasts": {
+    "duration_seconds": 0.0021999000455252826,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Treatment-Control Contrast Pairing",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_7b_deseq2": {
+    "duration_seconds": 133.79446659999667,
+    "errors": [],
+    "output_files": [
+      "deseq2_results.csv",
+      "excluded_genes_audit.csv"
+    ],
+    "stage_name": "Differential Molecular Response (DESeq2)",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8a_cross_study": {
+    "duration_seconds": 5.981709999963641,
+    "errors": [],
+    "output_files": [
+      "condition_gene_response_registry.csv"
+    ],
+    "stage_name": "Cross-Study Condition Registry",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8b_coresponse": {
+    "duration_seconds": 0.053267299954313785,
+    "errors": [],
+    "output_files": [],
+    "stage_name": "Gene Co-Response & Network Modules",
+    "status": "BLOCKED",
+    "warnings": [
+      "Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE324518_01_cholesterol_10.0ug/mL', 'cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL', 'cond_exp_GSE324518_01_control', 'cond_exp_GSE324518_01_semaglutide_0.1uM']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis."
+    ]
+  },
+  "stage_8c_pathway": {
+    "duration_seconds": 569.1181598000112,
+    "errors": [],
+    "output_files": [
+      "gsea_go_bp_results.csv",
+      "gsea_kegg_results.csv",
+      "statistically_eligible_universe.csv"
+    ],
+    "stage_name": "Pathway & Signaling GSEA",
+    "status": "PASSED",
+    "warnings": []
+  },
+  "stage_8d_evidence": {
+    "duration_seconds": 85.07268500002101,
+    "errors": [],
+    "output_files": [
+      "chemical_gene_pathway_evidence.csv"
+    ],
+    "stage_name": "Compound-Gene-Pathway Evidence",
+    "status": "PASSED",
+    "warnings": []
+  }
+}

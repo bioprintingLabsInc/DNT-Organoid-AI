@@ -1,0 +1,738 @@
+{
+  "assay_id": "assay_exp_GSE324518_01_bulk",
+  "calculation_version": "bulk_raw_count_qc_v1",
+  "conditions": [
+    {
+      "biological_replicate_count": 3,
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9739864158212916,
+        0.9749871466237099,
+        0.9925605943132767
+      ],
+      "evaluable_pairs": 3,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep2",
+          "sample_a": "GSM9578934",
+          "sample_b": "GSM9578938",
+          "value": 0.9749871466237099
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578934",
+          "sample_b": "GSM9578942",
+          "value": 0.9739864158212916
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep2",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578938",
+          "sample_b": "GSM9578942",
+          "value": 0.9925605943132767
+        }
+      ],
+      "sample_count": 3,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 3,
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.9738847047647876,
+        0.9744510321935267,
+        0.9951002665441054
+      ],
+      "evaluable_pairs": 3,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep2",
+          "sample_a": "GSM9578936",
+          "sample_b": "GSM9578940",
+          "value": 0.9744510321935267
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578936",
+          "sample_b": "GSM9578944",
+          "value": 0.9738847047647876
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep2",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578940",
+          "sample_b": "GSM9578944",
+          "value": 0.9951002665441054
+        }
+      ],
+      "sample_count": 3,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 3,
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.972852699007512,
+        0.9736227487409798,
+        0.9950178406837875
+      ],
+      "evaluable_pairs": 3,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep2",
+          "sample_a": "GSM9578933",
+          "sample_b": "GSM9578937",
+          "value": 0.9736227487409798
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578933",
+          "sample_b": "GSM9578941",
+          "value": 0.972852699007512
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep2",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578937",
+          "sample_b": "GSM9578941",
+          "value": 0.9950178406837875
+        }
+      ],
+      "sample_count": 3,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    },
+    {
+      "biological_replicate_count": 3,
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "correlation_implementation": "average_rank_pearson_v1",
+      "correlation_method": "spearman",
+      "correlation_summary": [
+        0.985404455094205,
+        0.987510591144942,
+        0.9957447728108852
+      ],
+      "evaluable_pairs": 3,
+      "findings": [],
+      "pairs": [
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep2",
+          "sample_a": "GSM9578935",
+          "sample_b": "GSM9578939",
+          "value": 0.9957447728108852
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep1",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578935",
+          "sample_b": "GSM9578943",
+          "value": 0.987510591144942
+        },
+        {
+          "reason": null,
+          "replicate_a": "rep2",
+          "replicate_b": "rep3",
+          "sample_a": "GSM9578939",
+          "sample_b": "GSM9578943",
+          "value": 0.985404455094205
+        }
+      ],
+      "sample_count": 3,
+      "technical_replicates": [],
+      "unevaluable_reasons": []
+    }
+  ],
+  "experiment_ids": [
+    "exp_GSE324518_01"
+  ],
+  "findings": [
+    {
+      "entity_id": "100287205",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5946]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100287238",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10905]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100287327",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11261]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100287364",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4921]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100287404",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16214]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100287441",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2327]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100287478",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[188]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100287513",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[8996]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "100996746",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17011]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "105379473",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[17084]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "105379545",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16591]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "107987441",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[4490]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "1082",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10687]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "112268337",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11585]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "112488736",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6831]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "112488738",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[9983]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "112488745",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[10987]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "392188",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6529]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "4108",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12693]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "441476",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2410]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "57093",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[248]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "643909",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13764]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "645836",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5484]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "646066",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[6397]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "653598",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[2270]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728369",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[12525]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728373",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[14667]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728379",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[3944]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728386",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[117]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728393",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[11874]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728400",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13080]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728405",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16212]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728419",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1698]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728524",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[16152]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "728945",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[13903]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "729759",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[5442]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    },
+    {
+      "entity_id": "730262",
+      "entity_type": "gene",
+      "message": "Gene has zero counts in every sample.",
+      "path": "gene[1433]",
+      "rule_id": "zero_only_genes",
+      "severity": "INFO"
+    }
+  ],
+  "number_of_genes": 18020,
+  "number_of_samples": 12,
+  "ruleset_checksum": "45d884a4db8cb17f7dde0d62f170f6e62edc625d0fec0b812aad7e9ab65a6bff",
+  "ruleset_version": "0.1.0",
+  "samples": [
+    {
+      "biological_replicate_id": "rep1",
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "condition_library_ratio": 0.9807007190666982,
+      "dataset_library_ratio": 0.9807507597030869,
+      "detected_genes": 16015,
+      "findings": [],
+      "library_size": 18115640,
+      "maximum": 220335,
+      "median": 305.0,
+      "minimum": 0,
+      "quantiles": [
+        12.0,
+        305.0,
+        1028.0
+      ],
+      "sample_id": "GSM9578933",
+      "technical_replicate_id": null,
+      "zero_count_genes": 2005,
+      "zero_fraction": 0.11126526082130965
+    },
+    {
+      "biological_replicate_id": "rep1",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "condition_library_ratio": 0.9106215822940551,
+      "dataset_library_ratio": 0.9071723642807871,
+      "detected_genes": 16356,
+      "findings": [],
+      "library_size": 16756559,
+      "maximum": 174927,
+      "median": 314.0,
+      "minimum": 0,
+      "quantiles": [
+        16.0,
+        314.0,
+        1017.0
+      ],
+      "sample_id": "GSM9578934",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1664,
+      "zero_fraction": 0.0923418423973363
+    },
+    {
+      "biological_replicate_id": "rep1",
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "condition_library_ratio": 1.002752588026131,
+      "dataset_library_ratio": 1.0027014221845347,
+      "detected_genes": 16242,
+      "findings": [],
+      "library_size": 18521095,
+      "maximum": 216187,
+      "median": 319.0,
+      "minimum": 0,
+      "quantiles": [
+        15.0,
+        319.0,
+        1045.0
+      ],
+      "sample_id": "GSM9578935",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1778,
+      "zero_fraction": 0.09866814650388457
+    },
+    {
+      "biological_replicate_id": "rep1",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "condition_library_ratio": 0.9449588702593205,
+      "dataset_library_ratio": 0.9452567406773026,
+      "detected_genes": 16308,
+      "findings": [],
+      "library_size": 17460023,
+      "maximum": 194359,
+      "median": 321.0,
+      "minimum": 0,
+      "quantiles": [
+        15.0,
+        321.0,
+        1033.0
+      ],
+      "sample_id": "GSM9578936",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1712,
+      "zero_fraction": 0.09500554938956715
+    },
+    {
+      "biological_replicate_id": "rep2",
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "condition_library_ratio": 1.0,
+      "dataset_library_ratio": 1.0000510253897197,
+      "detected_genes": 16113,
+      "findings": [],
+      "library_size": 18472139,
+      "maximum": 214534,
+      "median": 298.0,
+      "minimum": 0,
+      "quantiles": [
+        13.0,
+        298.0,
+        1035.0
+      ],
+      "sample_id": "GSM9578937",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1907,
+      "zero_fraction": 0.105826859045505
+    },
+    {
+      "biological_replicate_id": "rep2",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "condition_library_ratio": 1.0,
+      "dataset_library_ratio": 0.9962122377941245,
+      "detected_genes": 16318,
+      "findings": [],
+      "library_size": 18401232,
+      "maximum": 230597,
+      "median": 321.5,
+      "minimum": 0,
+      "quantiles": [
+        15.0,
+        321.5,
+        1063.0
+      ],
+      "sample_id": "GSM9578938",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1702,
+      "zero_fraction": 0.09445061043285238
+    },
+    {
+      "biological_replicate_id": "rep2",
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "condition_library_ratio": 1.0,
+      "dataset_library_ratio": 0.9999489746102804,
+      "detected_genes": 16208,
+      "findings": [],
+      "library_size": 18470254,
+      "maximum": 218443,
+      "median": 320.0,
+      "minimum": 0,
+      "quantiles": [
+        16.0,
+        320.0,
+        1039.0
+      ],
+      "sample_id": "GSM9578939",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1812,
+      "zero_fraction": 0.10055493895671476
+    },
+    {
+      "biological_replicate_id": "rep2",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "condition_library_ratio": 1.0017824303801388,
+      "dataset_library_ratio": 1.0020982127497804,
+      "detected_genes": 16266,
+      "findings": [],
+      "library_size": 18509953,
+      "maximum": 219160,
+      "median": 317.5,
+      "minimum": 0,
+      "quantiles": [
+        15.0,
+        317.5,
+        1052.25
+      ],
+      "sample_id": "GSM9578940",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1754,
+      "zero_fraction": 0.09733629300776915
+    },
+    {
+      "biological_replicate_id": "rep3",
+      "condition_id": "cond_exp_GSE324518_01_control",
+      "condition_library_ratio": 1.0112014639993776,
+      "dataset_library_ratio": 1.0112530609481634,
+      "detected_genes": 16127,
+      "findings": [],
+      "library_size": 18679054,
+      "maximum": 211973,
+      "median": 298.5,
+      "minimum": 0,
+      "quantiles": [
+        13.0,
+        298.5,
+        1042.25
+      ],
+      "sample_id": "GSM9578941",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1893,
+      "zero_fraction": 0.10504994450610433
+    },
+    {
+      "biological_replicate_id": "rep3",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol_10.0ug/mL",
+      "condition_library_ratio": 1.0077557307032485,
+      "dataset_library_ratio": 1.0039385916337364,
+      "detected_genes": 16306,
+      "findings": [],
+      "library_size": 18543947,
+      "maximum": 230449,
+      "median": 324.0,
+      "minimum": 0,
+      "quantiles": [
+        16.0,
+        324.0,
+        1051.0
+      ],
+      "sample_id": "GSM9578942",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1714,
+      "zero_fraction": 0.0951165371809101
+    },
+    {
+      "biological_replicate_id": "rep3",
+      "condition_id": "cond_exp_GSE324518_01_semaglutide_0.1uM",
+      "condition_library_ratio": 0.9990954103825535,
+      "dataset_library_ratio": 0.9990444311498716,
+      "detected_genes": 16043,
+      "findings": [],
+      "library_size": 18453546,
+      "maximum": 210107,
+      "median": 292.0,
+      "minimum": 0,
+      "quantiles": [
+        12.0,
+        292.0,
+        1034.25
+      ],
+      "sample_id": "GSM9578943",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1977,
+      "zero_fraction": 0.10971143174250833
+    },
+    {
+      "biological_replicate_id": "rep3",
+      "condition_id": "cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL",
+      "condition_library_ratio": 1.0,
+      "dataset_library_ratio": 1.0003152205110264,
+      "detected_genes": 16249,
+      "findings": [],
+      "library_size": 18477019,
+      "maximum": 220242,
+      "median": 314.5,
+      "minimum": 0,
+      "quantiles": [
+        15.0,
+        314.5,
+        1054.0
+      ],
+      "sample_id": "GSM9578944",
+      "technical_replicate_id": null,
+      "zero_count_genes": 1771,
+      "zero_fraction": 0.09827968923418424
+    }
+  ],
+  "source_asset_id": "asset_exp_GSE324518_01_counts",
+  "status": "PASS",
+  "study_ids": [
+    "GSE324518"
+  ]
+}

@@ -1,0 +1,18 @@
+2026-12-01 10:39:06,247 [INFO] Initialized governed pipeline run 'RUN_20261201_163906_GSE232669_d99c3eae' for dataset 'GSE232669'.
+2026-12-01 10:39:06,433 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE232669\GSE232669_counttable_justified.txt.gz' (SHA-256: 55740cca8ae3...).
+2026-12-01 10:39:06,551 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-01 10:39:06,643 [INFO] Metadata validation completed: PASSED (5 findings).
+2026-12-01 10:39:06,644 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE232669\GSE232669_counttable_justified.txt.gz'.
+2026-12-01 10:39:20,921 [INFO] Stage 6A QC finished: PASSED.
+2026-12-01 10:39:30,639 [INFO] Stage 6B Gene Harmonization finished: 58126 canonical genes.
+2026-12-01 10:39:50,518 [INFO] Stage 6C Normalization finished: 9 samples normalized.
+2026-12-01 10:39:50,555 [INFO] Stage 7A Contrast Pairing finished: 2 eligible contrasts.
+2026-12-01 10:39:50,559 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-01 10:44:24,270 [INFO] Stage 7B DESeq2 finished: 526 significant DEGs (FDR < 0.05).
+2026-12-01 10:44:36,507 [INFO] Stage 8A Condition Registry created: 116252 gene records.
+2026-12-01 10:44:37,848 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE232669_01_control', 'cond_exp_GSE232669_01_deab__n_n_diethylaminobenzaldehyde__10.0uM', 'cond_exp_GSE232669_01_montelukast_18.5uM']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-01 10:44:37,848 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE232669_exp_GSE232669_01_cond_exp_GSE232669_01_deab__n_n_diethylaminobenzaldehyde__10_0uM_vs_cond_exp_GSE232669_01_control.
+2026-12-01 10:53:08,585 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE232669_exp_GSE232669_01_cond_exp_GSE232669_01_montelukast_18_5uM_vs_cond_exp_GSE232669_01_control.
+2026-12-01 10:56:59,611 [INFO] Stage 8C GSEA finished across 2 contrasts: 9816 GO BP pathways, 691 KEGG pathways.
+2026-12-01 10:58:23,552 [INFO] Stage 8D Evidence Synthesis finished: 344545 evidence records across 2 contrasts.
+2026-12-01 10:58:25,269 [INFO] Run 'RUN_20261201_163906_GSE232669_d99c3eae' finalized with overall status 'PASSED'. Manifest and 15 artifacts saved.

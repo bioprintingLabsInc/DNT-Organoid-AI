@@ -1,0 +1,19 @@
+2026-12-01 10:58:27,380 [INFO] Initialized governed pipeline run 'RUN_20261201_165827_GSE324518_5f08fb57' for dataset 'GSE324518'.
+2026-12-01 10:58:27,490 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE324518\GSE324518_counttable_justified.txt.gz' (SHA-256: c29fbeae2399...).
+2026-12-01 10:58:27,605 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-01 10:58:27,685 [INFO] Metadata validation completed: PASSED (6 findings).
+2026-12-01 10:58:27,687 [INFO] Reading raw count matrix from 'C:\Projects\DNT-Organoid-AI\data\raw\GSE324518\GSE324518_counttable_justified.txt.gz'.
+2026-12-01 10:58:29,508 [INFO] Stage 6A QC finished: PASSED.
+2026-12-01 10:58:29,838 [INFO] Stage 6B Gene Harmonization finished: 17541 canonical genes.
+2026-12-01 10:58:40,031 [INFO] Stage 6C Normalization finished: 12 samples normalized.
+2026-12-01 10:58:40,034 [INFO] Stage 7A Contrast Pairing finished: 3 eligible contrasts.
+2026-12-01 10:58:40,034 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-12-01 11:00:55,355 [INFO] Stage 7B DESeq2 finished: 361 significant DEGs (FDR < 0.05).
+2026-12-01 11:01:01,337 [INFO] Stage 8A Condition Registry created: 52623 gene records.
+2026-12-01 11:01:01,391 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE324518_01_cholesterol_10.0ug/mL', 'cond_exp_GSE324518_01_cholesterol___semaglutide_10.0ug/mL', 'cond_exp_GSE324518_01_control', 'cond_exp_GSE324518_01_semaglutide_0.1uM']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-12-01 11:01:01,391 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_cholesterol_10_0ug_mL_vs_cond_exp_GSE324518_01_control.
+2026-12-01 11:04:26,634 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_cholesterol___semaglutide_10_0ug_mL_vs_cond_exp_GSE324518_01_control.
+2026-12-01 11:07:56,297 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_semaglutide_0_1uM_vs_cond_exp_GSE324518_01_control.
+2026-12-01 11:10:31,032 [INFO] Stage 8C GSEA finished across 3 contrasts: 14581 GO BP pathways, 1038 KEGG pathways.
+2026-12-01 11:11:56,105 [INFO] Stage 8D Evidence Synthesis finished: 372805 evidence records across 3 contrasts.
+2026-12-01 11:11:57,926 [INFO] Run 'RUN_20261201_165827_GSE324518_5f08fb57' finalized with overall status 'PASSED'. Manifest and 18 artifacts saved.
