@@ -1,0 +1,26 @@
+2026-11-29 18:35:42,108 [INFO] Initialized governed pipeline run 'RUN_20261130_003542_GSE166297_dc34efac' for dataset 'GSE166297'.
+2026-11-29 18:35:42,338 [INFO] Verified input asset 'data\raw\GSE166297\GSE166297_counttable_justified.txt.gz' (SHA-256: 95d89297602f...).
+2026-11-29 18:35:42,532 [INFO] Route planning completed: BULK_RAW_COUNT_PIPELINE (status: READY_FOR_EXECUTION).
+2026-11-29 18:35:42,673 [INFO] Metadata validation completed: PASSED (13 findings).
+2026-11-29 18:35:42,673 [INFO] Reading raw count matrix from 'data\raw\GSE166297\GSE166297_counttable_justified.txt.gz'.
+2026-11-29 18:37:26,659 [INFO] Stage 6A QC finished: PASSED.
+2026-11-29 18:37:29,098 [INFO] Stage 6B Gene Harmonization finished: 57952 canonical genes.
+2026-11-29 18:38:05,132 [INFO] Stage 6C Normalization finished: 88 samples normalized.
+2026-11-29 18:38:05,151 [INFO] Stage 7A Contrast Pairing finished: 10 eligible contrasts.
+2026-11-29 18:38:05,152 [INFO] Invoking official Bioconductor DESeq2 runner.
+2026-11-29 19:01:08,510 [INFO] Stage 7B DESeq2 finished: 27144 significant DEGs (FDR < 0.05).
+2026-11-29 19:01:52,623 [INFO] Stage 8A Condition Registry created: 579520 gene records.
+2026-11-29 19:01:55,266 [INFO] Stage 8B co-response network learning blocked: Heterogeneous experimental conditions detected in metadata column 'condition_id': ['cond_exp_GSE166297_01_acrylamide_450.0uM', 'cond_exp_GSE166297_01_acrylamide_6.5uM', 'cond_exp_GSE166297_01_chlorpyrifos_0.3uM', 'cond_exp_GSE166297_01_chlorpyrifos_15.0uM', 'cond_exp_GSE166297_01_control', 'cond_exp_GSE166297_01_fluoxetine_0.12uM', 'cond_exp_GSE166297_01_fluoxetine_10.0uM', 'cond_exp_GSE166297_01_methylmercury_0.0015uM', 'cond_exp_GSE166297_01_methylmercury_0.1uM', 'cond_exp_GSE166297_01_valproic_acid_250.0uM', 'cond_exp_GSE166297_01_valproic_acid_6.0uM']. Within-study co-expression must be evaluated within a single homogeneous condition/arm. Pooling across distinct perturbation/control groups induces severe Simpson's paradox and bimodal mean-shift confounding, falsely attributing treatment-response shifts to gene co-expression. For multi-condition response coordination, use cross-condition co-response analysis.
+2026-11-29 19:01:55,266 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_acrylamide_450_0uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:06:53,351 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_acrylamide_6_5uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:09:53,213 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_chlorpyrifos_0_3uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:14:55,045 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_chlorpyrifos_15_0uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:21:33,261 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_fluoxetine_0_12uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:26:11,106 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_fluoxetine_10_0uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:29:41,509 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_methylmercury_0_0015uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:34:21,529 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_methylmercury_0_1uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:38:11,886 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_valproic_acid_250_0uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:42:03,614 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast contrast_GSE166297_exp_GSE166297_01_cond_exp_GSE166297_01_valproic_acid_6_0uM_vs_cond_exp_GSE166297_01_control.
+2026-11-29 19:46:08,825 [INFO] Stage 8C GSEA finished across 10 contrasts: 48958 GO BP pathways, 3473 KEGG pathways.
+2026-11-29 19:52:48,615 [INFO] Stage 8D Evidence Synthesis finished: 1751968 evidence records across 10 contrasts.
+2026-11-29 19:52:56,988 [INFO] Run 'RUN_20261130_003542_GSE166297_dc34efac' finalized with overall status 'PASSED'. Manifest and 39 artifacts saved.
