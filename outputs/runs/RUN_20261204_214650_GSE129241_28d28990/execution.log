@@ -1,0 +1,13 @@
+2026-12-04 15:46:50,894 [INFO] Initialized governed pipeline run 'RUN_20261204_214650_GSE129241_28d28990' for dataset 'GSE129241'.
+2026-12-04 15:46:56,375 [INFO] Verified input asset 'C:\Projects\DNT-Organoid-AI\data\raw\GSE129241\GSE129241_log2fpkm_matrix.tsv.gz' (SHA-256: 679b0ee35692...).
+2026-12-04 15:46:56,417 [INFO] Route planning completed: PROCESSED_EXPRESSION_PIPELINE (status: READY_FOR_EXECUTION).
+2026-12-04 15:46:56,451 [INFO] Metadata validation completed: PASSED (36 findings).
+2026-12-04 15:46:56,451 [INFO] Ingesting processed continuous expression matrix.
+2026-12-04 15:49:05,395 [INFO] Stage 8A Condition Registry created: 66591 gene records.
+2026-12-04 15:49:05,401 [INFO] Stage 8B co-response network learning blocked: Expression matrix is empty.
+2026-12-04 15:49:05,402 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_1.
+2026-12-04 15:52:29,955 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_21.
+2026-12-04 15:55:27,793 [INFO] Invoking official clusterProfiler preranked GSEA runner for contrast rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_50_56.
+2026-12-04 15:58:13,360 [INFO] Stage 8C GSEA finished across 3 contrasts: 0 GO BP pathways, 1044 KEGG pathways.
+2026-12-04 15:58:27,723 [INFO] Stage 8D Evidence Synthesis finished: 88487 evidence records across 3 contrasts.
+2026-12-04 15:58:28,331 [INFO] Run 'RUN_20261204_214650_GSE129241_28d28990' finalized with overall status 'PASSED'. Manifest and 16 artifacts saved.
