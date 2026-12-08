@@ -1,6 +1,7 @@
 """Subprocess execution bridge invoking headless R clusterProfiler for Stage 8C GSEA."""
 
 from dataclasses import dataclass
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -26,6 +27,10 @@ class GSEARunnerResult:
     kegg_results: tuple[PathwayEnrichmentResult, ...]
     gsea_parameters: dict[str, Any] | None = None
     error_message: str | None = None
+    go_status: str = "UNKNOWN"
+    kegg_status: str = "UNKNOWN"
+    ranks_sha256: str = ""
+    kegg_rds_sha256: str = ""
 
 
 def execute_preranked_gsea_r(
@@ -79,6 +84,9 @@ def execute_preranked_gsea_r(
             for g in ranked_genes.ranked_genes:
                 symbol = g.approved_symbol or ""
                 f.write(f"{g.entrez_gene_id}\t{g.ranking_value}\t{g.canonical_gene_id}\t{symbol}\n")
+        ranks_sha256 = hashlib.sha256(ranks_file.read_bytes()).hexdigest()
+        kegg_path = Path(kegg_rds_path)
+        kegg_rds_sha256 = hashlib.sha256(kegg_path.read_bytes()).hexdigest() if kegg_path.exists() else ""
 
         cmd = [
             r_bin,
@@ -202,6 +210,8 @@ def execute_preranked_gsea_r(
 
         go_results = _to_results(data.get("go_results", []))
         kegg_results = _to_results(data.get("kegg_results", []))
+        go_status = str(data.get("go_status") or ("OK" if go_results else "EMPTY_NO_ENRICHMENT"))
+        kegg_status = str(data.get("kegg_status") or ("OK" if kegg_results else "EMPTY_NO_ENRICHMENT"))
 
         return GSEARunnerResult(
             status="OK",
@@ -211,4 +221,8 @@ def execute_preranked_gsea_r(
             kegg_results=kegg_results,
             gsea_parameters=data.get("gsea_parameters"),
             error_message=None,
+            go_status=go_status,
+            kegg_status=kegg_status,
+            ranks_sha256=ranks_sha256,
+            kegg_rds_sha256=kegg_rds_sha256,
         )

@@ -141,6 +141,10 @@ class AnalysisRunConfig:
     enable_deg_execution: bool = False
     enable_single_cell_execution: bool = False
     enable_raw_read_execution: bool = False
+    retain_per_contrast_stage8d_csvs: bool = True
+    resume_stage8c_from_dir: Path | None = None
+    training_chemical_ids: tuple[str, ...] | None = None
+    held_out_chemical_ids: tuple[str, ...] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = {
@@ -165,6 +169,14 @@ class AnalysisRunConfig:
             d["enable_single_cell_execution"] = True
         if self.enable_raw_read_execution:
             d["enable_raw_read_execution"] = True
+        if not self.retain_per_contrast_stage8d_csvs:
+            d["retain_per_contrast_stage8d_csvs"] = False
+        if self.resume_stage8c_from_dir is not None:
+            d["resume_stage8c_from_dir"] = str(self.resume_stage8c_from_dir)
+        if self.training_chemical_ids is not None:
+            d["training_chemical_ids"] = list(self.training_chemical_ids)
+        if self.held_out_chemical_ids is not None:
+            d["held_out_chemical_ids"] = list(self.held_out_chemical_ids)
         return d
 
 

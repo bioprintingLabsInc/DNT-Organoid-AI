@@ -101,13 +101,20 @@ def run_pathway_enrichment_for_contrast(
         retained_non_entrez_genes=retained_non_entrez,
     )
 
+    gsea_params = dict(runner_result.gsea_parameters or {})
+    gsea_params.setdefault("go_status", runner_result.go_status)
+    gsea_params.setdefault("kegg_status", runner_result.kegg_status)
+    gsea_params.setdefault("ranks_sha256", runner_result.ranks_sha256)
+    gsea_params.setdefault("kegg_rds_sha256", runner_result.kegg_rds_sha256)
+    gsea_params.setdefault("r_version", runner_result.r_version)
+
     provenance = build_pathway_analysis_provenance(
         contrast=contrast,
         ranking_metric=ranked_genes.ranking_metric_name,
         gene_reference_version=mapping_result.reference_version,
         pathway_databases=("GO_BP", "KEGG"),
         software_packages=runner_result.packages,
-        gsea_parameters=runner_result.gsea_parameters,
+        gsea_parameters=gsea_params,
     )
 
     return PathwayEnrichmentDataset(

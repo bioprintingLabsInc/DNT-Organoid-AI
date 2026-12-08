@@ -295,9 +295,14 @@ if (!is.null(kegg_online_error)) {
 kegg_list <- parse_gsea_results(kegg_res, "KEGG", entrez2symbol)
 cat("KEGG completed. Evaluated pathways:", length(kegg_list), "\n")
 
+go_status <- if (length(go_list) > 0) "OK" else "EMPTY_NO_ENRICHMENT"
+kegg_status <- if (length(kegg_list) > 0) "OK" else "EMPTY_NO_ENRICHMENT"
+
 # Write output JSON
 out_obj <- list(
   status = "OK",
+  go_status = go_status,
+  kegg_status = kegg_status,
   r_version = r_ver,
   operating_system = os_info,
   execution_timestamp = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
