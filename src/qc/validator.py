@@ -12,8 +12,8 @@ from .result import DatasetResult,Finding,SampleResult,Severity,ordered,status_f
 
 CALCULATION_VERSION="bulk_raw_count_qc_v1"
 
-def validate_bulk_counts(path:str|Path,metadata:dict,asset_id:str,assay_id:str,rules_path=None):
-    rules=load_rules(rules_path) if rules_path else load_rules(); matrix,findings=read_matrix(path,rules)
+def validate_bulk_counts(path:str|Path,metadata:dict,asset_id:str,assay_id:str,rules_path=None, allow_fractional_counts: bool = False):
+    rules=load_rules(rules_path) if rules_path else load_rules(); matrix,findings=read_matrix(path,rules,allow_fractional_counts=allow_fractional_counts)
     if matrix is None: return DatasetResult(status_for(findings),ordered(findings),0,0,asset_id,assay_id,(),(),rules["rules_version"],rules_checksum(rules),CALCULATION_VERSION,(),())
     contexts,metadata_findings=reconcile(metadata,matrix.sample_ids,asset_id,assay_id); findings+=metadata_findings
     raw=[basic_metrics(col) for col in matrix.columns]; dataset_median=median([m["library_size"] for m in raw]) if raw else 0

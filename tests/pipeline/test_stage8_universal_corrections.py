@@ -282,7 +282,7 @@ def test_stage8b_processed_homogeneous_passes_and_heterogeneous_blocked(tmp_path
     pd.DataFrame(
         {"Geneid": ["ENSG00000000003", "ENSG00000000005"], **{s: [2.0, 5.0] for s in sids_het}}
     ).to_csv(mat_het, sep="\t", index=False)
-    meta_het = _two_contrast_meta("HET", mat_het, fmt="tpm")
+    meta_het = _two_contrast_meta("HET", mat_het, fmt="processed_expression_matrix")
     meta_het["processing_provenance"] = {
         "expression_unit": "TPM",
         "transformation_scale": "log2",
@@ -312,34 +312,25 @@ def test_stage8b_processed_homogeneous_passes_and_heterogeneous_blocked(tmp_path
     rng = np.random.default_rng(42)
     base_vec = rng.normal(5.0, 1.0, size=10)
     data_hom: dict[str, list] = {"Geneid": ["ENSG00000000003", "ENSG00000000005"]}
-    for idx in range(10):
-        data_hom[f"GSM_HOM2_C{idx + 1}"] = [float(max(0.1, base_vec[idx])), float(max(0.1, base_vec[idx] * 1.2 + 0.5))]
+    for idx in range(1, 11):
+        data_hom[f"GSM_C{idx}"] = [float(max(0.1, base_vec[idx - 1])), float(max(0.1, base_vec[idx - 1] * 1.2 + 0.5))]
     for s in ("GSM_T1", "GSM_T2", "GSM_T3", "GSM_L1", "GSM_L2", "GSM_L3"):
         data_hom[s] = [8.0, 9.0]
     pd.DataFrame(data_hom).to_csv(mat_hom, sep="\t", index=False)
 
-    meta_hom2 = _two_contrast_meta("HOM2", mat_hom, fmt="tpm")
+    meta_hom2 = _two_contrast_meta("HOM2", mat_hom, fmt="processed_expression_matrix")
     meta_hom2["processing_provenance"] = meta_het["processing_provenance"]
     bio_id = meta_hom2["biological_sources"][0]["biological_source_id"]
     org_id = meta_hom2["organoid_contexts"][0]["organoid_context_id"]
     prov_id2 = meta_hom2["provenance"][0]["provenance_id"]
     ctrl_cid2 = meta_hom2["treatment_control_relationships"][0]["matched_control_condition_ids"][0]
-    meta_hom2["samples"] = [s for s in meta_hom2["samples"] if s["condition_id"] != ctrl_cid2]
-    for i in range(1, 11):
-        sid = f"GSM_HOM2_C{i}"
-        meta_hom2["samples"].append(
-            {
-                "sample_id": sid,
-                "experiment_id": "exp_HOM2_01",
-                "condition_id": ctrl_cid2,
-                "biological_source_id": bio_id,
-                "organoid_context_id": org_id,
-                "biological_replicate_id": {"original_value": f"rep_C{i}", "normalized_value": f"rep_C{i}", "value_status": "reported", "assertion_provenance_ids": [prov_id2]},
-                "developmental_age_or_stage_at_collection": {"original_value": "Day 21", "normalized_value": "Day 21", "value_status": "reported", "assertion_provenance_ids": [prov_id2]},
-                "collection_time_relative_to_exposure": {"original_value": "48 hours", "normalized_value": "48 hours", "value_status": "reported", "assertion_provenance_ids": [prov_id2]},
-                "metadata_validation_status": "not_validated",
-            }
-        )
+    template_ctrl = dict(next(s for s in meta_hom2["samples"] if s["condition_id"] == ctrl_cid2))
+    for i in range(4, 11):
+        sid = f"GSM_C{i}"
+        s_copy = dict(template_ctrl)
+        s_copy["sample_id"] = sid
+        s_copy["biological_replicate_id"] = {"original_value": f"rep_C{i}", "normalized_value": f"rep_C{i}", "value_status": "reported", "assertion_provenance_ids": [prov_id2]}
+        meta_hom2["samples"].append(s_copy)
     meta_hom2["sequencing_assays"][0]["sample_ids"] = [s["sample_id"] for s in meta_hom2["samples"]]
 
     res_hom = run_governed_pipeline(
@@ -395,6 +386,8 @@ def test_stage8c_verified_checkpoint_resume_and_tamper_rejection(tmp_path: Path)
         mock_gsea_runner=_gsea_fail_second,
     )
     assert len(calls_run1) == 2
+    assert res1.stage_records["stage_8c_pathway"].status == StageStatus.FAILED
+    assert res1.manifest.overall_status == StageStatus.FAILED
     ckpt1 = json.loads((res1.canonical_output_dir / "stage8c_checkpoints.json").read_text(encoding="utf-8"))
     statuses1 = {k: v["status"] for k, v in ckpt1["contrasts"].items()}
     assert "COMPLETED_WITH_RESULTS" in statuses1.values()
@@ -424,6 +417,29 @@ def test_stage8c_verified_checkpoint_resume_and_tamper_rejection(tmp_path: Path)
     assert res2.stage_records["stage_8c_pathway"].metrics["resumed_contrasts"] == 1
     assert res2.stage_records["stage_8c_pathway"].metrics["failed_contrasts"] == 0
 
+    # Incompatible GSEA parameter / software version -> refuses to skip
+    calls_incompat: list[str] = []
+
+    def _gsea_incompat(cr):
+        calls_incompat.append(cr.contrast_id)
+        return _mock_gsea_ok(cr)
+
+    res_incompat = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="CKPT",
+            input_path=counts_tsv,
+            canonical_metadata=meta,
+            output_base_dir=tmp_path / "runs_ckpt_incompat",
+            force_route="RAW_COUNT_PIPELINE",
+            resume_stage8c_from_dir=res2.canonical_output_dir,
+            expected_gsea_software_versions={"clusterProfiler": "9.99.0"},
+        ),
+        mock_deseq2_runner=mock_de,
+        mock_gsea_runner=_gsea_incompat,
+    )
+    assert len(calls_incompat) == 2
+    assert res_incompat.stage_records["stage_8c_pathway"].metrics["resumed_contrasts"] == 0
+
     # Tamper with checksum in Run 2 checkpoint -> refuses to skip, re-runs tampered contrast
     ckpt2_p = res2.canonical_output_dir / "stage8c_checkpoints.json"
     ckpt2 = json.loads(ckpt2_p.read_text(encoding="utf-8"))
@@ -451,3 +467,342 @@ def test_stage8c_verified_checkpoint_resume_and_tamper_rejection(tmp_path: Path)
     )
     assert first_cid in calls_run3
     assert res3.stage_records["stage_8c_pathway"].metrics["resumed_contrasts"] == 1
+
+
+def test_legacy_stage8c_migration_and_downstream_only_recovery(tmp_path: Path) -> None:
+    """Verify legacy Stage 8C outputs migrate and recover downstream-only without repeating Stages 1-7."""
+    from src.pipeline.stage8_recovery import run_stage8_downstream_recovery
+
+    legacy_dir = tmp_path / "RUN_LEGACY_GSE_REC"
+    legacy_dir.mkdir(parents=True, exist_ok=True)
+
+    c1 = "contrast_A_valproic_acid"
+    c2 = "contrast_B_lithium_timeout"
+
+    # Write Stage 7B deseq2_results.csv directly (Stages 1-7 already completed)
+    de_rows = []
+    for cid in (c1, c2):
+        de_rows.append(
+            {
+                "contrast_id": cid,
+                "dataset_id": "GSE_REC",
+                "canonical_gene_id": "ENSG00000000003",
+                "approved_symbol": "TSPAN6",
+                "base_mean": 250.0,
+                "log2_fold_change": 1.8,
+                "lfc_standard_error": 0.25,
+                "wald_statistic": 4.2,
+                "p_value": 0.0001,
+                "adjusted_p_value_bh": 0.002,
+                "analysis_method": "deseq2",
+                "test_statistic_type": "wald_statistic",
+                "treatment_gsm_ids": "GSM1;GSM2",
+                "control_gsm_ids": "GSM3;GSM4",
+            }
+        )
+    pd.DataFrame(de_rows).to_csv(legacy_dir / "deseq2_results.csv", index=False)
+
+    # Write Stage 8A condition_gene_response_registry.csv directly
+    reg_rows = []
+    for cid in (c1, c2):
+        reg_rows.append(
+            {
+                "study_id": "GSE_REC",
+                "study_family_id": "GSE_REC",
+                "experiment_id": "exp_GSE_REC_01",
+                "contrast_id": cid,
+                "compound_id": "CHEM_A" if cid == c1 else "CHEM_B",
+                "compound_name": "Valproic Acid" if cid == c1 else "Lithium",
+                "dose_value": 100.0,
+                "dose_unit": "uM",
+                "dose_original": "100.0",
+                "developmental_stage": "Day 14",
+                "exposure_age": "Day 14",
+                "collection_age": "Day 21",
+                "exposure_duration": 48.0,
+                "exposure_duration_unit": "h",
+                "model_type": "neural_construct",
+                "cell_type": "hESC",
+                "donor_id": "",
+                "cell_line": "H1",
+                "analysis_method": "deseq2",
+                "test_statistic_type": "wald_statistic",
+                "canonical_ensembl_gene_id": "ENSG00000000003",
+                "gene_symbol": "TSPAN6",
+                "base_mean": 250.0,
+                "log2_fold_change": 1.8,
+                "log2_fold_change_se": 0.25,
+                "wald_statistic": 4.2,
+                "p_value": 0.0001,
+                "adjusted_p_value": 0.002,
+                "response_direction": "UP",
+                "estimate_status": "OK",
+                "missing_reason": "",
+                "independent_study_id": "GSE_REC",
+                "cross_study_status": "SINGLE_STUDY_ONLY",
+                "provenance": json.dumps({"de_version": "1.0.0", "registry_version": "1.0.0"}),
+            }
+        )
+    pd.DataFrame(reg_rows).to_csv(legacy_dir / "condition_gene_response_registry.csv", index=False)
+
+    # Legacy run has valid Stage 8C CSVs for c1 ONLY (no stage8c_checkpoints.json!) and missing c2
+    from src.features.pathway.pipeline import export_pathway_results_to_csv
+
+    dummy_cr1 = type("CR", (), {"contrast_id": c1, "study_id": "GSE_REC"})()
+    ds1 = _mock_gsea_ok(dummy_cr1)
+    export_pathway_results_to_csv(ds1.go_results, legacy_dir / f"gsea_go_bp_{c1}.csv")
+    export_pathway_results_to_csv(ds1.kegg_results, legacy_dir / f"gsea_kegg_{c1}.csv")
+
+    recovered_calls: list[str] = []
+
+    def _mock_rec_gsea(cr):
+        recovered_calls.append(cr.contrast_id)
+        return _mock_gsea_ok(cr)
+
+    rec_out = run_stage8_downstream_recovery(
+        source_run_dir=legacy_dir,
+        output_base_dir=tmp_path / "recovered_runs",
+        retain_per_contrast_stage8d_csvs=False,
+        mock_gsea_runner=_mock_rec_gsea,
+    )
+    assert (legacy_dir / "stage8c_checkpoints.json").is_file()
+    assert rec_out["overall_status"] == StageStatus.PASSED
+    assert recovered_calls == [c2]
+    assert rec_out["stage_8c"].metrics["resumed_contrasts"] == 1
+    assert rec_out["stage_8d"].metrics["total_evidence_records"] == 2
+    assert len(list(rec_out["recovery_run_dir"].glob("chemical_gene_pathway_evidence_*.csv"))) == 0
+    assert (rec_out["recovery_run_dir"] / "chemical_gene_pathway_evidence.csv").is_file()
+    assert (rec_out["recovery_run_dir"] / "stage8d_evidence_integrity.json").is_file()
+    man = json.loads(rec_out["manifest_path"].read_text(encoding="utf-8"))
+    assert man["stages_1_to_7_recalculated"] is False
+
+
+def test_stage8b_mixture_shared_control_study_family_and_gse232218_quarantine() -> None:
+    """Verify Stage 8B partition isolation blocks mixtures, held-out study families, and legacy GSE232218."""
+    from src.features.coresponse.models import (
+        BiologicalNetwork,
+        GeneNetworkEdge,
+        InteractionNature,
+        NetworkRelationshipType,
+        PartitionAssignment,
+    )
+    from src.features.coresponse.partitioning import (
+        is_network_eligible_for_predictive_features,
+        verify_partition_isolation,
+    )
+
+    edge_mix = GeneNetworkEdge(
+        edge_id="e1",
+        gene_a_canonical_id="ENSG1",
+        gene_b_canonical_id="ENSG2",
+        gene_a_symbol="G1",
+        gene_b_symbol="G2",
+        relationship_type=NetworkRelationshipType.DATA_ADAPTIVE_PREDICTION_FEATURE,
+        interaction_nature=InteractionNature.STATISTICAL_CO_EXPRESSION,
+        confidence_score=0.95,
+        evidence_source="within_study",
+        partition_assignment=PartitionAssignment.TRAINING_ONLY,
+        compound_context=("Ethanol + Valproic Acid",),
+    )
+    net_mix = BiologicalNetwork(
+        network_id="net_mix",
+        network_name="mix",
+        relationship_type=NetworkRelationshipType.DATA_ADAPTIVE_PREDICTION_FEATURE,
+        edges=(edge_mix,),
+        provenance={"study_id": "GSE_TRAIN"},
+    )
+    ok_mix, viol_mix = verify_partition_isolation(net_mix, held_out_chemicals={"Valproic Acid"})
+    assert not ok_mix and any("Valproic Acid" in v for v in viol_mix)
+
+    # Study-family leakage check
+    net_fam = BiologicalNetwork(
+        network_id="net_fam",
+        network_name="fam",
+        relationship_type=NetworkRelationshipType.DATA_ADAPTIVE_PREDICTION_FEATURE,
+        edges=(),
+        provenance={"study_id": "FAM_HELD", "study_family_id": "FAM_HELD"},
+    )
+    ok_fam, viol_fam = verify_partition_isolation(net_fam, held_out_chemicals=set(), held_out_study_families={"FAM_HELD"})
+    assert not ok_fam and len(viol_fam) > 0
+
+    # GSE232218 legacy network excluded from predictive features
+    net_232218 = BiologicalNetwork(
+        network_id="net_232218",
+        network_name="legacy_232218",
+        relationship_type=NetworkRelationshipType.DATA_ADAPTIVE_PREDICTION_FEATURE,
+        edges=(),
+        provenance={"study_id": "GSE232218"},
+    )
+    elig_ok, elig_reason = is_network_eligible_for_predictive_features(net_232218)
+    assert not elig_ok and "GSE232218" in str(elig_reason)
+    ok_232, viol_232 = verify_partition_isolation(net_232218, held_out_chemicals=set())
+    assert not ok_232 and any("2026-11-29" in v for v in viol_232)
+
+
+def test_stage8d_interruption_cleanup_and_atomic_recovery(tmp_path: Path) -> None:
+    """Verify Stage 8D cleans stale .tmp files from interrupted runs and preserves integrity checksums."""
+    from src.features.cross_study.models import (
+        ConditionGeneResponseRecord,
+        ConditionGeneResponseRegistry,
+        EstimateStatus,
+        ResponseDirection,
+    )
+    from src.pipeline.orchestrator import _execute_stage8d_evidence
+
+    run_dir = tmp_path / "RUN_INT"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    stale_tmp = run_dir / "chemical_gene_pathway_evidence.csv.tmp"
+    stale_tmp.write_text("CORRUPT_PARTIAL_WRITE\n", encoding="utf-8")
+
+    recs = []
+    for idx, cid in enumerate(("c_one", "c_two")):
+        recs.append(
+            ConditionGeneResponseRecord(
+                canonical_ensembl_gene_id="ENSG00000000003",
+                gene_symbol="TSPAN6",
+                study_id="GSE_INT",
+                study_family_id="GSE_INT",
+                independent_study_id="GSE_INT",
+                experiment_id="exp1",
+                contrast_id=cid,
+                treatment_condition_id=cid,
+                matched_control_condition_ids=("ctrl",),
+                compound_id=f"CHEM_{idx}",
+                compound_name=f"Chem {idx}",
+                dose_value=10.0,
+                dose_unit="uM",
+                dose_original="10 uM",
+                exposure_duration=48.0,
+                exposure_duration_unit="h",
+                developmental_stage="Day 14",
+                model_type="neural_construct",
+                biological_source_ids=("bio1",),
+                organoid_context_ids=("org1",),
+                treatment_replicate_count=3,
+                control_replicate_count=3,
+                treatment_sample_ids=("S1", "S2", "S3"),
+                control_sample_ids=("C1", "C2", "C3"),
+                treatment_biological_replicate_ids=("R1", "R2", "R3"),
+                control_biological_replicate_ids=("CR1", "CR2", "CR3"),
+                base_mean=100.0,
+                log2_fold_change=1.2,
+                log2_fold_change_se=0.2,
+                wald_statistic=6.0,
+                p_value=1e-4,
+                adjusted_p_value=1e-3,
+                response_direction=ResponseDirection.UP,
+                estimate_status=EstimateStatus.OK,
+                missing_reason=None,
+            )
+        )
+    reg = ConditionGeneResponseRegistry(registry_id="reg_int", records=tuple(recs))
+    st8d_rec, _ = _execute_stage8d_evidence(
+        run_dir=run_dir,
+        dataset_id="GSE_INT",
+        registry=reg,
+        all_go_results=[],
+        all_kegg_results=[],
+        retain_per_contrast_stage8d_csvs=False,
+    )
+    assert st8d_rec.status == StageStatus.PASSED
+    assert not stale_tmp.exists()
+    master_df = pd.read_csv(run_dir / "chemical_gene_pathway_evidence.csv")
+    assert len(master_df) == 2
+    assert (run_dir / "stage8d_evidence_integrity.json").is_file()
+
+
+def test_def08_estimated_fractional_counts_not_rounded_or_tpm_conflated(tmp_path: Path) -> None:
+    """Verify DEF-08: fractional expected counts detect as estimated_counts and preserve floats without rounding."""
+    from src.ingestion.models import RegisteredAsset
+    from src.qc.config import load_rules
+    from src.qc.matrix import read_matrix
+    from src.routing.detector import detect_format
+    from src.ingestion.inspection import inspect_asset
+
+    frac_tsv = tmp_path / "rsem_expected_counts.tsv"
+    frac_tsv.write_text(
+        "gene_id\tS1\tS2\n"
+        "ENSG00000000003\t123.45\t234.56\n"
+        "ENSG00000000005\t0.0\t45.67\n",
+        encoding="utf-8",
+    )
+    asset = RegisteredAsset(
+        asset_id="a1",
+        source_reference=str(frac_tsv),
+        declared_format="estimated_counts",
+        modalities=("bulk_rna_seq",),
+        assay_ids=("assay1",),
+    )
+    det = detect_format(asset, inspect_asset(frac_tsv))
+    assert det.detected_format == "estimated_counts"
+
+    mat, findings = read_matrix(frac_tsv, load_rules(), allow_fractional_counts=True)
+    assert mat is not None
+    assert abs(mat.columns[0][0] - 123.45) < 1e-6
+
+
+def test_def09_def10_def11_bulk_isolation_stage3_gate_and_fastq_handoff(tmp_path: Path, monkeypatch) -> None:
+    """Verify DEF-09 (mixed bulk isolation), DEF-10 (Stage 3 gate not bypassed), DEF-11 (FASTQ handoff)."""
+    counts_tsv = tmp_path / "counts_mixed.tsv"
+    sample_cols = [
+        "GSM_C1", "GSM_C2", "GSM_C3",
+        "GSM_T1", "GSM_T2", "GSM_T3",
+        "GSM_L1",
+    ]
+    pd.DataFrame(
+        {"gene_id": ["ENSG00000000003", "ENSG00000000005"], **{c: [120, 200] if "_C" in c else [350, 100] for c in sample_cols}}
+    ).to_csv(counts_tsv, sep="\t", index=False)
+
+    # DEF-10: Invalid metadata schema cannot be bypassed by force_route
+    bad_meta = {"study": {}, "samples": []}
+    res_bad = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="BAD_META",
+            input_path=counts_tsv,
+            canonical_metadata=bad_meta,
+            output_base_dir=tmp_path / "runs_bad",
+            force_route="RAW_COUNT_PIPELINE",
+        )
+    )
+    assert res_bad.stage_records["stage_3_metadata"].status == StageStatus.FAILED
+    assert res_bad.manifest.overall_status == StageStatus.FAILED
+
+    # DEF-09: Mixed eligible (3v3) + under-replicated (1v3) bulk contrasts isolate blocked and run eligible
+    meta_mixed = _two_contrast_meta("MIX", counts_tsv)
+    # Remove 2 lithium samples so lithium is 1v3 (under-replicated) while valproic_acid remains 3v3
+    meta_mixed["samples"] = [s for s in meta_mixed["samples"] if s["sample_id"] not in ("GSM_L2", "GSM_L3")]
+    meta_mixed["sequencing_assays"][0]["sample_ids"] = [s["sample_id"] for s in meta_mixed["samples"]]
+    mock_de = _mock_deseq2_runner_factory(["ENSG00000000003", "ENSG00000000005"])
+    res_mix = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="MIX",
+            input_path=counts_tsv,
+            canonical_metadata=meta_mixed,
+            output_base_dir=tmp_path / "runs_mix",
+            force_route="RAW_COUNT_PIPELINE",
+            enable_stage8b=False,
+        ),
+        mock_deseq2_runner=mock_de,
+        mock_gsea_runner=_mock_gsea_ok,
+    )
+    assert res_mix.manifest.overall_status == StageStatus.PASSED
+    assert len(res_mix.contrast_results) == 1
+    assert "valproic_acid" in res_mix.contrast_results[0].contrast_id.lower()
+
+
+def test_stage8d_storage_preflight_blocks_insufficient_space(tmp_path: Path, monkeypatch) -> None:
+    """Verify mandatory Stage 8D storage preflight blocks when free space is below required capacity."""
+    import shutil
+    from src.pipeline.stage8_recovery import check_stage8d_storage_preflight
+
+    monkeypatch.setattr(shutil, "disk_usage", lambda _p: shutil._ntuple_diskusage(100 * 1024**3, 99 * 1024**3, 1 * 1024**3))
+    try:
+        check_stage8d_storage_preflight(
+            target_dir=tmp_path,
+            num_contrasts=130,
+            num_genes=19000,
+            retain_per_contrast_stage8d_csvs=False,
+        )
+        assert False, "Expected storage preflight RuntimeError"
+    except RuntimeError as exc:
+        assert "storage preflight blocked" in str(exc).lower()

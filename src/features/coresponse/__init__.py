@@ -24,7 +24,9 @@ from src.features.coresponse.models import (
     derive_edge_id,
 )
 from src.features.coresponse.partitioning import (
+    LEGACY_QUARANTINED_CORESPONSE_STUDIES,
     filter_registry_by_training_partition,
+    is_network_eligible_for_predictive_features,
     verify_partition_isolation,
 )
 from src.features.coresponse.qc import (
@@ -87,10 +89,12 @@ __all__ = [
     "export_topology_metrics_to_csv",
     "export_topology_metrics_to_dataframe",
     "extract_chemical_responsive_subnetwork",
+    "LEGACY_QUARANTINED_CORESPONSE_STUDIES",
     "filter_network_by_confidence",
     "filter_network_by_genes",
     "filter_registry_by_training_partition",
     "import_reference_network_from_table",
+    "is_network_eligible_for_predictive_features",
     "run_stage8b_pipeline",
     "validate_coexpression_matrix_eligibility",
     "validate_cross_condition_eligibility",

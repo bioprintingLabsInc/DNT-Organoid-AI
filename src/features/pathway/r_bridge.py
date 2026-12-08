@@ -33,6 +33,16 @@ class GSEARunnerResult:
     kegg_rds_sha256: str = ""
 
 
+def compute_ranked_genes_sha256(ranked_genes: RankedGeneSet) -> str:
+    """Compute the deterministic SHA-256 checksum of the ranked gene TSV entering GSEA."""
+    h = hashlib.sha256()
+    h.update("entrez_gene_id\tranking_value\tcanonical_gene_id\tapproved_symbol\n".encode("utf-8"))
+    for g in ranked_genes.ranked_genes:
+        symbol = g.approved_symbol or ""
+        h.update(f"{g.entrez_gene_id}\t{g.ranking_value}\t{g.canonical_gene_id}\t{symbol}\n".encode("utf-8"))
+    return h.hexdigest()
+
+
 def execute_preranked_gsea_r(
     ranked_genes: RankedGeneSet,
     r_binary_path: str = "Rscript",

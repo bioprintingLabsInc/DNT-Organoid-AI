@@ -143,8 +143,12 @@ class AnalysisRunConfig:
     enable_raw_read_execution: bool = False
     retain_per_contrast_stage8d_csvs: bool = True
     resume_stage8c_from_dir: Path | None = None
+    expected_gsea_software_versions: dict[str, str] | None = None
+    expected_gsea_parameters: dict[str, Any] | None = None
     training_chemical_ids: tuple[str, ...] | None = None
     held_out_chemical_ids: tuple[str, ...] | None = None
+    training_study_family_ids: tuple[str, ...] | None = None
+    held_out_study_family_ids: tuple[str, ...] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = {

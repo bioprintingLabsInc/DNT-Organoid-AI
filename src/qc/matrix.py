@@ -17,7 +17,7 @@ KNOWN_ANNOTATION_COLUMNS = {
     "chr", "seqname", "start", "end", "strand", "length", "gene_length", "exon_length", "gc_content", "version"
 }
 
-def read_matrix(path: str|Path, rules: dict) -> tuple[CountMatrix|None,list[Finding]]:
+def read_matrix(path: str|Path, rules: dict, allow_fractional_counts: bool = False) -> tuple[CountMatrix|None,list[Finding]]:
     findings=[]; path=Path(path)
     if path.suffix.lower() == ".xlsx":
         from src.ingestion.xlsx_reader import read_xlsx_count_matrix
@@ -55,8 +55,9 @@ def read_matrix(path: str|Path, rules: dict) -> tuple[CountMatrix|None,list[Find
             try: number=float(text)
             except ValueError: findings.append(Finding(Severity.ERROR,"numeric_counts_required","sample",samples[j],f"row[{i}].{samples[j]}","Count must be numeric.")); continue
             if number<0: findings.append(Finding(Severity.ERROR,"non_negative_counts_required","sample",samples[j],f"row[{i}].{samples[j]}","Count must be non-negative."))
-            if not number.is_integer(): findings.append(Finding(Severity.ERROR,"integer_like_counts_required","sample",samples[j],f"row[{i}].{samples[j]}","Count must be integer-like."))
-            values[j].append(int(number))
+            if not allow_fractional_counts and not number.is_integer():
+                findings.append(Finding(Severity.ERROR,"integer_like_counts_required","sample",samples[j],f"row[{i}].{samples[j]}","Count must be integer-like."))
+            values[j].append(int(number) if (not allow_fractional_counts or number.is_integer()) else float(number))
     if any(f.severity==Severity.ERROR for f in findings): return None,findings
     gene_counts = Counter(genes)
     for gene in sorted([x for x, c in gene_counts.items() if c > 1]): findings.append(Finding(Severity.REVIEW,"duplicate_gene_identifiers","gene",gene,"gene_id","Duplicate gene identifier; no aggregation performed."))

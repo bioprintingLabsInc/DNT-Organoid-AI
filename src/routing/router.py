@@ -48,7 +48,9 @@ def _route(asset: RegisteredAsset, metadata_invalid: bool) -> AssetResult:
     findings = list(detection.findings)
     if metadata_invalid:
         findings.append(AssetFinding("ERROR", "metadata_invalid", "metadata", "Canonical metadata is invalid; routing cannot be approved."))
-    mismatch = bool(asset.declared_format and detection.detected_format and asset.declared_format != detection.detected_format)
+    est_aliases = {"estimated_counts", "fractional_counts", "rsem_expected_counts", "salmon_numreads", "raw_counts"}
+    compat_est = asset.declared_format in est_aliases and detection.detected_format == "estimated_counts"
+    mismatch = bool(asset.declared_format and detection.detected_format and asset.declared_format != detection.detected_format and not compat_est)
     if mismatch:
         findings.append(AssetFinding("WARNING", "declared_detected_mismatch", "input_data_format", f"Declared format '{asset.declared_format}' conflicts with detected '{detection.detected_format}'."))
     route, route_findings = _select_route(asset, detection)
@@ -69,10 +71,10 @@ def _select_route(asset: RegisteredAsset, detection: Detection) -> tuple[Route, 
         return _manual("Declared raw_counts cannot be routed as bulk counts for this modality", "raw_counts_modality")
     if detected in {"FASTQ", "SRA"}:
         return Route.RAW_READ_PIPELINE, ()
-    if detected == "raw_counts":
+    if detected in {"raw_counts", "estimated_counts"}:
         if modalities == {"bulk_rna_seq"}:
             return Route.BULK_RAW_COUNT_PIPELINE, ()
-        return _manual("raw_counts require unambiguous bulk_rna_seq assay metadata", "raw_counts_modality")
+        return _manual(f"{detected} require unambiguous bulk_rna_seq assay metadata", "raw_counts_modality")
     if detected == "UMI_counts":
         if modalities and modalities <= {"scRNA_seq", "snRNA_seq"}:
             return Route.SINGLE_CELL_COUNT_PIPELINE, ()

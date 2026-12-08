@@ -116,6 +116,538 @@ def _quarantine_dnt_labels(metadata: dict[str, Any]) -> tuple[dict[str, Any], li
     return clean_meta, quarantined
 
 
+def _compute_de_contrast_sha256(_cr: Any) -> str:
+    h = hashlib.sha256()
+    h.update(str(_cr.contrast_id).encode("utf-8"))
+    rows = sorted(
+        (
+            str(g.canonical_gene_id),
+            f"{g.wald_statistic!r}",
+            f"{g.p_value!r}",
+            f"{g.adjusted_p_value_bh!r}",
+        )
+        for g in getattr(_cr, "gene_results", ())
+    )
+    for r_tup in rows:
+        h.update("|".join(r_tup).encode("utf-8"))
+    return h.hexdigest()
+
+
+_EXPECTED_PATHWAY_COLS = {
+    "contrast_id", "source_database", "pathway_id", "pathway_name",
+    "enrichment_score", "normalized_enrichment_score", "p_value",
+    "adjusted_p_value", "pathway_size", "direction", "ranking_metric",
+}
+
+
+def _verify_8c_csv(csv_p: Path, exp_cid: str, exp_sha: str, exp_rows: int) -> bool:
+    if not csv_p.is_file() or sha256_file(csv_p) != exp_sha:
+        return False
+    try:
+        with open(csv_p, "r", encoding="utf-8", newline="") as f:
+            rd = csv.reader(f)
+            hdr = next(rd, None)
+            if not hdr or not _EXPECTED_PATHWAY_COLS.issubset(set(hdr)):
+                return False
+            cid_idx = hdr.index("contrast_id")
+            cnt = 0
+            for row in rd:
+                if row[cid_idx] != exp_cid:
+                    return False
+                cnt += 1
+            return cnt == exp_rows
+    except Exception:
+        return False
+
+
+def _execute_stage8c_pathway(
+    *,
+    run_dir: Path,
+    dataset_id: str,
+    run_id: str,
+    contrast_results_list: list[Any],
+    software_versions: dict[str, Any],
+    gene_reference: Any | None,
+    r_binary_path: str,
+    timeout_seconds: int,
+    resume_stage8c_from_dir: Path | None = None,
+    expected_gsea_software_versions: dict[str, str] | None = None,
+    expected_gsea_parameters: dict[str, Any] | None = None,
+    mock_gsea_runner: Any | None = None,
+    created_artifacts: dict[str, Path] | None = None,
+    logger: logging.Logger | None = None,
+) -> tuple[StageExecutionRecord, Any, list[Any], list[Any], list[Any], list[Any], list[str]]:
+    """Execute Stage 8C pathway GSEA with verified checkpoint/resume and strict status reporting."""
+    log = logger or logging.getLogger(__name__)
+    import shutil
+    from src.features.compound_pathway.runner import load_pathway_results_from_csv
+    from src.features.pathway.r_bridge import DEFAULT_KEGG_RDS_PATH, compute_ranked_genes_sha256
+    from src.features.pathway.ranking import GeneRankingBuilder
+    from src.features.pathway.mapping import EnsemblToEntrezAdapter
+
+    artifacts = created_artifacts if created_artifacts is not None else {}
+    gsea_dataset: Any = None
+    all_go_results: list[Any] = []
+    all_kegg_results: list[Any] = []
+    all_eligible_universe: list[Any] = []
+    all_retained_non_entrez: list[Any] = []
+    st8c_errors: list[str] = []
+
+    t0 = time.perf_counter()
+    st8c_start = datetime.now(timezone.utc).isoformat()
+
+    ckpt_path = run_dir / "stage8c_checkpoints.json"
+    resume_dir = resume_stage8c_from_dir or (run_dir if ckpt_path.exists() else None)
+    prior_ckpt_doc: dict[str, Any] = {}
+    prior_ckpts: dict[str, dict[str, Any]] = {}
+    if resume_dir is not None and (resume_dir / "stage8c_checkpoints.json").is_file():
+        try:
+            prior_ckpt_doc = json.loads((resume_dir / "stage8c_checkpoints.json").read_text(encoding="utf-8"))
+            prior_ckpts = prior_ckpt_doc.get("contrasts", {})
+        except Exception:
+            prior_ckpt_doc = {}
+            prior_ckpts = {}
+
+    active_ref = (gene_reference or _get_cached_gene_reference()) if mock_gsea_runner is None else None
+    current_ref_ver = getattr(active_ref, "reference_version", "ensembl_human_genes_v112")
+    current_kegg_sha = sha256_file(DEFAULT_KEGG_RDS_PATH) if (mock_gsea_runner is None and DEFAULT_KEGG_RDS_PATH.is_file()) else ""
+    default_gsea_params: dict[str, Any] = {
+        "min_size": 15,
+        "max_size": 500,
+        "pvalue_cutoff": 1.0,
+        "seed": 42,
+        "gsea_param": 1.0,
+        "score_type": "std",
+        "nperm_simple": 1000,
+        "eps": 0.0,
+        "padjust_method": "BH",
+    }
+    if expected_gsea_parameters:
+        default_gsea_params.update(expected_gsea_parameters)
+
+    ckpt_state: dict[str, Any] = {
+        "dataset_id": dataset_id,
+        "run_id": run_id,
+        "software_versions": software_versions,
+        "contrasts": {},
+    }
+    resumed_count = 0
+    completed_empty_count = 0
+    failed_count = 0
+
+    def _flush_8c_ckpt() -> None:
+        tmp_p = ckpt_path.with_suffix(".json.tmp")
+        tmp_p.write_text(json.dumps(ckpt_state, indent=2), encoding="utf-8")
+        tmp_p.replace(ckpt_path)
+
+    for cr in contrast_results_list:
+        safe_cid = re.sub(r"[^\w\-.]", "_", cr.contrast_id)
+        if len(safe_cid) > 40:
+            cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
+            safe_cid = f"{safe_cid[:31]}_{cid_hash}"
+        cr_go_path = run_dir / f"gsea_go_bp_{safe_cid}.csv"
+        cr_kegg_path = run_dir / f"gsea_kegg_{safe_cid}.csv"
+        de_sha = _compute_de_contrast_sha256(cr)
+
+        r_res_cached = None
+        current_ranks_sha: str | None = None
+        if active_ref is not None:
+            r_metric = getattr(cr, "test_statistic_type", None) or (
+                "moderated_t" if getattr(cr, "de_version", "") == "limma_trend_v1" else "wald_statistic"
+            )
+            r_res_cached = GeneRankingBuilder(
+                EnsemblToEntrezAdapter(gene_reference=active_ref), ranking_metric_name=r_metric
+            ).build_ranking(cr)
+            current_ranks_sha = compute_ranked_genes_sha256(r_res_cached.ranked_gene_set)
+
+        prior = prior_ckpts.get(cr.contrast_id)
+        can_resume = False
+        incompat_reasons: list[str] = []
+        if prior is not None and resume_dir is not None:
+            if prior.get("status") not in ("COMPLETED_WITH_RESULTS", "COMPLETED_EMPTY_PATHWAYS"):
+                incompat_reasons.append(f"status={prior.get('status')}")
+            if prior.get("go_status") not in ("OK", "EMPTY_NO_ENRICHMENT"):
+                incompat_reasons.append(f"go_status={prior.get('go_status')}")
+            if prior.get("kegg_status") not in ("OK", "EMPTY_NO_ENRICHMENT"):
+                incompat_reasons.append(f"kegg_status={prior.get('kegg_status')}")
+            if prior.get("de_contrast_sha256") != de_sha:
+                incompat_reasons.append("de_contrast_sha256_mismatch")
+            if current_ranks_sha is not None and prior.get("ranks_sha256") != current_ranks_sha:
+                incompat_reasons.append("ranks_sha256_mismatch")
+            if not prior.get("ranks_sha256"):
+                incompat_reasons.append("missing_ranks_sha256")
+            if prior.get("gene_reference_version") != current_ref_ver:
+                incompat_reasons.append(f"ref_ver={prior.get('gene_reference_version')}!={current_ref_ver}")
+            if mock_gsea_runner is None and prior.get("kegg_rds_sha256", "") != current_kegg_sha:
+                incompat_reasons.append("kegg_rds_sha256_mismatch")
+            prior_sw = dict(prior.get("software_versions") or {})
+            if not prior_sw:
+                incompat_reasons.append("missing_software_versions")
+            elif expected_gsea_software_versions:
+                for sw_k, sw_v in expected_gsea_software_versions.items():
+                    if prior_sw.get(sw_k) != sw_v:
+                        incompat_reasons.append(f"software_{sw_k}_mismatch")
+            prior_rt_sw = dict(prior_ckpt_doc.get("software_versions") or {})
+            if mock_gsea_runner is None and prior_rt_sw.get("r_version") and software_versions.get("r_version"):
+                if prior_rt_sw.get("r_version") != software_versions.get("r_version"):
+                    incompat_reasons.append("r_version_mismatch")
+            prior_params = dict(prior.get("gsea_parameters") or {})
+            if expected_gsea_parameters:
+                for pk, pv in expected_gsea_parameters.items():
+                    if prior_params.get(pk) != pv:
+                        incompat_reasons.append(f"param_{pk}_mismatch")
+            for pk, pv in default_gsea_params.items():
+                if pk in prior_params and prior_params[pk] != pv:
+                    incompat_reasons.append(f"param_{pk}_mismatch")
+
+            if not incompat_reasons:
+                p_go = resume_dir / str(prior.get("go_csv", ""))
+                p_kegg = resume_dir / str(prior.get("kegg_csv", ""))
+                if (
+                    _verify_8c_csv(p_go, cr.contrast_id, str(prior.get("go_sha256", "")), int(prior.get("go_rows", -1)))
+                    and _verify_8c_csv(p_kegg, cr.contrast_id, str(prior.get("kegg_sha256", "")), int(prior.get("kegg_rows", -1)))
+                ):
+                    can_resume = True
+                else:
+                    log.info(f"Stage 8C checkpoint artifact verification failed for {cr.contrast_id}; re-running.")
+            else:
+                log.info(f"Stage 8C checkpoint incompatible for {cr.contrast_id} ({', '.join(incompat_reasons)}); re-running.")
+
+        if can_resume and prior is not None:
+            p_go = resume_dir / str(prior["go_csv"])
+            p_kegg = resume_dir / str(prior["kegg_csv"])
+            if p_go.resolve() != cr_go_path.resolve():
+                shutil.copy2(p_go, cr_go_path)
+            if p_kegg.resolve() != cr_kegg_path.resolve():
+                shutil.copy2(p_kegg, cr_kegg_path)
+            loaded_go = load_pathway_results_from_csv(cr_go_path) if int(prior.get("go_rows", 0)) > 0 else []
+            loaded_kegg = load_pathway_results_from_csv(cr_kegg_path) if int(prior.get("kegg_rows", 0)) > 0 else []
+            all_go_results.extend(loaded_go)
+            all_kegg_results.extend(loaded_kegg)
+            if r_res_cached is not None:
+                all_eligible_universe.extend(r_res_cached.statistically_eligible_universe)
+                all_retained_non_entrez.extend(r_res_cached.retained_non_entrez_genes)
+            artifacts[cr_go_path.name] = cr_go_path
+            artifacts[cr_kegg_path.name] = cr_kegg_path
+            resumed_count += 1
+            if prior.get("status") == "COMPLETED_EMPTY_PATHWAYS":
+                completed_empty_count += 1
+            ckpt_state["contrasts"][cr.contrast_id] = {**prior, "resumed_from_checkpoint": True}
+            _flush_8c_ckpt()
+            log.info(f"Stage 8C resumed verified checkpoint for contrast {cr.contrast_id}.")
+            continue
+
+        try:
+            if mock_gsea_runner is not None:
+                log.info(f"Invoking mock GSEA runner for contrast {cr.contrast_id}.")
+                cr_gsea = mock_gsea_runner(cr)
+            else:
+                log.info(f"Invoking official clusterProfiler preranked GSEA runner for contrast {cr.contrast_id}.")
+                cr_gsea = run_pathway_enrichment_for_contrast(
+                    contrast=cr,
+                    gene_reference=active_ref,
+                    r_binary_path=r_binary_path,
+                    timeout_seconds=timeout_seconds,
+                )
+        except Exception as exc:
+            log.warning(f"Stage 8C GSEA failed or timed out for contrast {cr.contrast_id}: {exc}")
+            st8c_errors.append(f"Contrast {cr.contrast_id}: {exc}")
+            failed_count += 1
+            ckpt_state["contrasts"][cr.contrast_id] = {
+                "contrast_id": cr.contrast_id,
+                "status": "FAILED",
+                "go_status": "ERROR",
+                "kegg_status": "ERROR",
+                "de_contrast_sha256": de_sha,
+                "ranks_sha256": current_ranks_sha or "",
+                "gene_reference_version": current_ref_ver,
+                "kegg_rds_sha256": current_kegg_sha,
+                "error_message": str(exc),
+            }
+            _flush_8c_ckpt()
+            continue
+
+        if cr_gsea is not None:
+            if gsea_dataset is None:
+                gsea_dataset = cr_gsea
+            all_go_results.extend(cr_gsea.go_results)
+            all_kegg_results.extend(cr_gsea.kegg_results)
+            all_eligible_universe.extend(cr_gsea.statistically_eligible_universe)
+            all_retained_non_entrez.extend(cr_gsea.retained_non_entrez_genes)
+
+            export_pathway_results_to_csv(cr_gsea.go_results, cr_go_path)
+            export_pathway_results_to_csv(cr_gsea.kegg_results, cr_kegg_path)
+            artifacts[cr_go_path.name] = cr_go_path
+            artifacts[cr_kegg_path.name] = cr_kegg_path
+
+            cr_prov = getattr(cr_gsea, "provenance", None)
+            gsea_params = dict(getattr(cr_prov, "gsea_parameters", None) or {})
+            go_st = str(gsea_params.get("go_status") or ("OK" if cr_gsea.go_results else "EMPTY_NO_ENRICHMENT"))
+            kegg_st = str(gsea_params.get("kegg_status") or ("OK" if cr_gsea.kegg_results else "EMPTY_NO_ENRICHMENT"))
+            if go_st == "ERROR" or kegg_st == "ERROR":
+                c_status = "FAILED"
+                failed_count += 1
+                st8c_errors.append(f"Contrast {cr.contrast_id}: go_status={go_st}, kegg_status={kegg_st}")
+            elif len(cr_gsea.go_results) == 0 and len(cr_gsea.kegg_results) == 0:
+                c_status = "COMPLETED_EMPTY_PATHWAYS"
+                completed_empty_count += 1
+            else:
+                c_status = "COMPLETED_WITH_RESULTS"
+
+            ckpt_state["contrasts"][cr.contrast_id] = {
+                "contrast_id": cr.contrast_id,
+                "status": c_status,
+                "go_status": go_st,
+                "kegg_status": kegg_st,
+                "de_contrast_sha256": de_sha,
+                "ranks_sha256": gsea_params.get("ranks_sha256") or (current_ranks_sha or ""),
+                "kegg_rds_sha256": gsea_params.get("kegg_rds_sha256", current_kegg_sha),
+                "gene_reference_version": getattr(cr_prov, "gene_reference_version", current_ref_ver),
+                "ranking_metric": getattr(cr_prov, "ranking_metric", "wald_statistic"),
+                "software_versions": dict(getattr(cr_prov, "software_packages", {}) or {}),
+                "gsea_parameters": gsea_params,
+                "go_csv": cr_go_path.name,
+                "go_sha256": sha256_file(cr_go_path),
+                "go_rows": len(cr_gsea.go_results),
+                "kegg_csv": cr_kegg_path.name,
+                "kegg_sha256": sha256_file(cr_kegg_path),
+                "kegg_rows": len(cr_gsea.kegg_results),
+                "resumed_from_checkpoint": False,
+            }
+            _flush_8c_ckpt()
+
+    artifacts["stage8c_checkpoints.json"] = ckpt_path
+    st8c_dur = time.perf_counter() - t0
+    st8c_end = datetime.now(timezone.utc).isoformat()
+    completed_total = len(contrast_results_list) - failed_count
+    st8c_status = (
+        StageStatus.PASSED
+        if (
+            failed_count == 0
+            and len(ckpt_state["contrasts"]) == len(contrast_results_list)
+            and (all_go_results or all_kegg_results or completed_empty_count > 0)
+        )
+        else StageStatus.FAILED
+    )
+
+    if all_go_results or all_kegg_results or st8c_status == StageStatus.PASSED:
+        go_path = run_dir / "gsea_go_bp_results.csv"
+        kegg_path = run_dir / "gsea_kegg_results.csv"
+        univ_path = run_dir / "statistically_eligible_universe.csv"
+        non_entrez_path = run_dir / "retained_non_entrez_genes.csv"
+
+        export_pathway_results_to_csv(all_go_results, go_path)
+        export_pathway_results_to_csv(all_kegg_results, kegg_path)
+        export_statistically_eligible_universe_to_csv(all_eligible_universe, univ_path)
+        export_retained_non_entrez_genes_to_csv(all_retained_non_entrez, non_entrez_path)
+
+        artifacts["gsea_go_bp_results.csv"] = go_path
+        artifacts["gsea_kegg_results.csv"] = kegg_path
+        artifacts["statistically_eligible_universe.csv"] = univ_path
+        artifacts["retained_non_entrez_genes.csv"] = non_entrez_path
+
+    rec = StageExecutionRecord(
+        stage_id="stage_8c_pathway",
+        stage_name="Pathway & Signaling GSEA",
+        status=st8c_status,
+        start_time_utc=st8c_start,
+        end_time_utc=st8c_end,
+        duration_seconds=st8c_dur,
+        output_files=("gsea_go_bp_results.csv", "gsea_kegg_results.csv", "statistically_eligible_universe.csv", "stage8c_checkpoints.json") if (all_go_results or all_kegg_results or st8c_status == StageStatus.PASSED) else ("stage8c_checkpoints.json",),
+        metrics={
+            "contrasts_evaluated": len(contrast_results_list),
+            "completed_contrasts": completed_total,
+            "go_pathways": len(all_go_results),
+            "kegg_pathways": len(all_kegg_results),
+            "eligible_universe": len(all_eligible_universe),
+            "resumed_contrasts": resumed_count,
+            "completed_empty_contrasts": completed_empty_count,
+            "failed_contrasts": failed_count,
+        },
+        errors=tuple(st8c_errors) if st8c_status == StageStatus.FAILED else (),
+    )
+    if st8c_status == StageStatus.PASSED:
+        log.info(f"Stage 8C GSEA finished across {len(contrast_results_list)} contrasts: {len(all_go_results)} GO BP pathways, {len(all_kegg_results)} KEGG pathways.")
+    else:
+        log.error(f"Stage 8C GSEA incomplete/failed: {completed_total}/{len(contrast_results_list)} completed, {failed_count} failed.")
+    return rec, gsea_dataset, all_go_results, all_kegg_results, all_eligible_universe, all_retained_non_entrez, st8c_errors
+
+
+def _execute_stage8d_evidence(
+    *,
+    run_dir: Path,
+    dataset_id: str,
+    registry: Any,
+    all_go_results: list[Any],
+    all_kegg_results: list[Any],
+    retain_per_contrast_stage8d_csvs: bool,
+    created_artifacts: dict[str, Path] | None = None,
+    logger: logging.Logger | None = None,
+) -> tuple[StageExecutionRecord, Any]:
+    """Execute Stage 8D evidence synthesis with atomic writes and verified storage optimization."""
+    log = logger or logging.getLogger(__name__)
+    import gc
+    artifacts = created_artifacts if created_artifacts is not None else {}
+    evidence_dataset: Any = None
+    t0 = time.perf_counter()
+    st8d_start = datetime.now(timezone.utc).isoformat()
+
+    pathway_results_all = list(all_go_results) + list(all_kegg_results) if (all_go_results or all_kegg_results) else []
+    pw_status = PathwayEvidenceStatus.AVAILABLE if pathway_results_all else PathwayEvidenceStatus.NOT_AVAILABLE
+
+    distinct_cids = sorted(list({r.contrast_id for r in registry.records}))
+    from src.pipeline.stage8_recovery import check_stage8d_storage_preflight
+    approx_genes = max(1, len(registry.records) // max(1, len(distinct_cids)))
+    preflight_info = check_stage8d_storage_preflight(
+        target_dir=run_dir,
+        num_contrasts=len(distinct_cids),
+        num_genes=approx_genes,
+        retain_per_contrast_stage8d_csvs=retain_per_contrast_stage8d_csvs,
+    )
+    log.info(
+        f"Stage 8D storage preflight passed: free={preflight_info['free_gb']} GB, "
+        f"est_required={preflight_info['estimated_required_gb']} GB."
+    )
+    ev_csv_path = run_dir / "chemical_gene_pathway_evidence.csv"
+    total_evidence_records = 0
+    all_qc_valid = True
+
+    if len(distinct_cids) <= 1:
+        ev_dataset, ev_qc = build_stage8d_evidence_pipeline(
+            registry=registry,
+            pathway_results=pathway_results_all if pathway_results_all else None,
+            pathway_status=pw_status,
+            contrast_id=None,
+            dataset_id=dataset_id,
+        )
+        evidence_dataset = ev_dataset
+        ev_tmp = run_dir / "chemical_gene_pathway_evidence.csv.tmp"
+        export_evidence_to_csv(ev_dataset, ev_tmp)
+        ev_tmp.replace(ev_csv_path)
+        artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
+        total_evidence_records = len(ev_dataset.records)
+        all_qc_valid = bool(ev_qc.is_valid)
+
+        for c_id in distinct_cids:
+            safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
+            if len(safe_cid) > 40:
+                cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
+                safe_cid = f"{safe_cid[:31]}_{cid_hash}"
+            c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
+            if retain_per_contrast_stage8d_csvs:
+                export_evidence_to_csv(ev_dataset, c_ev_path)
+                artifacts[c_ev_path.name] = c_ev_path
+    else:
+        pw_by_cid: dict[str, list[Any]] = {}
+        for pw in pathway_results_all:
+            pw_by_cid.setdefault(pw.contrast_id, []).append(pw)
+
+        ev_csv_tmp = run_dir / "chemical_gene_pathway_evidence.csv.tmp"
+        if ev_csv_tmp.exists():
+            ev_csv_tmp.unlink()
+
+        total_appended_rows = 0
+        stage8d_contrast_integrity: list[dict[str, Any]] = []
+        for idx, c_id in enumerate(distinct_cids):
+            c_pw = pw_by_cid.get(c_id, [])
+            c_pw_status = PathwayEvidenceStatus.AVAILABLE if c_pw else PathwayEvidenceStatus.NOT_AVAILABLE
+            c_dataset, c_qc = build_stage8d_evidence_pipeline(
+                registry=registry,
+                pathway_results=c_pw if c_pw else None,
+                pathway_status=c_pw_status,
+                contrast_id=c_id,
+                dataset_id=dataset_id,
+            )
+            safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
+            if len(safe_cid) > 40:
+                cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
+                safe_cid = f"{safe_cid[:31]}_{cid_hash}"
+            c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
+            c_ev_tmp = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv.tmp"
+            export_evidence_to_csv(c_dataset, c_ev_tmp)
+            c_sha = sha256_file(c_ev_tmp)
+
+            appended_rows = 0
+            with open(c_ev_tmp, "r", encoding="utf-8") as src_f, open(
+                ev_csv_tmp, "w" if idx == 0 else "a", encoding="utf-8"
+            ) as dst_f:
+                header_line = next(src_f, None)
+                if idx == 0 and header_line is not None:
+                    dst_f.write(header_line)
+                for line in src_f:
+                    dst_f.write(line)
+                    appended_rows += 1
+
+            if appended_rows != len(c_dataset.records):
+                raise RuntimeError(
+                    f"Stage 8D row-count mismatch for {c_id}: expected {len(c_dataset.records)}, appended {appended_rows}."
+                )
+            total_appended_rows += appended_rows
+            stage8d_contrast_integrity.append({
+                "contrast_id": c_id,
+                "rows": appended_rows,
+                "sha256": c_sha,
+                "retained_individual_csv": bool(retain_per_contrast_stage8d_csvs),
+            })
+
+            if retain_per_contrast_stage8d_csvs:
+                c_ev_tmp.replace(c_ev_path)
+                artifacts[c_ev_path.name] = c_ev_path
+            else:
+                c_ev_tmp.unlink(missing_ok=True)
+
+            total_evidence_records += len(c_dataset.records)
+            all_qc_valid = all_qc_valid and bool(c_qc.is_valid)
+            del c_dataset, c_qc
+            gc.collect()
+
+        if total_appended_rows != total_evidence_records:
+            raise RuntimeError(
+                f"Stage 8D combined row-count mismatch: expected {total_evidence_records}, appended {total_appended_rows}."
+            )
+        ev_csv_tmp.replace(ev_csv_path)
+        artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
+
+        stage8d_integrity_path = run_dir / "stage8d_evidence_integrity.json"
+        integrity_tmp = stage8d_integrity_path.with_suffix(".json.tmp")
+        integrity_tmp.write_text(
+            json.dumps(
+                {
+                    "total_evidence_records": total_evidence_records,
+                    "total_appended_rows": total_appended_rows,
+                    "master_csv_sha256": sha256_file(ev_csv_path),
+                    "retain_per_contrast_stage8d_csvs": bool(retain_per_contrast_stage8d_csvs),
+                    "contrasts": stage8d_contrast_integrity,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        integrity_tmp.replace(stage8d_integrity_path)
+        artifacts["stage8d_evidence_integrity.json"] = stage8d_integrity_path
+
+    st8d_dur = time.perf_counter() - t0
+    st8d_end = datetime.now(timezone.utc).isoformat()
+    rec = StageExecutionRecord(
+        stage_id="stage_8d_evidence",
+        stage_name="Compound-Gene-Pathway Evidence",
+        status=StageStatus.PASSED if all_qc_valid else StageStatus.FAILED,
+        start_time_utc=st8d_start,
+        end_time_utc=st8d_end,
+        duration_seconds=st8d_dur,
+        output_files=("chemical_gene_pathway_evidence.csv",),
+        metrics={
+            "total_evidence_records": total_evidence_records,
+            "pathway_evidence_status": str(pw_status),
+            "is_qc_valid": all_qc_valid,
+            "contrasts_evaluated": len(distinct_cids),
+        },
+        errors=() if all_qc_valid else ("Stage 8D evidence QC validation failed.",),
+    )
+    log.info(f"Stage 8D Evidence Synthesis finished: {total_evidence_records} evidence records across {len(distinct_cids)} contrasts.")
+    return rec, evidence_dataset
+
+
 def run_governed_pipeline(
     config: AnalysisRunConfig,
     gene_reference: GeneReference | None = None,
@@ -276,8 +808,8 @@ def run_governed_pipeline(
     )
     logger.info(f"Metadata validation completed: {meta_status} ({len(val_res.findings)} findings).")
 
-    # Halt if metadata is invalid and not forced
-    if not is_meta_valid and not config.force_route:
+    # Halt if metadata schema is invalid (never bypass Stage 3 schema invariants via force_route)
+    if not is_meta_valid:
         logger.error("Pipeline halting early due to invalid canonical metadata.")
         return _finalize_run(
             run_id=run_id,
@@ -388,9 +920,22 @@ def run_governed_pipeline(
             is_raw_reads_input = True
             st5_status = StageStatus.PASSED
         else:
-            logger.info(f"Reading raw count matrix from '{config.input_path}'.")
+            logger.info(f"Reading raw/estimated count matrix from '{config.input_path}'.")
             qc_rules = load_rules()
-            raw_matrix, matrix_findings = read_matrix(config.input_path, qc_rules)
+            declared_fmts = {
+                str(a.get("input_data_format") or "").strip().lower()
+                for a in sanitized_metadata.get("input_data_assets", [])
+                if isinstance(a, dict)
+            }
+            detected_fmts = {
+                str(getattr(r, "detected_format", "") or "").strip().lower()
+                for r in (route_plan.routing_results if route_plan is not None else ())
+            }
+            allow_frac = bool(
+                (declared_fmts & {"estimated_counts", "fractional_counts", "rsem_expected_counts", "salmon_numreads"})
+                or ("estimated_counts" in detected_fmts)
+            )
+            raw_matrix, matrix_findings = read_matrix(config.input_path, qc_rules, allow_fractional_counts=allow_frac)
             st5_status = StageStatus.PASSED
     except Exception as exc:
         logger.error(f"Input ingestion failed: {exc}", exc_info=True)
@@ -463,6 +1008,24 @@ def run_governed_pipeline(
             logger=logger,
             error_message="Single-cell/single-nucleus route is disabled or not READY_FOR_EXECUTION (set enable_single_cell_execution=True).",
         )
+
+    if is_raw_reads_input and config.enable_raw_read_execution and route_plan is not None and route_plan.status == "READY_FOR_EXECUTION":
+        q_res = dispatch_route_execution(route_plan)
+        qbridge_state = q_res.execution_state
+        if q_res.is_success and ("count_matrix" in q_res.artifacts or q_res.emitted_asset_path is not None):
+            if "count_matrix" in q_res.artifacts:
+                raw_matrix = q_res.artifacts["count_matrix"]
+            else:
+                qc_rules = load_rules()
+                raw_matrix, _ = read_matrix(Path(q_res.emitted_asset_path), qc_rules)
+            if q_res.emitted_asset_path is not None:
+                effective_input_path = Path(q_res.emitted_asset_path)
+                created_artifacts[effective_input_path.name] = effective_input_path
+            if "metadata" in q_res.artifacts:
+                sanitized_metadata = q_res.artifacts["metadata"]
+            is_raw_reads_input = False
+    else:
+        qbridge_state = "RAW_READ_ALIGNMENT_HANDOFF_REQUIRED"
 
     if processed_dataset is not None:
         # PROCESSED_EXPRESSION_PIPELINE: strictly block DESeq2 and mark raw-count QC NOT_APPLICABLE
@@ -622,11 +1185,6 @@ def run_governed_pipeline(
             )
 
     elif is_raw_reads_input:
-        # RAW_READ_PIPELINE: dispatches to quantification_bridge for alignment and featureCounts quantification
-        qbridge_state = "RAW_READ_ALIGNMENT_HANDOFF_REQUIRED"
-        if config.enable_raw_read_execution and route_plan is not None and route_plan.status == "READY_FOR_EXECUTION":
-            q_res = dispatch_route_execution(route_plan)
-            qbridge_state = q_res.execution_state
         stage_records["stage_6a_qc"] = StageExecutionRecord(
             stage_id="stage_6a_qc",
             stage_name="Bulk Raw-Count QC",
@@ -809,11 +1367,17 @@ def run_governed_pipeline(
         if sanitized_metadata.get("sequencing_assays"):
             assay_id = sanitized_metadata["sequencing_assays"][0].get("assay_id", "assay_1")
 
+        has_frac_counts = any(
+            isinstance(v, float) and not float(v).is_integer()
+            for col in raw_matrix.columns
+            for v in col[:50]
+        )
         qc_result = validate_bulk_counts(
             path=effective_input_path,
             metadata=sanitized_metadata,
             asset_id=asset_id,
             assay_id=assay_id,
+            allow_fractional_counts=has_frac_counts,
         )
         st6a_dur = time.perf_counter() - t0
         st6a_end = datetime.now(timezone.utc).isoformat()
@@ -944,9 +1508,8 @@ def run_governed_pipeline(
         )
         logger.info(f"Stage 7A Contrast Pairing finished: {len(eligible_contrasts)} eligible contrasts.")
 
-        # Check Biological Replication Guard (n >= 2)
-        has_under_replicated = any(not c.is_inferentially_eligible for c in contrast_dataset.contrasts)
-        if not eligible_contrasts or has_under_replicated:
+        # Check Biological Replication Guard (n >= 2): isolate blocked contrasts while allowing eligible contrasts
+        if not eligible_contrasts:
             logger.warning(
                 "Biological replication guard active: contrast(s) lack >= 2 independent biological replicates. "
                 "Halting inferential DESeq2 to prevent ungrounded claims."
@@ -1016,6 +1579,16 @@ def run_governed_pipeline(
         if mock_deseq2_runner is not None:
             logger.info("Invoking mock DESeq2 runner for testing.")
             de_dataset = mock_deseq2_runner(contrast_dataset)
+        elif has_frac_counts:
+            logger.info("Unrounded fractional/estimated counts detected; invoking edgeR TMM + limma-voom runner (no integer rounding, no TPM conflation).")
+            from src.differential_expression.limma_voom_runner import run_limma_voom_pipeline
+            de_dataset = run_limma_voom_pipeline(
+                contrast_dataset=contrast_dataset,
+                harmonized_dataset=harmonized,
+                sample_metadata=sanitized_metadata.get("samples", []),
+                r_binary_path=config.r_binary_path,
+                timeout_seconds=config.timeout_seconds,
+            )
         else:
             logger.info("Invoking official Bioconductor DESeq2 runner.")
             de_dataset = run_differential_expression(
@@ -1030,10 +1603,18 @@ def run_governed_pipeline(
         st7b_dur = time.perf_counter() - t0
         st7b_end = datetime.now(timezone.utc).isoformat()
 
-        contrast_results_list.extend(de_dataset.contrast_results)
-        blocked_contrast_results_list.extend(
-            cr for cr in getattr(de_dataset, "contrast_results", ()) if str(getattr(cr, "status", "ELIGIBLE")) != "ELIGIBLE"
+        eligible_cid_set = {c.contrast_id for c in eligible_contrasts}
+        all_de_contrasts = list(getattr(de_dataset, "contrast_results", ()))
+        contrast_results_list.extend(
+            cr for cr in all_de_contrasts
+            if cr.contrast_id in eligible_cid_set and str(getattr(cr, "status", "ELIGIBLE")) == "ELIGIBLE"
         )
+        blocked_contrast_results_list.extend(
+            cr for cr in all_de_contrasts
+            if cr.contrast_id not in eligible_cid_set or str(getattr(cr, "status", "ELIGIBLE")) != "ELIGIBLE"
+        )
+        if not contrast_results_list:
+            raise RuntimeError("DESeq2 produced zero eligible contrasts.")
         primary_cr = contrast_results_list[0]
 
         # Export Stage 7B DESeq2 CSV preserving GSM identifiers across all evaluated contrasts
@@ -1319,35 +1900,74 @@ def run_governed_pipeline(
                 sample_meta_rows = sanitized_metadata.get("samples", [])
                 sample_meta_df = pd.DataFrame(sample_meta_rows).set_index("sample_id") if sample_meta_rows else None
 
-                # Enforce training-partition isolation when training/held-out chemicals are specified
-                if (config.training_chemical_ids is not None or config.held_out_chemical_ids is not None) and not expr_df.empty:
-                    train_chems = {c.strip().lower() for c in (config.training_chemical_ids or ())}
-                    held_chems = {c.strip().lower() for c in (config.held_out_chemical_ids or ())}
-                    allowed_cids: set[str] = set()
-                    for exp in sanitized_metadata.get("exposures", []):
-                        cid = exp.get("condition_id")
-                        ag = exp.get("agent_name")
-                        ag_val = ag.get("normalized_value", ag.get("original_value")) if isinstance(ag, dict) else ag
-                        ag_l = str(ag_val or "").strip().lower()
-                        if ag_l in held_chems:
-                            continue
-                        if not train_chems or not ag_l or ag_l in train_chems:
-                            if cid:
-                                allowed_cids.add(cid)
-                    if sample_meta_df is not None and "condition_id" in sample_meta_df.columns:
-                        keep_sids = [
-                            sid for sid in expr_df.columns
-                            if sid in sample_meta_df.index and sample_meta_df.loc[sid, "condition_id"] in allowed_cids
-                        ]
-                        expr_df = expr_df[keep_sids]
+                # Enforce training-partition isolation (canonical IDs, mixtures, shared controls, study families)
+                if (
+                    config.training_chemical_ids is not None
+                    or config.held_out_chemical_ids is not None
+                    or config.training_study_family_ids is not None
+                    or config.held_out_study_family_ids is not None
+                ) and not expr_df.empty:
+                    train_chems = {c.strip().lower() for c in (config.training_chemical_ids or ()) if c.strip()}
+                    held_chems = {c.strip().lower() for c in (config.held_out_chemical_ids or ()) if c.strip()}
+                    train_fams = {f.strip().lower() for f in (config.training_study_family_ids or ()) if f.strip()}
+                    held_fams = {f.strip().lower() for f in (config.held_out_study_family_ids or ()) if f.strip()}
+                    study_fam_l = str(sanitized_metadata.get("study", {}).get("study_family_id") or config.dataset_id).strip().lower()
+                    if (held_fams and study_fam_l in held_fams) or (train_fams and study_fam_l not in train_fams):
+                        expr_df = expr_df.iloc[:, 0:0]
+                    else:
+                        cond_chems: dict[str, set[str]] = {}
+                        for exp in sanitized_metadata.get("exposures", []):
+                            cid = exp.get("condition_id")
+                            if not cid:
+                                continue
+                            s_tokens = cond_chems.setdefault(cid, set())
+                            for key in ("agent_name", "agent_identifier", "canonical_chemical_id", "dtxsid", "casrn"):
+                                v = exp.get(key)
+                                v_val = v.get("normalized_value", v.get("original_value")) if isinstance(v, dict) else v
+                                if v_val:
+                                    for part in str(v_val).replace("+", ";").replace("|", ";").split(";"):
+                                        p = part.strip().lower()
+                                        if p:
+                                            s_tokens.add(p)
+                        # Check shared controls linked to held-out treatments when training_chemical_ids is set
+                        held_out_cids = {cid for cid, toks in cond_chems.items() if toks & held_chems}
+                        shared_ctrl_cids: set[str] = set()
+                        if train_chems:
+                            for rel in sanitized_metadata.get("treatment_control_relationships", []):
+                                trt_cids = set(rel.get("treatment_condition_ids") or ())
+                                if trt_cids & held_out_cids:
+                                    shared_ctrl_cids.update(rel.get("matched_control_condition_ids") or ())
+
+                        allowed_cids: set[str] = set()
+                        all_cids = {c.get("condition_id") for c in sanitized_metadata.get("conditions", []) if c.get("condition_id")} | set(cond_chems.keys())
+                        for cid in all_cids:
+                            toks = cond_chems.get(cid, set())
+                            if toks & held_chems:
+                                continue
+                            if cid in shared_ctrl_cids and not toks:
+                                continue
+                            if train_chems and toks and not toks.issubset(train_chems):
+                                continue
+                            allowed_cids.add(cid)
+
+                        if sample_meta_df is not None and "condition_id" in sample_meta_df.columns:
+                            keep_sids = [
+                                sid for sid in expr_df.columns
+                                if sid in sample_meta_df.index and sample_meta_df.loc[sid, "condition_id"] in allowed_cids
+                            ]
+                            expr_df = expr_df[keep_sids]
 
                 net, coresp_summary = analyze_within_study_coexpression(
                     expression_matrix=expr_df,
                     study_id=config.dataset_id,
                     sample_metadata=sample_meta_df,
                 )
-                if config.held_out_chemical_ids:
-                    is_iso, iso_violations = verify_partition_isolation(net, set(config.held_out_chemical_ids))
+                if config.held_out_chemical_ids or config.held_out_study_family_ids:
+                    is_iso, iso_violations = verify_partition_isolation(
+                        net,
+                        set(config.held_out_chemical_ids or ()),
+                        held_out_study_families=set(config.held_out_study_family_ids or ()),
+                    )
                     if not is_iso:
                         raise RuntimeError(f"Stage 8B partition isolation violation: {iso_violations}")
                 network_summary = coresp_summary
@@ -1423,278 +2043,30 @@ def run_governed_pipeline(
     st8c_errors: list[str] = []
 
     if config.enable_stage8c and contrast_results_list:
-        import shutil
-        from src.features.compound_pathway.runner import load_pathway_results_from_csv
-        from src.features.pathway.r_bridge import DEFAULT_KEGG_RDS_PATH
-        from src.features.pathway.ranking import GeneRankingBuilder
-        from src.features.pathway.mapping import EnsemblToEntrezAdapter
-
-        t0 = time.perf_counter()
-        st8c_start = datetime.now(timezone.utc).isoformat()
-        expected_pathway_cols = {
-            "contrast_id", "source_database", "pathway_id", "pathway_name",
-            "enrichment_score", "normalized_enrichment_score", "p_value",
-            "adjusted_p_value", "pathway_size", "direction", "ranking_metric",
-        }
-
-        def _compute_de_contrast_sha256(_cr: Any) -> str:
-            h = hashlib.sha256()
-            h.update(str(_cr.contrast_id).encode("utf-8"))
-            rows = sorted(
-                (
-                    str(g.canonical_gene_id),
-                    f"{g.wald_statistic!r}",
-                    f"{g.p_value!r}",
-                    f"{g.adjusted_p_value_bh!r}",
-                )
-                for g in getattr(_cr, "gene_results", ())
-            )
-            for r_tup in rows:
-                h.update("|".join(r_tup).encode("utf-8"))
-            return h.hexdigest()
-
-        def _verify_8c_csv(csv_p: Path, exp_cid: str, exp_sha: str, exp_rows: int) -> bool:
-            if not csv_p.is_file() or sha256_file(csv_p) != exp_sha:
-                return False
-            try:
-                with open(csv_p, "r", encoding="utf-8", newline="") as f:
-                    rd = csv.reader(f)
-                    hdr = next(rd, None)
-                    if not hdr or not expected_pathway_cols.issubset(set(hdr)):
-                        return False
-                    cid_idx = hdr.index("contrast_id")
-                    cnt = 0
-                    for row in rd:
-                        if row[cid_idx] != exp_cid:
-                            return False
-                        cnt += 1
-                    return cnt == exp_rows
-            except Exception:
-                return False
-
-        ckpt_path = run_dir / "stage8c_checkpoints.json"
-        resume_dir = config.resume_stage8c_from_dir or (run_dir if ckpt_path.exists() else None)
-        prior_ckpts: dict[str, dict[str, Any]] = {}
-        if resume_dir is not None and (resume_dir / "stage8c_checkpoints.json").is_file():
-            try:
-                prior_ckpts = json.loads((resume_dir / "stage8c_checkpoints.json").read_text(encoding="utf-8")).get("contrasts", {})
-            except Exception:
-                prior_ckpts = {}
-
-        active_ref = (gene_reference or _get_cached_gene_reference()) if mock_gsea_runner is None else None
-        current_ref_ver = getattr(active_ref, "reference_version", "ensembl_human_genes_v112") if active_ref is not None else "mock"
-        current_kegg_sha = sha256_file(DEFAULT_KEGG_RDS_PATH) if (mock_gsea_runner is None and DEFAULT_KEGG_RDS_PATH.is_file()) else ""
-
-        ckpt_state: dict[str, Any] = {
-            "dataset_id": config.dataset_id,
-            "run_id": run_id,
-            "software_versions": software_versions,
-            "contrasts": {},
-        }
-        resumed_count = 0
-        completed_empty_count = 0
-        failed_count = 0
-
-        def _flush_8c_ckpt() -> None:
-            tmp_p = ckpt_path.with_suffix(".json.tmp")
-            tmp_p.write_text(json.dumps(ckpt_state, indent=2), encoding="utf-8")
-            tmp_p.replace(ckpt_path)
-
-        for cr in contrast_results_list:
-            safe_cid = re.sub(r"[^\w\-.]", "_", cr.contrast_id)
-            if len(safe_cid) > 40:
-                cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
-                safe_cid = f"{safe_cid[:31]}_{cid_hash}"
-            cr_go_path = run_dir / f"gsea_go_bp_{safe_cid}.csv"
-            cr_kegg_path = run_dir / f"gsea_kegg_{safe_cid}.csv"
-            de_sha = _compute_de_contrast_sha256(cr)
-
-            # Check verified checkpoint before skipping
-            prior = prior_ckpts.get(cr.contrast_id)
-            can_resume = False
-            if (
-                prior is not None
-                and resume_dir is not None
-                and prior.get("status") in ("COMPLETED_WITH_RESULTS", "COMPLETED_EMPTY_PATHWAYS")
-                and prior.get("go_status") in ("OK", "EMPTY_NO_ENRICHMENT")
-                and prior.get("kegg_status") in ("OK", "EMPTY_NO_ENRICHMENT")
-                and prior.get("de_contrast_sha256") == de_sha
-                and (mock_gsea_runner is not None or (
-                    prior.get("gene_reference_version") == current_ref_ver
-                    and prior.get("kegg_rds_sha256", "") == current_kegg_sha
-                ))
-            ):
-                p_go = resume_dir / str(prior.get("go_csv", ""))
-                p_kegg = resume_dir / str(prior.get("kegg_csv", ""))
-                if (
-                    _verify_8c_csv(p_go, cr.contrast_id, str(prior.get("go_sha256", "")), int(prior.get("go_rows", -1)))
-                    and _verify_8c_csv(p_kegg, cr.contrast_id, str(prior.get("kegg_sha256", "")), int(prior.get("kegg_rows", -1)))
-                ):
-                    can_resume = True
-                else:
-                    logger.info(f"Stage 8C checkpoint artifact verification failed for {cr.contrast_id}; re-running.")
-            elif prior is not None and resume_dir is not None:
-                logger.info(
-                    f"Stage 8C checkpoint not resumable for {cr.contrast_id}: "
-                    f"status={prior.get('status')}, go_status={prior.get('go_status')}, "
-                    f"kegg_status={prior.get('kegg_status')}, de_match={prior.get('de_contrast_sha256') == de_sha}"
-                )
-
-            if can_resume and prior is not None:
-                p_go = resume_dir / str(prior["go_csv"])
-                p_kegg = resume_dir / str(prior["kegg_csv"])
-                if p_go.resolve() != cr_go_path.resolve():
-                    shutil.copy2(p_go, cr_go_path)
-                if p_kegg.resolve() != cr_kegg_path.resolve():
-                    shutil.copy2(p_kegg, cr_kegg_path)
-                loaded_go = load_pathway_results_from_csv(cr_go_path) if int(prior.get("go_rows", 0)) > 0 else []
-                loaded_kegg = load_pathway_results_from_csv(cr_kegg_path) if int(prior.get("kegg_rows", 0)) > 0 else []
-                all_go_results.extend(loaded_go)
-                all_kegg_results.extend(loaded_kegg)
-                if active_ref is not None:
-                    r_metric = getattr(cr, "test_statistic_type", None) or ("moderated_t" if getattr(cr, "de_version", "") == "limma_trend_v1" else "wald_statistic")
-                    r_res = GeneRankingBuilder(EnsemblToEntrezAdapter(gene_reference=active_ref), ranking_metric_name=r_metric).build_ranking(cr)
-                    all_eligible_universe.extend(r_res.statistically_eligible_universe)
-                    all_retained_non_entrez.extend(r_res.retained_non_entrez_genes)
-                created_artifacts[cr_go_path.name] = cr_go_path
-                created_artifacts[cr_kegg_path.name] = cr_kegg_path
-                resumed_count += 1
-                if prior.get("status") == "COMPLETED_EMPTY_PATHWAYS":
-                    completed_empty_count += 1
-                ckpt_state["contrasts"][cr.contrast_id] = {**prior, "resumed_from_checkpoint": True}
-                _flush_8c_ckpt()
-                logger.info(f"Stage 8C resumed verified checkpoint for contrast {cr.contrast_id}.")
-                continue
-
-            try:
-                if mock_gsea_runner is not None:
-                    logger.info(f"Invoking mock GSEA runner for contrast {cr.contrast_id}.")
-                    cr_gsea = mock_gsea_runner(cr)
-                else:
-                    logger.info(f"Invoking official clusterProfiler preranked GSEA runner for contrast {cr.contrast_id}.")
-                    cr_gsea = run_pathway_enrichment_for_contrast(
-                        contrast=cr,
-                        gene_reference=active_ref,
-                        r_binary_path=config.r_binary_path,
-                        timeout_seconds=config.timeout_seconds,
-                    )
-            except Exception as exc:
-                logger.warning(f"Stage 8C GSEA failed or timed out for contrast {cr.contrast_id}: {exc}")
-                st8c_errors.append(f"Contrast {cr.contrast_id}: {exc}")
-                failed_count += 1
-                ckpt_state["contrasts"][cr.contrast_id] = {
-                    "contrast_id": cr.contrast_id,
-                    "status": "FAILED",
-                    "go_status": "ERROR",
-                    "kegg_status": "ERROR",
-                    "de_contrast_sha256": de_sha,
-                    "gene_reference_version": current_ref_ver,
-                    "kegg_rds_sha256": current_kegg_sha,
-                    "error_message": str(exc),
-                }
-                _flush_8c_ckpt()
-                continue
-
-            if cr_gsea is not None:
-                if gsea_dataset is None:
-                    gsea_dataset = cr_gsea
-                all_go_results.extend(cr_gsea.go_results)
-                all_kegg_results.extend(cr_gsea.kegg_results)
-                all_eligible_universe.extend(cr_gsea.statistically_eligible_universe)
-                all_retained_non_entrez.extend(cr_gsea.retained_non_entrez_genes)
-
-                export_pathway_results_to_csv(cr_gsea.go_results, cr_go_path)
-                export_pathway_results_to_csv(cr_gsea.kegg_results, cr_kegg_path)
-                created_artifacts[cr_go_path.name] = cr_go_path
-                created_artifacts[cr_kegg_path.name] = cr_kegg_path
-
-                cr_prov = getattr(cr_gsea, "provenance", None)
-                gsea_params = dict(getattr(cr_prov, "gsea_parameters", None) or {})
-                go_st = str(gsea_params.get("go_status") or ("OK" if cr_gsea.go_results else "EMPTY_NO_ENRICHMENT"))
-                kegg_st = str(gsea_params.get("kegg_status") or ("OK" if cr_gsea.kegg_results else "EMPTY_NO_ENRICHMENT"))
-                if go_st == "ERROR" or kegg_st == "ERROR":
-                    c_status = "FAILED"
-                    failed_count += 1
-                elif len(cr_gsea.go_results) == 0 and len(cr_gsea.kegg_results) == 0:
-                    c_status = "COMPLETED_EMPTY_PATHWAYS"
-                    completed_empty_count += 1
-                else:
-                    c_status = "COMPLETED_WITH_RESULTS"
-
-                ckpt_state["contrasts"][cr.contrast_id] = {
-                    "contrast_id": cr.contrast_id,
-                    "status": c_status,
-                    "go_status": go_st,
-                    "kegg_status": kegg_st,
-                    "de_contrast_sha256": de_sha,
-                    "ranks_sha256": gsea_params.get("ranks_sha256", ""),
-                    "kegg_rds_sha256": gsea_params.get("kegg_rds_sha256", current_kegg_sha),
-                    "gene_reference_version": getattr(cr_prov, "gene_reference_version", current_ref_ver),
-                    "ranking_metric": getattr(cr_prov, "ranking_metric", "wald_statistic"),
-                    "software_versions": dict(getattr(cr_prov, "software_packages", {}) or {}),
-                    "gsea_parameters": gsea_params,
-                    "go_csv": cr_go_path.name,
-                    "go_sha256": sha256_file(cr_go_path),
-                    "go_rows": len(cr_gsea.go_results),
-                    "kegg_csv": cr_kegg_path.name,
-                    "kegg_sha256": sha256_file(cr_kegg_path),
-                    "kegg_rows": len(cr_gsea.kegg_results),
-                    "resumed_from_checkpoint": False,
-                }
-                _flush_8c_ckpt()
-
-        created_artifacts["stage8c_checkpoints.json"] = ckpt_path
-
-        st8c_dur = time.perf_counter() - t0
-        st8c_end = datetime.now(timezone.utc).isoformat()
-        st8c_status = StageStatus.PASSED if (all_go_results or all_kegg_results or (failed_count == 0 and completed_empty_count > 0)) else StageStatus.FAILED
-
-        if st8c_status == StageStatus.PASSED:
-            go_path = run_dir / "gsea_go_bp_results.csv"
-            kegg_path = run_dir / "gsea_kegg_results.csv"
-            univ_path = run_dir / "statistically_eligible_universe.csv"
-            non_entrez_path = run_dir / "retained_non_entrez_genes.csv"
-
-            export_pathway_results_to_csv(all_go_results, go_path)
-            export_pathway_results_to_csv(all_kegg_results, kegg_path)
-            export_statistically_eligible_universe_to_csv(all_eligible_universe, univ_path)
-            export_retained_non_entrez_genes_to_csv(all_retained_non_entrez, non_entrez_path)
-
-            created_artifacts["gsea_go_bp_results.csv"] = go_path
-            created_artifacts["gsea_kegg_results.csv"] = kegg_path
-            created_artifacts["statistically_eligible_universe.csv"] = univ_path
-            created_artifacts["retained_non_entrez_genes.csv"] = non_entrez_path
-
-            stage_records["stage_8c_pathway"] = StageExecutionRecord(
-                stage_id="stage_8c_pathway",
-                stage_name="Pathway & Signaling GSEA",
-                status=StageStatus.PASSED,
-                start_time_utc=st8c_start,
-                end_time_utc=st8c_end,
-                duration_seconds=st8c_dur,
-                output_files=("gsea_go_bp_results.csv", "gsea_kegg_results.csv", "statistically_eligible_universe.csv", "stage8c_checkpoints.json"),
-                metrics={
-                    "contrasts_evaluated": len(contrast_results_list),
-                    "go_pathways": len(all_go_results),
-                    "kegg_pathways": len(all_kegg_results),
-                    "eligible_universe": len(all_eligible_universe),
-                    "resumed_contrasts": resumed_count,
-                    "completed_empty_contrasts": completed_empty_count,
-                    "failed_contrasts": failed_count,
-                },
-                warnings=tuple(st8c_errors) if st8c_errors else (),
-            )
-            logger.info(f"Stage 8C GSEA finished across {len(contrast_results_list)} contrasts: {len(all_go_results)} GO BP pathways, {len(all_kegg_results)} KEGG pathways.")
-        else:
-            stage_records["stage_8c_pathway"] = StageExecutionRecord(
-                stage_id="stage_8c_pathway",
-                stage_name="Pathway & Signaling GSEA",
-                status=StageStatus.FAILED,
-                start_time_utc=st8c_start,
-                end_time_utc=st8c_end,
-                duration_seconds=st8c_dur,
-                errors=tuple(st8c_errors) if st8c_errors else ("GSEA execution failed or timed out.",),
-            )
+        (
+            stage_records["stage_8c_pathway"],
+            gsea_dataset,
+            all_go_results,
+            all_kegg_results,
+            all_eligible_universe,
+            all_retained_non_entrez,
+            st8c_errors,
+        ) = _execute_stage8c_pathway(
+            run_dir=run_dir,
+            dataset_id=config.dataset_id,
+            run_id=run_id,
+            contrast_results_list=contrast_results_list,
+            software_versions=software_versions,
+            gene_reference=gene_reference,
+            r_binary_path=config.r_binary_path,
+            timeout_seconds=config.timeout_seconds,
+            resume_stage8c_from_dir=config.resume_stage8c_from_dir,
+            expected_gsea_software_versions=config.expected_gsea_software_versions,
+            expected_gsea_parameters=config.expected_gsea_parameters,
+            mock_gsea_runner=mock_gsea_runner,
+            created_artifacts=created_artifacts,
+            logger=logger,
+        )
     else:
         stage_records["stage_8c_pathway"] = StageExecutionRecord(
             stage_id="stage_8c_pathway",
@@ -1708,153 +2080,16 @@ def run_governed_pipeline(
     # 17. Stage 8D: Compound-Gene-Pathway Evidence Synthesis (memory-bounded per-contrast streaming)
     evidence_dataset: Any = None
     if config.enable_stage8d and registry is not None:
-        import gc
-
-        t0 = time.perf_counter()
-        st8d_start = datetime.now(timezone.utc).isoformat()
-
-        pathway_results_all = []
-        pw_status = PathwayEvidenceStatus.NOT_AVAILABLE
-        if all_go_results or all_kegg_results:
-            pathway_results_all = list(all_go_results) + list(all_kegg_results)
-            pw_status = PathwayEvidenceStatus.AVAILABLE if pathway_results_all else PathwayEvidenceStatus.NOT_AVAILABLE
-
-        distinct_cids = sorted(list({r.contrast_id for r in registry.records}))
-        ev_csv_path = run_dir / "chemical_gene_pathway_evidence.csv"
-        total_evidence_records = 0
-        all_qc_valid = True
-
-        if len(distinct_cids) <= 1:
-            ev_dataset, ev_qc = build_stage8d_evidence_pipeline(
-                registry=registry,
-                pathway_results=pathway_results_all if pathway_results_all else None,
-                pathway_status=pw_status,
-                contrast_id=None,
-                dataset_id=config.dataset_id,
-            )
-            evidence_dataset = ev_dataset
-            export_evidence_to_csv(ev_dataset, ev_csv_path)
-            created_artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
-            total_evidence_records = len(ev_dataset.records)
-            all_qc_valid = bool(ev_qc.is_valid)
-
-            for c_id in distinct_cids:
-                safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
-                if len(safe_cid) > 40:
-                    cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
-                    safe_cid = f"{safe_cid[:31]}_{cid_hash}"
-                c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
-                if config.retain_per_contrast_stage8d_csvs:
-                    export_evidence_to_csv(ev_dataset, c_ev_path)
-                    created_artifacts[c_ev_path.name] = c_ev_path
-        else:
-            pw_by_cid: dict[str, list[Any]] = {}
-            for pw in pathway_results_all:
-                pw_by_cid.setdefault(pw.contrast_id, []).append(pw)
-
-            ev_csv_tmp = run_dir / "chemical_gene_pathway_evidence.csv.tmp"
-            if ev_csv_tmp.exists():
-                ev_csv_tmp.unlink()
-
-            total_appended_rows = 0
-            stage8d_contrast_integrity: list[dict[str, Any]] = []
-            for idx, c_id in enumerate(distinct_cids):
-                c_pw = pw_by_cid.get(c_id, [])
-                c_pw_status = PathwayEvidenceStatus.AVAILABLE if c_pw else PathwayEvidenceStatus.NOT_AVAILABLE
-                c_dataset, c_qc = build_stage8d_evidence_pipeline(
-                    registry=registry,
-                    pathway_results=c_pw if c_pw else None,
-                    pathway_status=c_pw_status,
-                    contrast_id=c_id,
-                    dataset_id=config.dataset_id,
-                )
-                safe_cid = re.sub(r"[^\w\-.]", "_", c_id)
-                if len(safe_cid) > 40:
-                    cid_hash = hashlib.sha256(safe_cid.encode()).hexdigest()[:8]
-                    safe_cid = f"{safe_cid[:31]}_{cid_hash}"
-                c_ev_path = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv"
-                c_ev_tmp = run_dir / f"chemical_gene_pathway_evidence_{safe_cid}.csv.tmp"
-                export_evidence_to_csv(c_dataset, c_ev_tmp)
-                c_sha = sha256_file(c_ev_tmp)
-
-                # Stream-append per-contrast CSV into master temp CSV with exact row-count verification
-                appended_rows = 0
-                with open(c_ev_tmp, "r", encoding="utf-8") as src_f, open(
-                    ev_csv_tmp, "w" if idx == 0 else "a", encoding="utf-8"
-                ) as dst_f:
-                    header_line = next(src_f, None)
-                    if idx == 0 and header_line is not None:
-                        dst_f.write(header_line)
-                    for line in src_f:
-                        dst_f.write(line)
-                        appended_rows += 1
-
-                if appended_rows != len(c_dataset.records):
-                    raise RuntimeError(
-                        f"Stage 8D row-count mismatch for {c_id}: expected {len(c_dataset.records)}, appended {appended_rows}."
-                    )
-                total_appended_rows += appended_rows
-                stage8d_contrast_integrity.append({
-                    "contrast_id": c_id,
-                    "rows": appended_rows,
-                    "sha256": c_sha,
-                    "retained_individual_csv": bool(config.retain_per_contrast_stage8d_csvs),
-                })
-
-                if config.retain_per_contrast_stage8d_csvs:
-                    c_ev_tmp.replace(c_ev_path)
-                    created_artifacts[c_ev_path.name] = c_ev_path
-                else:
-                    c_ev_tmp.unlink(missing_ok=True)
-
-                total_evidence_records += len(c_dataset.records)
-                all_qc_valid = all_qc_valid and bool(c_qc.is_valid)
-                del c_dataset, c_qc
-                gc.collect()
-
-            if total_appended_rows != total_evidence_records:
-                raise RuntimeError(
-                    f"Stage 8D combined row-count mismatch: expected {total_evidence_records}, appended {total_appended_rows}."
-                )
-            ev_csv_tmp.replace(ev_csv_path)
-            created_artifacts["chemical_gene_pathway_evidence.csv"] = ev_csv_path
-
-            stage8d_integrity_path = run_dir / "stage8d_evidence_integrity.json"
-            stage8d_integrity_path.write_text(
-                json.dumps(
-                    {
-                        "total_evidence_records": total_evidence_records,
-                        "total_appended_rows": total_appended_rows,
-                        "master_csv_sha256": sha256_file(ev_csv_path),
-                        "retain_per_contrast_stage8d_csvs": bool(config.retain_per_contrast_stage8d_csvs),
-                        "contrasts": stage8d_contrast_integrity,
-                    },
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
-            created_artifacts["stage8d_evidence_integrity.json"] = stage8d_integrity_path
-
-        st8d_dur = time.perf_counter() - t0
-        st8d_end = datetime.now(timezone.utc).isoformat()
-
-        stage_records["stage_8d_evidence"] = StageExecutionRecord(
-            stage_id="stage_8d_evidence",
-            stage_name="Compound-Gene-Pathway Evidence",
-            status=StageStatus.PASSED if all_qc_valid else StageStatus.FAILED,
-            start_time_utc=st8d_start,
-            end_time_utc=st8d_end,
-            duration_seconds=st8d_dur,
-            output_files=("chemical_gene_pathway_evidence.csv",),
-            metrics={
-                "total_evidence_records": total_evidence_records,
-                "pathway_evidence_status": str(pw_status),
-                "is_qc_valid": all_qc_valid,
-                "contrasts_evaluated": len(distinct_cids),
-            },
-            errors=() if all_qc_valid else ("Stage 8D evidence QC validation failed.",),
+        stage_records["stage_8d_evidence"], evidence_dataset = _execute_stage8d_evidence(
+            run_dir=run_dir,
+            dataset_id=config.dataset_id,
+            registry=registry,
+            all_go_results=all_go_results,
+            all_kegg_results=all_kegg_results,
+            retain_per_contrast_stage8d_csvs=config.retain_per_contrast_stage8d_csvs,
+            created_artifacts=created_artifacts,
+            logger=logger,
         )
-        logger.info(f"Stage 8D Evidence Synthesis finished: {total_evidence_records} evidence records across {len(distinct_cids)} contrasts.")
     else:
         stage_records["stage_8d_evidence"] = StageExecutionRecord(
             stage_id="stage_8d_evidence",
