@@ -403,3 +403,26 @@ def test_rank_deficient_batch_design_blocked():
     res = DesignResolver.resolve(contrast, meta)
     assert res.status == ContrastStatus.BLOCKED
     assert any(f.rule_id in ("rank_deficient_design", "insufficient_residual_degrees_of_freedom") for f in res.findings)
+
+
+def test_partially_crossed_batch_insufficient_shared_replication_needs_review():
+    """Partially crossed batch leaving <2 shared-batch replicates in an arm -> NEEDS_REVIEW."""
+    contrast = make_test_contrast(
+        treatment_samples=("t1", "t2"),
+        control_samples=("c1", "c2", "c3", "c4"),
+        treatment_bio_reps=("rep_t1", "rep_t2"),
+        control_bio_reps=("rep_c1", "rep_c2", "rep_c3", "rep_c4"),
+        biological_sources=("source_A",),
+    )
+    meta = {
+        "t1": {"sample_id": "t1", "sequencing_batch_id": "batch_1", "biological_replicate_id": "rep_t1"},
+        "t2": {"sample_id": "t2", "sequencing_batch_id": "batch_2", "biological_replicate_id": "rep_t2"},
+        "c1": {"sample_id": "c1", "sequencing_batch_id": "batch_1", "biological_replicate_id": "rep_c1"},
+        "c2": {"sample_id": "c2", "sequencing_batch_id": "batch_1", "biological_replicate_id": "rep_c2"},
+        "c3": {"sample_id": "c3", "sequencing_batch_id": "batch_1", "biological_replicate_id": "rep_c3"},
+        "c4": {"sample_id": "c4", "sequencing_batch_id": "batch_1", "biological_replicate_id": "rep_c4"},
+    }
+    res = DesignResolver.resolve(contrast, meta)
+    assert res.status == ContrastStatus.NEEDS_REVIEW
+    assert res.formula == "~ batch + condition"
+    assert any(f.rule_id == "partially_crossed_batch_insufficient_shared_replication" for f in res.findings)

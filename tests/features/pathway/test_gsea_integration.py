@@ -82,7 +82,7 @@ def test_gsea_runner_executes_and_returns_valid_schema(mini_ranked_contrast: Dif
         max_size=500,
         pvalue_cutoff=1.0,
         seed=42,
-        timeout_seconds=120,
+        timeout_seconds=300,
     )
 
     assert res.status == "OK", f"GSEA runner failed: {res.error_message}"

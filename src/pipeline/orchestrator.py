@@ -441,6 +441,7 @@ def run_governed_pipeline(
     )
 
     contrast_results_list: list[DifferentialExpressionContrastResult] = []
+    blocked_contrast_results_list: list[DifferentialExpressionContrastResult] = []
 
     # 8. Route-Specific Execution Handlers
     if is_single_cell_route and raw_matrix is None:
@@ -519,6 +520,9 @@ def run_governed_pipeline(
             st7b_dur = time.perf_counter() - t0_de
             st7b_end = datetime.now(timezone.utc).isoformat()
             contrast_results_list.extend(de_dataset.eligible_results)
+            blocked_contrast_results_list.extend(
+                cr for cr in de_dataset.contrast_results if str(cr.status) != "ELIGIBLE"
+            )
             if not contrast_results_list:
                 raise RuntimeError("limma-trend produced zero eligible contrasts.")
 
@@ -1025,6 +1029,9 @@ def run_governed_pipeline(
         st7b_end = datetime.now(timezone.utc).isoformat()
 
         contrast_results_list.extend(de_dataset.contrast_results)
+        blocked_contrast_results_list.extend(
+            cr for cr in getattr(de_dataset, "contrast_results", ()) if str(getattr(cr, "status", "ELIGIBLE")) != "ELIGIBLE"
+        )
         primary_cr = contrast_results_list[0]
 
         # Export Stage 7B DESeq2 CSV preserving GSM identifiers across all evaluated contrasts
@@ -1109,8 +1116,7 @@ def run_governed_pipeline(
             for s in sanitized_metadata.get("samples", [])
             if isinstance(s, dict) and s.get("sample_id")
         }
-        _design_records: list[dict[str, Any]] = []
-        for _cr in contrast_results_list:
+        def _build_design_record(_cr: Any) -> dict[str, Any]:
             _formula = str(getattr(_cr, "design_formula", "") or "")
             _covs = [
                 cov for cov in ("biological_source", "batch")
@@ -1137,9 +1143,10 @@ def run_governed_pipeline(
                         "organoid_context_id": _meta_val(_sm.get("organoid_context_id")),
                         "collection_age": _meta_val(_sm.get("developmental_age_or_stage_at_collection")),
                     })
-            _design_records.append({
+            return {
                 "contrast_id": _cr.contrast_id,
                 "relationship_id": getattr(_cr, "relationship_id", None),
+                "status": str(getattr(_cr, "status", "ELIGIBLE")),
                 "analysis_method": getattr(_cr, "analysis_method", None) or ("limma_trend" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else "deseq2_wald"),
                 "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("moderated_t" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else "wald"),
                 "design_formula": _formula,
@@ -1152,7 +1159,10 @@ def run_governed_pipeline(
                 "biological_source_ids": list(getattr(_cr, "biological_source_ids", ()) or ()),
                 "organoid_context_ids": list(getattr(_cr, "organoid_context_ids", ()) or ()),
                 "sample_design_matrix": _design_matrix,
-            })
+            }
+
+        _design_records = [_build_design_record(_cr) for _cr in contrast_results_list]
+        _blocked_design_records = [_build_design_record(_cr) for _cr in blocked_contrast_results_list]
 
         _design_evidence_payload = {
             "run_id": run_id,
@@ -1162,6 +1172,7 @@ def run_governed_pipeline(
             "metadata_sha256": metadata_sha256,
             "software_versions": software_versions,
             "contrasts": _design_records,
+            "blocked_contrasts": _blocked_design_records,
         }
         _design_ev_path = run_dir / "statistical_design_evidence.json"
         _design_ev_path.write_text(json.dumps(_design_evidence_payload, indent=2), encoding="utf-8")

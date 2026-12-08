@@ -210,6 +210,11 @@ entities:
       technical_replicate_id: {type: value_record, requirement: conditionally_required_when_applicable}
       developmental_age_or_stage_at_collection: {type: value_record, requirement: required}
       collection_time_relative_to_exposure: {type: value_record, requirement: conditionally_required_for_exposed_samples}
+      experimental_batch_id: {type: value_record, requirement: optional}
+      sequencing_batch_id: {type: value_record, requirement: optional}
+      batch_id: {type: value_record, requirement: optional}
+      processing_batch_id: {type: value_record, requirement: optional}
+      library_prep_batch_id: {type: value_record, requirement: optional}
       metadata_validation_status: {type: string, allowed_ref: validation_status}
 
   exposures:

@@ -488,6 +488,36 @@ class DesignResolver:
                         status=ContrastStatus.BLOCKED,
                         findings=tuple(findings),
                     )
+                shared_batches = trt_batches & ctrl_batches
+                shared_trt_reps = len({get_bio_rep(s, True) for s in trt_samples if sample_batches[s] in shared_batches})
+                shared_ctrl_reps = len({get_bio_rep(s, False) for s in ctrl_samples if sample_batches[s] in shared_batches})
+                if shared_trt_reps < 2 or shared_ctrl_reps < 2:
+                    findings.append(
+                        Finding(
+                            severity=Severity.REVIEW,
+                            rule_id="partially_crossed_batch_insufficient_shared_replication",
+                            entity_type="contrast",
+                            entity_id=contrast.contrast_id,
+                            path="experimental_batch_id",
+                            message=(
+                                f"Partially crossed experimental batches ({clean_all_batches}) leave only "
+                                f"{shared_trt_reps} treatment and {shared_ctrl_reps} control biological replicates "
+                                f"within shared batches ({sorted(shared_batches)}); adding a batch covariate does not "
+                                f"resolve limited replication and requires expert review."
+                            ),
+                        )
+                    )
+                    return DesignResolutionResult(
+                        formula=f"~ {'biological_source + ' if include_source_covariate else ''}batch + condition",
+                        rationale=(
+                            f"Partially crossed batches leave insufficient within-batch biological replication "
+                            f"({shared_trt_reps} vs {shared_ctrl_reps} in shared batches); requires expert review."
+                        ),
+                        status=ContrastStatus.NEEDS_REVIEW,
+                        findings=tuple(findings),
+                        sample_source_assignments={s: (sample_sources[s] or "") for s in all_samples},
+                        sample_batch_assignments={s: (sample_batches[s] or "") for s in all_samples},
+                    )
                 include_batch_covariate = True
 
         # Assemble formula and rationale
