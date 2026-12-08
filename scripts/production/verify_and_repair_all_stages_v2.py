@@ -3,11 +3,14 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
 import re
+import subprocess
 import sys
+import types
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -82,7 +85,64 @@ def _extract_gsm_from_sample_id(sid: str) -> str:
     return m.group(1) if m else sid
 
 
-def _build_contrast_lookup(meta: dict[str, Any]) -> dict[str, dict[str, Any]]:
+_HIST_RESOLVER_CACHE: dict[str, Any] = {}
+_HIST_RUNNER_CACHE: dict[tuple[str, bool], dict[str, Any]] = {}
+
+
+def _load_historical_design_resolver(git_sha: str | None) -> Any | None:
+    """Load DesignResolver directly from the run's historical Git commit without executing DE."""
+    if not git_sha or git_sha == "unknown":
+        return None
+    if git_sha in _HIST_RESOLVER_CACHE:
+        return _HIST_RESOLVER_CACHE[git_sha]
+    code = subprocess.check_output(
+        ["git", "show", f"{git_sha}:src/differential_expression/design.py"],
+        cwd=REPO_ROOT,
+    ).decode("utf-8")
+    mod = types.ModuleType(f"hist_design_{git_sha[:8]}")
+    sys.modules[mod.__name__] = mod
+    exec(compile(code, f"{git_sha[:8]}:src/differential_expression/design.py", "exec"), mod.__dict__)
+    resolver = mod.DesignResolver
+    _HIST_RESOLVER_CACHE[git_sha] = resolver
+    return resolver
+
+
+def _inspect_historical_runner(git_sha: str | None, is_limma: bool) -> dict[str, Any]:
+    """Inspect historical orchestrator/runner code at git_sha to determine how designs were invoked."""
+    if not git_sha or git_sha == "unknown":
+        return {"available": False, "reason": "git_commit_sha_unavailable_in_run_manifest"}
+    key = (git_sha, is_limma)
+    if key in _HIST_RUNNER_CACHE:
+        return _HIST_RUNNER_CACHE[key]
+    if is_limma:
+        limma_src = subprocess.check_output(
+            ["git", "show", f"{git_sha}:src/differential_expression/limma_runner.py"],
+            cwd=REPO_ROOT,
+        ).decode("utf-8")
+        info = {
+            "available": True,
+            "uses_zero_intercept_condition": 'design_formula = "~ 0 + condition"' in limma_src,
+            "uses_design_resolver": "DesignResolver" in limma_src,
+        }
+    else:
+        orch_src = subprocess.check_output(
+            ["git", "show", f"{git_sha}:src/pipeline/orchestrator.py"],
+            cwd=REPO_ROOT,
+        ).decode("utf-8")
+        pipe_src = subprocess.check_output(
+            ["git", "show", f"{git_sha}:src/differential_expression/pipeline.py"],
+            cwd=REPO_ROOT,
+        ).decode("utf-8")
+        info = {
+            "available": True,
+            "orchestrator_passed_sample_metadata": 'sample_metadata=sanitized_metadata.get("samples", [])' in orch_src,
+            "pipeline_used_design_resolver": "DesignResolver.resolve(contrast, sample_metadata)" in pipe_src,
+        }
+    _HIST_RUNNER_CACHE[key] = info
+    return info
+
+
+def _build_contrast_lookup(meta: dict[str, Any], hist_resolver: Any | None = None) -> dict[str, dict[str, Any]]:
     samples_by_id = {s["sample_id"]: s for s in meta.get("samples", []) if isinstance(s, dict) and s.get("sample_id")}
     bios_by_id = {b["biological_source_id"]: b for b in meta.get("biological_sources", []) if isinstance(b, dict)}
     orgs_by_id = {o["organoid_context_id"]: o for o in meta.get("organoid_contexts", []) if isinstance(o, dict)}
@@ -132,6 +192,7 @@ def _build_contrast_lookup(meta: dict[str, Any]) -> dict[str, dict[str, Any]]:
             status=ContrastStatus.ELIGIBLE,
         )
         design_res = DesignResolver.resolve(contrast_obj, sample_metadata=meta.get("samples", []))
+        hist_res = hist_resolver.resolve(contrast_obj, sample_metadata=meta.get("samples", [])) if hist_resolver is not None else None
 
         info = {
             "relationship_id": rid,
@@ -163,6 +224,9 @@ def _build_contrast_lookup(meta: dict[str, Any]) -> dict[str, dict[str, Any]]:
             "design_status": str(design_res.status),
             "design_estimable": design_res.is_estimable,
             "design_rationale": design_res.rationale,
+            "hist_design_formula": hist_res.formula if hist_res is not None else "",
+            "hist_design_status": str(hist_res.status) if hist_res is not None else "",
+            "hist_design_estimable": hist_res.is_estimable if hist_res is not None else None,
         }
 
         rid_core = rid[4:] if rid.startswith("rel_") else rid
@@ -362,7 +426,7 @@ def _verify_all_rows_metadata(
     return rows_checked, mismatches
 
 
-def main() -> None:
+def main(design_audit_only: bool = False) -> None:
     checker = MetadataIntegrityChecker(min_biological_replicates=2)
     comparison_records: list[dict[str, Any]] = []
     dataset_summaries: list[dict[str, Any]] = []
@@ -375,9 +439,13 @@ def main() -> None:
         v2_dir.mkdir(parents=True, exist_ok=True)
 
         # Use the run's exact canonical_metadata.json first so relationship IDs match Stage 7B/8A 1:1
-        meta_p = rdir / "canonical_metadata.json"
-        if not meta_p.exists():
+        run_meta_p = rdir / "canonical_metadata.json"
+        if run_meta_p.exists():
+            meta_p = run_meta_p
+            meta_source = f"outputs/runs/{run_id}/canonical_metadata.json"
+        else:
             meta_p = REPO_ROOT / "data" / "metadata" / f"{ds}_canonical_metadata.json"
+            meta_source = f"data/metadata/{ds}_canonical_metadata.json"
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
 
         rm = json.loads((rdir / "run_manifest.json").read_text(encoding="utf-8"))
@@ -387,10 +455,13 @@ def main() -> None:
         method = "limma_trend" if is_limma else "deseq2_wald"
         stat_type = "moderated_t" if is_limma else "wald"
         stage_7b_rec = next((s for s in rm.get("stages", []) if s.get("stage_id") == "stage_7b_deseq2"), {})
-        hist_git_sha = rm.get("git_commit_sha", "unknown")
+        raw_git_sha = rm.get("git_commit_sha")
+        hist_git_sha = str(raw_git_sha) if raw_git_sha else "unavailable"
+        hist_resolver = _load_historical_design_resolver(raw_git_sha)
+        hist_runner = _inspect_historical_runner(raw_git_sha, is_limma)
 
         int_res = checker.check(meta)
-        lookup = _build_contrast_lookup(meta)
+        lookup = _build_contrast_lookup(meta, hist_resolver=hist_resolver)
 
         de_in = rdir / "deseq2_results.csv"
         de_contrasts: dict[str, dict[str, Any]] = {}
@@ -454,15 +525,56 @@ def main() -> None:
             traced_ctrl = sorted(_extract_gsm_from_sample_id(x) for x in de_info["raw_ctrl_ids"])
             gsm_match = (traced_trt == cmeta["treatment_sample_ids"] and traced_ctrl == cmeta["control_sample_ids"])
 
-            # Verify historical design execution evidence vs DesignResolver
+            # Distinguish directly verified runtime evidence, historically reconstructed design, and unavailable evidence
+            directly_verified: list[str] = [
+                f"run_manifest.route_name={route}",
+                f"run_manifest.stage_7b_deseq2={stage_7b_rec.get('status', 'UNKNOWN')}",
+                f"deseq2_results.gsm_pairing_exact_match={gsm_match}",
+            ]
+            if raw_git_sha:
+                directly_verified.append(f"run_manifest.git_commit_sha={hist_git_sha}")
+            if "Invoking official Bioconductor DESeq2 runner" in exec_log_text:
+                directly_verified.append("execution.log:Invoking_official_Bioconductor_DESeq2_runner")
+            elif "limma" in exec_log_text.lower():
+                directly_verified.append("execution.log:limma_runner_invoked")
+
+            unavailable_evidence: list[str] = ["runtime_per_contrast_design_formula_not_logged_in_manifest_or_csv"]
+            if not raw_git_sha:
+                unavailable_evidence.append("git_commit_sha_missing_in_run_manifest")
+            if not run_meta_p.exists():
+                unavailable_evidence.append("run_dir_canonical_metadata_missing_fell_back_to_repo_data_metadata")
+
             if is_limma:
-                hist_formula = "~ 0 + condition"
                 hist_engine = "limma-trend"
-                formula_consistent = cmeta["design_formula"] == "~ condition"
+                if hist_runner.get("available"):
+                    hist_formula = "~ 0 + condition" if hist_runner.get("uses_zero_intercept_condition") else "unknown_limma_formula"
+                    recon_status = "RECONSTRUCTED_FROM_HISTORICAL_COMMIT"
+                    formula_consistent = (
+                        bool(hist_runner.get("uses_zero_intercept_condition"))
+                        and cmeta["design_formula"] == "~ condition"
+                        and stage_7b_rec.get("status") == "PASSED"
+                    )
+                else:
+                    hist_formula = "UNAVAILABLE_MISSING_GIT_SHA"
+                    recon_status = "UNAVAILABLE_MISSING_GIT_SHA"
+                    formula_consistent = None
             else:
-                hist_formula = f"DESeq2({cmeta['design_formula']})"
                 hist_engine = "DESeq2"
-                formula_consistent = ("Invoking official Bioconductor DESeq2 runner" in exec_log_text) and bool(stage_7b_rec.get("status") == "PASSED")
+                if hist_runner.get("available") and cmeta["hist_design_formula"]:
+                    hist_formula = f"DESeq2({cmeta['hist_design_formula']})"
+                    recon_status = "RECONSTRUCTED_FROM_HISTORICAL_COMMIT"
+                    formula_consistent = (
+                        bool(hist_runner.get("orchestrator_passed_sample_metadata"))
+                        and bool(hist_runner.get("pipeline_used_design_resolver"))
+                        and cmeta["hist_design_formula"] == cmeta["design_formula"]
+                        and cmeta["hist_design_status"] == cmeta["design_status"]
+                        and ("Invoking official Bioconductor DESeq2 runner" in exec_log_text)
+                        and stage_7b_rec.get("status") == "PASSED"
+                    )
+                else:
+                    hist_formula = "UNAVAILABLE_MISSING_GIT_SHA"
+                    recon_status = "UNAVAILABLE_MISSING_GIT_SHA"
+                    formula_consistent = None
 
             low_rep = cmeta["treatment_replicate_count"] <= 2 or cmeta["control_replicate_count"] <= 2
             under_rep = cmeta["treatment_replicate_count"] < 2 or cmeta["control_replicate_count"] < 2
@@ -487,8 +599,10 @@ def main() -> None:
                 limitations.append("exposure_duration_unavailable_in_source")
             if age_mismatch:
                 limitations.append(f"collection_age_difference({cmeta['collection_age']}_vs_{cmeta['control_collection_age']})")
+            if not raw_git_sha:
+                limitations.append("historical_git_commit_sha_unavailable_in_manifest")
 
-            if not gsm_match or under_rep or not cmeta["design_estimable"] or cmeta["design_status"] != "ELIGIBLE" or not formula_consistent:
+            if not gsm_match or under_rep or not cmeta["design_estimable"] or cmeta["design_status"] != "ELIGIBLE" or (formula_consistent is False):
                 classification = "STATISTICAL_RECALCULATION_REQUIRED" if gsm_match else "INSUFFICIENT_EVIDENCE"
             elif limitations:
                 classification = "VALID_WITH_DOCUMENTED_LIMITATIONS"
@@ -517,10 +631,14 @@ def main() -> None:
                 "gsm_pairing_exact_match": gsm_match,
                 "traced_pb_to_gsm": ds in SC_PSEUDOBULK_DATASETS,
                 "historical_git_sha": hist_git_sha,
+                "effective_metadata_source": meta_source,
                 "historical_engine": hist_engine,
-                "historical_formula": hist_formula,
+                "historical_reconstruction_status": recon_status,
+                "historically_reconstructed_formula": hist_formula,
                 "reconstructed_design_formula": cmeta["design_formula"],
                 "formula_consistent_with_history": formula_consistent,
+                "directly_verified_execution_evidence": "; ".join(directly_verified),
+                "unavailable_execution_evidence": "; ".join(unavailable_evidence),
                 "design_status": cmeta["design_status"],
                 "design_estimable": cmeta["design_estimable"],
                 "de_genes_tested": de_info["genes_count"],
@@ -528,73 +646,89 @@ def main() -> None:
                 "limitations": "; ".join(limitations),
             })
 
-        # Verify metadata first; repair in-place only if any row mismatches canonical metadata
-        de_v2 = v2_dir / "deseq2_results.v2.csv"
-        reg_v2 = v2_dir / "condition_gene_response_registry.v2.csv"
-        ev_v2 = v2_dir / "chemical_gene_pathway_evidence.v2.csv"
-        ev_in = rdir / "chemical_gene_pathway_evidence.csv"
-
-        reg_rows_checked, reg_meta_mismatches = _verify_all_rows_metadata(reg_v2, lookup, method, stat_type)
-        if reg_meta_mismatches > 0:
-            _repair_v2_metadata_columns(reg_v2, lookup, method, stat_type)
-            reg_rows_checked, reg_meta_mismatches = _verify_all_rows_metadata(reg_v2, lookup, method, stat_type)
-
-        ev_rows_checked, ev_meta_mismatches = _verify_all_rows_metadata(ev_v2, lookup, method, stat_type) if ev_v2.exists() else (0, 0)
-        if ev_v2.exists() and ev_meta_mismatches > 0:
-            _repair_v2_metadata_columns(ev_v2, lookup, method, stat_type)
-            ev_rows_checked, ev_meta_mismatches = _verify_all_rows_metadata(ev_v2, lookup, method, stat_type)
-
-        de_ver = _verify_csv_equivalence(
-            de_in,
-            de_v2,
-            ["contrast_id", "canonical_gene_id"],
-            ["base_mean", "log2_fold_change", "lfc_standard_error", "wald_statistic", "p_value", "adjusted_p_value_bh"],
-        )
-        reg_ver = _verify_csv_equivalence(
-            rdir / "condition_gene_response_registry.csv",
-            reg_v2,
-            ["contrast_id", "canonical_ensembl_gene_id"],
-            ["base_mean", "log2_fold_change", "log2_fold_change_se", "wald_statistic", "p_value", "adjusted_p_value"],
-        )
-        ev_ver = _verify_csv_equivalence(
-            ev_in,
-            ev_v2,
-            ["contrast_id", "canonical_ensembl_gene_id", "pathway_id"],
-            [
-                "base_mean",
-                "log2_fold_change",
-                "log2_fold_change_se",
-                "wald_statistic",
-                "p_value",
-                "adjusted_p_value",
-                "enrichment_score",
-                "pathway_normalized_enrichment_score",
-                "pathway_p_value",
-                "pathway_adjusted_p_value",
-            ],
-        ) if ev_in.exists() else None
-
-        sha_de = _sha256(de_v2)
-        sha_reg = _sha256(reg_v2)
-        sha_ev = _sha256(ev_v2) if ev_v2.exists() else None
-
         eq_p = v2_dir / "numerical_equivalence_report.json"
-        eq_data = json.loads(eq_p.read_text(encoding="utf-8")) if eq_p.exists() else {}
-        eq_data["stage7b_verification"] = de_ver
-        eq_data["stage8a_verification"] = {**reg_ver, "all_rows_metadata_checked": reg_rows_checked, "metadata_mismatches": reg_meta_mismatches}
-        eq_data["stage8d_verification"] = {**ev_ver, "all_rows_metadata_checked": ev_rows_checked, "metadata_mismatches": ev_meta_mismatches} if ev_ver else None
-        eq_data["numerically_equivalent"] = bool(
-            de_ver["passed"]
-            and reg_ver["passed"]
-            and reg_meta_mismatches == 0
-            and (ev_ver is None or (ev_ver["passed"] and ev_meta_mismatches == 0))
-        )
-        eq_data["v2_sha256"] = {
-            "deseq2_results.v2.csv": sha_de,
-            "condition_gene_response_registry.v2.csv": sha_reg,
-            "chemical_gene_pathway_evidence.v2.csv": sha_ev,
-        }
-        eq_p.write_text(json.dumps(eq_data, indent=2), encoding="utf-8")
+        if design_audit_only and eq_p.exists():
+            eq_data = json.loads(eq_p.read_text(encoding="utf-8"))
+            de_ver = eq_data["stage7b_verification"]
+            reg_ver = eq_data["stage8a_verification"]
+            ev_ver = eq_data.get("stage8d_verification")
+            reg_rows_checked = reg_ver.get("all_rows_metadata_checked", 0)
+            reg_meta_mismatches = reg_ver.get("metadata_mismatches", 0)
+            ev_rows_checked = ev_ver.get("all_rows_metadata_checked", 0) if ev_ver else 0
+            ev_meta_mismatches = ev_ver.get("metadata_mismatches", 0) if ev_ver else 0
+            sha_de = eq_data["v2_sha256"]["deseq2_results.v2.csv"]
+            sha_reg = eq_data["v2_sha256"]["condition_gene_response_registry.v2.csv"]
+            sha_ev = eq_data["v2_sha256"].get("chemical_gene_pathway_evidence.v2.csv")
+            de_v2 = v2_dir / "deseq2_results.v2.csv"
+            reg_v2 = v2_dir / "condition_gene_response_registry.v2.csv"
+            ev_v2 = v2_dir / "chemical_gene_pathway_evidence.v2.csv"
+        else:
+            # Verify metadata first; repair in-place only if any row mismatches canonical metadata
+            de_v2 = v2_dir / "deseq2_results.v2.csv"
+            reg_v2 = v2_dir / "condition_gene_response_registry.v2.csv"
+            ev_v2 = v2_dir / "chemical_gene_pathway_evidence.v2.csv"
+            ev_in = rdir / "chemical_gene_pathway_evidence.csv"
+
+            reg_rows_checked, reg_meta_mismatches = _verify_all_rows_metadata(reg_v2, lookup, method, stat_type)
+            if reg_meta_mismatches > 0:
+                _repair_v2_metadata_columns(reg_v2, lookup, method, stat_type)
+                reg_rows_checked, reg_meta_mismatches = _verify_all_rows_metadata(reg_v2, lookup, method, stat_type)
+
+            ev_rows_checked, ev_meta_mismatches = _verify_all_rows_metadata(ev_v2, lookup, method, stat_type) if ev_v2.exists() else (0, 0)
+            if ev_v2.exists() and ev_meta_mismatches > 0:
+                _repair_v2_metadata_columns(ev_v2, lookup, method, stat_type)
+                ev_rows_checked, ev_meta_mismatches = _verify_all_rows_metadata(ev_v2, lookup, method, stat_type)
+
+            de_ver = _verify_csv_equivalence(
+                de_in,
+                de_v2,
+                ["contrast_id", "canonical_gene_id"],
+                ["base_mean", "log2_fold_change", "lfc_standard_error", "wald_statistic", "p_value", "adjusted_p_value_bh"],
+            )
+            reg_ver = _verify_csv_equivalence(
+                rdir / "condition_gene_response_registry.csv",
+                reg_v2,
+                ["contrast_id", "canonical_ensembl_gene_id"],
+                ["base_mean", "log2_fold_change", "log2_fold_change_se", "wald_statistic", "p_value", "adjusted_p_value"],
+            )
+            ev_ver = _verify_csv_equivalence(
+                ev_in,
+                ev_v2,
+                ["contrast_id", "canonical_ensembl_gene_id", "pathway_id"],
+                [
+                    "base_mean",
+                    "log2_fold_change",
+                    "log2_fold_change_se",
+                    "wald_statistic",
+                    "p_value",
+                    "adjusted_p_value",
+                    "enrichment_score",
+                    "pathway_normalized_enrichment_score",
+                    "pathway_p_value",
+                    "pathway_adjusted_p_value",
+                ],
+            ) if ev_in.exists() else None
+
+            sha_de = _sha256(de_v2)
+            sha_reg = _sha256(reg_v2)
+            sha_ev = _sha256(ev_v2) if ev_v2.exists() else None
+
+            eq_data = json.loads(eq_p.read_text(encoding="utf-8")) if eq_p.exists() else {}
+            eq_data["stage7b_verification"] = de_ver
+            eq_data["stage8a_verification"] = {**reg_ver, "all_rows_metadata_checked": reg_rows_checked, "metadata_mismatches": reg_meta_mismatches}
+            eq_data["stage8d_verification"] = {**ev_ver, "all_rows_metadata_checked": ev_rows_checked, "metadata_mismatches": ev_meta_mismatches} if ev_ver else None
+            eq_data["numerically_equivalent"] = bool(
+                de_ver["passed"]
+                and reg_ver["passed"]
+                and reg_meta_mismatches == 0
+                and (ev_ver is None or (ev_ver["passed"] and ev_meta_mismatches == 0))
+            )
+            eq_data["v2_sha256"] = {
+                "deseq2_results.v2.csv": sha_de,
+                "condition_gene_response_registry.v2.csv": sha_reg,
+                "chemical_gene_pathway_evidence.v2.csv": sha_ev,
+            }
+            eq_p.write_text(json.dumps(eq_data, indent=2), encoding="utf-8")
 
         artifact_inventory.append({
             "dataset_id": ds,
@@ -662,4 +796,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Verify 26 datasets / 271 historical comparisons and v2 artifacts.")
+    parser.add_argument("--design-audit-only", action="store_true", help="Reuse existing numerical_equivalence_report.json and regenerate historical design & Stage 8C audit.")
+    args = parser.parse_args()
+    main(design_audit_only=args.design_audit_only)
