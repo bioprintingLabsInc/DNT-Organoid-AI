@@ -179,6 +179,17 @@ def run_governed_pipeline(
                     src_ref["normalized_value"] = str(config.input_path)
                     src_ref["original_value"] = str(config.input_path)
 
+    # Persist effective canonical metadata & checksum for all routes
+    metadata_sha256: str | None = None
+    if sanitized_metadata:
+        meta_json_path = run_dir / "canonical_metadata.json"
+        try:
+            meta_json_path.write_text(json.dumps(sanitized_metadata, indent=2), encoding="utf-8")
+            created_artifacts["canonical_metadata.json"] = meta_json_path
+            metadata_sha256 = sha256_file(meta_json_path)
+        except Exception as exc:
+            logger.warning(f"Could not persist canonical_metadata.json: {exc}")
+
     # 5. Route Planning (Stage 1 / Format Detection)
     t0 = time.perf_counter()
     st1_start = datetime.now(timezone.utc).isoformat()
@@ -555,6 +566,7 @@ def run_governed_pipeline(
                     "evaluated_genes": total_eval,
                     "significant_degs_fdr05": sig_count,
                     "contrasts_count": len(contrast_results_list),
+                    "design_formulas": sorted({str(getattr(cr, "design_formula", "") or "") for cr in contrast_results_list if getattr(cr, "design_formula", "")}),
                 },
                 warnings=("Continuous processed expression (TPM/FPKM) routed to limma-trend; DESeq2 strictly blocked.",),
             )
@@ -1059,14 +1071,6 @@ def run_governed_pipeline(
         pd.DataFrame(ex_rows).to_csv(ex_csv_path, index=False)
         created_artifacts["excluded_genes_audit.csv"] = ex_csv_path
 
-        # Write canonical metadata to run dir for transparent downstream provenance
-        if config.canonical_metadata:
-            meta_json_path = run_dir / "canonical_metadata.json"
-            try:
-                meta_json_path.write_text(json.dumps(config.canonical_metadata, indent=2), encoding="utf-8")
-            except Exception as exc:
-                logger.warning(f"Could not persist canonical_metadata.json: {exc}")
-
         sig_count = sum(
             1 for cr in contrast_results_list
             for g in (cr.gene_results if hasattr(cr, "gene_results") else getattr(cr, "results", ()))
@@ -1081,15 +1085,87 @@ def run_governed_pipeline(
             start_time_utc=st7b_start,
             end_time_utc=st7b_end,
             duration_seconds=st7b_dur,
-            output_files=("deseq2_results.csv", "excluded_genes_audit.csv"),
+            output_files=("deseq2_results.csv", "excluded_genes_audit.csv", "statistical_design_evidence.json"),
             metrics={
                 "evaluated_genes": total_eval,
                 "excluded_genes": total_excl,
                 "significant_degs_fdr05": sig_count,
                 "contrasts_count": len(contrast_results_list),
+                "design_formulas": sorted({str(getattr(cr, "design_formula", "") or "") for cr in contrast_results_list if getattr(cr, "design_formula", "")}),
             },
         )
         logger.info(f"Stage 7B DESeq2 finished: {sig_count} significant DEGs (FDR < 0.05).")
+
+    # Persist per-comparison statistical design formulas, sample-level design matrices, covariates, and execution evidence
+    if contrast_results_list:
+        def _meta_val(obj: Any) -> str | None:
+            if isinstance(obj, dict):
+                v = obj.get("normalized_value") if obj.get("normalized_value") is not None else obj.get("original_value")
+                return str(v).strip() if v is not None and str(v).strip() else None
+            return str(obj).strip() if obj is not None and str(obj).strip() else None
+
+        _sample_meta_by_id = {
+            s["sample_id"]: s
+            for s in sanitized_metadata.get("samples", [])
+            if isinstance(s, dict) and s.get("sample_id")
+        }
+        _design_records: list[dict[str, Any]] = []
+        for _cr in contrast_results_list:
+            _formula = str(getattr(_cr, "design_formula", "") or "")
+            _covs = [
+                cov for cov in ("biological_source", "batch")
+                if cov in _formula
+            ]
+            _t_sids = tuple(getattr(_cr, "treatment_sample_ids", ()) or ())
+            _c_sids = tuple(getattr(_cr, "control_sample_ids", ()) or ())
+            _design_matrix: list[dict[str, Any]] = []
+            for _arm, _sids in (("control", _c_sids), ("treatment", _t_sids)):
+                for _sid in _sids:
+                    _sm = _sample_meta_by_id.get(_sid, {})
+                    _batch_val = None
+                    for _bk in ("experimental_batch_id", "batch_id", "sequencing_batch_id", "processing_batch_id", "library_prep_batch_id"):
+                        _bv = _meta_val(_sm.get(_bk))
+                        if _bv:
+                            _batch_val = _bv
+                            break
+                    _design_matrix.append({
+                        "sample_id": _sid,
+                        "condition": _arm,
+                        "biological_replicate_id": _meta_val(_sm.get("biological_replicate_id")) or _sid,
+                        "biological_source_id": _meta_val(_sm.get("biological_source_id")),
+                        "batch_id": _batch_val,
+                        "organoid_context_id": _meta_val(_sm.get("organoid_context_id")),
+                        "collection_age": _meta_val(_sm.get("developmental_age_or_stage_at_collection")),
+                    })
+            _design_records.append({
+                "contrast_id": _cr.contrast_id,
+                "relationship_id": getattr(_cr, "relationship_id", None),
+                "analysis_method": getattr(_cr, "analysis_method", None) or ("limma_trend" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else "deseq2_wald"),
+                "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("moderated_t" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else "wald"),
+                "design_formula": _formula,
+                "design_rationale": getattr(_cr, "design_rationale", ""),
+                "covariates_included": _covs,
+                "treatment_sample_ids": list(_t_sids),
+                "control_sample_ids": list(_c_sids),
+                "treatment_biological_replicate_ids": list(getattr(_cr, "treatment_biological_replicate_ids", ()) or ()),
+                "control_biological_replicate_ids": list(getattr(_cr, "control_biological_replicate_ids", ()) or ()),
+                "biological_source_ids": list(getattr(_cr, "biological_source_ids", ()) or ()),
+                "organoid_context_ids": list(getattr(_cr, "organoid_context_ids", ()) or ()),
+                "sample_design_matrix": _design_matrix,
+            })
+
+        _design_evidence_payload = {
+            "run_id": run_id,
+            "dataset_id": config.dataset_id,
+            "route_name": effective_route,
+            "git_commit_sha": software_versions.get("git_commit_sha", "unknown"),
+            "metadata_sha256": metadata_sha256,
+            "software_versions": software_versions,
+            "contrasts": _design_records,
+        }
+        _design_ev_path = run_dir / "statistical_design_evidence.json"
+        _design_ev_path.write_text(json.dumps(_design_evidence_payload, indent=2), encoding="utf-8")
+        created_artifacts["statistical_design_evidence.json"] = _design_ev_path
 
     # 14. Stage 8A: Cross-Study Condition Registry
     registry: ConditionGeneResponseRegistry | None = None

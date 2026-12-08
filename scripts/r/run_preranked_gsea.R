@@ -22,7 +22,8 @@ parse_args <- function(args) {
     score_type = "std",
     nperm_simple = 1000,
     eps = 0,
-    padjust_method = "BH"
+    padjust_method = "BH",
+    ranking_metric = "wald_statistic"
   )
   i <- 1
   while (i <= length(args)) {
@@ -61,6 +62,9 @@ parse_args <- function(args) {
       i <- i + 2
     } else if (args[i] == "--padjust_method" && i < length(args)) {
       params$padjust_method <- as.character(args[i + 1])
+      i <- i + 2
+    } else if (args[i] == "--ranking_metric" && i < length(args)) {
+      params$ranking_metric <- as.character(args[i + 1])
       i <- i + 2
     } else {
       i <- i + 1
@@ -182,7 +186,7 @@ parse_gsea_results <- function(res_obj, db_name, e2s_map) {
       direction = direction,
       leading_edge_gene_ids = as.list(core_genes),
       leading_edge_symbols = as.list(core_symbols),
-      ranking_metric = "wald_statistic",
+      ranking_metric = params$ranking_metric,
       analysis_version = paste0("clusterProfiler_", pkg_versions$clusterProfiler),
       is_significant = (padj_val < 0.05)
     )
@@ -192,6 +196,7 @@ parse_gsea_results <- function(res_obj, db_name, e2s_map) {
 
 # 1. Run GO Biological Process GSEA with explicit parameters
 cat("Executing GO Biological Process preranked GSEA...\n")
+go_error <- NULL
 go_res <- tryCatch({
   clusterProfiler::gseGO(
     geneList = geneList,
@@ -210,9 +215,12 @@ go_res <- tryCatch({
     verbose = FALSE
   )
 }, error = function(e) {
-  cat("Warning: GO GSEA encountered an error:", e$message, "\n", file = stderr())
+  go_error <<- e$message
   NULL
 })
+if (!is.null(go_error)) {
+  write_error(paste("GO Biological Process GSEA execution failed:", go_error), code = 4)
+}
 
 go_list <- parse_gsea_results(go_res, "GO_BP", entrez2symbol)
 cat("GO BP completed. Evaluated pathways:", length(go_list), "\n")
@@ -220,9 +228,14 @@ cat("GO BP completed. Evaluated pathways:", length(go_list), "\n")
 # 2. Run KEGG GSEA with explicit parameters
 cat("Executing KEGG preranked GSEA...\n")
 kegg_res <- NULL
+kegg_rds_error <- NULL
+kegg_online_error <- NULL
 if (!is.null(params$kegg_rds) && file.exists(params$kegg_rds)) {
   cat("Loading governed KEGG annotations from:", params$kegg_rds, "\n")
-  kegg_data <- tryCatch(readRDS(params$kegg_rds), error = function(e) NULL)
+  kegg_data <- tryCatch(readRDS(params$kegg_rds), error = function(e) {
+    kegg_rds_error <<- paste("Failed to read KEGG RDS:", e$message)
+    NULL
+  })
   if (!is.null(kegg_data) && !is.null(kegg_data$KEGGPATHID2EXTID) && !is.null(kegg_data$KEGGPATHID2NAME)) {
     kegg_res <- tryCatch({
       clusterProfiler::GSEA(
@@ -241,10 +254,14 @@ if (!is.null(params$kegg_rds) && file.exists(params$kegg_rds)) {
         verbose = FALSE
       )
     }, error = function(e) {
-      cat("Warning: KEGG GSEA via TERM2GENE encountered an error:", e$message, "\n", file = stderr())
+      kegg_rds_error <<- paste("KEGG GSEA via TERM2GENE failed:", e$message)
       NULL
     })
   }
+}
+
+if (!is.null(kegg_rds_error)) {
+  write_error(kegg_rds_error, code = 4)
 }
 
 if (is.null(kegg_res)) {
@@ -266,9 +283,13 @@ if (is.null(kegg_res)) {
       verbose = FALSE
     )
   }, error = function(e) {
-    cat("Warning: KEGG gseKEGG encountered an error:", e$message, "\n", file = stderr())
+    kegg_online_error <<- paste("KEGG gseKEGG online failed:", e$message)
     NULL
   })
+}
+
+if (!is.null(kegg_online_error)) {
+  write_error(kegg_online_error, code = 4)
 }
 
 kegg_list <- parse_gsea_results(kegg_res, "KEGG", entrez2symbol)

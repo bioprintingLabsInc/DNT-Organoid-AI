@@ -105,6 +105,8 @@ def execute_preranked_gsea_r(
             str(eps),
             "--padjust_method",
             str(padjust_method),
+            "--ranking_metric",
+            str(ranked_genes.ranking_metric_name),
         ]
 
         kegg_path = Path(kegg_rds_path)
@@ -191,7 +193,7 @@ def execute_preranked_gsea_r(
                         direction=item["direction"],
                         leading_edge_gene_ids=tuple(str(x) for x in item.get("leading_edge_gene_ids", [])),
                         leading_edge_symbols=tuple(str(x) for x in item.get("leading_edge_symbols", [])),
-                        ranking_metric=item.get("ranking_metric", "wald_statistic"),
+                        ranking_metric=item.get("ranking_metric", ranked_genes.ranking_metric_name),
                         analysis_version=item.get("analysis_version", "clusterProfiler"),
                         is_significant=bool(item.get("is_significant", False)),
                     )

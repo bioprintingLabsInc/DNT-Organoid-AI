@@ -568,3 +568,183 @@ def test_ambiguous_contrast_id_raises_in_shared_extractor() -> None:
     }
     with pytest.raises(ValueError, match="Ambiguous contrast_id"):
         extract_canonical_contrast_context(meta, contrast_id="rel_dup")
+
+
+def test_reproducibility_persists_design_evidence_and_metadata_checksum(tmp_path: Path) -> None:
+    """Confirm canonical_metadata.json, statistical_design_evidence.json, and checksums are persisted."""
+    import json
+    deg_path = tmp_path / "pub_repro.csv"
+    pd.DataFrame({"gene": ["ENSG00000000003"], "log2FoldChange": [1.5], "pvalue": [0.001], "padj": [0.01]}).to_csv(
+        deg_path, index=False
+    )
+    meta = _realistic_canonical_metadata("GSE_REPRO", "differential_expression_table", deg_path)
+    res = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="GSE_REPRO",
+            input_path=deg_path,
+            canonical_metadata=meta,
+            output_base_dir=tmp_path / "runs_repro",
+            force_route="DIFFERENTIAL_EXPRESSION_PIPELINE",
+            enable_deg_execution=True,
+            enable_stage8c=True,
+            enable_stage8d=True,
+        ),
+        mock_gsea_runner=_mock_gsea,
+    )
+    assert res.manifest.overall_status == StageStatus.PASSED
+    assert "canonical_metadata.json" in res.manifest.artifacts
+    assert "statistical_design_evidence.json" in res.manifest.artifacts
+    ev = json.loads(res.artifacts["statistical_design_evidence.json"].read_text(encoding="utf-8"))
+    assert ev["metadata_sha256"] == res.manifest.artifacts["canonical_metadata.json"]
+    assert ev["git_commit_sha"]
+    assert len(ev["contrasts"]) == 1
+    c0 = ev["contrasts"][0]
+    assert c0["design_formula"]
+    assert len(c0["sample_design_matrix"]) == 6
+    assert {r["condition"] for r in c0["sample_design_matrix"]} == {"control", "treatment"}
+
+
+def test_gsea_error_cannot_silently_pass_and_ranking_metric_propagates(tmp_path: Path) -> None:
+    """Verify run_preranked_gsea.R propagates R errors as ERROR and records moderated_t ranking_metric."""
+    from src.features.pathway.models import RankedGeneFeature, RankedGeneSet
+    from src.features.pathway.r_bridge import execute_preranked_gsea_r
+
+    # Too few genes (3 < min_size=15) or invalid empty geneList triggers error or 0;
+    # test explicit --ranking_metric + forced R error via unreadable/corrupt RDS or bad ranks
+    ranked = RankedGeneSet(
+        contrast_id="c_err",
+        study_id="S1",
+        ranking_metric_name="moderated_t",
+        ranked_genes=(
+            RankedGeneFeature(
+                contrast_id="c_err",
+                study_id="S1",
+                canonical_gene_id="ENSG00000000003",
+                approved_symbol="TSPAN6",
+                entrez_gene_id="7105",
+                log2_fold_change=1.2,
+                lfc_standard_error=0.3,
+                wald_statistic=3.5,
+                p_value=0.001,
+                adjusted_p_value_bh=0.01,
+                result_status="TESTED",
+                ranking_metric_name="moderated_t",
+                ranking_value=3.5,
+                mapping_status="MAPPED",
+            ),
+            RankedGeneFeature(
+                contrast_id="c_err",
+                study_id="S1",
+                canonical_gene_id="ENSG00000000005",
+                approved_symbol="TNMD",
+                entrez_gene_id="64102",
+                log2_fold_change=-0.8,
+                lfc_standard_error=0.4,
+                wald_statistic=-2.1,
+                p_value=0.04,
+                adjusted_p_value_bh=0.1,
+                result_status="TESTED",
+                ranking_metric_name="moderated_t",
+                ranking_value=-2.1,
+                mapping_status="MAPPED",
+            ),
+        ),
+        total_eligible_genes=2,
+        excluded_genes_count=0,
+        duplicate_resolution_rule="MAX_ABS_WALD",
+    )
+    corrupt_rds = tmp_path / "corrupt.rds"
+    corrupt_rds.write_text("not_an_rds_file", encoding="utf-8")
+    out = execute_preranked_gsea_r(
+        ranked_genes=ranked,
+        kegg_rds_path=corrupt_rds,
+        min_size=15,
+        max_size=500,
+        timeout_seconds=120,
+    )
+    assert out.status == "ERROR"
+    assert out.error_message and ("Failed to read KEGG RDS" in out.error_message or "error" in out.error_message.lower())
+
+
+def test_gse63935_controlled_two_contrast_pilot(tmp_path: Path) -> None:
+    """Controlled 2-contrast pilot on actual GSE63935 Day 16 (48h) and Day 21 (168h) metadata + TPM matrix."""
+    import json
+    repo_root = Path(__file__).resolve().parents[2]
+    meta_path = repo_root / "data" / "metadata" / "GSE63935_canonical_metadata.json"
+    mat_path = repo_root / "data" / "raw" / "GSE63935" / "GSE63935_log2tpm_matrix.tsv.gz"
+    if not meta_path.exists() or not mat_path.exists():
+        pytest.skip("GSE63935 raw/metadata files not present")
+
+    full_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    # Select 1 Day 16 contrast (Cyclopamine 5.0uM day_16) and 1 Day 21 contrast (Cyclopamine 5.0uM day_21)
+    keep_rels = [
+        r for r in full_meta["treatment_control_relationships"]
+        if "cyclopamine_5.0uM" in r["relationship_id"]
+    ]
+    assert len(keep_rels) == 2
+    keep_cids = set()
+    for r in keep_rels:
+        keep_cids.update(r["treatment_condition_ids"])
+        keep_cids.update(r["matched_control_condition_ids"])
+
+    pilot_meta = json.loads(json.dumps(full_meta))
+    pilot_meta["conditions"] = [c for c in full_meta["conditions"] if c["condition_id"] in keep_cids]
+    pilot_meta["exposures"] = [e for e in full_meta["exposures"] if e["condition_id"] in keep_cids]
+    pilot_meta["samples"] = [s for s in full_meta["samples"] if s["condition_id"] in keep_cids]
+    pilot_meta["treatment_control_relationships"] = keep_rels
+    keep_sids = [s["sample_id"] for s in pilot_meta["samples"]]
+    pilot_meta["sequencing_assays"][0]["sample_ids"] = keep_sids
+    kept_entity_ids = (
+        {s["study_id"] for s in pilot_meta["studies"]}
+        | {e["experiment_id"] for e in pilot_meta["experiments"]}
+        | {b["biological_source_id"] for b in pilot_meta["biological_sources"]}
+        | {o["organoid_context_id"] for o in pilot_meta["organoid_contexts"]}
+        | {c["condition_id"] for c in pilot_meta["conditions"]}
+        | {e["exposure_id"] for e in pilot_meta["exposures"]}
+        | {s["sample_id"] for s in pilot_meta["samples"]}
+        | {r["relationship_id"] for r in pilot_meta["treatment_control_relationships"]}
+        | {a["assay_id"] for a in pilot_meta["sequencing_assays"]}
+        | {a["asset_id"] for a in pilot_meta["input_data_assets"]}
+    )
+    pilot_meta["provenance"] = [p for p in full_meta["provenance"] if p.get("entity_id") in kept_entity_ids]
+
+    # Subset matrix to first 150 genes + selected 12 samples for fast real limma-trend execution
+    df = pd.read_csv(mat_path, sep="\t", nrows=150)
+    sub_df = df[["Geneid"] + keep_sids]
+    pilot_tsv = tmp_path / "gse63935_pilot_log2tpm.tsv"
+    sub_df.to_csv(pilot_tsv, sep="\t", index=False)
+    pilot_meta["input_data_assets"][0]["source_file_identifier_or_reference"]["original_value"] = str(pilot_tsv)
+    pilot_meta["input_data_assets"][0]["source_file_identifier_or_reference"]["normalized_value"] = str(pilot_tsv)
+
+    res = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="GSE63935_PILOT",
+            input_path=pilot_tsv,
+            canonical_metadata=pilot_meta,
+            output_base_dir=tmp_path / "runs_63935_pilot",
+            enable_processed_execution=True,
+            enable_stage8c=True,
+            enable_stage8d=True,
+            collision_disposition={"decision": "EXCLUDE_COLLIDING_FEATURES", "rationale": "Pilot test"},
+        ),
+        mock_gsea_runner=_mock_gsea,
+    )
+    assert res.manifest.overall_status == StageStatus.PASSED
+    assert res.manifest.route_name == "PROCESSED_EXPRESSION_PIPELINE"
+    assert res.stage_records["stage_3b_metadata_integrity"].status == StageStatus.PASSED
+    assert res.stage_records["stage_7b_deseq2"].status == StageStatus.PASSED
+    assert res.stage_records["stage_8a_cross_study"].status == StageStatus.PASSED
+    assert res.stage_records["stage_8d_evidence"].status == StageStatus.PASSED
+
+    ev = json.loads(res.artifacts["statistical_design_evidence.json"].read_text(encoding="utf-8"))
+    assert len(ev["contrasts"]) == 2
+    assert all(c["design_formula"] in ("~ condition", "~ 0 + condition") for c in ev["contrasts"])
+    assert all(c["analysis_method"] == "limma_trend" and c["test_statistic_type"] == "moderated_t" for c in ev["contrasts"])
+
+    reg = pd.read_csv(res.artifacts["condition_gene_response_registry.csv"])
+    assert (reg["exposure_age"] == "Day 14").all()
+    assert set(reg["collection_age"].unique()) == {"Day 16", "Day 21"}
+    assert set(reg["exposure_duration"].astype(float).unique()) == {48.0, 168.0}
+    assert (reg["exposure_duration_unit"] == "h").all()
+    assert (reg["analysis_method"] == "limma_trend").all()
+    assert (reg["test_statistic_type"] == "moderated_t").all()

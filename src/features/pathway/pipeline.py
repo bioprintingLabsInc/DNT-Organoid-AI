@@ -52,7 +52,13 @@ def run_pathway_enrichment_for_contrast(
     7. Return governed PathwayEnrichmentDataset.
     """
     mapping_adapter = EnsemblToEntrezAdapter(gene_reference=gene_reference)
-    ranking_builder = GeneRankingBuilder(mapping_adapter=mapping_adapter)
+    ranking_metric_name = getattr(contrast, "test_statistic_type", None)
+    if not ranking_metric_name:
+        ranking_metric_name = "moderated_t" if getattr(contrast, "de_version", "") == "limma_trend_v1" else "wald_statistic"
+    ranking_builder = GeneRankingBuilder(
+        mapping_adapter=mapping_adapter,
+        ranking_metric_name=ranking_metric_name,
+    )
 
     ranking_res = ranking_builder.build_ranking(
         contrast=contrast,
