@@ -70,19 +70,31 @@ def run_pathway_enrichment_for_contrast(
     stat_universe = ranking_res.statistically_eligible_universe
     retained_non_entrez = ranking_res.retained_non_entrez_genes
 
-    # Execute GSEA via R subprocess bridge
-    runner_result = execute_preranked_gsea_r(
-        ranked_genes=ranked_genes,
-        r_binary_path=r_binary_path,
-        min_size=min_size,
-        max_size=max_size,
-        pvalue_cutoff=pvalue_cutoff,
-        seed=seed,
-        gsea_param=gsea_param,
-        score_type=score_type,
-        nperm_simple=nperm_simple,
-        timeout_seconds=timeout_seconds,
-    )
+    # Execute GSEA via R subprocess bridge (skip R call when 0 genes mapped to Entrez)
+    if len(ranked_genes.ranked_genes) == 0:
+        from .r_bridge import GSEARunnerResult
+        runner_result = GSEARunnerResult(
+            status="OK",
+            r_version="skipped_empty_ranking",
+            packages={},
+            go_results=(),
+            kegg_results=(),
+            go_status="EMPTY_NO_ENRICHMENT",
+            kegg_status="EMPTY_NO_ENRICHMENT",
+        )
+    else:
+        runner_result = execute_preranked_gsea_r(
+            ranked_genes=ranked_genes,
+            r_binary_path=r_binary_path,
+            min_size=min_size,
+            max_size=max_size,
+            pvalue_cutoff=pvalue_cutoff,
+            seed=seed,
+            gsea_param=gsea_param,
+            score_type=score_type,
+            nperm_simple=nperm_simple,
+            timeout_seconds=timeout_seconds,
+        )
 
     if runner_result.status != "OK":
         raise RuntimeError(

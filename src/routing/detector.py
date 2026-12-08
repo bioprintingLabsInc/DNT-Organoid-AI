@@ -144,12 +144,13 @@ def _detect_matrix(asset: RegisteredAsset, inspection: Inspection) -> Detection:
     if not values:
         return _review("Matrix has no numeric expression values", "empty_matrix")
     integer_like = all(value >= 0 and value.is_integer() for value in values)
+    non_negative = all(value >= 0 for value in values)
     compression_ev = "gzip-compressed tabular structure" if is_gz else "tabular matrix structure"
     evidence = (compression_ev, f"{len(rows) - 1} inspected data rows", "non-negative integer-like values" if integer_like else "non-integer numeric values")
     if not integer_like:
-        if asset.declared_format in {"estimated_counts", "fractional_counts", "rsem_expected_counts", "salmon_numreads"}:
+        if non_negative and asset.declared_format in {"estimated_counts", "fractional_counts", "rsem_expected_counts", "salmon_numreads"}:
             return Detection("estimated_counts", Confidence.HIGH, evidence + ("declared count-scale fractional estimates",))
-        if asset.declared_format == "raw_counts" and asset.modalities == ("bulk_rna_seq",):
+        if non_negative and asset.declared_format == "raw_counts" and asset.modalities == ("bulk_rna_seq",):
             return Detection("estimated_counts", Confidence.MEDIUM, evidence + ("declared raw_counts with non-integer expected counts",))
         return Detection("processed_expression_matrix", Confidence.HIGH, evidence)
     if asset.declared_format == "raw_counts" and asset.modalities == ("bulk_rna_seq",):

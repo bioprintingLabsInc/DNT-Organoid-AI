@@ -876,6 +876,7 @@ def run_governed_pipeline(
     processed_dataset: Any = None
     is_raw_reads_input = False
     is_single_cell_route = False
+    has_frac_counts = False
     single_cell_dispatch_res: Any = None
     effective_input_path = config.input_path
 
@@ -936,6 +937,11 @@ def run_governed_pipeline(
                 or ("estimated_counts" in detected_fmts)
             )
             raw_matrix, matrix_findings = read_matrix(config.input_path, qc_rules, allow_fractional_counts=allow_frac)
+            if raw_matrix is None:
+                errs = [f.message for f in matrix_findings if getattr(getattr(f, "severity", None), "value", str(getattr(f, "severity", ""))) == "ERROR"]
+                if not errs:
+                    errs = ["Matrix ingestion failed during Stage 5."]
+                raise ValueError("; ".join(errs))
             st5_status = StageStatus.PASSED
     except Exception as exc:
         logger.error(f"Input ingestion failed: {exc}", exc_info=True)

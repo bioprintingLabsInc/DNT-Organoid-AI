@@ -713,31 +713,17 @@ def test_processed_expression_route_blocks_deseq2(tmp_path: Path):
     fixture_path = Path("tests/fixtures/gse232218_human_brain_organoid_tpm.tsv")
     assert fixture_path.exists(), f"Fixture missing: {fixture_path}"
 
-    meta = {
-        "study": {
-            "study_id": "GSE232218",
-            "study_title": "Human Cortical Organoids VPA Exposure",
-        },
-        "samples": [
-            {"sample_id": "GSM7321024", "condition_id": "cond_vehicle", "biological_replicate_id": "rep1"},
-            {"sample_id": "GSM7321026", "condition_id": "cond_vpa200", "biological_replicate_id": "rep1"},
-            {"sample_id": "GSM7321027", "condition_id": "cond_vpa400", "biological_replicate_id": "rep1"},
-        ],
-        "sequencing_assays": [
-            {
-                "assay_id": "assay_gse232218",
-                "sample_ids": ["GSM7321024", "GSM7321026", "GSM7321027"],
-                "rna_seq_modality": "bulk_rna_seq",
-            }
-        ],
-        "processing_provenance": {
-            "expression_unit": "TPM",
-            "transformation_scale": "linear",
-            "normalization_method": "tpm",
-            "software_pipeline": "Kallisto v0.48.0",
-            "reference_annotation": "Ensembl Release 112",
-        },
-        "dnt_reference_evidence": [],
+    meta = _build_mapper_metadata(
+        study_id="GSE232218",
+        ctrl_ids=["GSM7321024"],
+        trt_ids=["GSM7321026", "GSM7321027"],
+    )
+    meta["processing_provenance"] = {
+        "expression_unit": "TPM",
+        "transformation_scale": "linear",
+        "normalization_method": "tpm",
+        "software_pipeline": "Kallisto v0.48.0",
+        "reference_annotation": "Ensembl Release 112",
     }
 
     config = AnalysisRunConfig(
@@ -763,20 +749,13 @@ def test_raw_reads_route_planning_and_gating(tmp_path: Path):
     fastq_file = tmp_path / "sample_reads_1.fastq.gz"
     fastq_file.write_bytes(b"@r1/1\nACGT\n+\nIIII\n")
 
-    meta = {
-        "study": {
-            "study_id": "GSE_RAW_FASTQ",
-            "study_title": "Synthetic FASTQ Study",
-        },
-        "sequencing_assays": [
-            {
-                "assay_id": "assay_raw_01",
-                "sample_ids": ["GSM_RAW_01"],
-                "rna_seq_modality": "bulk_rna_seq",
-            }
-        ],
-        "dnt_reference_evidence": [],
-    }
+    meta = _build_mapper_metadata(
+        study_id="GSE_RAW_FASTQ",
+        ctrl_ids=["GSM_RAW_01"],
+        trt_ids=["GSM_RAW_02"],
+        input_format="FASTQ",
+        asset_path=fastq_file,
+    )
 
     config = AnalysisRunConfig(
         dataset_id="GSE_RAW_FASTQ",
@@ -932,10 +911,15 @@ def test_single_cell_route_gating_and_mixed_format_batch(tmp_path: Path):
     sc_dir = tmp_path / "sc_10x"
     sc_dir.mkdir()
     (sc_dir / "matrix.mtx.gz").write_bytes(b"placeholder")
+    sc_meta = _build_mapper_metadata(
+        study_id="GSE_SC_DISABLED",
+        ctrl_ids=["GSM_SC1"],
+        trt_ids=["GSM_SC2"],
+    )
     sc_cfg = AnalysisRunConfig(
         dataset_id="GSE_SC_DISABLED",
         input_path=sc_dir,
-        canonical_metadata={"samples": [{"sample_id": "GSM_SC1", "condition_id": "c1"}]},
+        canonical_metadata=sc_meta,
         output_base_dir=tmp_path / "runs",
         force_route="SINGLE_CELL_COUNT_PIPELINE",
         enable_single_cell_execution=False,
@@ -946,18 +930,20 @@ def test_single_cell_route_gating_and_mixed_format_batch(tmp_path: Path):
 
     # 2. Mixed-format batch: blocked N=1 TPM + eligible published DE table
     tpm_n1 = Path("tests/fixtures/gse232218_human_brain_organoid_tpm.tsv")
+    blocked_meta = _build_mapper_metadata(
+        study_id="GSE_BLOCKED_TPM",
+        ctrl_ids=["GSM7321024"],
+        trt_ids=["GSM7321026"],
+    )
+    blocked_meta["processing_provenance"] = {
+        "expression_unit": "TPM",
+        "transformation_scale": "linear",
+        "normalization_method": "tpm",
+    }
     blocked_cfg = AnalysisRunConfig(
         dataset_id="GSE_BLOCKED_TPM",
         input_path=tpm_n1,
-        canonical_metadata={
-            "study": {"study_id": "GSE_BLOCKED_TPM", "study_title": "N=1 TPM"},
-            "samples": [
-                {"sample_id": "GSM7321024", "condition_id": "cond_vehicle", "biological_replicate_id": "rep1"},
-                {"sample_id": "GSM7321026", "condition_id": "cond_vpa200", "biological_replicate_id": "rep1"},
-            ],
-            "sequencing_assays": [{"assay_id": "a1", "sample_ids": ["GSM7321024", "GSM7321026"], "rna_seq_modality": "bulk_rna_seq"}],
-            "processing_provenance": {"expression_unit": "TPM", "transformation_scale": "linear", "normalization_method": "tpm"},
-        },
+        canonical_metadata=blocked_meta,
         output_base_dir=tmp_path / "runs",
         force_route="PROCESSED_EXPRESSION_PIPELINE",
     )
