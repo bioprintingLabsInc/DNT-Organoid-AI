@@ -1,4 +1,4 @@
-"""Differential expression runner for unrounded fractional/estimated counts using edgeR TMM + limma::voom."""
+"""Differential expression runner for unrounded fractional/estimated counts using DESeq2 median-of-ratios size factors + limma::voom."""
 
 from __future__ import annotations
 
@@ -167,7 +167,7 @@ def run_limma_voom_pipeline(
                 total_input_genes_count=len(gene_rows),
                 status=ContrastStatus.ELIGIBLE,
                 r_environment_info={"r_version": out_data.get("r_version"), "packages": out_data.get("packages")},
-                de_version="limma_voom_tmm_v1",
+                de_version="limma_voom_mor_v1",
             )
         )
 
@@ -178,5 +178,5 @@ def run_limma_voom_pipeline(
         source_asset_id=getattr(contrast_dataset, "source_asset_id", "asset_1"),
         reference_identity=getattr(contrast_dataset, "reference_identity", "ensembl_112"),
         builder_version=getattr(contrast_dataset, "builder_version", "1.0.0"),
-        de_version="limma_voom_tmm_v1",
+        de_version="limma_voom_mor_v1",
     )

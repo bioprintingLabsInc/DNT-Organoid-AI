@@ -47,6 +47,7 @@ PVAL_ALIASES = {
 PADJ_ALIASES = {
     "padj", "p_adj", "adj.p.val", "adj_p_val", "adjpval", "fdr",
     "qval", "qvalue", "q_value", "p_adjusted", "adj_p_value", "p.adjust",
+    "adjusted_p_value", "adjusted_p_value_bh", "bh_padj",
 }
 SE_ALIASES = {
     "lfcse", "lfc_se", "se", "stderr", "standard_error", "sem",

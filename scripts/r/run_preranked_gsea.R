@@ -144,6 +144,20 @@ ord <- order(geneList, decreasing = TRUE)
 geneList <- geneList[ord]
 ranks_df <- ranks_df[ord, ]
 
+# Guard DOSE:::gseaScores against 0/0 NaN when an entire gene set falls on exact 0.0 ties
+zero_idx <- which(geneList == 0)
+if (length(zero_idx) > 0) {
+  nz <- abs(geneList[geneList != 0])
+  eps_scale <- if (length(nz) > 0) min(1e-12, min(nz) * 1e-6) else 1e-12
+  if (length(zero_idx) == 1) {
+    geneList[zero_idx] <- eps_scale
+  } else {
+    z_seq <- seq(eps_scale, -eps_scale, length.out = length(zero_idx))
+    z_seq[z_seq == 0] <- eps_scale / length(zero_idx)
+    geneList[zero_idx] <- z_seq
+  }
+}
+
 # Symbol lookup map
 approved_symbols <- if ("approved_symbol" %in% colnames(ranks_df)) ranks_df$approved_symbol else rep("", nrow(ranks_df))
 entrez2symbol <- setNames(approved_symbols, as.character(ranks_df$entrez_gene_id))

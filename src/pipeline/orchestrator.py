@@ -1370,7 +1370,7 @@ def run_governed_pipeline(
         has_frac_counts = any(
             isinstance(v, float) and not float(v).is_integer()
             for col in raw_matrix.columns
-            for v in col[:50]
+            for v in col
         )
         qc_result = validate_bulk_counts(
             path=effective_input_path,
@@ -1625,6 +1625,9 @@ def run_governed_pipeline(
             trt_sids = cr.treatment_sample_ids if hasattr(cr, "treatment_sample_ids") else getattr(cr.contrast, "treatment_sample_ids", ())
             ctrl_sids = cr.control_sample_ids if hasattr(cr, "control_sample_ids") else getattr(cr.contrast, "control_sample_ids", ())
 
+            _is_voom = getattr(cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts
+            _cr_method = getattr(cr, "analysis_method", None) or ("limma_voom_median_of_ratios" if _is_voom else "deseq2_wald")
+            _cr_stat_type = getattr(cr, "test_statistic_type", None) or ("moderated_t" if _is_voom else "wald")
             for g_res in gene_res_list:
                 de_rows.append({
                     "contrast_id": cr.contrast_id,
@@ -1637,8 +1640,8 @@ def run_governed_pipeline(
                     "wald_statistic": g_res.wald_statistic,
                     "p_value": g_res.p_value,
                     "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
-                    "analysis_method": "deseq2_wald",
-                    "test_statistic_type": "wald",
+                    "analysis_method": _cr_method,
+                    "test_statistic_type": _cr_stat_type,
                     "treatment_gsm_ids": ";".join(trt_sids),
                     "control_gsm_ids": ";".join(ctrl_sids),
                 })
@@ -1730,8 +1733,8 @@ def run_governed_pipeline(
                 "contrast_id": _cr.contrast_id,
                 "relationship_id": getattr(_cr, "relationship_id", None),
                 "status": str(getattr(_cr, "status", "ELIGIBLE")),
-                "analysis_method": getattr(_cr, "analysis_method", None) or ("limma_trend" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else "deseq2_wald"),
-                "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("moderated_t" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else "wald"),
+                "analysis_method": getattr(_cr, "analysis_method", None) or ("limma_trend" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else ("limma_voom_median_of_ratios" if (getattr(_cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts) else "deseq2_wald")),
+                "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("moderated_t" if (effective_route == "PROCESSED_EXPRESSION_PIPELINE" or getattr(_cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts) else "wald"),
                 "design_formula": _formula,
                 "design_rationale": getattr(_cr, "design_rationale", ""),
                 "covariates_included": _covs,
