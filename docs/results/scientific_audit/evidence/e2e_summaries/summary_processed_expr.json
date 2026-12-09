@@ -1,0 +1,155 @@
+{
+  "route_label": "processed_expr",
+  "dataset_id": "GSE187006",
+  "run_id": "RUN_20261208_203201_GSE187006_5074b571",
+  "route_name": "PROCESSED_EXPRESSION_PIPELINE",
+  "overall_status": "PASSED",
+  "canonical_output_dir": "C:\\Users\\chari\\.gemini\\antigravity\\brain\\64a0e34a-e52d-4a62-a167-086760a30bf9\\scratch\\e2e_runs\\RUN_20261208_203201_GSE187006_5074b571",
+  "contrasts_count": 2,
+  "stages": {
+    "stage_1_routing": {
+      "status": "PASSED",
+      "duration_s": 0.06,
+      "metrics": {
+        "route": "PROCESSED_EXPRESSION_PIPELINE",
+        "plan_status": "READY_FOR_EXECUTION"
+      },
+      "errors": []
+    },
+    "stage_3_metadata": {
+      "status": "PASSED",
+      "duration_s": 0.03,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 3
+      },
+      "errors": []
+    },
+    "stage_3b_metadata_integrity": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 0
+      },
+      "errors": []
+    },
+    "stage_5_ingestion": {
+      "status": "PASSED",
+      "duration_s": 1.64,
+      "metrics": {
+        "genes_count": 17882,
+        "samples_count": 12,
+        "sample_ids": [
+          "GSM5665702",
+          "GSM5665703",
+          "GSM5665704",
+          "GSM5665705",
+          "GSM5665706",
+          "GSM5665707",
+          "GSM5665708",
+          "GSM5665709",
+          "GSM5665710",
+          "GSM5665711",
+          "GSM5665712",
+          "GSM5665713"
+        ]
+      },
+      "errors": []
+    },
+    "stage_6a_qc": {
+      "status": "NOT_APPLICABLE",
+      "duration_s": 0.0,
+      "metrics": {
+        "reason": "Processed continuous expression matrix ingested (TPM/FPKM); raw integer count QC not applicable."
+      },
+      "errors": []
+    },
+    "stage_6b_harmonization": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "harmonized_genes": 17882
+      },
+      "errors": []
+    },
+    "stage_6c_normalization": {
+      "status": "NOT_APPLICABLE",
+      "duration_s": 0.0,
+      "metrics": {
+        "reason": "Processed continuous expression matrix ingested; median-of-ratios count normalization not applicable."
+      },
+      "errors": []
+    },
+    "stage_7a_contrasts": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "is_statistically_eligible": true
+      },
+      "errors": []
+    },
+    "stage_7b_deseq2": {
+      "status": "PASSED",
+      "duration_s": 19.4,
+      "metrics": {
+        "engine": "limma-trend",
+        "test_statistic": "moderated_t",
+        "evaluated_genes": 31122,
+        "significant_degs_fdr05": 6658,
+        "contrasts_count": 2,
+        "design_formulas": [
+          "~ 0 + condition"
+        ]
+      },
+      "errors": []
+    },
+    "stage_8a_cross_study": {
+      "status": "PASSED",
+      "duration_s": 1.78,
+      "metrics": {
+        "total_records": 31122,
+        "is_qc_valid": true
+      },
+      "errors": []
+    },
+    "stage_8b_coresponse": {
+      "status": "BLOCKED",
+      "duration_s": 0.02,
+      "metrics": {
+        "eligibility": "BLOCKED_INSUFFICIENT_SAMPLES",
+        "expression_scale": "processed_already_log_transformed",
+        "reason": "Expression matrix contains negative values; continuous scale invalid.",
+        "inferred_edges": 0
+      },
+      "errors": []
+    },
+    "stage_8c_pathway": {
+      "status": "PASSED",
+      "duration_s": 198.59,
+      "metrics": {
+        "contrasts_evaluated": 2,
+        "completed_contrasts": 2,
+        "go_pathways": 8833,
+        "kegg_pathways": 652,
+        "eligible_universe": 31122,
+        "resumed_contrasts": 0,
+        "completed_empty_contrasts": 0,
+        "failed_contrasts": 0
+      },
+      "errors": []
+    },
+    "stage_8d_evidence": {
+      "status": "PASSED",
+      "duration_s": 15.65,
+      "metrics": {
+        "total_evidence_records": 232776,
+        "pathway_evidence_status": "AVAILABLE",
+        "is_qc_valid": true,
+        "contrasts_evaluated": 2
+      },
+      "errors": []
+    }
+  },
+  "error_message": null
+}

@@ -57,6 +57,7 @@ def validate_coexpression_matrix_eligibility(
     min_independent_samples: int = 10,
     biological_replicate_col: str = "biological_replicate_id",
     condition_cols: Sequence[str] = ("condition_id", "group", "condition", "compound", "treatment", "treatment_status"),
+    allow_negative_log_values: bool = False,
 ) -> tuple[bool, int, str]:
     """Validate whether an expression matrix is statistically eligible for co-expression analysis.
 
@@ -75,10 +76,11 @@ def validate_coexpression_matrix_eligibility(
 
     n_samples = expression_matrix.shape[1]
 
-    # Check for negative values
-    numeric_vals = expression_matrix.select_dtypes(include=[np.number]).values
-    if np.any(numeric_vals < 0):
-        return False, n_samples, "Expression matrix contains negative values; continuous scale invalid."
+    # Check for negative values (permitted only when expression is already log-transformed, e.g. log2(FPKM) for 0 < FPKM < 1)
+    if not allow_negative_log_values:
+        numeric_vals = expression_matrix.select_dtypes(include=[np.number]).values
+        if np.any(numeric_vals < 0):
+            return False, n_samples, "Expression matrix contains negative values; continuous scale invalid."
 
     # Guard against multi-condition pooling / Simpson's paradox
     if sample_metadata is not None:
@@ -140,6 +142,7 @@ def analyze_within_study_coexpression(
     max_evaluated_genes: int | None = 2000,
     biological_replicate_col: str = "biological_replicate_id",
     condition_cols: Sequence[str] = ("condition_id", "group", "condition", "compound", "treatment", "treatment_status"),
+    allow_negative_log_values: bool = False,
 ) -> tuple[BiologicalNetwork, CoresponseEvaluationSummary]:
     """Execute within-study gene co-expression analysis with strict statistical gating.
 
@@ -171,6 +174,7 @@ def analyze_within_study_coexpression(
         min_independent_samples=min_independent_samples,
         biological_replicate_col=biological_replicate_col,
         condition_cols=condition_cols,
+        allow_negative_log_values=allow_negative_log_values,
     )
 
     if not is_eligible:

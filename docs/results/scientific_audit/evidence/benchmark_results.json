@@ -1,0 +1,80 @@
+{
+  "L2-02_voom_and_effective_length": {
+    "exact_standalone_vs_pipeline": {
+      "n_shared": 24918,
+      "r_log2fc": 0.9999999998636403,
+      "rho_log2fc": 0.9999999979921474,
+      "max_abs_diff_log2fc": 4.999977099201525e-05,
+      "r_stat": 0.999999999944492,
+      "max_abs_diff_stat": 4.9999490869812035e-05,
+      "max_abs_diff_padj": 4.9996648101902075e-05,
+      "sig_pipe": 4571,
+      "sig_ref": 4571,
+      "jaccard_fdr05": 1.0,
+      "dir_concordance": 1.0
+    },
+    "numreads_vs_length_scaled_tpm": {
+      "n_shared": 24753,
+      "r_log2fc": 0.9765898207958854,
+      "rho_log2fc": 0.9397289721379541,
+      "max_abs_diff_log2fc": 3.9873836615028804,
+      "r_stat": 0.8839750681498845,
+      "max_abs_diff_stat": 12.491358492431198,
+      "max_abs_diff_padj": 0.986838851735349,
+      "sig_pipe": 4562,
+      "sig_ref": 2024,
+      "jaccard_fdr05": 0.36809306190278357,
+      "dir_concordance": 1.0
+    }
+  },
+  "L2-03_limma_trend": {
+    "rel_GSE187006_U1M_VPA_vs_NC": {
+      "n_shared": 15004,
+      "r_log2fc": 0.9999882860683333,
+      "rho_log2fc": 0.9999947417721252,
+      "max_abs_diff_log2fc": 0.2823553670000001,
+      "r_stat": 0.999785977348655,
+      "max_abs_diff_stat": 2.699091703059209,
+      "max_abs_diff_padj": 0.353071803981252,
+      "sig_pipe": 3435,
+      "sig_ref": 3412,
+      "jaccard_fdr05": 0.9794738363688927,
+      "dir_concordance": 1.0
+    },
+    "rel_GSE187006_U2F_VPA_vs_NC": {
+      "n_shared": 15004,
+      "r_log2fc": 0.9999550038406887,
+      "rho_log2fc": 0.9998641686401306,
+      "max_abs_diff_log2fc": 0.561977643333333,
+      "r_stat": 0.9993428375951794,
+      "max_abs_diff_stat": 1.97482804048785,
+      "max_abs_diff_padj": 0.39603047671105396,
+      "sig_pipe": 3024,
+      "sig_ref": 2903,
+      "jaccard_fdr05": 0.9451919921234001,
+      "dir_concordance": 1.0
+    }
+  },
+  "L2-04_stage8b_coresponse": {
+    "qc_status": "VALID",
+    "pipe_edges": 467,
+    "ref_edges_scipy_bh": 467,
+    "max_abs_diff_spearman_r": 0.0
+  },
+  "L2-05_gsea": {
+    "go": {
+      "pipe_rows": 4701,
+      "ref_rows": 4701,
+      "shared": 4701,
+      "r_nes": 0.9999999996876711,
+      "max_abs_diff_nes": 4.9998584534027835e-05
+    },
+    "kegg": {
+      "pipe_rows": 337,
+      "ref_rows": 337,
+      "shared": 337,
+      "r_nes": 0.9999999996076241,
+      "max_abs_diff_nes": 4.999961998986002e-05
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "route_label": "fractional_counts",
+  "dataset_id": "GSE222509",
+  "run_id": "RUN_20261208_205334_GSE222509_d0d5bb6b",
+  "route_name": "BULK_RAW_COUNT_PIPELINE",
+  "overall_status": "PASSED",
+  "canonical_output_dir": "C:\\Users\\chari\\.gemini\\antigravity\\brain\\64a0e34a-e52d-4a62-a167-086760a30bf9\\scratch\\e2e_runs\\RUN_20261208_205334_GSE222509_d0d5bb6b",
+  "contrasts_count": 1,
+  "stages": {
+    "stage_1_routing": {
+      "status": "PASSED",
+      "duration_s": 0.08,
+      "metrics": {
+        "route": "BULK_RAW_COUNT_PIPELINE",
+        "plan_status": "READY_FOR_EXECUTION"
+      },
+      "errors": []
+    },
+    "stage_3_metadata": {
+      "status": "PASSED",
+      "duration_s": 0.07,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 2
+      },
+      "errors": []
+    },
+    "stage_3b_metadata_integrity": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 0
+      },
+      "errors": []
+    },
+    "stage_5_ingestion": {
+      "status": "PASSED",
+      "duration_s": 0.6,
+      "metrics": {
+        "genes_count": 60231,
+        "samples_count": 6,
+        "sample_ids": [
+          "GSM6925115",
+          "GSM6925116",
+          "GSM6925117",
+          "GSM6925118",
+          "GSM6925119",
+          "GSM6925120"
+        ]
+      },
+      "errors": []
+    },
+    "stage_6a_qc": {
+      "status": "PASSED",
+      "duration_s": 2.57,
+      "metrics": {
+        "qc_status": "PASS",
+        "number_of_genes": 60231,
+        "number_of_samples": 6
+      },
+      "errors": []
+    },
+    "stage_6b_harmonization": {
+      "status": "PASSED",
+      "duration_s": 1.6,
+      "metrics": {
+        "canonical_genes": 59949,
+        "unmapped_genes": 282,
+        "total_genes": 60231
+      },
+      "errors": []
+    },
+    "stage_6c_normalization": {
+      "status": "PASSED",
+      "duration_s": 8.58,
+      "metrics": {
+        "size_factors": {
+          "GSM6925115": 0.965443242606212,
+          "GSM6925116": 0.876245845369017,
+          "GSM6925117": 0.87332013143093,
+          "GSM6925118": 0.986356481989751,
+          "GSM6925119": 1.2036488285044,
+          "GSM6925120": 1.2786948521367
+        },
+        "number_of_cohorts": 1
+      },
+      "errors": []
+    },
+    "stage_7a_contrasts": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "total_contrasts": 1,
+        "eligible_contrasts": 1
+      },
+      "errors": []
+    },
+    "stage_7b_deseq2": {
+      "status": "PASSED",
+      "duration_s": 12.53,
+      "metrics": {
+        "evaluated_genes": 24918,
+        "excluded_genes": 0,
+        "significant_degs_fdr05": 4571,
+        "contrasts_count": 1,
+        "design_formulas": [
+          "~ condition"
+        ]
+      },
+      "errors": []
+    },
+    "stage_8a_cross_study": {
+      "status": "PASSED",
+      "duration_s": 2.44,
+      "metrics": {
+        "total_records": 24918,
+        "is_qc_valid": true
+      },
+      "errors": []
+    },
+    "stage_8b_coresponse": {
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "eligibility": "BLOCKED_INSUFFICIENT_CONTRASTS",
+        "reason": "Empirical data-adaptive co-response network learning requires multiple independent contrasts across varied conditions."
+      },
+      "errors": []
+    },
+    "stage_8c_pathway": {
+      "status": "PASSED",
+      "duration_s": 124.55,
+      "metrics": {
+        "contrasts_evaluated": 1,
+        "completed_contrasts": 1,
+        "go_pathways": 4738,
+        "kegg_pathways": 346,
+        "eligible_universe": 24918,
+        "resumed_contrasts": 0,
+        "completed_empty_contrasts": 0,
+        "failed_contrasts": 0
+      },
+      "errors": []
+    },
+    "stage_8d_evidence": {
+      "status": "PASSED",
+      "duration_s": 7.21,
+      "metrics": {
+        "total_evidence_records": 131539,
+        "pathway_evidence_status": "AVAILABLE",
+        "is_qc_valid": true,
+        "contrasts_evaluated": 1
+      },
+      "errors": []
+    }
+  },
+  "error_message": null
+}

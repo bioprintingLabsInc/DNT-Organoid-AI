@@ -89,7 +89,7 @@ def execute_preranked_gsea_r(
         output_file = tmp_path / "gsea_output.json"
 
         # Write ranks TSV: entrez_gene_id, ranking_value, canonical_gene_id, approved_symbol
-        with open(ranks_file, "w", encoding="utf-8") as f:
+        with open(ranks_file, "w", encoding="utf-8", newline="\n") as f:
             f.write("entrez_gene_id\tranking_value\tcanonical_gene_id\tapproved_symbol\n")
             for g in ranked_genes.ranked_genes:
                 symbol = g.approved_symbol or ""

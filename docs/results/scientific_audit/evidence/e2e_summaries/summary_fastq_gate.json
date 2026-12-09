@@ -1,0 +1,101 @@
+{
+  "route_label": "fastq_gate",
+  "dataset_id": "GSE275931_FASTQ_GATE",
+  "run_id": "RUN_20261208_203922_GSE275931_FASTQ_GATE_96573899",
+  "route_name": "RAW_READ_PIPELINE",
+  "overall_status": "BLOCKED",
+  "canonical_output_dir": "C:\\Users\\chari\\.gemini\\antigravity\\brain\\64a0e34a-e52d-4a62-a167-086760a30bf9\\scratch\\e2e_runs\\RUN_20261208_203922_GSE275931_FASTQ_GATE_96573899",
+  "contrasts_count": 0,
+  "stages": {
+    "stage_1_routing": {
+      "status": "PASSED",
+      "duration_s": 0.05,
+      "metrics": {
+        "route": "RAW_READ_PIPELINE",
+        "plan_status": "READY_FOR_EXECUTION"
+      },
+      "errors": []
+    },
+    "stage_3_metadata": {
+      "status": "PASSED",
+      "duration_s": 0.04,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 4
+      },
+      "errors": []
+    },
+    "stage_3b_metadata_integrity": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 0
+      },
+      "errors": []
+    },
+    "stage_5_ingestion": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_6a_qc": {
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "reason": "RAW_READ_ALIGNMENT_HANDOFF_REQUIRED"
+      },
+      "errors": []
+    },
+    "stage_6b_harmonization": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_6c_normalization": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_7a_contrasts": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_7b_deseq2": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_8a_cross_study": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_8b_coresponse": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_8c_pathway": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    },
+    "stage_8d_evidence": {
+      "status": "SKIPPED",
+      "duration_s": 0.0,
+      "metrics": {},
+      "errors": []
+    }
+  },
+  "error_message": "Raw reads (FASTQ/SRA) dispatched to quantification_bridge; alignment execution required before raw-count QC."
+}

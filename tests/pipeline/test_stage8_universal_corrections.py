@@ -806,3 +806,80 @@ def test_stage8d_storage_preflight_blocks_insufficient_space(tmp_path: Path, mon
         assert False, "Expected storage preflight RuntimeError"
     except RuntimeError as exc:
         assert "storage preflight blocked" in str(exc).lower()
+
+
+def test_r_bridge_ranks_lf_matches_compute_ranked_genes_sha256(tmp_path: Path, monkeypatch) -> None:
+    """Verify execute_preranked_gsea_r writes LF ranks.tsv matching compute_ranked_genes_sha256 on Windows."""
+    import hashlib
+    from src.features.pathway import r_bridge
+
+    ranked = RankedGeneSet(
+        contrast_id="c_lf",
+        study_id="S_LF",
+        ranking_metric_name="wald_statistic",
+        ranked_genes=(
+            RankedGeneFeature("c_lf", "S_LF", "ENSG00000000003", "TSPAN6", "7105", 1.5, 0.25, 2.5, 0.01, 0.02, "OK", "wald_statistic", 2.5, "MAPPED"),
+            RankedGeneFeature("c_lf", "S_LF", "ENSG00000000005", "TNMD", "64102", -0.8, 0.3, -1.2, 0.2, 0.3, "OK", "wald_statistic", -1.2, "MAPPED"),
+        ),
+        total_eligible_genes=2,
+        excluded_genes_count=0,
+        duplicate_resolution_rule="MAX_ABS_WALD",
+    )
+    expected_sha = r_bridge.compute_ranked_genes_sha256(ranked)
+    dummy_r = tmp_path / "dummy_gsea.R"
+    dummy_r.write_text("# dummy\n", encoding="utf-8")
+    monkeypatch.setattr(r_bridge, "resolve_r_binary", lambda _b: "Rscript")
+
+    class _Proc:
+        returncode = 0
+        stdout = ""
+        stderr = ""
+
+    captured_sha = {}
+
+    def _fake_run(cmd, **_kwargs):
+        ranks_idx = cmd.index("--ranks") + 1
+        ranks_bytes = Path(cmd[ranks_idx]).read_bytes()
+        assert b"\r\n" not in ranks_bytes
+        captured_sha["val"] = hashlib.sha256(ranks_bytes).hexdigest()
+        out_idx = cmd.index("--output") + 1
+        Path(cmd[out_idx]).write_text(json.dumps({"status": "OK", "go_status": "OK", "kegg_status": "OK", "go_results": [], "kegg_results": []}), encoding="utf-8")
+        return _Proc()
+
+    monkeypatch.setattr(r_bridge.subprocess, "run", _fake_run)
+    res = r_bridge.execute_preranked_gsea_r(ranked_genes=ranked, r_script_path=dummy_r)
+    assert res.status == "OK"
+    assert res.ranks_sha256 == expected_sha
+    assert captured_sha["val"] == expected_sha
+
+
+def test_stage8b_negative_log_transformed_handling() -> None:
+    """Verify Stage 8B rejects negative values by default but allows them when allow_negative_log_values=True."""
+    from src.features.coresponse.within_study import CoresponseQCStatus, analyze_within_study_coexpression
+
+    rng = np.random.default_rng(7)
+    n_genes, n_samples = 20, 12
+    latent = rng.normal(size=(1, n_samples))
+    # Include negative log2(FPKM) values for 0 < FPKM < 1
+    mat = np.vstack([
+        -0.5 + 2.0 * latent + rng.normal(scale=0.1, size=(10, n_samples)),
+        1.0 + rng.normal(scale=1.0, size=(10, n_samples)),
+    ])
+    genes = [f"ENSG_{i:03d}" for i in range(n_genes)]
+    samples = [f"GSM_{j:02d}" for j in range(n_samples)]
+    df = pd.DataFrame(mat, index=genes, columns=samples)
+    meta = pd.DataFrame(
+        {"condition_id": ["cond_a"] * n_samples, "biological_replicate_id": [f"rep_{j}" for j in range(n_samples)]},
+        index=samples,
+    )
+
+    _, sum_default = analyze_within_study_coexpression(df, "S_DEF", sample_metadata=meta)
+    assert sum_default.is_eligible is False
+    assert any("negative values" in r.lower() for r in sum_default.reasons)
+
+    net_log, sum_log = analyze_within_study_coexpression(
+        df, "S_LOG", sample_metadata=meta, allow_negative_log_values=True
+    )
+    assert sum_log.is_eligible is True
+    assert sum_log.status == CoresponseQCStatus.VALID
+    assert len(net_log.edges) > 0

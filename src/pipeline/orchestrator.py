@@ -1970,6 +1970,7 @@ def run_governed_pipeline(
                     expression_matrix=expr_df,
                     study_id=config.dataset_id,
                     sample_metadata=sample_meta_df,
+                    allow_negative_log_values=(expr_scale_note == "processed_already_log_transformed"),
                 )
                 if config.held_out_chemical_ids or config.held_out_study_family_ids:
                     is_iso, iso_violations = verify_partition_isolation(

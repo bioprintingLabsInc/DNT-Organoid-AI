@@ -1,0 +1,155 @@
+{
+  "route_label": "single_cell",
+  "dataset_id": "GSE186814",
+  "run_id": "RUN_20261208_203612_GSE186814_a47357c8",
+  "route_name": "SINGLE_CELL_OBJECT_PIPELINE",
+  "overall_status": "PASSED",
+  "canonical_output_dir": "C:\\Users\\chari\\.gemini\\antigravity\\brain\\64a0e34a-e52d-4a62-a167-086760a30bf9\\scratch\\e2e_runs\\RUN_20261208_203612_GSE186814_a47357c8",
+  "contrasts_count": 1,
+  "stages": {
+    "stage_1_routing": {
+      "status": "PASSED",
+      "duration_s": 0.06,
+      "metrics": {
+        "route": "SINGLE_CELL_OBJECT_PIPELINE",
+        "plan_status": "READY_FOR_EXECUTION"
+      },
+      "errors": []
+    },
+    "stage_3_metadata": {
+      "status": "PASSED",
+      "duration_s": 0.06,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 2
+      },
+      "errors": []
+    },
+    "stage_3b_metadata_integrity": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 0
+      },
+      "errors": []
+    },
+    "stage_5_ingestion": {
+      "status": "PASSED",
+      "duration_s": 10.2,
+      "metrics": {
+        "genes_count": 36601,
+        "samples_count": 4,
+        "sample_ids": [
+          "pb_GSM5661545_forebrain_organoid_cond_exp_GSE186814_01_control",
+          "pb_GSM5661547_forebrain_organoid_cond_exp_GSE186814_01_control",
+          "pb_GSM5661546_forebrain_organoid_cond_exp_GSE186814_01_vpa_1mM",
+          "pb_GSM5661548_forebrain_organoid_cond_exp_GSE186814_01_vpa_1mM"
+        ]
+      },
+      "errors": []
+    },
+    "stage_6a_qc": {
+      "status": "PASSED",
+      "duration_s": 0.34,
+      "metrics": {
+        "qc_status": "PASS",
+        "number_of_genes": 36601,
+        "number_of_samples": 4
+      },
+      "errors": []
+    },
+    "stage_6b_harmonization": {
+      "status": "PASSED",
+      "duration_s": 0.8,
+      "metrics": {
+        "canonical_genes": 36283,
+        "unmapped_genes": 318,
+        "total_genes": 36601
+      },
+      "errors": []
+    },
+    "stage_6c_normalization": {
+      "status": "PASSED",
+      "duration_s": 6.0,
+      "metrics": {
+        "size_factors": {
+          "pb_GSM5661545_forebrain_organoid_cond_exp_GSE186814_01_control": 1.20415633660439,
+          "pb_GSM5661547_forebrain_organoid_cond_exp_GSE186814_01_control": 1.21606776599673,
+          "pb_GSM5661546_forebrain_organoid_cond_exp_GSE186814_01_vpa_1mM": 0.428723426779491,
+          "pb_GSM5661548_forebrain_organoid_cond_exp_GSE186814_01_vpa_1mM": 1.62088906803812
+        },
+        "number_of_cohorts": 1
+      },
+      "errors": []
+    },
+    "stage_7a_contrasts": {
+      "status": "PASSED",
+      "duration_s": 0.0,
+      "metrics": {
+        "total_contrasts": 1,
+        "eligible_contrasts": 1
+      },
+      "errors": []
+    },
+    "stage_7b_deseq2": {
+      "status": "PASSED",
+      "duration_s": 29.65,
+      "metrics": {
+        "evaluated_genes": 36283,
+        "excluded_genes": 318,
+        "significant_degs_fdr05": 294,
+        "contrasts_count": 1,
+        "design_formulas": [
+          "~ condition"
+        ]
+      },
+      "errors": []
+    },
+    "stage_8a_cross_study": {
+      "status": "PASSED",
+      "duration_s": 1.8,
+      "metrics": {
+        "total_records": 36283,
+        "is_qc_valid": true
+      },
+      "errors": []
+    },
+    "stage_8b_coresponse": {
+      "status": "BLOCKED",
+      "duration_s": 0.0,
+      "metrics": {
+        "eligibility": "BLOCKED_INSUFFICIENT_CONTRASTS",
+        "reason": "Empirical data-adaptive co-response network learning requires multiple independent contrasts across varied conditions."
+      },
+      "errors": []
+    },
+    "stage_8c_pathway": {
+      "status": "PASSED",
+      "duration_s": 115.86,
+      "metrics": {
+        "contrasts_evaluated": 1,
+        "completed_contrasts": 1,
+        "go_pathways": 4986,
+        "kegg_pathways": 348,
+        "eligible_universe": 29600,
+        "resumed_contrasts": 0,
+        "completed_empty_contrasts": 0,
+        "failed_contrasts": 0
+      },
+      "errors": []
+    },
+    "stage_8d_evidence": {
+      "status": "PASSED",
+      "duration_s": 9.28,
+      "metrics": {
+        "total_evidence_records": 153105,
+        "pathway_evidence_status": "AVAILABLE",
+        "is_qc_valid": true,
+        "contrasts_evaluated": 1
+      },
+      "errors": []
+    }
+  },
+  "error_message": null
+}

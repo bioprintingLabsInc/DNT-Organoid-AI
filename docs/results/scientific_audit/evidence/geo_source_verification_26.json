@@ -1,0 +1,604 @@
+[
+  {
+    "dataset_id": "GSE232218",
+    "geo_title": "A Shared Pathogenic Mechanism for Valproic Acid and SHROOM3 Knockout in a Brain ",
+    "pubmed_ids": [
+      "37443734"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 15,
+    "pipeline_gsm_samples": 0,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE232218_gene_expected_count.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE232218_gene_expected_count.txt.gz",
+      "manifest.json"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE166297",
+    "geo_title": "Effects of five developmental neurotoxicants on neuronal differentiation of huma",
+    "pubmed_ids": [
+      "35700809"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 96,
+    "pipeline_gsm_samples": 0,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE166297_counttable.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE166297_counttable.txt.gz",
+      "GSE166297_counttable_justified.txt.gz",
+      "GSE166297_counttable_justified_88.txt.gz",
+      "manifest.json"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE335920",
+    "geo_title": "Effects of therapeutic acetaminophen exposure on human cortical organoid develop",
+    "pubmed_ids": [],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 48,
+    "pipeline_gsm_samples": 48,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz",
+      "GSE335920_tpm_BulkRNAseq_APAP_organoids.csv.gz"
+    ],
+    "local_raw_files": [
+      "GSE335920_counttable_justified.txt.gz",
+      "GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz",
+      "manifest.json"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE274212",
+    "geo_title": "Potential developmental neurotoxicity of short-chain di-n-alkyl phthalates and t",
+    "pubmed_ids": [],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 10,
+    "pipeline_gsm_samples": 8,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE274212_raw_readcount.csv.gz"
+    ],
+    "local_raw_files": [
+      "GSE274212_counttable_justified.txt.gz",
+      "GSE274212_raw_readcount.csv.gz"
+    ],
+    "local_brief_or_manifest": false,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE262517",
+    "geo_title": "Methotrexate affects brain development by regulating serum-glucocorticoid induci",
+    "pubmed_ids": [],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 15,
+    "pipeline_gsm_samples": 12,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE262517_Rawread.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE262517_Rawread.txt.gz",
+      "GSE262517_counttable_justified.txt.gz"
+    ],
+    "local_brief_or_manifest": false,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE157676",
+    "geo_title": "Human iNSC-derived brain organoid model of lysosomal storage disorder in Niemann",
+    "pubmed_ids": [
+      "33311479"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 9,
+    "pipeline_gsm_samples": 6,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE157676_Raw_gene_counts.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE157676_Raw_gene_counts.txt.gz",
+      "GSE157676_counttable_justified.txt.gz"
+    ],
+    "local_brief_or_manifest": false,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE232669",
+    "geo_title": "Anti-asthma drug Montelukast induces autistic behaviors via disrupting neuronal ",
+    "pubmed_ids": [
+      "42230569"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 18,
+    "pipeline_gsm_samples": 9,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE232669_D60_RNAseq_matrix.tsv.gz",
+      "GSE232669_D60_Riboseq_matrix.tsv.gz"
+    ],
+    "local_raw_files": [
+      "GSE232669_D60_RNAseq_matrix.tsv.gz",
+      "GSE232669_counttable_justified.txt.gz",
+      "GSE232669_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE324518",
+    "geo_title": "GLP-1R agonist semaglutide protects developing human forebrain organoids from ch",
+    "pubmed_ids": [
+      "42805933"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 12,
+    "pipeline_gsm_samples": 12,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE324518_gene_expression.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE324518_counttable_justified.txt.gz",
+      "GSE324518_gene_expression.txt.gz",
+      "GSE324518_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE315127",
+    "geo_title": "iPSC-derived forebrain organoid bulk RNA-seq",
+    "pubmed_ids": [
+      "42808816"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 24,
+    "pipeline_gsm_samples": 24,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE315127_counts.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE315127_counts.txt.gz",
+      "GSE315127_counttable_justified.txt.gz",
+      "GSE315127_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE234766",
+    "geo_title": "Reactive Oxygen Species Mediate Transcriptional Responses to Dopamine and Cocain",
+    "pubmed_ids": [
+      "37398046",
+      "38003664"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 18,
+    "pipeline_gsm_samples": 12,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE234766_Rudibaugh2022_counts_TPMs.xlsx",
+      "GSE234766_Supplemental_Excel_File_1.xlsx"
+    ],
+    "local_raw_files": [
+      "GSE234766_Rudibaugh2022_counts_TPMs.xlsx",
+      "GSE234766_counttable_justified.txt.gz",
+      "GSE234766_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE234767",
+    "geo_title": "Reactive Oxygen Species Mediate Transcriptional Responses to Dopamine and Cocain",
+    "pubmed_ids": [
+      "37398046",
+      "38003664"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 18,
+    "pipeline_gsm_samples": 18,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE234767_Rudibaugh2023_counts_TPMs.xlsx",
+      "GSE234767_Supplemental_Excel_File_3.xlsx",
+      "GSE234767_Supplemental_Excel_File_4.xlsx"
+    ],
+    "local_raw_files": [
+      "GSE234767_Rudibaugh2023_counts_TPMs.xlsx",
+      "GSE234767_counttable_justified.txt.gz",
+      "GSE234767_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE348515",
+    "geo_title": "Mechanistic model-driven exometabolomic characterisation of human dopaminergic n",
+    "pubmed_ids": [],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 204,
+    "pipeline_gsm_samples": 108,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE348515_genes_correct2.count_table.txt.gz",
+      "GSE348515_genes_correct2.fpkm_table.txt.gz",
+      "GSE348515_rawCounts_correct2.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE348515_counttable_justified.txt.gz",
+      "GSE348515_geo_brief.txt",
+      "GSE348515_rawCounts_correct2.txt.gz"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE275931",
+    "geo_title": "Exposure to the antiretroviral drug dolutegravir impairs structure and neurogene",
+    "pubmed_ids": [
+      "39569018"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 6,
+    "pipeline_gsm_samples": 6,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE275931_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE275931_RAW.tar",
+      "GSE275931_counttable_justified.txt.gz",
+      "GSE275931_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE304103",
+    "geo_title": "Neurotoxicity of Propylene Glycol Butyl Ether: Multiomic Evidence from Human Bra",
+    "pubmed_ids": [
+      "41106325"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 64,
+    "pipeline_gsm_samples": 64,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE304103_L050724MG_01.2BPA.read.counts.sampleIDs.txt.gz",
+      "GSE304103_L290124DU02_01.PGBE_read.counts.sampleIDs.txt.gz"
+    ],
+    "local_raw_files": [
+      "GSE304103_L050724MG_01.2BPA.read.counts.sampleIDs.txt.gz",
+      "GSE304103_L290124DU02_01.PGBE_read.counts.sampleIDs.txt.gz",
+      "GSE304103_counttable_justified.txt.gz",
+      "GSE304103_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE171566",
+    "geo_title": "From cohorts to molecules: adverse impacts of endocrine disrupting mixtures. Tra",
+    "pubmed_ids": [
+      "35175820"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 171,
+    "pipeline_gsm_samples": 158,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE171566_TotalSumExp.RData.gz",
+      "GSE171566_counts.csv.gz"
+    ],
+    "local_raw_files": [
+      "GSE171566_counts.csv.gz",
+      "GSE171566_counttable_justified.txt.gz",
+      "GSE171566_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE213302",
+    "geo_title": "Assessing developmental neurotoxicity of emerging environmental chemicals using ",
+    "pubmed_ids": [],
+    "organisms": [
+      "Homo sapiens",
+      "Rattus norvegicus"
+    ],
+    "geo_total_samples": 78,
+    "pipeline_gsm_samples": 42,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE213302_NSC_core_table_gene.xls.gz",
+      "GSE213302_PC12_core_table_gene.xls.gz"
+    ],
+    "local_raw_files": [
+      "GSE213302_NSC_core_table_gene.xls.gz",
+      "GSE213302_counttable_justified.txt.gz",
+      "GSE213302_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE187006",
+    "geo_title": "Genome-wide gene expression prolifing post-valproic acid exposure in human foreb",
+    "pubmed_ids": [
+      "35351869"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 12,
+    "pipeline_gsm_samples": 12,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE187006_Processed_data.csv.gz"
+    ],
+    "local_raw_files": [
+      "GSE187006_Processed_data.csv.gz",
+      "GSE187006_Processed_data_justified.tsv.gz",
+      "GSE187006_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE186814",
+    "geo_title": "Single cell RNA-seq post valproic acid exposure in human forebrain organoids",
+    "pubmed_ids": [
+      "35351869"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 4,
+    "pipeline_gsm_samples": 4,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE186814_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE186814_RAW.tar",
+      "GSE186814_geo_brief.txt",
+      "GSE186814_raw_umi.h5ad"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE286054",
+    "geo_title": "Glial cell diversity and methamphetamine-induced neuroinflammation in human cere",
+    "pubmed_ids": [
+      "32051547"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 14,
+    "pipeline_gsm_samples": 14,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE286054_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE286054_RAW.tar",
+      "GSE286054_geo_brief.txt",
+      "GSE286054_raw_umi.h5ad"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE316010",
+    "geo_title": "Mitochondrially Transcribed dsRNA Mediates Manganese-induced Neuroinflammation",
+    "pubmed_ids": [
+      "42167917"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 12,
+    "pipeline_gsm_samples": 12,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE316010_Organoid_48hrMn_01_05_2025.rds",
+      "GSE316010_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE316010_RAW.tar",
+      "GSE316010_geo_brief.txt",
+      "GSE316010_raw_umi.h5ad"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE252522",
+    "geo_title": "Chronic exposure to glucocorticoids amplifies inhibitory neuron cell fate during",
+    "pubmed_ids": [
+      "39951527"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 32,
+    "pipeline_gsm_samples": 16,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE252522_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE252522_RAW.tar",
+      "GSE252522_geo_brief.txt",
+      "GSE252522_raw_umi.h5ad"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE241071",
+    "geo_title": "Anti-asthma drug Montelukast induces autistic behaviors via disrupting neuronal ",
+    "pubmed_ids": [
+      "42230569"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 9,
+    "pipeline_gsm_samples": 9,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE241071_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE241071_RAW.tar",
+      "GSE241071_geo_brief.txt",
+      "GSE241071_raw_umi.h5ad"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE222509",
+    "geo_title": "Dysregulation of the chromatin environment leads to differential alternative spl",
+    "pubmed_ids": [
+      "36621967"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 6,
+    "pipeline_gsm_samples": 6,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE222509_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE222509_RAW.tar",
+      "GSE222509_counttable_justified.txt.gz",
+      "GSE222509_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE63935",
+    "geo_title": "Human pluripotent stem cell-derived neural constructs for predictive neurotoxici",
+    "pubmed_ids": [
+      "26392547",
+      "28599598"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 303,
+    "pipeline_gsm_samples": 272,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE63935_Schwartz_PNAS_PUBLISHED_Datasets_S01_08_GEO.xlsx"
+    ],
+    "local_raw_files": [
+      "GSE63935_Schwartz_PNAS_PUBLISHED_Datasets_S01_08_GEO.xlsx",
+      "GSE63935_geo_brief.txt",
+      "GSE63935_log2tpm_matrix.tsv.gz"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE294524",
+    "geo_title": "Effects of propofol on human brain organoids at different maturational stages",
+    "pubmed_ids": [
+      "41586936"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 20,
+    "pipeline_gsm_samples": 20,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE294524_RAW.tar"
+    ],
+    "local_raw_files": [
+      "GSE294524_RAW.tar",
+      "GSE294524_counttable_justified.txt.gz",
+      "GSE294524_geo_brief.txt"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  },
+  {
+    "dataset_id": "GSE129241",
+    "geo_title": "Directly Reprogrammed Human Neurons Identify a Pathogenic Mechanism of Valproic ",
+    "pubmed_ids": [
+      "31155484",
+      "35650274"
+    ],
+    "organisms": [
+      "Homo sapiens"
+    ],
+    "geo_total_samples": 22,
+    "pipeline_gsm_samples": 22,
+    "all_pipeline_gsms_in_geo": true,
+    "geo_supp_files": [
+      "GSE129241_Supplementary_Table_T1_final.xlsx"
+    ],
+    "local_raw_files": [
+      "GSE129241_Supplementary_Table_T1_final.xlsx",
+      "GSE129241_geo_brief.txt",
+      "GSE129241_log2fpkm_matrix.tsv.gz"
+    ],
+    "local_brief_or_manifest": true,
+    "supp_matched_locally": true
+  }
+]

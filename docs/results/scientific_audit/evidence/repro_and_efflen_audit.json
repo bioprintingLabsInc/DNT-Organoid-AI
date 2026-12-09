@@ -1,0 +1,19 @@
+{
+  "L4-03_gse228926_raw_repro": {
+    "n_shared": 241,
+    "r_log2fc": -0.9996666930020547,
+    "rho_log2fc": -0.9994753266348891,
+    "sig_repro_fdr05": 18,
+    "sig_pub_fdr05": 42,
+    "dir_concordance_all": 0.1908713692946058,
+    "dir_concordance_shared_sig": 0.0
+  },
+  "GSE222509_effective_length_audit": {
+    "expressed_genes_with_el": 23286,
+    "median_cross_sample_el_cv": 0.10297514241897184,
+    "p90_cross_sample_el_cv": 0.3839221426594326,
+    "genes_el_cv_gt_10pct": 11805,
+    "pct_genes_el_cv_gt_10pct": 50.69569698531306,
+    "median_sample_depth_numreads": 120171744.41149999
+  }
+}

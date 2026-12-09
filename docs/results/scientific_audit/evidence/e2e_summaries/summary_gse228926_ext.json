@@ -1,0 +1,114 @@
+{
+  "dataset_id": "GSE228926_EXT",
+  "run_id": "RUN_20261209_200502_GSE228926_EXT_0d9a1d50",
+  "overall_status": "PASSED",
+  "canonical_output_dir": "C:\\Users\\chari\\.gemini\\antigravity\\brain\\64a0e34a-e52d-4a62-a167-086760a30bf9\\scratch\\ext_pub\\RUN_20261209_200502_GSE228926_EXT_0d9a1d50",
+  "stages": {
+    "stage_1_routing": {
+      "status": "PASSED",
+      "metrics": {
+        "route": "DIFFERENTIAL_EXPRESSION_PIPELINE",
+        "plan_status": "READY_FOR_EXECUTION"
+      },
+      "errors": []
+    },
+    "stage_3_metadata": {
+      "status": "PASSED",
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 3
+      },
+      "errors": []
+    },
+    "stage_3b_metadata_integrity": {
+      "status": "PASSED",
+      "metrics": {
+        "is_valid": true,
+        "findings_count": 0
+      },
+      "errors": []
+    },
+    "stage_5_ingestion": {
+      "status": "PASSED",
+      "metrics": {},
+      "errors": []
+    },
+    "stage_6a_qc": {
+      "status": "NOT_APPLICABLE",
+      "metrics": {
+        "reason": "Published DEG table ingested; raw count QC not applicable."
+      },
+      "errors": []
+    },
+    "stage_6b_harmonization": {
+      "status": "PASSED",
+      "metrics": {
+        "harmonized_genes": 272
+      },
+      "errors": []
+    },
+    "stage_6c_normalization": {
+      "status": "NOT_APPLICABLE",
+      "metrics": {
+        "reason": "Published DEG table ingested; size factor normalization not applicable."
+      },
+      "errors": []
+    },
+    "stage_7a_contrasts": {
+      "status": "PASSED",
+      "metrics": {
+        "contrasts_count": 1,
+        "contrast_id": "rel_cond_exp_01_valproic_acid_1000.0uM_vs_cond_exp_01_control"
+      },
+      "errors": []
+    },
+    "stage_7b_deseq2": {
+      "status": "PASSED",
+      "metrics": {
+        "total_genes": 272
+      },
+      "errors": []
+    },
+    "stage_8a_cross_study": {
+      "status": "PASSED",
+      "metrics": {
+        "total_records": 272,
+        "is_qc_valid": true
+      },
+      "errors": []
+    },
+    "stage_8b_coresponse": {
+      "status": "BLOCKED",
+      "metrics": {
+        "eligibility": "BLOCKED_INSUFFICIENT_CONTRASTS",
+        "reason": "Empirical data-adaptive co-response network learning requires multiple independent contrasts across varied conditions."
+      },
+      "errors": []
+    },
+    "stage_8c_pathway": {
+      "status": "PASSED",
+      "metrics": {
+        "contrasts_evaluated": 1,
+        "completed_contrasts": 1,
+        "go_pathways": 0,
+        "kegg_pathways": 0,
+        "eligible_universe": 0,
+        "resumed_contrasts": 0,
+        "completed_empty_contrasts": 1,
+        "failed_contrasts": 0
+      },
+      "errors": []
+    },
+    "stage_8d_evidence": {
+      "status": "PASSED",
+      "metrics": {
+        "total_evidence_records": 272,
+        "pathway_evidence_status": "NOT_AVAILABLE",
+        "is_qc_valid": true,
+        "contrasts_evaluated": 1
+      },
+      "errors": []
+    }
+  },
+  "error_message": null
+}
