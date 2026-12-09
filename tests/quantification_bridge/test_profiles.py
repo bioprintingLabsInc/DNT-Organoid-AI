@@ -243,18 +243,30 @@ def test_validate_pilot_configuration_valid():
     assert res_other["study_accession"] == "E-MTAB-15191"
 
 
-def test_preflight_safeguards_memory_headroom_and_storage():
-    """Assert preflight checks evaluate memory headroom and peak disk requirements."""
+def test_preflight_safeguards_memory_headroom_and_storage(monkeypatch):
+    """Assert preflight checks evaluate memory headroom and peak disk requirements under controlled storage."""
+    import shutil
+
     eval_prof = get_execution_profile("workstation_evaluation")
-    res = run_profile_preflight_checks(eval_prof, enforce_physical_ram=False)
-    
-    # Assert findings codes are structured properly
-    finding_codes = {f.code for f in res.findings}
-    # Should not have fatal errors on current setup if tools and space are present
-    assert not any(f.severity == "FATAL" for f in res.findings if f.code == "insufficient_disk_space_pilot")
-    
-    # Provenance contains complete breakdown
-    assert "profile" in res.provenance
-    assert "hardware" in res.provenance
-    assert "tools" in res.provenance
+
+    # 1. Sufficient storage scenario (200 GB free)
+    monkeypatch.setattr(
+        shutil,
+        "disk_usage",
+        lambda _p: shutil._ntuple_diskusage(500 * 1024**3, 300 * 1024**3, 200 * 1024**3),
+    )
+    res_ok = run_profile_preflight_checks(eval_prof, enforce_physical_ram=False)
+    assert not any(f.severity == "FATAL" for f in res_ok.findings if f.code == "insufficient_disk_space_pilot")
+    assert "profile" in res_ok.provenance
+    assert "hardware" in res_ok.provenance
+    assert "tools" in res_ok.provenance
+
+    # 2. Insufficient storage scenario (10 GB free < 70 GB pilot minimum)
+    monkeypatch.setattr(
+        shutil,
+        "disk_usage",
+        lambda _p: shutil._ntuple_diskusage(500 * 1024**3, 490 * 1024**3, 10 * 1024**3),
+    )
+    res_low = run_profile_preflight_checks(eval_prof, enforce_physical_ram=False)
+    assert any(f.severity == "FATAL" and f.code == "insufficient_disk_space_pilot" for f in res_low.findings)
 

@@ -24,10 +24,12 @@
 
 ---
 
-## 2. Explicit Distinction: Metadata Verification vs. Published DEG Ingestion vs. Biological Reproduction
+## 2. Explicit Distinction: Sample Identity vs. Metadata Verification & Ingestion vs. Biological Reproduction
 
-These three validation activities are strictly separated and **not** classified as equivalent:
-1. **Original-Source Metadata Verification (`L1-01`, `PASS`):** Confirms sample accessions (`GSM`), experimental factors, and supplementary raw file provenance against live NCBI GEO SOFT records (`26/26` datasets verified). Does not test statistical inference.
+These validation activities are strictly separated and **not** classified as equivalent:
+1. **Sample Identity Verification (`L1-01`, `PASS`) vs. Complete Experimental Metadata Verification (`L1-02`, `PASS`):**
+   - `L1-01` verifies non-empty sample identifiers (`pipeline_gsm_samples > 0`) and raw supplementary file provenance against live NCBI GEO SOFT records (`26/26` studies, including `GSE232218` `15/15` and `GSE166297` `88/88`).
+   - `L1-02` verifies complete experimental metadata (conditions, exposures, biological replicates, covariates, and `n >= 2` replication) via Stage 3 `MetadataValidator` and Stage 3B `MetadataIntegrityChecker` (noting `GSE232218` and `GSE166297` are legacy Wave 1 runs without `canonical_metadata.json`).
 2. **External Published DEG Ingestion (`L4-01`, `PASS`):** Verifies lossless schema parsing, gene harmonization, and zero-fabrication preservation of an external publication's pre-computed statistics (`GSE228926` `PMID: 40312467`, `W_un_W_mmp9`, `272` harmonized genes, `max_diff = 0.0` across `259` matched symbols). Does not independently re-verify the publication's statistical model.
 3. **Actual Reproduction of Published Biological Findings (`L4-03`, `PASS_WITH_LIMITATIONS`):** Independently executes `DESeq2` (`FDR < 0.05` preserved without threshold tuning) on the raw integer counts of `GSE228926` Table 5 (`W_mmp9` `n=3` vs `W_un` `n=4`, `241` shared genes) with explicit treatment-control direction harmonization (negating publication `W_un_W_mmp9 = log2(W_un / W_mmp9)` to match `W_mmp9 / W_un`):
    - **Harmonized Signed Concordance:** `signed r(log2FC) = +0.999667`, `signed rho(log2FC) = +0.999475`, `100.0%` (`17/17`) directional concordance on shared significant DEGs (`80.91%` across all `241` genes).
