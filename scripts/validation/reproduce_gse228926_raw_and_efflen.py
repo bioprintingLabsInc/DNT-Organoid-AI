@@ -41,18 +41,24 @@ subprocess.run([R_BIN, str(r_script)], check=True)
 repro = pd.read_csv(deseq_out)
 pub = xl[["Unnamed: 0", "W_un_W_mmp9.log2FoldChange", "W_un_W_mmp9.pvalue", "W_un_W_mmp9.padj"]].rename(columns={"Unnamed: 0": "gene_symbol"})
 m = repro.merge(pub, on="gene_symbol").dropna(subset=["log2FoldChange", "W_un_W_mmp9.log2FoldChange", "padj", "W_un_W_mmp9.padj"])
+# Harmonize treatment-control direction: publication column W_un_W_mmp9 reports log2(W_un / W_mmp9);
+# negate to align both sides to W_mmp9 / W_un (treatment vs control).
+m["pub_log2fc_harmonized_trt_vs_ctrl"] = -1.0 * m["W_un_W_mmp9.log2FoldChange"]
 sig_repro = set(m.loc[m["padj"] < 0.05, "gene_symbol"])
 sig_pub = set(m.loc[m["W_un_W_mmp9.padj"] < 0.05, "gene_symbol"])
 shared_sig = sig_repro & sig_pub
-dir_conc = float(((m[m["gene_symbol"].isin(shared_sig)]["log2FoldChange"] > 0) == (m[m["gene_symbol"].isin(shared_sig)]["W_un_W_mmp9.log2FoldChange"] > 0)).mean()) if shared_sig else float(((m["log2FoldChange"] > 0) == (m["W_un_W_mmp9.log2FoldChange"] > 0)).mean())
+dir_conc_shared = float(((m[m["gene_symbol"].isin(shared_sig)]["log2FoldChange"] > 0) == (m[m["gene_symbol"].isin(shared_sig)]["pub_log2fc_harmonized_trt_vs_ctrl"] > 0)).mean()) if shared_sig else None
 l4_03 = {
+    "contrast_harmonization": "Publication W_un_W_mmp9 (log2(W_un/W_mmp9)) negated to match W_mmp9/W_un (treatment/control)",
     "n_shared": int(len(m)),
-    "r_log2fc": float(stats.pearsonr(m["log2FoldChange"], m["W_un_W_mmp9.log2FoldChange"]).statistic),
-    "rho_log2fc": float(stats.spearmanr(m["log2FoldChange"], m["W_un_W_mmp9.log2FoldChange"]).statistic),
+    "signed_r_log2fc_harmonized": float(stats.pearsonr(m["log2FoldChange"], m["pub_log2fc_harmonized_trt_vs_ctrl"]).statistic),
+    "signed_rho_log2fc_harmonized": float(stats.spearmanr(m["log2FoldChange"], m["pub_log2fc_harmonized_trt_vs_ctrl"]).statistic),
     "sig_repro_fdr05": int(len(sig_repro)),
     "sig_pub_fdr05": int(len(sig_pub)),
-    "dir_concordance_all": float(((m["log2FoldChange"] > 0) == (m["W_un_W_mmp9.log2FoldChange"] > 0)).mean()),
-    "dir_concordance_shared_sig": dir_conc,
+    "shared_sig_count": int(len(shared_sig)),
+    "dir_concordance_all_harmonized": float(((m["log2FoldChange"] > 0) == (m["pub_log2fc_harmonized_trt_vs_ctrl"] > 0)).mean()),
+    "dir_concordance_shared_sig_harmonized": dir_conc_shared,
+    "subset_limitation": "Supplementary Table 5 contains a restricted 273-gene subset rather than the full transcriptome, altering DESeq2 empirical Bayes dispersion shrinkage and BH FDR multiplicity (18 vs 42 DEGs at FDR < 0.05).",
 }
 
 # 2. Salmon EffectiveLength cross-sample variation in GSE222509
@@ -94,5 +100,5 @@ eff_audit = {
 }
 
 out = {"L4-03_gse228926_raw_repro": l4_03, "GSE222509_effective_length_audit": eff_audit}
-(SCRATCH / "repro_and_efflen_audit.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+Path("docs/results/scientific_audit/evidence/repro_and_efflen_audit.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 print(json.dumps(out, indent=2))

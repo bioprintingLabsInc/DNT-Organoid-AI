@@ -1,12 +1,15 @@
 {
   "L4-03_gse228926_raw_repro": {
+    "contrast_harmonization": "Publication W_un_W_mmp9 (log2(W_un/W_mmp9)) negated to match W_mmp9/W_un (treatment/control)",
     "n_shared": 241,
-    "r_log2fc": -0.9996666930020547,
-    "rho_log2fc": -0.9994753266348891,
+    "signed_r_log2fc_harmonized": 0.9996666930020547,
+    "signed_rho_log2fc_harmonized": 0.9994753266348891,
     "sig_repro_fdr05": 18,
     "sig_pub_fdr05": 42,
-    "dir_concordance_all": 0.1908713692946058,
-    "dir_concordance_shared_sig": 0.0
+    "shared_sig_count": 17,
+    "dir_concordance_all_harmonized": 0.8091286307053942,
+    "dir_concordance_shared_sig_harmonized": 1.0,
+    "subset_limitation": "Supplementary Table 5 contains a restricted 273-gene subset rather than the full transcriptome, altering DESeq2 empirical Bayes dispersion shrinkage and BH FDR multiplicity (18 vs 42 DEGs at FDR < 0.05)."
   },
   "GSE222509_effective_length_audit": {
     "expressed_genes_with_el": 23286,

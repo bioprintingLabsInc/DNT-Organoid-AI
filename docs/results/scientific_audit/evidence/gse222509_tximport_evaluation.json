@@ -1,0 +1,20 @@
+{
+  "numreads_voom_vs_deseq2_tximport_offset": {
+    "n_shared": 24355,
+    "r_log2fc": 0.9086135759436652,
+    "rho_log2fc": 0.8647681125687257,
+    "r_stat": 0.8342473594717803,
+    "sig_numreads_voom": 4558,
+    "sig_deseq2_tximport_offset": 5611,
+    "jaccard_fdr05": 0.45959523467776664,
+    "dir_concordance_shared_sig": 0.9990630855715178
+  },
+  "length_scaled_tpm_voom_vs_deseq2_tximport_offset": {
+    "n_shared": 24207,
+    "r_log2fc": 0.9382458506108848,
+    "r_stat": 0.9613824594398939,
+    "sig_length_scaled_tpm": 2023,
+    "sig_deseq2_tximport_offset": 5590,
+    "jaccard_fdr05": 0.35728293813513995
+  }
+}

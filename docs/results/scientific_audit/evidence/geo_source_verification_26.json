@@ -9,7 +9,9 @@
       "Homo sapiens"
     ],
     "geo_total_samples": 15,
-    "pipeline_gsm_samples": 0,
+    "pipeline_gsm_samples": 15,
+    "sample_id_source": "deseq2_results_legacy_ids_resolved_to_geo_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE232218_gene_expected_count.txt.gz"
@@ -31,7 +33,9 @@
       "Homo sapiens"
     ],
     "geo_total_samples": 96,
-    "pipeline_gsm_samples": 0,
+    "pipeline_gsm_samples": 88,
+    "sample_id_source": "deseq2_results_legacy_ids_resolved_to_geo_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE166297_counttable.txt.gz"
@@ -54,6 +58,8 @@
     ],
     "geo_total_samples": 48,
     "pipeline_gsm_samples": 48,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz",
@@ -76,6 +82,8 @@
     ],
     "geo_total_samples": 10,
     "pipeline_gsm_samples": 8,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE274212_raw_readcount.csv.gz"
@@ -96,6 +104,8 @@
     ],
     "geo_total_samples": 15,
     "pipeline_gsm_samples": 12,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE262517_Rawread.txt.gz"
@@ -118,6 +128,8 @@
     ],
     "geo_total_samples": 9,
     "pipeline_gsm_samples": 6,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE157676_Raw_gene_counts.txt.gz"
@@ -140,6 +152,8 @@
     ],
     "geo_total_samples": 18,
     "pipeline_gsm_samples": 9,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE232669_D60_RNAseq_matrix.tsv.gz",
@@ -164,6 +178,8 @@
     ],
     "geo_total_samples": 12,
     "pipeline_gsm_samples": 12,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE324518_gene_expression.txt.gz"
@@ -187,6 +203,8 @@
     ],
     "geo_total_samples": 24,
     "pipeline_gsm_samples": 24,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE315127_counts.txt.gz"
@@ -211,6 +229,8 @@
     ],
     "geo_total_samples": 18,
     "pipeline_gsm_samples": 12,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE234766_Rudibaugh2022_counts_TPMs.xlsx",
@@ -236,6 +256,8 @@
     ],
     "geo_total_samples": 18,
     "pipeline_gsm_samples": 18,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE234767_Rudibaugh2023_counts_TPMs.xlsx",
@@ -259,6 +281,8 @@
     ],
     "geo_total_samples": 204,
     "pipeline_gsm_samples": 108,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE348515_genes_correct2.count_table.txt.gz",
@@ -284,6 +308,8 @@
     ],
     "geo_total_samples": 6,
     "pipeline_gsm_samples": 6,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE275931_RAW.tar"
@@ -307,6 +333,8 @@
     ],
     "geo_total_samples": 64,
     "pipeline_gsm_samples": 64,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE304103_L050724MG_01.2BPA.read.counts.sampleIDs.txt.gz",
@@ -332,6 +360,8 @@
     ],
     "geo_total_samples": 171,
     "pipeline_gsm_samples": 158,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE171566_TotalSumExp.RData.gz",
@@ -355,6 +385,8 @@
     ],
     "geo_total_samples": 78,
     "pipeline_gsm_samples": 42,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE213302_NSC_core_table_gene.xls.gz",
@@ -379,6 +411,8 @@
     ],
     "geo_total_samples": 12,
     "pipeline_gsm_samples": 12,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE187006_Processed_data.csv.gz"
@@ -402,6 +436,8 @@
     ],
     "geo_total_samples": 4,
     "pipeline_gsm_samples": 4,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE186814_RAW.tar"
@@ -425,6 +461,8 @@
     ],
     "geo_total_samples": 14,
     "pipeline_gsm_samples": 14,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE286054_RAW.tar"
@@ -448,6 +486,8 @@
     ],
     "geo_total_samples": 12,
     "pipeline_gsm_samples": 12,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE316010_Organoid_48hrMn_01_05_2025.rds",
@@ -472,6 +512,8 @@
     ],
     "geo_total_samples": 32,
     "pipeline_gsm_samples": 16,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE252522_RAW.tar"
@@ -495,6 +537,8 @@
     ],
     "geo_total_samples": 9,
     "pipeline_gsm_samples": 9,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE241071_RAW.tar"
@@ -518,6 +562,8 @@
     ],
     "geo_total_samples": 6,
     "pipeline_gsm_samples": 6,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE222509_RAW.tar"
@@ -542,6 +588,8 @@
     ],
     "geo_total_samples": 303,
     "pipeline_gsm_samples": 272,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE63935_Schwartz_PNAS_PUBLISHED_Datasets_S01_08_GEO.xlsx"
@@ -565,6 +613,8 @@
     ],
     "geo_total_samples": 20,
     "pipeline_gsm_samples": 20,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE294524_RAW.tar"
@@ -589,6 +639,8 @@
     ],
     "geo_total_samples": 22,
     "pipeline_gsm_samples": 22,
+    "sample_id_source": "canonical_metadata_gsm",
+    "unmatched_sample_ids": [],
     "all_pipeline_gsms_in_geo": true,
     "geo_supp_files": [
       "GSE129241_Supplementary_Table_T1_final.xlsx"
