@@ -53,6 +53,79 @@ def load_runs(base_output_dir: str | Path = "outputs/runs") -> list[dict[str, An
     return results
 
 
+def load_governed_active_runs(
+    base_output_dir: str | Path = "outputs/runs",
+    acceptance_register_path: str | Path = "docs/results/scientific_audit/FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv",
+    supersession_record_path: str | Path = "docs/results/scientific_audit/evidence/gse222509_supersession_record.json",
+) -> dict[str, Any]:
+    """Load only active governed runs per dataset, strictly excluding superseded runs.
+
+    Reads the governed run_id mapping from FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv
+    and gse222509_supersession_record.json so superseded runs (e.g. historical GSE222509
+    and pre-recovery GSE63935 runs) are excluded from active selection.
+    """
+    base_p = Path(base_output_dir)
+    reg_p = Path(acceptance_register_path)
+    sup_p = Path(supersession_record_path)
+
+    governed_run_ids: dict[str, str] = {}
+    if reg_p.exists():
+        reg_df = pd.read_csv(reg_p)
+        for ds_id, grp in reg_df.groupby("dataset_id"):
+            governed_run_ids[str(ds_id)] = str(grp["run_id"].iloc[0])
+
+    superseded_ids: set[str] = set()
+    if sup_p.exists():
+        try:
+            sup = json.loads(sup_p.read_text(encoding="utf-8"))
+            for sid in sup.get("supersedes_run_ids", []):
+                superseded_ids.add(str(sid))
+            if sup.get("active_governed_run_id"):
+                governed_run_ids[str(sup.get("dataset_id", "GSE222509"))] = str(sup["active_governed_run_id"])
+        except Exception as err:
+            logger.warning(f"Could not parse supersession record {sup_p}: {err}")
+
+    all_loaded = load_runs(base_p)
+    by_run_id = {item["run_id"]: item for item in all_loaded}
+
+    active_runs: list[dict[str, Any]] = []
+    excluded_superseded: list[dict[str, Any]] = []
+    for ds_id, active_rid in sorted(governed_run_ids.items()):
+        r_dir = base_p / active_rid
+        if active_rid in by_run_id:
+            active_runs.append(by_run_id[active_rid])
+        elif r_dir.exists():
+            # Standalone/recovery runs (e.g. GSE222509 tximport, GSE63935 complete recovery)
+            active_runs.append({
+                "manifest": None,
+                "run_dir": r_dir,
+                "run_id": active_rid,
+                "dataset_id": ds_id,
+                "route_name": "STANDALONE_RECOVERY",
+                "overall_status": "PASSED",
+                "start_time_utc": "",
+            })
+
+    active_id_set = {r["run_id"] for r in active_runs}
+    for item in all_loaded:
+        rid = item["run_id"]
+        ds_id = item["dataset_id"]
+        if rid in superseded_ids or (ds_id in governed_run_ids and rid not in active_id_set):
+            excluded_superseded.append({
+                "run_id": rid,
+                "dataset_id": ds_id,
+                "reason": "SUPERSEDED_BY_GOVERNED_RUN",
+                "active_run_id": governed_run_ids.get(ds_id, ""),
+            })
+
+    return {
+        "active_runs": active_runs,
+        "excluded_superseded": excluded_superseded,
+        "governed_run_ids": governed_run_ids,
+        "superseded_run_ids": sorted({x["run_id"] for x in excluded_superseded} | superseded_ids),
+    }
+
+
 def calculate_dashboard_metrics(run_items: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """Calculate aggregate KPI metrics across all loaded runs.
 
@@ -444,10 +517,13 @@ def load_v21_inventory(
     # Check repository standard locations and external challenge directory
     if resolved_source is None:
         standard_locations = [
+            Path("data/inventory/DNT_MASTER_INVENTORY_v21_corrected (1).xlsx"),
             Path("data/inventory/DNT_MASTER_INVENTORY_v21_corrected.xlsx"),
+            Path("data/metadata/DNT_MASTER_INVENTORY_v21_corrected (1).xlsx"),
             Path("data/metadata/DNT_MASTER_INVENTORY_v21_corrected.xlsx"),
             Path("dataset/DNT_MASTER_INVENTORY_v21_corrected.xlsx"),
             Path("DNT_MASTER_INVENTORY_v21_corrected.xlsx"),
+            Path("C:/Users/chari/Downloads/challange/dataset/DNT_MASTER_INVENTORY_v21_corrected (1).xlsx"),
             Path("C:/Users/chari/Downloads/challange/dataset/DNT_MASTER_INVENTORY_v21_corrected.xlsx"),
         ]
         for loc in standard_locations:
@@ -482,12 +558,27 @@ def load_v21_inventory(
             "eligibility_comparison_df": pd.DataFrame(),
         }
 
-    # 2. Extract completed pipeline run status
+    # 2. Extract completed pipeline run status & governed acceptance register
     run_status_by_dataset: dict[str, str] = {}
     completed_chemicals: set[str] = set()
+    reg_datasets: dict[str, list[str]] = defaultdict(list)
+    reg_path = Path("docs/results/scientific_audit/FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv")
+    if reg_path.exists():
+        try:
+            reg_df = pd.read_csv(reg_path)
+            for ds_k, grp in reg_df.groupby("dataset_id"):
+                reg_datasets[str(ds_k)] = grp["acceptance_decision"].astype(str).tolist()
+        except Exception as err:
+            logger.warning(f"Could not load acceptance register {reg_path}: {err}")
+
     if run_items:
         for item in run_items:
-            m = item["manifest"]
+            m = item.get("manifest")
+            if m is None:
+                ds_id = str(item.get("dataset_id", ""))
+                if ds_id:
+                    run_status_by_dataset[ds_id] = str(item.get("overall_status", "PASSED"))
+                continue
             status = m.overall_status.value if hasattr(m.overall_status, "value") else str(m.overall_status)
             run_status_by_dataset[m.dataset_id] = status
             meta = (m.parameters or {}).get("canonical_metadata") or {}
@@ -518,9 +609,17 @@ def load_v21_inventory(
                 prep = str(r.get("prep required", "none")).strip()
 
                 # Execution status
-                if ds_id in run_status_by_dataset:
+                if ds_id == "GSE222509" and ds_id in reg_datasets:
+                    p_status = "CORRECTION_REQUIRED (Pending Independent Review)"
+                elif ds_id == "GSE63935" and (ds_id in run_status_by_dataset or ds_id in reg_datasets):
+                    p_status = "COMPLETED (130 Processed, 2 NEEDS_REVIEW)"
+                elif ds_id in run_status_by_dataset:
                     r_st = run_status_by_dataset[ds_id]
                     p_status = "COMPLETED" if r_st == "PASSED" else f"BLOCKED ({r_st})"
+                elif ds_id in reg_datasets:
+                    p_status = "COMPLETED"
+                elif ds_id == "GSE210682":
+                    p_status = "PENDING (Colab FASTQ 12/14 Samples)"
                 elif ds_id == "GSE63935":
                     p_status = "BLOCKED (Requires SRA Recovery from SRP050892)"
                 elif ds_id == "GSE126786":

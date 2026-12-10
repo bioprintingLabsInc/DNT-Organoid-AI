@@ -280,3 +280,17 @@ def test_dashboard_totals_agree_with_actual_workbook(test_manifest_store):
     assert gse126786_row["Tier 1: Preliminary Processing"] == "YES"
     assert gse126786_row["Tier 2: Proven Biological"] == "NOT_ELIGIBLE"
     assert gse126786_row["Tier 3: Future AI Training"] == "NOT_ELIGIBLE"
+
+
+def test_load_governed_active_runs_excludes_superseded() -> None:
+    """Verify load_governed_active_runs selects active runs and excludes superseded runs."""
+    from src.app.dashboard_data import load_governed_active_runs
+
+    gov = load_governed_active_runs()
+    assert gov["governed_run_ids"]["GSE222509"] == "RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d"
+    assert gov["governed_run_ids"]["GSE63935"] == "RUN_20261209_180407_GSE63935_COMPLETE_0d981142"
+    active_ids = {r["run_id"] for r in gov["active_runs"]}
+    assert "RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d" in active_ids
+    assert "RUN_20261202_210500_GSE222509_ee5690c5" not in active_ids
+    assert "RUN_20261208_205334_GSE222509_d0d5bb6b" not in active_ids
+    assert "RUN_20261202_210500_GSE222509_ee5690c5" in gov["superseded_run_ids"]

@@ -264,3 +264,51 @@ def test_excel_file_and_bytes_generation(mock_run_result: UnifiedPipelineResult,
     assert len(b_data) > 5000
     wb_from_bytes = openpyxl.load_workbook(BytesIO(b_data))
     assert wb_from_bytes.sheetnames == expected_sheets
+
+
+def test_consolidated_review_workbook_reconciliation_and_superseded_exclusion(tmp_path: Path) -> None:
+    """Verify consolidated review workbook reconciles all counts and excludes superseded runs."""
+    from src.reporting.excel_export import build_consolidated_review_workbook_data, export_consolidated_review_workbook
+
+    inv_p = Path(r"C:\Users\chari\Downloads\challange\dataset\DNT_MASTER_INVENTORY_v21_corrected (1).xlsx")
+    if not inv_p.exists():
+        pytest.skip("Authoritative V21 inventory workbook not available")
+
+    dfs = build_consolidated_review_workbook_data(inventory_path=inv_p)
+    assert list(dfs.keys()) == [
+        "Executive Summary",
+        "Dataset Overview",
+        "Treatment-Control Comparisons",
+        "Chemical & DNT Labels",
+        "GSM Metadata",
+        "Scientific Validation",
+        "Processing History & Superseded",
+    ]
+    assert len(dfs["Dataset Overview"]) == 52
+    assert len(dfs["Treatment-Control Comparisons"]) == 272  # 271 governed + 1 pending GSE210682
+    assert len(dfs["Chemical & DNT Labels"]) == 131
+    assert len(dfs["GSM Metadata"]) == 3089  # 2165 usable + 924 not usable
+    assert len(dfs["Scientific Validation"]) == 19
+
+    # Verify GSE222509 points to tximport run and remains CORRECTION_REQUIRED
+    gse222_ds = dfs["Dataset Overview"][dfs["Dataset Overview"]["dataset_id"] == "GSE222509"].iloc[0]
+    assert gse222_ds["active_governed_run_id"] == "RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d"
+    assert "RUN_20261202_210500_GSE222509_ee5690c5" in gse222_ds["superseded_run_ids_excluded"]
+    assert gse222_ds["training_eligibility"] == "HOLD_PENDING_REVIEW"
+
+    # Verify superseded runs are marked EXCLUDED_SUPERSEDED in history
+    hist = dfs["Processing History & Superseded"]
+    sup_row = hist[hist["run_id"] == "RUN_20261202_210500_GSE222509_ee5690c5"].iloc[0]
+    assert sup_row["selection_status"] == "EXCLUDED_SUPERSEDED"
+
+    # Verify GSE63935 2 blocked Day 16 comparisons are NEEDS_REVIEW
+    comps = dfs["Treatment-Control Comparisons"]
+    needs_rev = comps[comps["acceptance_decision"] == "NEEDS_REVIEW"]
+    assert len(needs_rev) == 2
+    assert set(needs_rev["active_data_selection_status"]) == {"RESTRICTED_NEEDS_REVIEW"}
+
+    # Verify export to tmp_path
+    out_xlsx = export_consolidated_review_workbook(output_path=tmp_path / "review.xlsx", inventory_path=inv_p)
+    assert out_xlsx.exists()
+    wb = openpyxl.load_workbook(out_xlsx, read_only=True)
+    assert len(wb.sheetnames) == 7

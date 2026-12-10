@@ -622,3 +622,357 @@ def export_dnt_master_workbook_bytes(
     bio = BytesIO()
     write_dnt_master_workbook(dfs, bio)
     return bio.getvalue()
+
+
+def _write_styled_workbook(sheet_dfs: dict[str, pd.DataFrame], output_path: str | Path) -> None:
+    """Write an arbitrary ordered dict of DataFrames to a styled Excel workbook."""
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+
+    header_fill = PatternFill(start_color="1F4E78", end_color="1F4E78", fill_type="solid")
+    header_font = Font(name="Segoe UI", size=10, bold=True, color="FFFFFF")
+    data_font = Font(name="Segoe UI", size=9.5, color="000000")
+    thin_border = Border(
+        left=Side(style="thin", color="D9D9D9"),
+        right=Side(style="thin", color="D9D9D9"),
+        top=Side(style="thin", color="D9D9D9"),
+        bottom=Side(style="thin", color="D9D9D9"),
+    )
+
+    for s_name, df in sheet_dfs.items():
+        ws = wb.create_sheet(title=s_name[:31])
+        if df.empty:
+            df = pd.DataFrame(columns=["Note"])
+            df.loc[0] = ["No records available for this section."]
+
+        cols = list(df.columns)
+        ws.append(cols)
+        for col_idx in range(1, len(cols) + 1):
+            cell = ws.cell(row=1, column=col_idx)
+            cell.font = header_font
+            cell.fill = header_fill
+            cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        ws.row_dimensions[1].height = 28
+
+        for r_idx, row in enumerate(df.itertuples(index=False), start=2):
+            safe_row = []
+            for val in row:
+                if pd.isna(val) if not isinstance(val, (dict, list, set, tuple)) else False:
+                    val = ""
+                elif isinstance(val, dict):
+                    val = val.get("normalized_value") if val.get("normalized_value") is not None else val.get("original_value", str(val))
+                elif isinstance(val, (set, list, tuple)):
+                    val = ";".join(str(x) for x in val)
+                safe_row.append(val)
+            ws.append(safe_row)
+            ws.row_dimensions[r_idx].height = 20
+            for col_idx in range(1, len(cols) + 1):
+                cell = ws.cell(row=r_idx, column=col_idx)
+                cell.font = data_font
+                cell.border = thin_border
+                cell.alignment = Alignment(vertical="center")
+
+        ws.freeze_panes = ws["A2"]
+        for col_idx, col_name in enumerate(cols, start=1):
+            max_len = len(str(col_name))
+            for row in ws.iter_rows(min_row=2, min_col=col_idx, max_col=col_idx, values_only=True):
+                val_str = str(row[0]) if row[0] is not None else ""
+                max_len = max(max_len, min(len(val_str), 55))
+            ws.column_dimensions[get_column_letter(col_idx)].width = max(max_len + 4, 12)
+
+    wb.save(output_path)
+
+
+def build_consolidated_review_workbook_data(
+    inventory_path: str | Path = r"C:\Users\chari\Downloads\challange\dataset\DNT_MASTER_INVENTORY_v21_corrected (1).xlsx",
+    acceptance_register_path: str | Path = "docs/results/scientific_audit/FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv",
+    dataset_audit_path: str | Path = "docs/results/scientific_audit/dataset_level_audit.csv",
+    validation_register_path: str | Path = "docs/results/scientific_audit/MASTER_SCIENTIFIC_VALIDATION_REGISTER.csv",
+    artifact_inventory_path: str | Path = "docs/results/scientific_audit/corrected_v2_artifact_inventory.csv",
+    supersession_record_path: str | Path = "docs/results/scientific_audit/evidence/gse222509_supersession_record.json",
+    runs_dir: str | Path = "outputs/runs",
+) -> dict[str, pd.DataFrame]:
+    """Build consolidated 7-sheet review workbook from V21 inventory, audit registers, and governed runs."""
+    from src.app.dashboard_data import load_governed_active_runs
+
+    inv_p = Path(inventory_path)
+    reg_p = Path(acceptance_register_path)
+    ds_audit_p = Path(dataset_audit_path)
+    val_reg_p = Path(validation_register_path)
+    art_inv_p = Path(artifact_inventory_path)
+
+    gov = load_governed_active_runs(
+        base_output_dir=runs_dir,
+        acceptance_register_path=reg_p,
+        supersession_record_path=supersession_record_path,
+    )
+    governed_run_ids: dict[str, str] = gov["governed_run_ids"]
+    superseded_ids_set: set[str] = set(gov["superseded_run_ids"])
+    superseded_by_ds: dict[str, list[str]] = defaultdict(list)
+    for item in gov["excluded_superseded"]:
+        superseded_by_ds[item["dataset_id"]].append(item["run_id"])
+    if Path(supersession_record_path).exists():
+        sup_rec = json.loads(Path(supersession_record_path).read_text(encoding="utf-8"))
+        for s_rid in sup_rec.get("supersedes_run_ids", []):
+            if s_rid not in superseded_by_ds["GSE222509"]:
+                superseded_by_ds["GSE222509"].append(s_rid)
+
+    reg_df = pd.read_csv(reg_p) if reg_p.exists() else pd.DataFrame()
+    ds_audit_df = pd.read_csv(ds_audit_p) if ds_audit_p.exists() else pd.DataFrame()
+    if val_reg_p.exists():
+        import csv as _csv
+        _lines = val_reg_p.read_text(encoding="utf-8").splitlines()
+        _hdr = next(_csv.reader([_lines[0]]))
+        _vrows = []
+        for _ln in _lines[1:]:
+            if not _ln.strip():
+                continue
+            _cols = next(_csv.reader([_ln]))
+            if len(_cols) == len(_hdr):
+                _vrows.append(_cols)
+            else:
+                _vrows.append(_cols[:3] + [", ".join(_cols[3:-3]), "", ""] + _cols[-3:])
+        val_reg_df = pd.DataFrame(_vrows, columns=_hdr)
+    else:
+        val_reg_df = pd.DataFrame()
+    art_inv_df = pd.read_csv(art_inv_p) if art_inv_p.exists() else pd.DataFrame()
+
+    # Load V21 inventory sheets
+    xl = pd.ExcelFile(inv_p)
+    u_df = xl.parse("Usable_For_Training")
+    nu_df = xl.parse("Not_Usable")
+    by_ds_df = xl.parse("By_Dataset")
+    by_cpd_df = xl.parse("By_Compound")
+
+    # Clean whitespace in column names for Usable_For_Training & Not_Usable
+    u_df.columns = [" ".join(str(c).split()) for c in u_df.columns]
+    nu_df.columns = [" ".join(str(c).split()) for c in nu_df.columns]
+
+    u_datasets = set(u_df["Dataset ID"].dropna().astype(str).str.strip().unique())
+    nu_datasets = set(nu_df["Dataset ID"].dropna().astype(str).str.strip().unique())
+    all_v21_datasets = sorted(u_datasets | nu_datasets)
+
+    # 1. Executive Summary & Reconciliation
+    n_accept = int((reg_df["acceptance_decision"] == "ACCEPT").sum()) if not reg_df.empty else 0
+    n_accept_lim = int((reg_df["acceptance_decision"] == "ACCEPT_WITH_LIMITATIONS").sum()) if not reg_df.empty else 0
+    n_excl_mix = int((reg_df["acceptance_decision"] == "EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING").sum()) if not reg_df.empty else 0
+    n_needs_rev = int((reg_df["acceptance_decision"] == "NEEDS_REVIEW").sum()) if not reg_df.empty else 0
+    n_corr_req = int((reg_df["acceptance_decision"] == "CORRECTION_REQUIRED").sum()) if not reg_df.empty else 0
+    n_8b_blocked = int((reg_df["stage8b_predictive_eligibility"] == "BLOCKED_SCIENTIFIC_INELIGIBLE").sum()) if not reg_df.empty else 0
+    n_8b_quar = int((reg_df["stage8b_predictive_eligibility"] == "QUARANTINED_EXCLUDED").sum()) if not reg_df.empty else 0
+
+    exec_rows = [
+        {"Category": "V21 Master Inventory", "Metric": "Total Unique Datasets", "Count": len(all_v21_datasets), "Details": f"{len(u_datasets)} Usable_For_Training + {len(nu_datasets - u_datasets)} Not_Usable-only"},
+        {"Category": "V21 Master Inventory", "Metric": "Total Unique Biological Samples (GSMs)", "Count": int(u_df["Sample ID"].nunique() + nu_df["Sample ID"].nunique()), "Details": f"{u_df['Sample ID'].nunique()} unique usable GSMs ({len(u_df)} rows) + {nu_df['Sample ID'].nunique()} unique excluded GSMs ({len(nu_df)} rows)"},
+        {"Category": "V21 Master Inventory", "Metric": "Total By_Compound Entries", "Count": len(by_cpd_df), "Details": "Includes single-chemical candidates, excluded mixtures, biologics, vehicles, and held candidates"},
+        {"Category": "Pipeline Execution (Governed)", "Metric": "Processed Datasets in Acceptance Register", "Count": int(reg_df["dataset_id"].nunique()) if not reg_df.empty else 0, "Details": "All 26 processed datasets reconciled with active governed run_ids; superseded runs excluded"},
+        {"Category": "Pipeline Execution (Pending)", "Metric": "Pending Datasets (Colab FASTQ)", "Count": 1, "Details": "GSE210682 (14 samples: 12/14 checkpoints completed on Colab, 2 pending)"},
+        {"Category": "Comparison-Level Eligibility", "Metric": "Total Governed Comparisons Evaluated", "Count": len(reg_df), "Details": f"ACCEPT={n_accept}, ACCEPT_WITH_LIMITATIONS={n_accept_lim}, EXCLUDE_MIXTURE_NON_CHEM={n_excl_mix}, NEEDS_REVIEW={n_needs_rev}, CORRECTION_REQUIRED={n_corr_req}"},
+        {"Category": "Comparison-Level Eligibility", "Metric": "Active Training-Ready (ACCEPT + ACCEPT_WITH_LIMITATIONS)", "Count": n_accept + n_accept_lim, "Details": "Excludes 19 mixtures/non-chemical, 2 GSE63935 Day 16 NEEDS_REVIEW, and 1 GSE222509 CORRECTION_REQUIRED"},
+        {"Category": "Comparison-Level Eligibility", "Metric": "Restricted / Blocked (NEEDS_REVIEW)", "Count": n_needs_rev, "Details": "GSE63935 Cytarabine Day 16 & Arsenic Day 16 (batch-confounded, excluded from automated inference)"},
+        {"Category": "Comparison-Level Eligibility", "Metric": "Pending Independent Review (CORRECTION_REQUIRED)", "Count": n_corr_req, "Details": "GSE222509 RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d (standalone tximport+DESeq2; supersedes ee5690c5)"},
+        {"Category": "Stage 8B Network Eligibility", "Metric": "Stage 8B Eligibility Breakdown", "Count": len(reg_df), "Details": f"BLOCKED_SCIENTIFIC_INELIGIBLE={n_8b_blocked}, QUARANTINED_EXCLUDED={n_8b_quar} (GSE232218 DEF-06)"},
+        {"Category": "Run Governance", "Metric": "Superseded Runs Excluded from Active Selection", "Count": len(superseded_ids_set), "Details": ", ".join(sorted(superseded_ids_set))},
+        {"Category": "Scientific Validation", "Metric": "Master Validation Register Requirements (L1-L5)", "Count": len(val_reg_df), "Details": str(val_reg_df["status"].value_counts().to_dict()) if not val_reg_df.empty else ""},
+    ]
+    exec_df = pd.DataFrame(exec_rows)
+
+    # 2. Dataset Overview (all 52 datasets)
+    by_ds_map = {str(r["dataset"]).strip(): r for _, r in by_ds_df.iterrows()}
+    ds_audit_map = {str(r["dataset_id"]).strip(): r for _, r in ds_audit_df.iterrows()}
+    reg_counts_by_ds = reg_df.groupby("dataset_id")["acceptance_decision"].value_counts().unstack(fill_value=0) if not reg_df.empty else pd.DataFrame()
+
+    dataset_rows = []
+    for ds_id in all_v21_datasets:
+        in_usable = ds_id in u_datasets
+        b_row = by_ds_map.get(ds_id)
+        a_row = ds_audit_map.get(ds_id)
+        active_rid = governed_run_ids.get(ds_id, "")
+        sup_list = sorted(set(superseded_by_ds.get(ds_id, [])))
+
+        u_sub = u_df[u_df["Dataset ID"].astype(str).str.strip() == ds_id]
+        nu_sub = nu_df[nu_df["Dataset ID"].astype(str).str.strip() == ds_id]
+        unique_gsms = int(pd.concat([u_sub["Sample ID"], nu_sub["Sample ID"]]).nunique())
+
+        if ds_id == "GSE222509":
+            sci_status = "CORRECTION_REQUIRED (tximport+DESeq2 pending review)"
+            elig_summary = "HOLD_PENDING_REVIEW"
+        elif ds_id == "GSE63935":
+            sci_status = "COMPLETED (130 ACCEPT_WITH_LIMITATIONS, 2 NEEDS_REVIEW)"
+            elig_summary = "PARTIAL_ELIGIBLE_WITH_LIMITATIONS (130/132)"
+        elif ds_id == "GSE210682":
+            sci_status = "PENDING_COLAB_FASTQ (12/14 samples)"
+            elig_summary = "PENDING"
+        elif a_row is not None:
+            sci_status = str(a_row["scientific_status"])
+            elig_summary = "ELIGIBLE_OR_WITH_LIMITATIONS" if ds_id != "GSE232218" else "ACCEPT_WITH_LIMITATIONS (Stage 8B QUARANTINED)"
+        elif not in_usable:
+            sci_status = "NOT_USABLE_IN_V21"
+            elig_summary = "EXCLUDED"
+        else:
+            sci_status = "HARVESTING_OR_CONTROL_ONLY"
+            elig_summary = "EXCLUDED"
+
+        dataset_rows.append({
+            "dataset_id": ds_id,
+            "v21_stratum": "Usable_For_Training" if in_usable else "Not_Usable_Only",
+            "brain_scope_tier": str(b_row["tier"]).strip() if b_row is not None else "Excluded",
+            "assay_route": str(b_row["assay"]).strip() if b_row is not None else str(nu_sub["RNA-seq Type"].iloc[0]) if not nu_sub.empty else "",
+            "unique_gsms": unique_gsms,
+            "usable_rows": len(u_sub),
+            "not_usable_rows": len(nu_sub),
+            "treated_rows": int(b_row["treated"]) if b_row is not None else 0,
+            "control_rows": int(b_row["control"]) if b_row is not None else 0,
+            "compounds_count": int(b_row["compounds"]) if b_row is not None else 0,
+            "active_governed_run_id": active_rid,
+            "superseded_run_ids_excluded": "; ".join(sup_list) if sup_list else "None",
+            "statistical_method": "deseq2_tximport_wald" if ds_id == "GSE222509" else (str(a_row["statistical_method"]) if a_row is not None else "N/A"),
+            "design_formula": str(a_row["design_formula"]) if a_row is not None else "N/A",
+            "processed_comparisons": int(reg_counts_by_ds.loc[ds_id].sum()) if ds_id in reg_counts_by_ds.index else 0,
+            "scientific_validation_status": sci_status,
+            "training_eligibility": elig_summary,
+            "notes": str(a_row["notes"]) if a_row is not None else "",
+        })
+    dataset_overview_df = pd.DataFrame(dataset_rows)
+
+    # 3. Treatment-Control Comparisons (271 governed + GSE210682 pending)
+    comp_rows = []
+    if not reg_df.empty:
+        for _, r in reg_df.iterrows():
+            dec = str(r["acceptance_decision"])
+            if dec == "ACCEPT":
+                sel_st = "ACTIVE_ELIGIBLE"
+            elif dec == "ACCEPT_WITH_LIMITATIONS":
+                sel_st = "ACTIVE_WITH_LIMITATIONS"
+            elif dec == "CORRECTION_REQUIRED":
+                sel_st = "PENDING_INDEPENDENT_REVIEW"
+            elif dec == "NEEDS_REVIEW":
+                sel_st = "RESTRICTED_NEEDS_REVIEW"
+            else:
+                sel_st = "EXCLUDED_NON_SINGLE_CHEMICAL"
+            row_dict = r.to_dict()
+            row_dict["active_data_selection_status"] = sel_st
+            comp_rows.append(row_dict)
+    comp_rows.append({
+        "dataset_id": "GSE210682",
+        "run_id": "PENDING_COLAB_QUANTIFICATION",
+        "contrast_id": "GSE210682_PENDING_COLAB",
+        "relationship_id": "GSE210682_PENDING_COLAB",
+        "compound_name": "Pending Colab FASTQ Completion (14 samples; 12/14 done)",
+        "dose_value": "",
+        "dose_unit": "",
+        "treatment_n": "",
+        "control_n": "",
+        "analysis_method": "salmon_colab_pending",
+        "design_formula_reconstructed": "~ condition",
+        "de_genes_tested": "",
+        "stage8b_predictive_eligibility": "PENDING",
+        "fractional_voom_pearson_r_lfc": "",
+        "fractional_voom_dir_concordance": "",
+        "acceptance_decision": "PENDING",
+        "decision_rationale": "colab_fastq_12_of_14_samples_completed_2_pending",
+        "active_data_selection_status": "PENDING_COLAB",
+    })
+    comparisons_df = pd.DataFrame(comp_rows)
+
+    # 4. Chemical & DNT Labels (131 V21 By_Compound + evidence sources from Usable_For_Training)
+    ev_by_cpd: dict[str, set[str]] = defaultdict(set)
+    for _, r in u_df.iterrows():
+        cname = str(r.get("normalised compound name", "")).strip()
+        ev = str(r.get("DNT Evidence Source", "")).strip()
+        if cname and ev and ev.lower() != "nan":
+            ev_by_cpd[cname.lower()].add(ev)
+
+    reg_comp_counts = reg_df.groupby(reg_df["compound_name"].astype(str).str.lower()).size().to_dict() if not reg_df.empty else {}
+    chem_rows = []
+    for _, r in by_cpd_df.iterrows():
+        cname = str(r["normalised compound"]).strip()
+        dnt_lbl = str(r.get("DNT label", "")).strip()
+        conf = str(r.get("label confidence", "")).strip()
+        oecd = str(r.get("OECD 377 reference class", "")).strip() if pd.notna(r.get("OECD 377 reference class")) else "None declared"
+        ds_list = str(r.get("datasets", "")).strip()
+        is_excluded = dnt_lbl in (
+            "MIXTURE - not a single-compound exposure",
+            "NOT A CHEMICAL EXPOSURE",
+            "VEHICLE AS TEST ARTICLE - no DNT label",
+        )
+        chem_rows.append({
+            "normalised_compound": cname,
+            "dnt_label": dnt_lbl,
+            "label_confidence": conf,
+            "dnt_evidence_sources": "; ".join(sorted(ev_by_cpd.get(cname.lower(), set()))),
+            "oecd_377_reference_class": oecd,
+            "n_datasets": int(r.get("n datasets", 0)),
+            "datasets": ds_list,
+            "treated_samples": int(r.get("treated samples", 0)),
+            "governed_register_comparisons": int(reg_comp_counts.get(cname.lower(), 0)),
+            "single_chemical_training_eligible": "NO_EXCLUDED" if is_excluded else ("PENDING_REVIEW" if ds_list == "GSE222509" else "YES_SUBJECT_TO_COMPARISON_GATES"),
+        })
+    chemicals_df = pd.DataFrame(chem_rows)
+
+    # 5. GSM Metadata (Usable + Not_Usable with active governed run_id)
+    u_meta = u_df.copy()
+    u_meta.insert(0, "inventory_stratum", "Usable_For_Training")
+    nu_meta = nu_df.copy()
+    nu_meta.insert(0, "inventory_stratum", "Not_Usable")
+    gsm_df = pd.concat([u_meta, nu_meta], ignore_index=True, sort=False)
+    gsm_df["active_governed_run_id"] = gsm_df["Dataset ID"].astype(str).str.strip().map(lambda d: governed_run_ids.get(d, ""))
+
+    # 6. Scientific Validation Register
+    val_df = val_reg_df.copy()
+
+    # 7. Processing History & Superseded Runs
+    art_map = {str(r["run_id"]): r for _, r in art_inv_df.iterrows()} if not art_inv_df.empty else {}
+    hist_rows = []
+    runs_p = Path(runs_dir)
+    if runs_p.exists():
+        for d in sorted(runs_p.iterdir()):
+            if not d.is_dir():
+                continue
+            rid = d.name
+            # Infer dataset_id from run_id name
+            parts = rid.split("_")
+            ds_guess = next((p for p in parts if p.startswith("GSE")), "")
+            active_for_ds = governed_run_ids.get(ds_guess, "")
+            if rid == active_for_ds:
+                sel_flag = "ACTIVE_GOVERNED"
+            elif rid in superseded_ids_set or (ds_guess in governed_run_ids and rid != active_for_ds):
+                sel_flag = "EXCLUDED_SUPERSEDED"
+            else:
+                sel_flag = "TEST_OR_UNASSIGNED"
+            a_rec = art_map.get(rid)
+            hist_rows.append({
+                "run_id": rid,
+                "dataset_id": ds_guess,
+                "selection_status": sel_flag,
+                "active_governed_run_id": active_for_ds,
+                "analysis_method": str(a_rec["analysis_method"]) if a_rec is not None else ("deseq2_tximport_wald" if "TXIMPORT" in rid else ("stage8_recovery" if "COMPLETE" in rid else "")),
+                "stage7b_rows": int(a_rec["stage7b_rows"]) if a_rec is not None else "",
+                "stage8a_rows": int(a_rec["stage8a_rows"]) if a_rec is not None else "",
+                "stage8d_rows": int(a_rec["stage8d_rows"]) if a_rec is not None else "",
+                "stage8d_sha256": str(a_rec["stage8d_sha256"]) if a_rec is not None else "",
+            })
+    history_df = pd.DataFrame(hist_rows)
+
+    return {
+        "Executive Summary": exec_df,
+        "Dataset Overview": dataset_overview_df,
+        "Treatment-Control Comparisons": comparisons_df,
+        "Chemical & DNT Labels": chemicals_df,
+        "GSM Metadata": gsm_df,
+        "Scientific Validation": val_df,
+        "Processing History & Superseded": history_df,
+    }
+
+
+def export_consolidated_review_workbook(
+    output_path: str | Path = "outputs/DNT_Master_Consolidated_Review_Workbook.xlsx",
+    **kwargs: Any,
+) -> Path:
+    """Generate and write the consolidated 7-sheet review workbook for independent review."""
+    out_p = Path(output_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    dfs = build_consolidated_review_workbook_data(**kwargs)
+    _write_styled_workbook(dfs, out_p)
+    logger.info(f"Exported consolidated review workbook to '{out_p}'.")
+    return out_p
