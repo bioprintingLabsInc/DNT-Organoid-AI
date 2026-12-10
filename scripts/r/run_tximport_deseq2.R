@@ -42,6 +42,10 @@ tx2g <- data.frame(
 )
 tx2g <- tx2g[!is.na(tx2g$TXNAME) & tx2g$TXNAME != "" & !is.na(tx2g$GENEID) & tx2g$GENEID != "", ]
 tx2g <- unique(tx2g)
+ambig_n <- sum(duplicated(tx2g$TXNAME))
+if (ambig_n > 0) {
+  stop(paste("Ambiguous transcript-to-gene mappings detected in tx2gene reference:", ambig_n))
+}
 
 files <- setNames(as.character(samples_df$quant_file), as.character(samples_df$sample_id))
 if (!all(file.exists(files))) {
@@ -49,13 +53,23 @@ if (!all(file.exists(files))) {
   stop(paste("Missing Salmon quant file(s):", paste(missing_f, collapse = ", ")))
 }
 
-# Verify transcript overlap with tx2gene on first file
-first_sf <- read.delim(files[1], stringsAsFactors = FALSE, check.names = FALSE)
-sf_tx <- unique(sub("\\.[0-9]+$", "", as.character(first_sf$Name)))
-overlap_n <- sum(sf_tx %in% tx2g$TXNAME)
-overlap_pct <- if (length(sf_tx) > 0) (100.0 * overlap_n / length(sf_tx)) else 0.0
-if (overlap_n == 0) {
-  stop("Zero overlap between Salmon transcript IDs and tx2gene reference.")
+# Verify transcript overlap with tx2gene across ALL sample files
+per_sample_overlap <- list()
+min_overlap_pct <- 100.0
+for (sid in names(files)) {
+  sf <- read.delim(files[[sid]], stringsAsFactors = FALSE, check.names = FALSE)
+  sf_tx <- unique(sub("\\.[0-9]+$", "", as.character(sf$Name)))
+  ov_n <- sum(sf_tx %in% tx2g$TXNAME)
+  ov_pct <- if (length(sf_tx) > 0) (100.0 * ov_n / length(sf_tx)) else 0.0
+  if (ov_n == 0) {
+    stop(paste("Zero overlap between Salmon transcript IDs and tx2gene reference for sample:", sid))
+  }
+  min_overlap_pct <- min(min_overlap_pct, ov_pct)
+  per_sample_overlap[[sid]] <- list(
+    salmon_transcripts = length(sf_tx),
+    matched_transcripts = ov_n,
+    overlap_percent = round(ov_pct, 4)
+  )
 }
 
 txi <- tximport::tximport(
@@ -67,10 +81,16 @@ txi <- tximport::tximport(
 )
 
 samples_df$condition <- factor(samples_df$condition, levels = c("control", "treatment"))
-if ("batch" %in% colnames(samples_df)) {
+if (grepl("\\bbatch\\b", formula_str) && "batch" %in% colnames(samples_df)) {
+  if (any(is.na(samples_df$batch) | trimws(as.character(samples_df$batch)) == "")) {
+    stop("Design formula references 'batch' but one or more samples lack batch metadata.")
+  }
   samples_df$batch <- factor(samples_df$batch)
 }
-if ("biological_source" %in% colnames(samples_df)) {
+if (grepl("\\bbiological_source\\b", formula_str) && "biological_source" %in% colnames(samples_df)) {
+  if (any(is.na(samples_df$biological_source) | trimws(as.character(samples_df$biological_source)) == "")) {
+    stop("Design formula references 'biological_source' but one or more samples lack biological_source metadata.")
+  }
   samples_df$biological_source <- factor(samples_df$biological_source)
 }
 rownames(samples_df) <- samples_df$sample_id
@@ -113,9 +133,9 @@ out_obj <- list(
   ),
   formula = formula_str,
   tx_reference_overlap = list(
-    salmon_transcripts = length(sf_tx),
-    matched_transcripts = overlap_n,
-    overlap_percent = round(overlap_pct, 4)
+    ambiguous_tx_mappings = ambig_n,
+    min_overlap_percent = round(min_overlap_pct, 4),
+    per_sample = per_sample_overlap
   ),
   counts_summary = list(
     total_genes_in_txi = total_txi_genes,

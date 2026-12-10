@@ -58,6 +58,11 @@ def run_tximport_deseq2_for_contrast(
         raise FileNotFoundError(f"Missing tx2gene reference: {tx2gene_path}")
 
     resolved_design = DesignResolver.resolve(contrast, sample_metadata)
+    if str(resolved_design.status) != str(ContrastStatus.ELIGIBLE):
+        raise RuntimeError(
+            f"Contrast '{contrast.contrast_id}' blocked by DesignResolver ({resolved_design.status}): "
+            f"{resolved_design.rationale}"
+        )
     formula_str = resolved_design.formula
     sample_meta_by_id = {s["sample_id"]: s for s in sample_metadata if isinstance(s, dict) and s.get("sample_id")}
 
@@ -83,7 +88,11 @@ def run_tximport_deseq2_for_contrast(
                             bval = str(bv)
                             break
                     bs_val = sm.get("biological_source_id") or ""
-                    w.writerow([sid, str(Path(qpath).resolve()), arm, bval or "B1", str(bs_val) or "S1"])
+                    if "batch" in formula_str and not bval:
+                        raise RuntimeError(f"Design formula '{formula_str}' requires batch metadata for sample '{sid}'.")
+                    if "biological_source" in formula_str and not bs_val:
+                        raise RuntimeError(f"Design formula '{formula_str}' requires biological_source metadata for sample '{sid}'.")
+                    w.writerow([sid, str(Path(qpath).resolve()), arm, bval, str(bs_val)])
 
         proc = subprocess.run(
             [r_bin, str(r_script_path), str(s_tsv), str(tx2gene_path), str(o_json), formula_str],

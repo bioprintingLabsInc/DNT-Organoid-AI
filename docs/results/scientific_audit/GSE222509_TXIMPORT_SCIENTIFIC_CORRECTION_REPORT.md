@@ -19,7 +19,7 @@ In `GSE222509` (human cortical organoids exposed to `200.0 ug/mL` Valproic Acid 
 ## 2. Mathematical Methodology & Software Provenance
 
 - **Software Environment:** `R 4.4.3`, `Bioconductor 3.20`, **`tximport 1.34.0`**, **`DESeq2 1.46.0`**, `clusterProfiler 4.14.6`.
-- **Transcript-to-Gene Compatibility:** `236,187 / 236,187` (**`100.00%`**) Salmon transcripts mapped cleanly to `data/references/ensembl_transcript_to_gene.tsv` (`ignoreTxVersion = TRUE`).
+- **Transcript-to-Gene Compatibility (All 6 Samples Audited):** Across all 6 Salmon `quant.sf` files (`GSM6925115`–`GSM6925120`), **`236,187 / 236,187` (`100.00%`)** transcripts mapped cleanly to `data/references/ensembl_transcript_to_gene.tsv` (`ignoreTxVersion = TRUE`) with **`0` ambiguous (duplicated) transcript mappings** (`docs/results/scientific_audit/evidence/gse222509_6sample_tx2gene_audit.json`). `scripts/r/run_tximport_deseq2.R` enforces `any(duplicated(tx2g$TXNAME))` rejection and verifies per-sample transcript overlap across every input file.
 - **Statistical Model (`deseq2_tximport_v1`):**
   1. `tximport::tximport(files, type = "salmon", tx2gene = tx2g, ignoreTxVersion = TRUE, countsFromAbundance = "no")` imports unrounded transcript `NumReads` and computes abundance-weighted gene-by-sample average transcript lengths (`avgTxLength`).
   2. `DESeq2::DESeqDataSetFromTximport(txi, colData = samples, design = ~ condition)` computes sample- and gene-specific normalization factors combining sequencing depth with centered `avgTxLength / exp(rowMeans(log(avgTxLength)))`.
@@ -49,8 +49,12 @@ In `GSE222509` (human cortical organoids exposed to `200.0 ug/mL` Valproic Acid 
 
 ---
 
-## 5. Remaining Limitations & Review Gate
+## 5. Implementation Scope, Safeguards & Review Gate
 
+- **Route Scope (Dataset-Specific / Standalone vs. Universal):** This implementation (`scripts/r/run_tximport_deseq2.R`, `src/differential_expression/tximport_deseq2_runner.py`, and `scripts/validation/run_gse222509_tximport_pipeline.py`) is a **validated dataset-specific / standalone Salmon `tximport` + `DESeq2` route**. It is **not yet integrated into `src/pipeline/orchestrator.py`** for universal automatic ingestion across arbitrary datasets.
+- **Metadata & Eligibility Safeguards:** `tximport_deseq2_runner.py` enforces `DesignResolver` eligibility (`ContrastStatus.ELIGIBLE`) before R execution so unresolved or under-replicated designs cannot bypass eligibility gates, and does **not** inject synthetic `"B1"`/`"S1"` defaults for missing `batch` or `biological_source` metadata (raising an error if required by the design formula).
+- **Stage 8A QC Gate:** `run_gse222509_tximport_pipeline.py` propagates `qc_8a.is_valid` strictly (`PASSED` vs `FAILED`) and halts before Stage 8D if Stage 8A QC fails.
+- **Governed Supersession:** `RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d` supersedes historical `RUN_20261202_210500_GSE222509_ee5690c5` in [FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv](file:///C:/Projects/DNT-Organoid-AI/docs/results/scientific_audit/FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv) and `docs/results/scientific_audit/evidence/gse222509_supersession_record.json` (while historical artifacts remain preserved on disk).
 - **Biological Replication:** `n = 3` treatment vs `n = 3` control (`3v3`), retained under `ACCEPT_WITH_LIMITATIONS` criteria once approved.
 - **Stage 8B Eligibility:** Single-contrast design cannot support within-study co-expression network learning.
 - **Review Gate:** `GSE222509` remains marked **`CORRECTION_REQUIRED`** in [FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv](file:///C:/Projects/DNT-Organoid-AI/docs/results/scientific_audit/FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv) pending independent scientific review of `RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d`.

@@ -1,0 +1,35 @@
+{
+  "ambiguous_tx_in_reference": 0,
+  "per_sample": {
+    "GSM6925115": {
+      "total_tx": 236187,
+      "matched_tx": 236187,
+      "coverage_pct": 100.0
+    },
+    "GSM6925116": {
+      "total_tx": 236187,
+      "matched_tx": 236187,
+      "coverage_pct": 100.0
+    },
+    "GSM6925117": {
+      "total_tx": 236187,
+      "matched_tx": 236187,
+      "coverage_pct": 100.0
+    },
+    "GSM6925118": {
+      "total_tx": 236187,
+      "matched_tx": 236187,
+      "coverage_pct": 100.0
+    },
+    "GSM6925119": {
+      "total_tx": 236187,
+      "matched_tx": 236187,
+      "coverage_pct": 100.0
+    },
+    "GSM6925120": {
+      "total_tx": 236187,
+      "matched_tx": 236187,
+      "coverage_pct": 100.0
+    }
+  }
+}

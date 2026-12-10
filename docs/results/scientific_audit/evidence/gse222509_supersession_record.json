@@ -1,0 +1,16 @@
+{
+  "dataset_id": "GSE222509",
+  "active_governed_run_id": "RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d",
+  "supersedes_run_ids": [
+    "RUN_20261202_210500_GSE222509_ee5690c5",
+    "RUN_20261208_205334_GSE222509_d0d5bb6b"
+  ],
+  "analysis_method": "deseq2_tximport_wald",
+  "de_genes_tested": 24950,
+  "acceptance_decision": "CORRECTION_REQUIRED",
+  "training_eligible": false,
+  "route_scope": "validated_dataset_specific_standalone_salmon_tximport_deseq2",
+  "universal_orchestrator_integrated": false,
+  "historical_runs_preserved": true,
+  "register_updated": "docs/results/scientific_audit/FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv"
+}

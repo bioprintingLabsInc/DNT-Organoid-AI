@@ -36,6 +36,15 @@ META_PATH = Path("data/metadata/GSE222509_canonical_metadata.json")
 OUT_BASE = Path("outputs/runs")
 
 
+def build_stage8a_status_record(registry_records_count: int, qc_8a: Any) -> dict[str, Any]:
+    """Derive Stage 8A status strictly from audit_registry_qc().is_valid."""
+    return {
+        "status": "PASSED" if bool(getattr(qc_8a, "is_valid", False)) else "FAILED",
+        "total_records": registry_records_count,
+        "is_qc_valid": bool(getattr(qc_8a, "is_valid", False)),
+    }
+
+
 def main() -> None:
     meta = json.loads(META_PATH.read_text(encoding="utf-8"))
     gene_ref = _get_cached_gene_reference()
@@ -117,6 +126,9 @@ def main() -> None:
         },
     )
     qc_8a = audit_registry_qc(registry, [cr])
+    stage_8a_rec = build_stage8a_status_record(len(registry.records), qc_8a)
+    if stage_8a_rec["status"] != "PASSED":
+        raise RuntimeError(f"Stage 8A QC failed; halting downstream Stage 8D consumption: {qc_8a}")
     reg_csv = run_dir / "condition_gene_response_registry.csv"
     export_registry_to_csv(registry, reg_csv)
     created_artifacts["condition_gene_response_registry.csv"] = reg_csv
@@ -165,7 +177,7 @@ def main() -> None:
         "tx_reference_overlap": r_meta.get("tx_reference_overlap"),
         "counts_summary": r_meta.get("counts_summary"),
         "significant_degs_fdr05": sig_fdr05,
-        "stage_8a": {"status": "PASSED", "total_records": len(registry.records), "is_qc_valid": qc_8a.is_valid},
+        "stage_8a": stage_8a_rec,
         "stage_8b": stage_8b,
         "stage_8c": {"status": str(st8c_rec.status), "metrics": st8c_rec.metrics, "errors": st8c_errs},
         "stage_8d": {"status": str(st8d_rec.status), "metrics": st8d_rec.metrics},
