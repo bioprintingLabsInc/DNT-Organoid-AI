@@ -1,37 +1,49 @@
 {
   "consolidated_workbook": {
     "path": "outputs\\DNT_Master_Consolidated_Review_Workbook.xlsx",
-    "size_bytes": 676613,
-    "size_mb": 0.645,
-    "sha256": "cc95dd18bed53b9d1358a90f76caa4be25adf8de78da63839b4d197c9ebe0971",
+    "size_bytes": 863997,
+    "size_mb": 0.824,
+    "sha256": "28dba95f377f7f385423373e07dcf0774f75f7dfd4e039490fc579962211420a",
     "sheets": {
       "Executive Summary": {
-        "rows": 15,
-        "cols": 4
+        "rows": 17,
+        "cols": 4,
+        "hyperlinks": 0
       },
       "Dataset Overview": {
         "rows": 53,
-        "cols": 19
+        "cols": 21,
+        "hyperlinks": 77
       },
       "Treatment-Control Comparisons": {
         "rows": 273,
-        "cols": 22
+        "cols": 26,
+        "hyperlinks": 272
+      },
+      "Processed Scientific Results": {
+        "rows": 273,
+        "cols": 18,
+        "hyperlinks": 803
       },
       "Chemical & DNT Labels": {
         "rows": 132,
-        "cols": 14
+        "cols": 16,
+        "hyperlinks": 186
       },
       "GSM Metadata": {
         "rows": 3090,
-        "cols": 43
+        "cols": 46,
+        "hyperlinks": 6796
       },
       "Scientific Validation": {
         "rows": 20,
-        "cols": 10
+        "cols": 10,
+        "hyperlinks": 0
       },
       "Processing History & Superseded": {
         "rows": 56,
-        "cols": 9
+        "cols": 9,
+        "hyperlinks": 0
       }
     }
   },
@@ -64,5 +76,53 @@
       "outputs/DNT_Master_Consolidated_Review_Workbook.xlsx (< 1 MB, committed directly for Dr. Lee & Dr. Pranav)"
     ],
     "large_local_artifacts_sharing": "outputs/repaired_v2 (38.3 GB) and large outputs/runs CSVs (86.5 GB) exceed GitHub 100 MB per-file / repo limits; share via institutional Google Drive / OSF / S3 bucket accompanied by docs/results/scientific_audit/corrected_v2_artifact_inventory.csv SHA-256 checksums for independent integrity verification."
+  },
+  "active_governed_only": {
+    "active_runs": 26,
+    "total_files": 1195,
+    "uncompressed_gb": 66.959,
+    "uncompressed_mb": 68566.2,
+    "breakdown_gb": {
+      "stage8d_evidence_csv": 57.817,
+      "stage8a_registry_csv": 4.465,
+      "stage7b_de_csv": 2.38,
+      "stage8c_gsea_csv": 1.416,
+      "other_csv_and_manifests": 0.881
+    },
+    "measured_compression_ratios": {
+      "stage7b_de": {
+        "gzip": 9.64,
+        "parquet": 8.26
+      },
+      "stage8a_registry": {
+        "gzip": 18.36,
+        "parquet": 17.88
+      },
+      "stage8c_gsea": {
+        "gzip": 3.5,
+        "parquet": 4.46
+      },
+      "stage8d_evidence": {
+        "gzip": 15.34,
+        "parquet": 25.74
+      }
+    },
+    "estimated_compressed_total_gb": {
+      "gzip": 4.86,
+      "parquet": 3.31
+    },
+    "largest_single_file": {
+      "path": "outputs/runs/RUN_20261209_180407_GSE63935_COMPLETE_0d981142/chemical_gene_pathway_evidence.csv",
+      "uncompressed_gb": 12.187,
+      "estimated_gzip_gb": 0.79,
+      "estimated_parquet_gb": 0.47
+    },
+    "github_releases_vs_lfs": {
+      "github_releases_per_asset_limit_gib": 2.0,
+      "all_active_assets_under_2gib_when_compressed": true,
+      "github_lfs_free_storage_gb": 1.0,
+      "github_lfs_free_bandwidth_gb_per_month": 1.0,
+      "recommended_mechanism": "GitHub Releases (per-dataset lossless Parquet or tar.gz assets < 2 GiB each, total ~3.31-4.86 GB) + direct Git tracking for docs/results/scientific_audit and outputs/DNT_Master_Consolidated_Review_Workbook.xlsx; no external storage platform required."
+    }
   }
 }

@@ -279,6 +279,7 @@ def test_consolidated_review_workbook_reconciliation_and_superseded_exclusion(tm
         "Executive Summary",
         "Dataset Overview",
         "Treatment-Control Comparisons",
+        "Processed Scientific Results",
         "Chemical & DNT Labels",
         "GSM Metadata",
         "Scientific Validation",
@@ -286,9 +287,12 @@ def test_consolidated_review_workbook_reconciliation_and_superseded_exclusion(tm
     ]
     assert len(dfs["Dataset Overview"]) == 52
     assert len(dfs["Treatment-Control Comparisons"]) == 272  # 271 governed + 1 pending GSE210682
+    assert len(dfs["Processed Scientific Results"]) == 272
     assert len(dfs["Chemical & DNT Labels"]) == 131
     assert len(dfs["GSM Metadata"]) == 3089  # 2165 usable + 924 not usable
     assert len(dfs["Scientific Validation"]) == 19
+    assert dfs["Dataset Overview"]["geo_url"].str.startswith("https://www.ncbi.nlm.nih.gov/geo/").all()
+    assert dfs["GSM Metadata"]["gsm_url"].str.startswith("https://www.ncbi.nlm.nih.gov/geo/").head(10).all()
 
     # Verify GSE222509 points to tximport run and remains CORRECTION_REQUIRED
     gse222_ds = dfs["Dataset Overview"][dfs["Dataset Overview"]["dataset_id"] == "GSE222509"].iloc[0]
@@ -301,11 +305,13 @@ def test_consolidated_review_workbook_reconciliation_and_superseded_exclusion(tm
     sup_row = hist[hist["run_id"] == "RUN_20261202_210500_GSE222509_ee5690c5"].iloc[0]
     assert sup_row["selection_status"] == "EXCLUDED_SUPERSEDED"
 
-    # Verify GSE63935 2 blocked Day 16 comparisons are NEEDS_REVIEW + review columns present
+    # Verify GSE63935 2 blocked Day 16 comparisons are NEEDS_REVIEW + separated governance & review columns
     comps = dfs["Treatment-Control Comparisons"]
     needs_rev = comps[comps["acceptance_decision"] == "NEEDS_REVIEW"]
     assert len(needs_rev) == 2
-    assert set(needs_rev["active_data_selection_status"]) == {"RESTRICTED_NEEDS_REVIEW"}
+    assert set(needs_rev["scientific_acceptance_status"]) == {"NEEDS_REVIEW"}
+    assert set(needs_rev["verified_biological_independence"]) == {"CONFOUNDED_NEEDS_REVIEW"}
+    assert set(needs_rev["final_training_eligibility"]) == {"EXCLUDED_RESTRICTED_NEEDS_REVIEW"}
     assert {"dr_lee_eligibility_approval", "dr_pranav_eligibility_approval", "eligibility_review_notes"}.issubset(comps.columns)
 
     # Verify 119 filtered candidate chemical DNT label counts + review columns
@@ -325,4 +331,4 @@ def test_consolidated_review_workbook_reconciliation_and_superseded_exclusion(tm
     out_xlsx = export_consolidated_review_workbook(output_path=tmp_path / "review.xlsx", inventory_path=inv_p)
     assert out_xlsx.exists()
     wb = openpyxl.load_workbook(out_xlsx, read_only=True)
-    assert len(wb.sheetnames) == 7
+    assert len(wb.sheetnames) == 8

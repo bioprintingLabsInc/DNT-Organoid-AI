@@ -675,11 +675,16 @@ def _write_styled_workbook(sheet_dfs: dict[str, pd.DataFrame], output_path: str 
                 safe_row.append(val)
             ws.append(safe_row)
             ws.row_dimensions[r_idx].height = 20
+            link_font = Font(name="Segoe UI", size=9.5, color="0563C1", underline="single")
             for col_idx in range(1, len(cols) + 1):
                 cell = ws.cell(row=r_idx, column=col_idx)
-                cell.font = data_font
                 cell.border = thin_border
                 cell.alignment = Alignment(vertical="center")
+                if isinstance(cell.value, str) and cell.value.startswith(("https://", "http://")):
+                    cell.hyperlink = cell.value
+                    cell.font = link_font
+                else:
+                    cell.font = data_font
 
         ws.freeze_panes = ws["A2"]
         for col_idx, col_name in enumerate(cols, start=1):
@@ -690,6 +695,26 @@ def _write_styled_workbook(sheet_dfs: dict[str, pd.DataFrame], output_path: str 
             ws.column_dimensions[get_column_letter(col_idx)].width = max(max_len + 4, 12)
 
     wb.save(output_path)
+
+
+def _extract_evidence_url(ev_text: str) -> str:
+    """Extract a real curated URL, PMC ID, PMID, or OECD 377 reference link from evidence text."""
+    import re
+    if not ev_text or str(ev_text).strip().lower() in ("", "nan", "none", "not_reported"):
+        return "NOT_REPORTED"
+    s = str(ev_text)
+    m_url = re.search(r"https?://[^\s\)\],;]+", s)
+    if m_url:
+        return m_url.group(0)
+    m_pmc = re.search(r"\b(PMC\d+)\b", s)
+    if m_pmc:
+        return f"https://pmc.ncbi.nlm.nih.gov/articles/{m_pmc.group(1)}/"
+    m_pmid = re.search(r"\bPMID[:\s]+(\d+)\b", s, flags=re.IGNORECASE)
+    if m_pmid:
+        return f"https://pubmed.ncbi.nlm.nih.gov/{m_pmid.group(1)}/"
+    if "OECD 377" in s or "ENV/CBC/MONO(2023)13" in s:
+        return "https://www.oecd.org/en/publications/initial-recommendations-on-evaluation-of-data-from-the-developmental-neurotoxicity-dnt-in-vitro-testing-battery_458f239d-en.html"
+    return "NOT_REPORTED"
 
 
 def build_consolidated_review_workbook_data(
@@ -801,7 +826,9 @@ def build_consolidated_review_workbook_data(
         {"Category": "Stage 8B Network Eligibility", "Metric": "Stage 8B Eligibility Breakdown", "Count": len(reg_df), "Details": f"BLOCKED_SCIENTIFIC_INELIGIBLE={n_8b_blocked}, QUARANTINED_EXCLUDED={n_8b_quar} (GSE232218 DEF-06)"},
         {"Category": "Run Governance", "Metric": "Superseded Runs Excluded from Active Selection", "Count": len(superseded_ids_set), "Details": ", ".join(sorted(superseded_ids_set))},
         {"Category": "Scientific Validation", "Metric": "Master Validation Register Requirements (L1-L5)", "Count": len(val_reg_df), "Details": str(val_reg_df["status"].value_counts().to_dict()) if not val_reg_df.empty else ""},
-        {"Category": "Repository Sharing Audit", "Metric": "GitHub vs Local-Only Processed Artifacts", "Count": 37, "Details": "37 audit/register files (2.0 MB) + workbook tracked on GitHub; outputs/repaired_v2 (38.3 GB, 105 files) and large outputs/runs CSVs (86.5 GB) exist locally with SHA-256 checksums"},
+        {"Category": "Repository Sharing Audit", "Metric": "Active Governed Results Size (Uncompressed)", "Count": 1195, "Details": "66.959 GB (68,566.2 MB) across 26 active governed runs (57.82 GB Stage 8D, 4.47 GB Stage 8A, 2.38 GB Stage 7B, 1.42 GB Stage 8C); excludes superseded, duplicate repaired_v2, and test outputs"},
+        {"Category": "Repository Sharing Audit", "Metric": "Lossless Compressed Size (gzip / Parquet)", "Count": 26, "Details": "Measured lossless compression: ~4.86 GB gzip (13.8x) or ~3.31 GB Parquet (20.2x); largest single file (GSE63935 Stage 8D, 12.19 GB) compresses to ~0.47 GB Parquet / ~0.79 GB gzip (< 2.0 GiB GitHub Release asset limit)"},
+        {"Category": "Repository Sharing Audit", "Metric": "GitHub Releases vs Git LFS Evaluation", "Count": 37, "Details": "GitHub Releases (per-dataset Parquet/tar.gz assets < 2 GiB each, total ~3.31-4.86 GB) is feasible without external storage; GitHub LFS free tier (1 GB storage/bandwidth) is exceeded. 37 audit files + workbook are directly on GitHub."},
     ]
     exec_df = pd.DataFrame(exec_rows)
 
@@ -841,8 +868,12 @@ def build_consolidated_review_workbook_data(
             sci_status = "HARVESTING_OR_CONTROL_ONLY"
             elig_summary = "EXCLUDED"
 
+        repo_base = "https://github.com/bioprintingLabsInc/DNT-Organoid-AI/blob/feat/gse222509-tximport-correction"
+        meta_file = Path(f"data/metadata/{ds_id}_canonical_metadata.json")
         dataset_rows.append({
             "dataset_id": ds_id,
+            "geo_url": f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={ds_id}",
+            "github_metadata_url": f"{repo_base}/data/metadata/{ds_id}_canonical_metadata.json" if meta_file.exists() else "NOT_REPORTED",
             "v21_stratum": "Usable_For_Training" if in_usable else "Not_Usable_Only",
             "brain_scope_tier": str(b_row["tier"]).strip() if b_row is not None else "Excluded",
             "assay_route": str(b_row["assay"]).strip() if b_row is not None else str(nu_sub["RNA-seq Type"].iloc[0]) if not nu_sub.empty else "",
@@ -865,39 +896,81 @@ def build_consolidated_review_workbook_data(
     dataset_overview_df = pd.DataFrame(dataset_rows)
 
     # 3. Treatment-Control Comparisons (271 governed + GSE210682 pending)
+    repo_tree_base = "https://github.com/bioprintingLabsInc/DNT-Organoid-AI/tree/feat/gse222509-tximport-correction"
     comp_rows = []
+    proc_results_rows = []
+    art_map = {str(r["run_id"]): r for _, r in art_inv_df.iterrows()} if not art_inv_df.empty else {}
     if not reg_df.empty:
         for _, r in reg_df.iterrows():
+            ds_id = str(r["dataset_id"])
+            rid = str(r["run_id"])
             dec = str(r["acceptance_decision"])
             if dec == "ACCEPT":
-                sel_st = "ACTIVE_ELIGIBLE"
+                final_elig = "ELIGIBLE_SUBJECT_TO_FINAL_FREEZE_APPROVAL"
             elif dec == "ACCEPT_WITH_LIMITATIONS":
-                sel_st = "ACTIVE_WITH_LIMITATIONS"
+                final_elig = "ELIGIBLE_WITH_LIMITATIONS_SUBJECT_TO_FREEZE_APPROVAL"
             elif dec == "CORRECTION_REQUIRED":
-                sel_st = "PENDING_INDEPENDENT_REVIEW"
+                final_elig = "HOLD_PENDING_INDEPENDENT_REVIEW"
             elif dec == "NEEDS_REVIEW":
-                sel_st = "RESTRICTED_NEEDS_REVIEW"
+                final_elig = "EXCLUDED_RESTRICTED_NEEDS_REVIEW"
             else:
-                sel_st = "EXCLUDED_NON_SINGLE_CHEMICAL"
+                final_elig = "EXCLUDED_NON_SINGLE_CHEMICAL"
             row_dict = r.to_dict()
             trt_n = int(r["treatment_n"]) if pd.notna(r["treatment_n"]) else 0
             ctrl_n = int(r["control_n"]) if pd.notna(r["control_n"]) else 0
             if dec == "NEEDS_REVIEW":
-                rep_ind = "NEEDS_REVIEW_BATCH_CONFOUNDED"
+                rep_ind = "CONFOUNDED_NEEDS_REVIEW"
             elif trt_n >= 3 and ctrl_n >= 3:
                 rep_ind = "VERIFIED_INDEPENDENT_N_GE_3"
             elif trt_n >= 2 and ctrl_n >= 2:
                 rep_ind = "LOW_REPLICATION_N_EQ_2"
             else:
                 rep_ind = "INSUFFICIENT_REPLICATION"
-            row_dict["replicate_independence_status"] = rep_ind
-            row_dict["active_data_selection_status"] = sel_st
+
+            up_rid = "RUN_20261202_213655_GSE63935_9e2bbdec" if ds_id == "GSE63935" else rid
+            s7b_rel = f"outputs/runs/{up_rid}/deseq2_results.csv"
+            s8a_rel = f"outputs/runs/{up_rid}/condition_gene_response_registry.csv"
+            s8c_rel = f"outputs/runs/{rid}/gsea_go_bp_results.csv"
+            s8d_rel = f"outputs/runs/{rid}/chemical_gene_pathway_evidence.csv"
+            gh_release_url = f"https://github.com/bioprintingLabsInc/DNT-Organoid-AI/releases/tag/governed-{ds_id.lower()}"
+
+            row_dict["geo_url"] = f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={ds_id}"
+            row_dict["scientific_acceptance_status"] = dec
+            row_dict["verified_biological_independence"] = rep_ind
+            row_dict["final_training_eligibility"] = final_elig
+            row_dict["stage7b_results_path"] = s7b_rel if (Path(runs_dir).parent.parent / s7b_rel).exists() or Path(s7b_rel).exists() else "NOT_REPORTED"
+            row_dict["stage8c_results_path"] = s8c_rel if (Path(runs_dir).parent.parent / s8c_rel).exists() or Path(s8c_rel).exists() else "NOT_REPORTED"
             row_dict["dr_lee_eligibility_approval"] = "PENDING_REVIEW"
             row_dict["dr_pranav_eligibility_approval"] = "PENDING_REVIEW"
             row_dict["eligibility_review_notes"] = ""
             comp_rows.append(row_dict)
+
+            a_rec = art_map.get(rid)
+            if a_rec is None:
+                a_rec = art_map.get(up_rid)
+            proc_results_rows.append({
+                "dataset_id": ds_id,
+                "geo_url": f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={ds_id}",
+                "active_governed_run_id": rid,
+                "contrast_id": str(r["contrast_id"]),
+                "compound_name": str(r["compound_name"]),
+                "scientific_acceptance_status": dec,
+                "verified_biological_independence": rep_ind,
+                "final_training_eligibility": final_elig,
+                "stage6_qc_metadata_url": f"https://github.com/bioprintingLabsInc/DNT-Organoid-AI/blob/feat/gse222509-tximport-correction/data/metadata/{ds_id}_canonical_metadata.json" if Path(f"data/metadata/{ds_id}_canonical_metadata.json").exists() else "NOT_REPORTED",
+                "stage7b_de_method": str(r["analysis_method"]),
+                "stage7b_differential_expression_path": s7b_rel,
+                "stage8a_registry_path": s8a_rel,
+                "stage8b_coresponse_status": str(r["stage8b_predictive_eligibility"]),
+                "stage8c_go_kegg_path": s8c_rel,
+                "stage8d_evidence_path": s8d_rel,
+                "github_repo_or_release_url": gh_release_url,
+                "availability_scope": "EXCLUDED_FROM_INFERENCE" if dec == "NEEDS_REVIEW" else "GITHUB_RELEASE_PARQUET_PLANNED",
+                "stage8d_sha256": str(a_rec["stage8d_sha256"]) if a_rec is not None else "SEE_RUN_MANIFEST",
+            })
     comp_rows.append({
         "dataset_id": "GSE210682",
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210682",
         "run_id": "PENDING_COLAB_QUANTIFICATION",
         "contrast_id": "GSE210682_PENDING_COLAB",
         "relationship_id": "GSE210682_PENDING_COLAB",
@@ -914,13 +987,37 @@ def build_consolidated_review_workbook_data(
         "fractional_voom_dir_concordance": "",
         "acceptance_decision": "PENDING",
         "decision_rationale": "colab_fastq_12_of_14_samples_completed_2_pending",
-        "replicate_independence_status": "PENDING",
-        "active_data_selection_status": "PENDING_COLAB",
+        "scientific_acceptance_status": "PENDING",
+        "verified_biological_independence": "PENDING",
+        "final_training_eligibility": "PENDING_COLAB",
+        "stage7b_results_path": "PENDING",
+        "stage8c_results_path": "PENDING",
         "dr_lee_eligibility_approval": "PENDING_REVIEW",
         "dr_pranav_eligibility_approval": "PENDING_REVIEW",
         "eligibility_review_notes": "",
     })
+    proc_results_rows.append({
+        "dataset_id": "GSE210682",
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210682",
+        "active_governed_run_id": "PENDING_COLAB_QUANTIFICATION",
+        "contrast_id": "GSE210682_PENDING_COLAB",
+        "compound_name": "Pending Colab FASTQ Completion (14 samples; 12/14 done)",
+        "scientific_acceptance_status": "PENDING",
+        "verified_biological_independence": "PENDING",
+        "final_training_eligibility": "PENDING_COLAB",
+        "stage6_qc_metadata_url": "https://github.com/bioprintingLabsInc/DNT-Organoid-AI/blob/feat/gse222509-tximport-correction/data/metadata/GSE210682_canonical_metadata.json" if Path("data/metadata/GSE210682_canonical_metadata.json").exists() else "NOT_REPORTED",
+        "stage7b_de_method": "salmon_colab_pending",
+        "stage7b_differential_expression_path": "PENDING",
+        "stage8a_registry_path": "PENDING",
+        "stage8b_coresponse_status": "PENDING",
+        "stage8c_go_kegg_path": "PENDING",
+        "stage8d_evidence_path": "PENDING",
+        "github_repo_or_release_url": f"{repo_tree_base}/docs/results/scientific_audit",
+        "availability_scope": "PENDING_COLAB",
+        "stage8d_sha256": "PENDING",
+    })
     comparisons_df = pd.DataFrame(comp_rows)
+    processed_results_df = pd.DataFrame(proc_results_rows)
 
     # 4. Chemical & DNT Labels (131 V21 By_Compound + evidence sources from Usable_For_Training)
     ev_by_cpd: dict[str, set[str]] = defaultdict(set)
@@ -943,15 +1040,19 @@ def build_consolidated_review_workbook_data(
             "NOT A CHEMICAL EXPOSURE",
             "VEHICLE AS TEST ARTICLE - no DNT label",
         )
+        ev_text = "; ".join(sorted(ev_by_cpd.get(cname.lower(), set()))) or "NOT_REPORTED"
+        first_ds = ds_list.split(",")[0].strip() if ds_list else ""
         chem_rows.append({
             "normalised_compound": cname,
             "in_v21_119_candidates": cname.lower() in cand_119_chems if cand_119_chems else (not is_excluded),
             "dnt_label": dnt_lbl or "UNKNOWN",
             "label_confidence": conf or "NOT_REPORTED",
-            "dnt_evidence_sources": "; ".join(sorted(ev_by_cpd.get(cname.lower(), set()))) or "NOT_REPORTED",
+            "dnt_evidence_sources": ev_text,
+            "dnt_evidence_url": _extract_evidence_url(ev_text),
             "oecd_377_reference_class": oecd,
             "n_datasets": int(r.get("n datasets", 0)),
             "datasets": ds_list,
+            "geo_primary_dataset_url": f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={first_ds}" if first_ds.startswith("GSE") else "NOT_REPORTED",
             "treated_samples": int(r.get("treated samples", 0)),
             "governed_register_comparisons": int(reg_comp_counts.get(cname.lower(), 0)),
             "single_chemical_training_eligible": "NO_EXCLUDED" if is_excluded else ("PENDING_REVIEW" if ds_list == "GSE222509" else "YES_SUBJECT_TO_COMPARISON_GATES"),
@@ -961,12 +1062,19 @@ def build_consolidated_review_workbook_data(
         })
     chemicals_df = pd.DataFrame(chem_rows)
 
-    # 5. GSM Metadata (Usable + Not_Usable with active governed run_id & team review columns)
+    # 5. GSM Metadata (Usable + Not_Usable with active governed run_id, clickable URLs & team review columns)
     u_meta = u_df.copy()
     u_meta.insert(0, "inventory_stratum", "Usable_For_Training")
     nu_meta = nu_df.copy()
     nu_meta.insert(0, "inventory_stratum", "Not_Usable")
     gsm_df = pd.concat([u_meta, nu_meta], ignore_index=True, sort=False)
+    gsm_df["gsm_url"] = gsm_df["Sample ID"].astype(str).str.strip().map(
+        lambda s: f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={s}" if s.startswith("GSM") else "NOT_REPORTED"
+    )
+    gsm_df["geo_dataset_url"] = gsm_df["Dataset ID"].astype(str).str.strip().map(
+        lambda d: f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={d}" if d.startswith("GSE") else "NOT_REPORTED"
+    )
+    gsm_df["dnt_evidence_url"] = gsm_df["DNT Evidence Source"].astype(str).map(_extract_evidence_url) if "DNT Evidence Source" in gsm_df.columns else "NOT_REPORTED"
     gsm_df["active_governed_run_id"] = gsm_df["Dataset ID"].astype(str).str.strip().map(lambda d: governed_run_ids.get(d, ""))
     gsm_df["dr_lee_metadata_approval"] = "PENDING_REVIEW"
     gsm_df["dr_pranav_metadata_approval"] = "PENDING_REVIEW"
@@ -1012,6 +1120,7 @@ def build_consolidated_review_workbook_data(
         "Executive Summary": exec_df,
         "Dataset Overview": dataset_overview_df,
         "Treatment-Control Comparisons": comparisons_df,
+        "Processed Scientific Results": processed_results_df,
         "Chemical & DNT Labels": chemicals_df,
         "GSM Metadata": gsm_df,
         "Scientific Validation": val_df,
