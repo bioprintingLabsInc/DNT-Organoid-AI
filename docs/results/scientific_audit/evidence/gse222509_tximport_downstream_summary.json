@@ -1,0 +1,68 @@
+{
+  "dataset_id": "GSE222509",
+  "run_id": "RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d",
+  "run_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d",
+  "contrast_id": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control",
+  "treatment_gsms": [
+    "GSM6925118",
+    "GSM6925119",
+    "GSM6925120"
+  ],
+  "control_gsms": [
+    "GSM6925115",
+    "GSM6925116",
+    "GSM6925117"
+  ],
+  "design_formula": "~ condition",
+  "r_environment": {
+    "r_version": "4.4.3",
+    "packages": {
+      "tximport": "1.34.0",
+      "DESeq2": "1.46.0"
+    }
+  },
+  "tx_reference_overlap": {
+    "salmon_transcripts": 236187,
+    "matched_transcripts": 236187,
+    "overlap_percent": 100
+  },
+  "counts_summary": {
+    "total_genes_in_txi": 60231,
+    "evaluated_genes": 24950,
+    "excluded_low_count_genes": 35281
+  },
+  "significant_degs_fdr05": 5613,
+  "stage_8a": {
+    "status": "PASSED",
+    "total_records": 24950,
+    "is_qc_valid": true
+  },
+  "stage_8b": {
+    "status": "BLOCKED",
+    "eligibility": "BLOCKED_INSUFFICIENT_CONTRASTS",
+    "reason": "Empirical data-adaptive co-response network learning requires multiple independent contrasts across varied conditions."
+  },
+  "stage_8c": {
+    "status": "PASSED",
+    "metrics": {
+      "contrasts_evaluated": 1,
+      "completed_contrasts": 1,
+      "go_pathways": 4715,
+      "kegg_pathways": 343,
+      "eligible_universe": 24390,
+      "resumed_contrasts": 0,
+      "completed_empty_contrasts": 0,
+      "failed_contrasts": 0
+    },
+    "errors": []
+  },
+  "stage_8d": {
+    "status": "PASSED",
+    "metrics": {
+      "total_evidence_records": 129633,
+      "pathway_evidence_status": "AVAILABLE",
+      "is_qc_valid": true,
+      "contrasts_evaluated": 1
+    }
+  }
+}

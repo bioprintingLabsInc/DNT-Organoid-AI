@@ -1,0 +1,44 @@
+{
+  "vs_gene_summed_numreads_limma_voom": {
+    "tximport_evaluated_total": 24950,
+    "shared_with_valid_padj": 24358,
+    "r_log2fc": 0.9084561758959522,
+    "rho_log2fc": 0.8645450909102258,
+    "r_stat": 0.834800388971994,
+    "r_padj": 0.6348263830680019,
+    "max_abs_diff_padj": 0.9914,
+    "sig_tximport_fdr05": 5612,
+    "sig_comparator_fdr05": 4558,
+    "deg_overlap_count": 3206,
+    "jaccard_fdr05": 0.4603676048248133,
+    "dir_concordance_shared_sig": 0.9990642545227698
+  },
+  "vs_length_scaled_tpm_limma_voom": {
+    "tximport_evaluated_total": 24950,
+    "shared_with_valid_padj": 24210,
+    "r_log2fc": 0.9379761717550387,
+    "rho_log2fc": 0.9359777324227334,
+    "r_stat": 0.9617798169425091,
+    "r_padj": 0.8917467503922398,
+    "max_abs_diff_padj": 0.88015930335301,
+    "sig_tximport_fdr05": 5591,
+    "sig_comparator_fdr05": 2023,
+    "deg_overlap_count": 2005,
+    "jaccard_fdr05": 0.35746122303440897,
+    "dir_concordance_shared_sig": 1.0
+  },
+  "vs_tximport_equivalent_deseq2_offset": {
+    "tximport_evaluated_total": 24950,
+    "shared_with_valid_padj": 24383,
+    "r_log2fc": 0.9997747163870863,
+    "rho_log2fc": 0.9999947450529318,
+    "r_stat": 0.9998659675535374,
+    "r_padj": 0.9999172222406818,
+    "max_abs_diff_padj": 0.20165033545904062,
+    "sig_tximport_fdr05": 5611,
+    "sig_comparator_fdr05": 5612,
+    "deg_overlap_count": 5568,
+    "jaccard_fdr05": 0.9846153846153847,
+    "dir_concordance_shared_sig": 1.0
+  }
+}
