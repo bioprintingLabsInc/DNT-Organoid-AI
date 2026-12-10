@@ -95,15 +95,47 @@ def load_governed_active_runs(
         if active_rid in by_run_id:
             active_runs.append(by_run_id[active_rid])
         elif r_dir.exists():
-            # Standalone/recovery runs (e.g. GSE222509 tximport, GSE63935 complete recovery)
+            # Validate standalone/recovery manifests and required supporting artifacts
+            txi_manifest_p = r_dir / "gse222509_tximport_run_manifest.json"
+            rec_manifest_p = r_dir / "stage8_recovery_manifest.json"
+            validated_status = "UNVERIFIED_OR_INCOMPLETE"
+            route_lbl = "STANDALONE_RECOVERY"
+            start_ts = ""
+            if txi_manifest_p.exists():
+                route_lbl = "STANDALONE_TXIMPORT_DESEQ2"
+                try:
+                    tm = json.loads(txi_manifest_p.read_text(encoding="utf-8"))
+                    s8a_ok = tm.get("stage_8a", {}).get("status") == "PASSED"
+                    s8c_ok = tm.get("stage_8c", {}).get("status") == "PASSED"
+                    s8d_ok = tm.get("stage_8d", {}).get("status") == "PASSED"
+                    req_files = [
+                        r_dir / "deseq2_results.csv",
+                        r_dir / "condition_gene_response_registry.csv",
+                        r_dir / "chemical_gene_pathway_evidence.csv",
+                    ]
+                    files_ok = all(fp.exists() and fp.stat().st_size > 0 for fp in req_files)
+                    validated_status = "PASSED" if (s8a_ok and s8c_ok and s8d_ok and files_ok) else "FAILED"
+                except Exception:
+                    validated_status = "FAILED"
+            elif rec_manifest_p.exists():
+                route_lbl = "STAGE8_RECOVERY"
+                try:
+                    rm = json.loads(rec_manifest_p.read_text(encoding="utf-8"))
+                    ev_p = r_dir / "chemical_gene_pathway_evidence.csv"
+                    if rm.get("overall_status") == "PASSED" and ev_p.exists() and ev_p.stat().st_size > 0:
+                        validated_status = "PASSED"
+                    else:
+                        validated_status = str(rm.get("overall_status", "INCOMPLETE"))
+                except Exception:
+                    validated_status = "FAILED"
             active_runs.append({
                 "manifest": None,
                 "run_dir": r_dir,
                 "run_id": active_rid,
                 "dataset_id": ds_id,
-                "route_name": "STANDALONE_RECOVERY",
-                "overall_status": "PASSED",
-                "start_time_utc": "",
+                "route_name": route_lbl,
+                "overall_status": validated_status,
+                "start_time_utc": start_ts,
             })
 
     active_id_set = {r["run_id"] for r in active_runs}
@@ -139,6 +171,8 @@ def calculate_dashboard_metrics(run_items: Sequence[dict[str, Any]]) -> dict[str
     total_runs = len(run_items)
     unique_datasets = set()
     unique_chemicals = set()
+    unique_gsm_accessions = set()
+    independent_biological_replicates = set()
     total_gsm_samples = 0
     model_eligible_runs = 0
     passed_runs = 0
@@ -159,9 +193,18 @@ def calculate_dashboard_metrics(run_items: Sequence[dict[str, Any]]) -> dict[str
         params = m.parameters or {}
         meta = params.get("canonical_metadata") or {}
 
-        # GSM samples
+        # GSM samples & independent biological replicates
         samples = meta.get("samples", [])
         total_gsm_samples += len(samples)
+        for s in samples:
+            sid = s.get("sample_id")
+            if sid:
+                unique_gsm_accessions.add((m.dataset_id, str(sid)))
+            brep = s.get("biological_replicate_id")
+            if isinstance(brep, dict):
+                brep = brep.get("normalized_value") or brep.get("original_value")
+            if brep:
+                independent_biological_replicates.add((m.dataset_id, str(brep)))
 
         # Check chemicals
         chem_name = meta.get("agent_name") or meta.get("compound")
@@ -188,8 +231,10 @@ def calculate_dashboard_metrics(run_items: Sequence[dict[str, Any]]) -> dict[str
     return {
         "total_runs": total_runs,
         "unique_datasets": len(unique_datasets),
-        "unique_chemicals": len(unique_chemicals) or (1 if total_runs > 0 else 0),
+        "unique_chemicals": len(unique_chemicals),
         "total_gsm_samples": total_gsm_samples,
+        "unique_gsm_accessions": len(unique_gsm_accessions),
+        "independent_biological_replicates": len(independent_biological_replicates),
         "model_eligible_runs": model_eligible_runs,
         "passed_runs": passed_runs,
         "blocked_runs": blocked_runs,
@@ -287,8 +332,8 @@ def answer_seven_research_questions(run_items: Sequence[dict[str, Any]]) -> dict
         datasets_map[dataset_id]["samples"] += len(samples)
         datasets_map[dataset_id]["status"] = overall_status
         if samples:
-            datasets_map[dataset_id]["organoid"] = samples[0].get("organoid", "cerebral organoid")
-            datasets_map[dataset_id]["region"] = samples[0].get("region", "cortex")
+            datasets_map[dataset_id]["organoid"] = samples[0].get("organoid", "NOT_REPORTED")
+            datasets_map[dataset_id]["region"] = samples[0].get("region", "NOT_REPORTED")
 
         # Q1: Unique chemicals
         for c in meta.get("conditions", []):
@@ -300,27 +345,27 @@ def answer_seven_research_questions(run_items: Sequence[dict[str, Any]]) -> dict
 
         # Q3: Concentrations, durations, developmental stage
         for c in meta.get("conditions", []):
-            c_name = c.get("chemical_agent_name") or c.get("agent_name") or "Valproic Acid"
-            dose = c.get("concentration_or_dose") or c.get("dose_value", 0.0)
-            dose_unit = c.get("concentration_or_dose_unit") or c.get("dose_unit", "uM")
-            dur = c.get("exposure_duration", 24.0)
-            dur_unit = c.get("exposure_duration_unit", "hours")
+            c_name = c.get("chemical_agent_name") or c.get("agent_name") or "UNKNOWN"
+            dose = c.get("concentration_or_dose") if c.get("concentration_or_dose") is not None else c.get("dose_value", "NOT_REPORTED")
+            dose_unit = c.get("concentration_or_dose_unit") or c.get("dose_unit") or "NOT_REPORTED"
+            dur = c.get("exposure_duration", "NOT_REPORTED")
+            dur_unit = c.get("exposure_duration_unit", "NOT_REPORTED")
             conditions_list.append({
                 "dataset_id": dataset_id,
                 "chemical": c_name,
                 "dose": f"{dose} {dose_unit}",
                 "duration": f"{dur} {dur_unit}",
-                "exposure_age": c.get("exposure_start_time_or_stage", "Day 21"),
-                "collection_age": c.get("treatment_collection_age_or_stage", "Day 50"),
+                "exposure_age": c.get("exposure_start_time_or_stage", "NOT_REPORTED"),
+                "collection_age": c.get("treatment_collection_age_or_stage", "NOT_REPORTED"),
             })
 
         # Q4: DNT reference labels (quarantined)
         for d in meta.get("dnt_reference_evidence", []):
             dnt_labels_list.append({
-                "chemical": d.get("compound_name", "Valproic Acid"),
-                "reference_label": d.get("dnt_label", "positive"),
-                "evidence_source": d.get("source", "EPA_DNT_DIVER"),
-                "confidence": d.get("confidence", "high"),
+                "chemical": d.get("compound_name", "UNKNOWN"),
+                "reference_label": d.get("dnt_label", "UNKNOWN"),
+                "evidence_source": d.get("source", "NOT_REPORTED"),
+                "confidence": d.get("confidence", "NOT_REPORTED"),
                 "status": "QUARANTINED",
             })
 
@@ -373,15 +418,15 @@ def answer_seven_research_questions(run_items: Sequence[dict[str, Any]]) -> dict
 
     return {
         "q1_unique_chemicals": {
-            "count": len(chemicals_set) or (1 if run_items else 0),
-            "chemicals": sorted(chemicals_set) or (["Valproic Acid"] if run_items else []),
+            "count": len(chemicals_set),
+            "chemicals": sorted(chemicals_set),
         },
         "q2_dataset_coverage": {
             "total_datasets": len(datasets_map),
             "datasets": dict(datasets_map),
         },
         "q3_conditions": pd.DataFrame(conditions_list),
-        "q4_dnt_labels": pd.DataFrame(dnt_labels_list) if dnt_labels_list else pd.DataFrame([{"chemical": "Valproic Acid", "reference_label": "positive", "evidence_source": "EPA_DNT_DIVER", "confidence": "high", "status": "QUARANTINED"}]),
+        "q4_dnt_labels": pd.DataFrame(dnt_labels_list),
         "q5_qc_exclusions": pd.DataFrame(qc_exclusions_list),
         "q6_model_eligibility": pd.DataFrame(model_eligibility_list),
         "q7_gsm_traceability": pd.DataFrame(gsm_traceability_list),

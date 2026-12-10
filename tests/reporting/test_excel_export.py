@@ -301,11 +301,25 @@ def test_consolidated_review_workbook_reconciliation_and_superseded_exclusion(tm
     sup_row = hist[hist["run_id"] == "RUN_20261202_210500_GSE222509_ee5690c5"].iloc[0]
     assert sup_row["selection_status"] == "EXCLUDED_SUPERSEDED"
 
-    # Verify GSE63935 2 blocked Day 16 comparisons are NEEDS_REVIEW
+    # Verify GSE63935 2 blocked Day 16 comparisons are NEEDS_REVIEW + review columns present
     comps = dfs["Treatment-Control Comparisons"]
     needs_rev = comps[comps["acceptance_decision"] == "NEEDS_REVIEW"]
     assert len(needs_rev) == 2
     assert set(needs_rev["active_data_selection_status"]) == {"RESTRICTED_NEEDS_REVIEW"}
+    assert {"dr_lee_eligibility_approval", "dr_pranav_eligibility_approval", "eligibility_review_notes"}.issubset(comps.columns)
+
+    # Verify 119 filtered candidate chemical DNT label counts + review columns
+    chems = dfs["Chemical & DNT Labels"]
+    assert {"dr_lee_label_approval", "dr_pranav_label_approval", "label_review_notes"}.issubset(chems.columns)
+    cand119 = chems[chems["in_v21_119_candidates"] == True]
+    assert len(cand119) == 119
+    assert cand119["dnt_label"].value_counts().to_dict() == {
+        "POSITIVE": 43,
+        "UNLABELED": 42,
+        "NEGATIVE": 29,
+        "AMBIGUOUS": 5,
+    }
+    assert {"dr_lee_metadata_approval", "dr_pranav_metadata_approval", "metadata_review_notes"}.issubset(dfs["GSM Metadata"].columns)
 
     # Verify export to tmp_path
     out_xlsx = export_consolidated_review_workbook(output_path=tmp_path / "review.xlsx", inventory_path=inv_p)

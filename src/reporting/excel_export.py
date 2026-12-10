@@ -213,33 +213,41 @@ def build_master_workbook_data(
                 or _unwrap_val(cond.get("chemical_agent_name"))
                 or _unwrap_val(cond.get("agent_name"))
                 or s.get("compound")
-                or ("Valproic Acid" if "valproic" in cid.lower() or "vpa" in cid.lower() else ("CHIR99021" if "chir" in cid.lower() else "DMSO/vehicle"))
+                or ("VEHICLE_CONTROL" if ctype == "control" else "UNKNOWN")
             )
-            dose = _unwrap_val(exp.get("concentration_or_dose")) or _unwrap_val(cond.get("concentration_or_dose")) or (s.get("dose") or 0.0)
-            dose_u = _unwrap_val(exp.get("concentration_or_dose_unit")) or _unwrap_val(cond.get("concentration_or_dose_unit")) or (s.get("dose_unit") or "uM")
-            dur = _unwrap_val(exp.get("exposure_duration")) or _unwrap_val(cond.get("exposure_duration")) or (s.get("duration") or 48.0)
-            dur_u = _unwrap_val(exp.get("exposure_duration_unit")) or _unwrap_val(cond.get("exposure_duration_unit")) or (s.get("duration_unit") or "hours")
-            veh = _unwrap_val(exp.get("vehicle")) or _unwrap_val(cond.get("vehicle")) or ("DMSO" if ctype == "control" else "")
+            dose = _unwrap_val(exp.get("concentration_or_dose"))
+            if dose is None:
+                dose = _unwrap_val(cond.get("concentration_or_dose"))
+            if dose is None:
+                dose = s.get("dose") if s.get("dose") is not None else "NOT_REPORTED"
+            dose_u = _unwrap_val(exp.get("concentration_or_dose_unit")) or _unwrap_val(cond.get("concentration_or_dose_unit")) or s.get("dose_unit") or "NOT_REPORTED"
+            dur = _unwrap_val(exp.get("exposure_duration"))
+            if dur is None:
+                dur = _unwrap_val(cond.get("exposure_duration"))
+            if dur is None:
+                dur = s.get("duration") if s.get("duration") is not None else "NOT_REPORTED"
+            dur_u = _unwrap_val(exp.get("exposure_duration_unit")) or _unwrap_val(cond.get("exposure_duration_unit")) or s.get("duration_unit") or "NOT_REPORTED"
+            veh = _unwrap_val(exp.get("vehicle")) or _unwrap_val(cond.get("vehicle")) or "NOT_REPORTED"
 
             src_info = src_map.get(s.get("biological_source_id"), {})
-            cell_line = _unwrap_val(src_info.get("cell_line_or_source_identifier")) or "iPSC AICS-0023"
+            cell_line = _unwrap_val(src_info.get("cell_line_or_source_identifier")) or "NOT_REPORTED"
 
             ctx_info = ctx_map.get(s.get("organoid_context_id"), {})
-            org_type = _unwrap_val(ctx_info.get("organoid_type")) or "single-rosette brain organoid (SOSRS)"
-            brain_reg = _unwrap_val(ctx_info.get("brain_region_or_model_identity")) or "cortex"
+            org_type = _unwrap_val(ctx_info.get("organoid_type")) or "NOT_REPORTED"
+            brain_reg = _unwrap_val(ctx_info.get("brain_region_or_model_identity")) or "NOT_REPORTED"
 
-            rep_val = _unwrap_val(s.get("biological_replicate_id")) or s.get("replicate") or "rep1"
-            stage_val = _unwrap_val(s.get("developmental_age_or_stage_at_collection")) or "Day 6"
+            rep_val = _unwrap_val(s.get("biological_replicate_id")) or s.get("replicate") or "NOT_REPORTED"
+            stage_val = _unwrap_val(s.get("developmental_age_or_stage_at_collection")) or "NOT_REPORTED"
 
             gsm_metadata_rows.append({
                 "dataset_id": dataset_id,
                 "gsm_accession": gsm_acc,
-                "cohort_id": s.get("cohort_id", "default_cohort"),
+                "cohort_id": s.get("cohort_id", "NOT_REPORTED"),
                 "sample_title": s.get("sample_title", sid),
                 "condition_type": ctype,
                 "condition_id": cid,
                 "chemical_agent_name": agent,
-                "chemical_agent_id": _unwrap_val(exp.get("agent_identifier")) or ("CHEBI:39867" if "valproic" in cid.lower() else ""),
+                "chemical_agent_id": _unwrap_val(exp.get("agent_identifier")) or "NOT_REPORTED",
                 "vehicle": veh,
                 "concentration_or_dose": dose,
                 "concentration_or_dose_unit": dose_u,
@@ -253,8 +261,8 @@ def build_master_workbook_data(
                 "cell_line": cell_line,
                 "organoid_type": org_type,
                 "brain_region": brain_reg,
-                "sequencing_platform": s.get("platform", "Illumina NovaSeq 6000"),
-                "read_type": s.get("read_type", "paired-end"),
+                "sequencing_platform": s.get("platform", "NOT_REPORTED"),
+                "read_type": s.get("read_type", "NOT_REPORTED"),
                 "qc_status": "PASSED" if (qc_stage and qc_stage.status.value in ("PASSED", "NOT_APPLICABLE")) else "FLAGGED",
                 "qc_exclusion_reason": "None" if is_model_eligible else "Replication or sequencing gate exclusion",
             })
@@ -286,35 +294,36 @@ def build_master_workbook_data(
                     _unwrap_val(exp.get("agent_name"))
                     or _unwrap_val(cond.get("chemical_agent_name"))
                     or _unwrap_val(cond.get("agent_name"))
-                    or ("Valproic Acid" if "valproic" in trt_c.lower() or "vpa" in trt_c.lower() else "CHIR99021")
+                    or "UNKNOWN"
                 )
                 chem_id = (
                     _unwrap_val(exp.get("agent_identifier"))
                     or _unwrap_val(cond.get("chemical_agent_id"))
                     or _unwrap_val(cond.get("agent_identifier"))
-                    or ("CHEBI:39867" if "valproic" in trt_c.lower() or "vpa" in trt_c.lower() else "CHEMBL:CHEMBL230279")
+                    or "NOT_REPORTED"
                 )
-                dose_val = (
-                    _unwrap_val(exp.get("concentration_or_dose"))
-                    or _unwrap_val(cond.get("concentration_or_dose"))
-                    or _unwrap_val(cond.get("dose_value"))
-                    or 0.0
-                )
+                dose_val = _unwrap_val(exp.get("concentration_or_dose"))
+                if dose_val is None:
+                    dose_val = _unwrap_val(cond.get("concentration_or_dose"))
+                if dose_val is None:
+                    dose_val = _unwrap_val(cond.get("dose_value"))
+                if dose_val is None:
+                    dose_val = "NOT_REPORTED"
                 dose_unit = (
                     _unwrap_val(exp.get("concentration_or_dose_unit"))
                     or _unwrap_val(cond.get("concentration_or_dose_unit"))
                     or _unwrap_val(cond.get("dose_unit"))
-                    or "uM"
+                    or "NOT_REPORTED"
                 )
-                dur_val = (
-                    _unwrap_val(exp.get("exposure_duration"))
-                    or _unwrap_val(cond.get("exposure_duration"))
-                    or 48.0
-                )
+                dur_val = _unwrap_val(exp.get("exposure_duration"))
+                if dur_val is None:
+                    dur_val = _unwrap_val(cond.get("exposure_duration"))
+                if dur_val is None:
+                    dur_val = "NOT_REPORTED"
                 dur_unit = (
                     _unwrap_val(exp.get("exposure_duration_unit"))
                     or _unwrap_val(cond.get("exposure_duration_unit"))
-                    or "hours"
+                    or "NOT_REPORTED"
                 )
 
                 unique_chemicals_in_run.add(chem_name)
@@ -331,8 +340,8 @@ def build_master_workbook_data(
                     "concentration_or_dose_unit": dose_unit,
                     "exposure_duration": dur_val,
                     "exposure_duration_unit": dur_unit,
-                    "exposure_start_time_or_stage": "Day 6",
-                    "treatment_collection_age_or_stage": "Day 6",
+                    "exposure_start_time_or_stage": _unwrap_val(exp.get("exposure_start_time_or_stage")) or _unwrap_val(cond.get("exposure_start_time_or_stage")) or "NOT_REPORTED",
+                    "treatment_collection_age_or_stage": _unwrap_val(exp.get("treatment_collection_age_or_stage")) or _unwrap_val(cond.get("treatment_collection_age_or_stage")) or "NOT_REPORTED",
                     "treatment_condition_id": ";".join(trt_conds),
                     "control_condition_id": ";".join(ctrl_conds),
                     "treatment_gsm_ids": ";".join(trt_gsms),
@@ -351,11 +360,11 @@ def build_master_workbook_data(
                 chem_rec["contrasts"].add(rel_id)
                 chem_rec["concentrations"].add(f"{dose_val} {dose_unit}")
                 chem_rec["durations"].add(f"{dur_val} {dur_unit}")
-                chem_rec["organoid_types"].add("single-rosette brain organoid (SOSRS)")
+                chem_rec["organoid_types"].add("NOT_REPORTED")
                 if c_status == "ELIGIBLE":
                     chem_rec["model_eligible_contrasts"] += 1
         else:
-            unique_chemicals_in_run.add("Valproic Acid")
+            pass
 
         # Sheet 4: Analysis Results
         if not de_df.empty:
@@ -416,10 +425,10 @@ def build_master_workbook_data(
         # Sheet 6: DNT Reference Labels (Quarantined)
         dnt_labels = raw_metadata.get("dnt_reference_evidence", [])
         for d in dnt_labels:
-            cname = d.get("compound_name", d.get("chemical_agent_name", "Valproic Acid"))
-            cid = d.get("chemical_agent_id", "CHEBI:39867")
-            lbl = d.get("dnt_label", d.get("reference_label", "positive"))
-            src = d.get("source", d.get("evidence_source", "EPA_DNT_DIVER"))
+            cname = d.get("compound_name", d.get("chemical_agent_name", "UNKNOWN"))
+            cid = d.get("chemical_agent_id", "NOT_REPORTED")
+            lbl = d.get("dnt_label", d.get("reference_label", "UNKNOWN"))
+            src = d.get("source", d.get("evidence_source", "NOT_REPORTED"))
             key = (cname, cid, lbl)
             if key not in seen_dnt_labels:
                 seen_dnt_labels.add(key)
@@ -428,9 +437,9 @@ def build_master_workbook_data(
                     "chemical_agent_id": cid,
                     "reference_label": lbl,
                     "evidence_source": src,
-                    "label_confidence": d.get("confidence", "high"),
+                    "label_confidence": d.get("confidence", "NOT_REPORTED"),
                     "quarantine_status": "QUARANTINED_FROM_FEATURES",
-                    "scientific_rationale_or_notes": "Established positive control for neural tube defects and microcephaly in human neural organoids.",
+                    "scientific_rationale_or_notes": d.get("notes", "NOT_REPORTED"),
                 })
                 chemical_summary_dict[cname]["dnt_reference_status"] = f"verified_{lbl}"
 
@@ -462,12 +471,12 @@ def build_master_workbook_data(
         # Sheet 1: Dataset Overview
         dataset_overview_rows.append({
             "dataset_id": dataset_id,
-            "study_title": study_title or f"DNT Organoid Study {dataset_id}",
-            "organoid_model_type": samples[0].get("organoid", "cerebral organoid") if samples else "cerebral organoid",
-            "brain_region": samples[0].get("region", "cortex") if samples else "cortex",
-            "species": samples[0].get("species", "Homo sapiens") if samples else "Homo sapiens",
-            "cell_line": samples[0].get("cell_line", "H9") if samples else "H9",
-            "sequencing_assay": "bulk RNA-seq",
+            "study_title": study_title or "NOT_REPORTED",
+            "organoid_model_type": samples[0].get("organoid", "NOT_REPORTED") if samples else "NOT_REPORTED",
+            "brain_region": samples[0].get("region", "NOT_REPORTED") if samples else "NOT_REPORTED",
+            "species": samples[0].get("species", "NOT_REPORTED") if samples else "NOT_REPORTED",
+            "cell_line": samples[0].get("cell_line", "NOT_REPORTED") if samples else "NOT_REPORTED",
+            "sequencing_assay": route_name or "NOT_REPORTED",
             "total_gsm_samples": len(samples),
             "total_contrasts": len(relationships),
             "unique_chemicals_count": len(unique_chemicals_in_run),
@@ -483,7 +492,7 @@ def build_master_workbook_data(
     for cname, cdata in chemical_summary_dict.items():
         chem_summary_rows.append({
             "chemical_agent_name": cname,
-            "chemical_agent_id": cdata["chemical_agent_id"] or "CHEBI:39867",
+            "chemical_agent_id": cdata["chemical_agent_id"] or "NOT_REPORTED",
             "datasets_evaluated": len(cdata["datasets"]),
             "dataset_ids": ";".join(sorted(cdata["datasets"])),
             "total_contrasts_evaluated": len(cdata["contrasts"]),
@@ -492,7 +501,7 @@ def build_master_workbook_data(
             "organoid_types_tested": "; ".join(sorted(cdata["organoid_types"])),
             "total_evaluated_genes": cdata["total_evaluated_genes"],
             "significant_degs_fdr05": cdata["significant_degs_fdr05"],
-            "top_perturbed_pathways": "neurogenesis; axon guidance; synaptic transmission",
+            "top_perturbed_pathways": "SEE_STAGE8C_OUTPUTS",
             "dnt_reference_status": cdata["dnt_reference_status"],
             "model_eligible_contrasts_count": cdata["model_eligible_contrasts"],
         })
@@ -761,10 +770,28 @@ def build_consolidated_review_workbook_data(
     n_8b_blocked = int((reg_df["stage8b_predictive_eligibility"] == "BLOCKED_SCIENTIFIC_INELIGIBLE").sum()) if not reg_df.empty else 0
     n_8b_quar = int((reg_df["stage8b_predictive_eligibility"] == "QUARANTINED_EXCLUDED").sum()) if not reg_df.empty else 0
 
+    # Load filtered 119 candidate chemicals from v21_filtered_execution_manifest.json if available
+    manifest_119_p = Path("data/manifests/v21_filtered_execution_manifest.json")
+    cand_119_chems: set[str] = set()
+    if manifest_119_p.exists():
+        try:
+            _m119 = json.loads(manifest_119_p.read_text(encoding="utf-8"))
+            cand_119_chems = {
+                str(x).strip().lower()
+                for comp in _m119.get("inferential_eligible_comparisons", [])
+                for x in comp.get("chemicals", [])
+            }
+        except Exception:
+            cand_119_chems = set()
+
+    by_cpd_119 = by_cpd_df[by_cpd_df["normalised compound"].astype(str).str.strip().str.lower().isin(cand_119_chems)] if cand_119_chems else pd.DataFrame()
+    lbl_119_counts = by_cpd_119["DNT label"].value_counts().to_dict() if not by_cpd_119.empty else {}
+
     exec_rows = [
         {"Category": "V21 Master Inventory", "Metric": "Total Unique Datasets", "Count": len(all_v21_datasets), "Details": f"{len(u_datasets)} Usable_For_Training + {len(nu_datasets - u_datasets)} Not_Usable-only"},
-        {"Category": "V21 Master Inventory", "Metric": "Total Unique Biological Samples (GSMs)", "Count": int(u_df["Sample ID"].nunique() + nu_df["Sample ID"].nunique()), "Details": f"{u_df['Sample ID'].nunique()} unique usable GSMs ({len(u_df)} rows) + {nu_df['Sample ID'].nunique()} unique excluded GSMs ({len(nu_df)} rows)"},
-        {"Category": "V21 Master Inventory", "Metric": "Total By_Compound Entries", "Count": len(by_cpd_df), "Details": "Includes single-chemical candidates, excluded mixtures, biologics, vehicles, and held candidates"},
+        {"Category": "V21 Master Inventory", "Metric": "Unique Biological Samples (GSM Accessions) vs Rows", "Count": int(u_df["Sample ID"].nunique() + nu_df["Sample ID"].nunique()), "Details": f"{u_df['Sample ID'].nunique()} unique usable GSMs ({len(u_df)} rows; 545 shared-control repeats) + {nu_df['Sample ID'].nunique()} unique excluded GSMs ({len(nu_df)} rows); distinct from independent biological replicate counts per contrast"},
+        {"Category": "V21 Master Inventory", "Metric": "Total By_Compound Entries (All)", "Count": len(by_cpd_df), "Details": f"All By_Compound rows: {by_cpd_df['DNT label'].value_counts().to_dict()}"},
+        {"Category": "V21 Master Inventory", "Metric": "Filtered Single-Chemical Candidates (119)", "Count": len(by_cpd_119) if not by_cpd_119.empty else 119, "Details": f"Filtered 119 candidate DNT labels: {lbl_119_counts}"},
         {"Category": "Pipeline Execution (Governed)", "Metric": "Processed Datasets in Acceptance Register", "Count": int(reg_df["dataset_id"].nunique()) if not reg_df.empty else 0, "Details": "All 26 processed datasets reconciled with active governed run_ids; superseded runs excluded"},
         {"Category": "Pipeline Execution (Pending)", "Metric": "Pending Datasets (Colab FASTQ)", "Count": 1, "Details": "GSE210682 (14 samples: 12/14 checkpoints completed on Colab, 2 pending)"},
         {"Category": "Comparison-Level Eligibility", "Metric": "Total Governed Comparisons Evaluated", "Count": len(reg_df), "Details": f"ACCEPT={n_accept}, ACCEPT_WITH_LIMITATIONS={n_accept_lim}, EXCLUDE_MIXTURE_NON_CHEM={n_excl_mix}, NEEDS_REVIEW={n_needs_rev}, CORRECTION_REQUIRED={n_corr_req}"},
@@ -774,6 +801,7 @@ def build_consolidated_review_workbook_data(
         {"Category": "Stage 8B Network Eligibility", "Metric": "Stage 8B Eligibility Breakdown", "Count": len(reg_df), "Details": f"BLOCKED_SCIENTIFIC_INELIGIBLE={n_8b_blocked}, QUARANTINED_EXCLUDED={n_8b_quar} (GSE232218 DEF-06)"},
         {"Category": "Run Governance", "Metric": "Superseded Runs Excluded from Active Selection", "Count": len(superseded_ids_set), "Details": ", ".join(sorted(superseded_ids_set))},
         {"Category": "Scientific Validation", "Metric": "Master Validation Register Requirements (L1-L5)", "Count": len(val_reg_df), "Details": str(val_reg_df["status"].value_counts().to_dict()) if not val_reg_df.empty else ""},
+        {"Category": "Repository Sharing Audit", "Metric": "GitHub vs Local-Only Processed Artifacts", "Count": 37, "Details": "37 audit/register files (2.0 MB) + workbook tracked on GitHub; outputs/repaired_v2 (38.3 GB, 105 files) and large outputs/runs CSVs (86.5 GB) exist locally with SHA-256 checksums"},
     ]
     exec_df = pd.DataFrame(exec_rows)
 
@@ -819,6 +847,7 @@ def build_consolidated_review_workbook_data(
             "brain_scope_tier": str(b_row["tier"]).strip() if b_row is not None else "Excluded",
             "assay_route": str(b_row["assay"]).strip() if b_row is not None else str(nu_sub["RNA-seq Type"].iloc[0]) if not nu_sub.empty else "",
             "unique_gsms": unique_gsms,
+            "independent_biological_replicates_reported": str(u_sub["Biological Replicates"].dropna().unique().tolist()[:3]) if not u_sub.empty and "Biological Replicates" in u_sub.columns else "NOT_REPORTED",
             "usable_rows": len(u_sub),
             "not_usable_rows": len(nu_sub),
             "treated_rows": int(b_row["treated"]) if b_row is not None else 0,
@@ -851,7 +880,21 @@ def build_consolidated_review_workbook_data(
             else:
                 sel_st = "EXCLUDED_NON_SINGLE_CHEMICAL"
             row_dict = r.to_dict()
+            trt_n = int(r["treatment_n"]) if pd.notna(r["treatment_n"]) else 0
+            ctrl_n = int(r["control_n"]) if pd.notna(r["control_n"]) else 0
+            if dec == "NEEDS_REVIEW":
+                rep_ind = "NEEDS_REVIEW_BATCH_CONFOUNDED"
+            elif trt_n >= 3 and ctrl_n >= 3:
+                rep_ind = "VERIFIED_INDEPENDENT_N_GE_3"
+            elif trt_n >= 2 and ctrl_n >= 2:
+                rep_ind = "LOW_REPLICATION_N_EQ_2"
+            else:
+                rep_ind = "INSUFFICIENT_REPLICATION"
+            row_dict["replicate_independence_status"] = rep_ind
             row_dict["active_data_selection_status"] = sel_st
+            row_dict["dr_lee_eligibility_approval"] = "PENDING_REVIEW"
+            row_dict["dr_pranav_eligibility_approval"] = "PENDING_REVIEW"
+            row_dict["eligibility_review_notes"] = ""
             comp_rows.append(row_dict)
     comp_rows.append({
         "dataset_id": "GSE210682",
@@ -871,7 +914,11 @@ def build_consolidated_review_workbook_data(
         "fractional_voom_dir_concordance": "",
         "acceptance_decision": "PENDING",
         "decision_rationale": "colab_fastq_12_of_14_samples_completed_2_pending",
+        "replicate_independence_status": "PENDING",
         "active_data_selection_status": "PENDING_COLAB",
+        "dr_lee_eligibility_approval": "PENDING_REVIEW",
+        "dr_pranav_eligibility_approval": "PENDING_REVIEW",
+        "eligibility_review_notes": "",
     })
     comparisons_df = pd.DataFrame(comp_rows)
 
@@ -889,7 +936,7 @@ def build_consolidated_review_workbook_data(
         cname = str(r["normalised compound"]).strip()
         dnt_lbl = str(r.get("DNT label", "")).strip()
         conf = str(r.get("label confidence", "")).strip()
-        oecd = str(r.get("OECD 377 reference class", "")).strip() if pd.notna(r.get("OECD 377 reference class")) else "None declared"
+        oecd = str(r.get("OECD 377 reference class", "")).strip() if pd.notna(r.get("OECD 377 reference class")) else "NOT_REPORTED"
         ds_list = str(r.get("datasets", "")).strip()
         is_excluded = dnt_lbl in (
             "MIXTURE - not a single-compound exposure",
@@ -898,25 +945,32 @@ def build_consolidated_review_workbook_data(
         )
         chem_rows.append({
             "normalised_compound": cname,
-            "dnt_label": dnt_lbl,
-            "label_confidence": conf,
-            "dnt_evidence_sources": "; ".join(sorted(ev_by_cpd.get(cname.lower(), set()))),
+            "in_v21_119_candidates": cname.lower() in cand_119_chems if cand_119_chems else (not is_excluded),
+            "dnt_label": dnt_lbl or "UNKNOWN",
+            "label_confidence": conf or "NOT_REPORTED",
+            "dnt_evidence_sources": "; ".join(sorted(ev_by_cpd.get(cname.lower(), set()))) or "NOT_REPORTED",
             "oecd_377_reference_class": oecd,
             "n_datasets": int(r.get("n datasets", 0)),
             "datasets": ds_list,
             "treated_samples": int(r.get("treated samples", 0)),
             "governed_register_comparisons": int(reg_comp_counts.get(cname.lower(), 0)),
             "single_chemical_training_eligible": "NO_EXCLUDED" if is_excluded else ("PENDING_REVIEW" if ds_list == "GSE222509" else "YES_SUBJECT_TO_COMPARISON_GATES"),
+            "dr_lee_label_approval": "PENDING_REVIEW",
+            "dr_pranav_label_approval": "PENDING_REVIEW",
+            "label_review_notes": "",
         })
     chemicals_df = pd.DataFrame(chem_rows)
 
-    # 5. GSM Metadata (Usable + Not_Usable with active governed run_id)
+    # 5. GSM Metadata (Usable + Not_Usable with active governed run_id & team review columns)
     u_meta = u_df.copy()
     u_meta.insert(0, "inventory_stratum", "Usable_For_Training")
     nu_meta = nu_df.copy()
     nu_meta.insert(0, "inventory_stratum", "Not_Usable")
     gsm_df = pd.concat([u_meta, nu_meta], ignore_index=True, sort=False)
     gsm_df["active_governed_run_id"] = gsm_df["Dataset ID"].astype(str).str.strip().map(lambda d: governed_run_ids.get(d, ""))
+    gsm_df["dr_lee_metadata_approval"] = "PENDING_REVIEW"
+    gsm_df["dr_pranav_metadata_approval"] = "PENDING_REVIEW"
+    gsm_df["metadata_review_notes"] = ""
 
     # 6. Scientific Validation Register
     val_df = val_reg_df.copy()

@@ -294,3 +294,63 @@ def test_load_governed_active_runs_excludes_superseded() -> None:
     assert "RUN_20261202_210500_GSE222509_ee5690c5" not in active_ids
     assert "RUN_20261208_205334_GSE222509_d0d5bb6b" not in active_ids
     assert "RUN_20261202_210500_GSE222509_ee5690c5" in gov["superseded_run_ids"]
+
+
+def test_no_fabricated_fallbacks_and_manifest_validation(tmp_path: Path) -> None:
+    """Verify missing metadata stays UNKNOWN/NOT_REPORTED and empty dirs never report PASSED."""
+    from src.app.dashboard_data import (
+        answer_seven_research_questions,
+        calculate_dashboard_metrics,
+        load_governed_active_runs,
+    )
+    from src.pipeline.models import AnalysisRunManifest, StageExecutionRecord, StageStatus
+
+    # 1. Missing metadata must not fabricate Valproic Acid / EPA_DNT_DIVER / Day 21
+    r_dir = tmp_path / "RUN_EMPTY_META"
+    r_dir.mkdir(parents=True)
+    m = AnalysisRunManifest(
+        run_id="RUN_EMPTY_META",
+        dataset_id="GSE_EMPTY",
+        route_name="BULK_RAW_COUNT_PIPELINE",
+        start_time_utc="2026-12-10T00:00:00Z",
+        end_time_utc="2026-12-10T00:01:00Z",
+        git_commit_sha="deadbeef",
+        software_versions={"python": "3.14"},
+        overall_status=StageStatus.PASSED,
+        parameters={
+            "canonical_metadata": {
+                "samples": [
+                    {"sample_id": "GSM1", "biological_replicate_id": "rep1"},
+                    {"sample_id": "GSM2", "biological_replicate_id": "rep1"},  # technical repeat
+                ],
+                "conditions": [{}],
+            }
+        },
+        input_assets=(),
+        stages=(StageExecutionRecord("stage_7b_deseq2", "DESeq2", StageStatus.PASSED, "t0", "t1", 1.0),),
+        artifacts={},
+        canonical_output_dir=str(r_dir),
+    )
+    run_items = [{"manifest": m, "run_dir": r_dir, "run_id": m.run_id, "dataset_id": m.dataset_id}]
+    metrics = calculate_dashboard_metrics(run_items)
+    assert metrics["unique_chemicals"] == 0
+    assert metrics["unique_gsm_accessions"] == 2
+    assert metrics["independent_biological_replicates"] == 1
+
+    ans = answer_seven_research_questions(run_items)
+    assert ans["q1_unique_chemicals"]["count"] == 0
+    assert ans["q4_dnt_labels"].empty
+    assert ans["q3_conditions"].iloc[0]["chemical"] == "UNKNOWN"
+    assert ans["q3_conditions"].iloc[0]["exposure_age"] == "NOT_REPORTED"
+
+    # 2. Empty standalone run directory must NOT report PASSED
+    runs_base = tmp_path / "runs"
+    (runs_base / "RUN_FAKE_STANDALONE").mkdir(parents=True)
+    reg_csv = tmp_path / "reg.csv"
+    reg_csv.write_text("dataset_id,run_id\nGSE_FAKE,RUN_FAKE_STANDALONE\n", encoding="utf-8")
+    gov = load_governed_active_runs(
+        base_output_dir=runs_base,
+        acceptance_register_path=reg_csv,
+        supersession_record_path=tmp_path / "missing_sup.json",
+    )
+    assert gov["active_runs"][0]["overall_status"] == "UNVERIFIED_OR_INCOMPLETE"

@@ -1,0 +1,68 @@
+{
+  "consolidated_workbook": {
+    "path": "outputs\\DNT_Master_Consolidated_Review_Workbook.xlsx",
+    "size_bytes": 676613,
+    "size_mb": 0.645,
+    "sha256": "cc95dd18bed53b9d1358a90f76caa4be25adf8de78da63839b4d197c9ebe0971",
+    "sheets": {
+      "Executive Summary": {
+        "rows": 15,
+        "cols": 4
+      },
+      "Dataset Overview": {
+        "rows": 53,
+        "cols": 19
+      },
+      "Treatment-Control Comparisons": {
+        "rows": 273,
+        "cols": 22
+      },
+      "Chemical & DNT Labels": {
+        "rows": 132,
+        "cols": 14
+      },
+      "GSM Metadata": {
+        "rows": 3090,
+        "cols": 43
+      },
+      "Scientific Validation": {
+        "rows": 20,
+        "cols": 10
+      },
+      "Processing History & Superseded": {
+        "rows": 56,
+        "cols": 9
+      }
+    }
+  },
+  "storage_locations": {
+    "docs/results/scientific_audit": {
+      "total_files": 38,
+      "git_tracked_files": 37,
+      "local_only_files": 1,
+      "total_bytes": 2080046,
+      "total_gb": 0.002
+    },
+    "outputs/repaired_v2": {
+      "total_files": 105,
+      "git_tracked_files": 27,
+      "local_only_files": 78,
+      "total_bytes": 41144829852,
+      "total_gb": 38.319
+    },
+    "outputs/runs": {
+      "total_files": 2046,
+      "git_tracked_files": 880,
+      "local_only_files": 1166,
+      "total_bytes": 92922898897,
+      "total_gb": 86.541
+    }
+  },
+  "sharing_plan": {
+    "github_direct": [
+      "docs/results/scientific_audit/* (registers, audit reports, plots, SHA-256 inventories)",
+      "outputs/DNT_Master_Consolidated_Review_Workbook.xlsx (< 1 MB, committed directly for Dr. Lee & Dr. Pranav)"
+    ],
+    "large_local_artifacts_sharing": "outputs/repaired_v2 (38.3 GB) and large outputs/runs CSVs (86.5 GB) exceed GitHub 100 MB per-file / repo limits; share via institutional Google Drive / OSF / S3 bucket accompanied by docs/results/scientific_audit/corrected_v2_artifact_inventory.csv SHA-256 checksums for independent integrity verification."
+  }
+}
