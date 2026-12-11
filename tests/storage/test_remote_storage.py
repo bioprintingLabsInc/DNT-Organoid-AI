@@ -86,4 +86,4 @@ def test_isolated_gdrive_operation_without_local_runs(tmp_path: Path) -> None:
         dfs = build_consolidated_review_workbook_data(inventory_path=inv_p, runs_dir=empty_runs)
         assert len(dfs["Processed Scientific Results"]) == 272
         gse222_row = dfs["Processed Scientific Results"][dfs["Processed Scientific Results"]["dataset_id"] == "GSE222509"].iloc[0]
-        assert gse222_row["availability_scope"] == "GDRIVE_VERIFIED"
+        assert gse222_row["availability_scope"] in ("GDRIVE_CLOUD_VERIFIED", "GDRIVE_VERIFIED")

@@ -762,6 +762,17 @@ def build_consolidated_review_workbook_data(
                 gdrive_by_source[str(_gf.get("local_source_path", "")).replace("\\", "/")] = _gf
         except Exception:
             gdrive_by_source = {}
+    gdrive_cloud_p = Path("docs/results/scientific_audit/evidence/gdrive_cloud_inventory.json")
+    gdrive_cloud_files: dict[str, dict[str, Any]] = {}
+    gdrive_cloud_folders: dict[str, str] = {}
+    if gdrive_cloud_p.exists():
+        try:
+            _gc = json.loads(gdrive_cloud_p.read_text(encoding="utf-8"))
+            gdrive_cloud_files = _gc.get("files", {})
+            gdrive_cloud_folders = _gc.get("folder_ids", {})
+        except Exception:
+            gdrive_cloud_files = {}
+            gdrive_cloud_folders = {}
     if val_reg_p.exists():
         import csv as _csv
         _lines = val_reg_p.read_text(encoding="utf-8").splitlines()
@@ -962,10 +973,27 @@ def build_consolidated_review_workbook_data(
                 for k, gf in gdrive_by_source.items():
                     if k.endswith(rel_p):
                         rp = str(gf["remote_path"]).replace("\\", "/")
+                        # Map to verified HTTPS Google Drive URL if present in cloud inventory
+                        if "DNT_Organoid_AI/" in rp:
+                            cloud_rel = rp.split("DNT_Organoid_AI/", 1)[1]
+                            cf = gdrive_cloud_files.get(cloud_rel)
+                            if cf and cf.get("url"):
+                                return str(cf["url"])
                         return "file:///" + rp.replace(" ", "%20")
                 return rel_p
 
+            ds_folder_id = gdrive_cloud_folders.get(f"active/{ds_id}")
+            ds_folder_url = (
+                f"https://drive.google.com/drive/folders/{ds_folder_id}"
+                if ds_folder_id
+                else f"file:///G:/My%20Drive/DNT_Organoid_AI/active/{ds_id}"
+            )
             s8d_gf = next((gf for k, gf in gdrive_by_source.items() if k.endswith(s8d_rel)), None)
+            s8d_in_cloud = False
+            if s8d_gf:
+                rp = str(s8d_gf["remote_path"]).replace("\\", "/")
+                if "DNT_Organoid_AI/" in rp:
+                    s8d_in_cloud = rp.split("DNT_Organoid_AI/", 1)[1] in gdrive_cloud_files
             proc_results_rows.append({
                 "dataset_id": ds_id,
                 "geo_url": f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={ds_id}",
@@ -982,9 +1010,9 @@ def build_consolidated_review_workbook_data(
                 "stage8b_coresponse_status": str(r["stage8b_predictive_eligibility"]),
                 "stage8c_go_kegg_link": _gdrive_link(s8c_rel),
                 "stage8d_evidence_link": _gdrive_link(s8d_rel),
-                "gdrive_folder_url": f"file:///G:/My%20Drive/DNT_Organoid_AI/active/{ds_id}",
+                "gdrive_folder_url": ds_folder_url,
                 "github_repo_or_release_url": gh_release_url,
-                "availability_scope": "EXCLUDED_FROM_INFERENCE" if dec == "NEEDS_REVIEW" else ("GDRIVE_VERIFIED" if s8d_gf else "GITHUB_RELEASE_PARQUET_PLANNED"),
+                "availability_scope": "EXCLUDED_FROM_INFERENCE" if dec == "NEEDS_REVIEW" else ("GDRIVE_CLOUD_VERIFIED" if s8d_in_cloud else ("GDRIVE_VERIFIED" if s8d_gf else "GITHUB_RELEASE_PARQUET_PLANNED")),
                 "stage8d_sha256": str(s8d_gf["source_sha256"]) if s8d_gf else (str(a_rec["stage8d_sha256"]) if a_rec is not None else "SEE_RUN_MANIFEST"),
             })
     comp_rows.append({
