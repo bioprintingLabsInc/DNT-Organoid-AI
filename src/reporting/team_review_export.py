@@ -379,15 +379,13 @@ def build_team_review_workbook_data(
     }, hyperlinks
 
 
-def export_team_scientific_review_workbook(
-    output_path: str | Path = "outputs/DNT_Team_Scientific_Review.xlsx",
-    **kwargs: Any,
+def _write_team_workbook(
+    sheet_dfs: dict[str, pd.DataFrame],
+    hyperlinks: dict[tuple[str, int, int], tuple[str, str]],
+    out_p: Path,
 ) -> Path:
-    """Export the simplified 4-sheet DNT_Team_Scientific_Review.xlsx workbook."""
-    out_p = Path(output_path)
+    """Write a 4-sheet team review workbook with Arial formatting, filters, and descriptive hyperlinks."""
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    sheet_dfs, hyperlinks = build_team_review_workbook_data(**kwargs)
-
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
 
@@ -449,3 +447,207 @@ def export_team_scientific_review_workbook(
     wb.save(out_p)
     logger.info(f"Exported simplified 4-sheet review workbook to '{out_p}'.")
     return out_p
+
+
+def export_team_scientific_review_workbook(
+    output_path: str | Path = "outputs/DNT_Team_Scientific_Review.xlsx",
+    **kwargs: Any,
+) -> Path:
+    """Export the simplified 4-sheet DNT_Team_Scientific_Review.xlsx workbook."""
+    sheet_dfs, hyperlinks = build_team_review_workbook_data(**kwargs)
+    return _write_team_workbook(sheet_dfs, hyperlinks, Path(output_path))
+
+
+def _filter_df_with_hyperlinks(
+    df: pd.DataFrame,
+    mask: pd.Series,
+    sheet_name: str,
+    orig_hyperlinks: dict[tuple[str, int, int], tuple[str, str]],
+) -> tuple[pd.DataFrame, dict[tuple[str, int, int], tuple[str, str]]]:
+    """Filter a DataFrame by boolean mask while remapping cell hyperlinks to new row indices."""
+    kept_indices = [i for i, keep in enumerate(mask.tolist()) if keep]
+    new_hl: dict[tuple[str, int, int], tuple[str, str]] = {}
+    for new_r, old_r in enumerate(kept_indices):
+        for col_i in range(len(df.columns)):
+            if (sheet_name, old_r, col_i) in orig_hyperlinks:
+                new_hl[(sheet_name, new_r, col_i)] = orig_hyperlinks[(sheet_name, old_r, col_i)]
+    return df.iloc[kept_indices].reset_index(drop=True), new_hl
+
+
+def build_split_team_review_workbooks(
+    master_workbook_path: str | Path = "outputs/DNT_Master_Consolidated_Review_Workbook.xlsx",
+    acceptance_register_path: str | Path = "docs/results/scientific_audit/FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv",
+    **kwargs: Any,
+) -> tuple[
+    tuple[dict[str, pd.DataFrame], dict[tuple[str, int, int], tuple[str, str]]],
+    tuple[dict[str, pd.DataFrame], dict[tuple[str, int, int], tuple[str, str]]],
+    dict[str, Any],
+]:
+    """Split team review data at comparison level into Active vs Excluded/Pending workbooks."""
+    full_dfs, full_hl = build_team_review_workbook_data(
+        master_workbook_path=master_workbook_path,
+        acceptance_register_path=acceptance_register_path,
+        **kwargs,
+    )
+    xl = pd.ExcelFile(master_workbook_path, engine="openpyxl")
+    m_comp = xl.parse("Treatment-Control Comparisons")
+    m_ds = xl.parse("Dataset Overview")
+
+    full_res = full_dfs["Scientific Results"]
+    full_chem = full_dfs["Chemical & DNT Labels"]
+    full_gsm = full_dfs["Dataset & Sample Metadata"]
+
+    # Comparison-level split: ACCEPT & ACCEPT_WITH_LIMITATIONS -> Active; all others -> Excluded/Pending
+    active_decs = {"ACCEPT", "ACCEPT_WITH_LIMITATIONS"}
+    is_active_comp = m_comp["acceptance_decision"].astype(str).isin(active_decs)
+    is_excl_comp = ~is_active_comp
+
+    active_res, active_res_hl = _filter_df_with_hyperlinks(full_res, is_active_comp, "Scientific Results", full_hl)
+    excl_res, excl_res_hl = _filter_df_with_hyperlinks(full_res, is_excl_comp, "Scientific Results", full_hl)
+
+    # Add explicit Exclusion / Pending Reason column to Excluded/Pending Scientific Results
+    excl_reasons = []
+    for _, r in m_comp[is_excl_comp].iterrows():
+        dec = str(r["acceptance_decision"])
+        if dec == "EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING":
+            excl_reasons.append("Excluded: Mixture, biologic, or non-single-chemical exposure")
+        elif dec == "NEEDS_REVIEW":
+            excl_reasons.append("Excluded from automated inference: Batch-confounded Day 16 comparison (NEEDS_REVIEW)")
+        elif dec == "CORRECTION_REQUIRED":
+            excl_reasons.append("Correction Pending Independent Review: Transcript-length tximport + DESeq2 re-analysis")
+        elif dec == "PENDING":
+            excl_reasons.append("Pending Processing: Colab FASTQ quantification (12/14 samples completed)")
+        else:
+            excl_reasons.append(dec)
+    excl_res.insert(len(excl_res.columns) - 3, "Exclusion / Pending Reason", excl_reasons)
+    # Shift hyperlinks for the 3 trailing reviewer columns? None of the last 3 columns had hyperlinks (col <= 12)
+
+    def _collect_gsms(res_sub: pd.DataFrame) -> set[str]:
+        gsms: set[str] = set()
+        for col in ("Treatment GSM Accessions", "Control GSM Accessions"):
+            for val in res_sub[col].dropna().astype(str):
+                for tok in val.split(";"):
+                    t = tok.strip()
+                    if t.startswith("GSM"):
+                        gsms.add(t)
+        return gsms
+
+    active_gsm_set = _collect_gsms(active_res)
+    excl_comp_gsm_set = _collect_gsms(excl_res)
+
+    # Preserve shared controls: active gets all Usable GSMs referenced by active comparisons
+    is_active_gsm = (full_gsm["Dataset Stratum"] == "Usable for Training") & (
+        full_gsm["GSM Accession"].astype(str).isin(active_gsm_set)
+    )
+    # Excluded & Pending gets all Excluded GSMs + all Usable GSMs not exclusively active
+    is_excl_gsm = (full_gsm["Dataset Stratum"] != "Usable for Training") | (
+        full_gsm["GSM Accession"].astype(str).isin(excl_comp_gsm_set)
+    ) | (~full_gsm["GSM Accession"].astype(str).isin(active_gsm_set))
+
+    active_gsm, active_gsm_hl = _filter_df_with_hyperlinks(full_gsm, is_active_gsm, "Dataset & Sample Metadata", full_hl)
+    excl_gsm, excl_gsm_hl = _filter_df_with_hyperlinks(full_gsm, is_excl_gsm, "Dataset & Sample Metadata", full_hl)
+
+    # Chemicals associated with each split (case-insensitive matching)
+    active_chem_names = {str(x).strip().lower() for x in active_res["Chemical Name"].dropna()}
+    excl_chem_names = {str(x).strip().lower() for x in excl_res["Chemical Name"].dropna()} | {
+        str(x).strip().lower()
+        for x in excl_gsm["Chemical Name"].dropna()
+        if str(x).strip().lower() not in ("not reported", "unknown", "dmso", "vehicle", "control")
+    }
+
+    is_active_chem = full_chem["Chemical Name"].astype(str).str.strip().str.lower().isin(active_chem_names)
+    is_excl_chem = (~is_active_chem) | full_chem["Chemical Name"].astype(str).str.strip().str.lower().isin(excl_chem_names)
+
+    active_chem, active_chem_hl = _filter_df_with_hyperlinks(full_chem, is_active_chem, "Chemical & DNT Labels", full_hl)
+    excl_chem, excl_chem_hl = _filter_df_with_hyperlinks(full_chem, is_excl_chem, "Chemical & DNT Labels", full_hl)
+
+    # Recompute Overview for Active workbook purely from filtered active records
+    act_lbl = active_chem["DNT Classification"].value_counts().to_dict()
+    act_n_acc = int((m_comp.loc[is_active_comp, "acceptance_decision"] == "ACCEPT").sum())
+    act_n_lim = int((m_comp.loc[is_active_comp, "acceptance_decision"] == "ACCEPT_WITH_LIMITATIONS").sum())
+    active_overview = pd.DataFrame([
+        {"Section": "Active Datasets", "Summary Metric": "Datasets with Accepted Comparisons", "Value": int(active_res["GEO Accession"].nunique()), "Scientific Context & Limitations": "Includes datasets with at least one scientifically accepted comparison (subject to final team review before training)."},
+        {"Section": "Active Samples", "Summary Metric": "Unique GSM Accessions (Treatment + Shared Controls)", "Value": int(active_gsm["GSM Accession"].nunique()), "Scientific Context & Limitations": f"{len(active_gsm)} sample-comparison rows (shared controls preserved across comparisons)."},
+        {"Section": "Active Chemicals", "Summary Metric": "Unique Candidate Chemicals", "Value": int(len(active_chem)), "Scientific Context & Limitations": "Provisional DNT labels retained for independent team review; not yet formally approved for training."},
+        {"Section": "Active Chemicals", "Summary Metric": "Positive DNT Candidates", "Value": int(act_lbl.get("Positive", 0)), "Scientific Context & Limitations": "Provisional positive reference classifications."},
+        {"Section": "Active Chemicals", "Summary Metric": "Negative DNT Candidates", "Value": int(act_lbl.get("Negative", 0)), "Scientific Context & Limitations": "Provisional negative reference classifications."},
+        {"Section": "Active Chemicals", "Summary Metric": "Ambiguous Candidates", "Value": int(act_lbl.get("Ambiguous", 0)), "Scientific Context & Limitations": "Provisional ambiguous classifications requiring reviewer confirmation."},
+        {"Section": "Active Chemicals", "Summary Metric": "Unlabeled Candidates", "Value": int(act_lbl.get("Unlabeled", 0)), "Scientific Context & Limitations": "No DNT label assigned; retained for transcriptomic coverage."},
+        {"Section": "Active Comparisons", "Summary Metric": "Accepted Treatment-Control Comparisons", "Value": int(len(active_res)), "Scientific Context & Limitations": f"{act_n_acc} fully accepted + {act_n_lim} accepted with documented limitations (e.g., n=2 replication or single-contrast network inapplicability)."},
+    ])
+
+    # Recompute Overview for Excluded & Pending workbook
+    excl_ds_total = int(len(set(m_ds["dataset_id"].astype(str)) - set(active_res["GEO Accession"].astype(str))) + len(set(excl_res["GEO Accession"].astype(str)) & set(active_res["GEO Accession"].astype(str))))
+    n_not_usable_only = int((m_ds["v21_stratum"] == "Not_Usable_Only").sum())
+    n_harv = int((m_ds["scientific_validation_status"] == "HARVESTING_OR_CONTROL_ONLY").sum())
+    excl_overview = pd.DataFrame([
+        {"Section": "Excluded & Pending Datasets", "Summary Metric": "Datasets with Excluded, Unprocessed, or Pending Records", "Value": excl_ds_total, "Scientific Context & Limitations": f"Includes {n_not_usable_only} V21 Not_Usable-only datasets, {n_harv} harvesting/control-only datasets, 1 pending (GSE210682), 1 correction-pending (GSE222509), plus datasets with comparison-level exclusions (e.g., GSE63935 Day 16)."},
+        {"Section": "Excluded & Pending Samples", "Summary Metric": "Unique GSM Accessions in Excluded / Pending Scope", "Value": int(excl_gsm["GSM Accession"].nunique()), "Scientific Context & Limitations": f"{len(excl_gsm)} sample rows (includes 924 Not_Usable GSMs, GSE222509, GSE210682, harvesting-only studies, and shared controls paired with excluded comparisons)."},
+        {"Section": "Excluded & Pending Chemicals", "Summary Metric": "Chemicals / Agents in Excluded or Pending Scope", "Value": int(len(excl_chem)), "Scientific Context & Limitations": "Includes mixtures, biologics, vehicles, harvesting-only agents, GSE222509 Valproic Acid (pending review), and agents also tested in excluded comparisons."},
+        {"Section": "Excluded & Pending Comparisons", "Summary Metric": "Total Excluded / Pending Comparisons", "Value": int(len(excl_res)), "Scientific Context & Limitations": "19 excluded mixtures/non-chemical; 2 GSE63935 Day 16 batch-confounded (NEEDS_REVIEW); 1 GSE222509 tximport correction pending review; 1 GSE210682 pending Colab FASTQ."},
+    ])
+
+    active_hl = {**active_chem_hl, **active_gsm_hl, **active_res_hl}
+    excl_hl = {**excl_chem_hl, **excl_gsm_hl, **excl_res_hl}
+
+    all_unique_gsms = set(full_gsm["GSM Accession"].astype(str))
+    act_unique_gsms = set(active_gsm["GSM Accession"].astype(str))
+    exc_unique_gsms = set(excl_gsm["GSM Accession"].astype(str))
+    reconciliation = {
+        "active": {
+            "datasets": int(active_res["GEO Accession"].nunique()),
+            "unique_chemicals": int(len(active_chem)),
+            "unique_gsms": int(len(act_unique_gsms)),
+            "sample_rows": int(len(active_gsm)),
+            "comparisons": int(len(active_res)),
+            "chemical_labels": act_lbl,
+        },
+        "excluded_and_pending": {
+            "datasets_with_excluded_or_pending": excl_ds_total,
+            "unique_chemicals": int(len(excl_chem)),
+            "unique_gsms": int(len(exc_unique_gsms)),
+            "sample_rows": int(len(excl_gsm)),
+            "comparisons": int(len(excl_res)),
+        },
+        "union_checks": {
+            "total_unique_datasets_covered": int(len(set(active_res["GEO Accession"].astype(str)) | set(excl_gsm["GEO Accession"].astype(str)))),
+            "total_unique_gsms_master": int(len(all_unique_gsms)),
+            "total_unique_gsms_union": int(len(act_unique_gsms | exc_unique_gsms)),
+            "gsms_lost": int(len(all_unique_gsms - (act_unique_gsms | exc_unique_gsms))),
+            "total_comparisons_union": int(len(active_res) + len(excl_res)),
+        },
+    }
+
+    return (
+        (
+            {
+                "Overview": active_overview,
+                "Chemical & DNT Labels": active_chem,
+                "Dataset & Sample Metadata": active_gsm,
+                "Scientific Results": active_res,
+            },
+            active_hl,
+        ),
+        (
+            {
+                "Overview": excl_overview,
+                "Chemical & DNT Labels": excl_chem,
+                "Dataset & Sample Metadata": excl_gsm,
+                "Scientific Results": excl_res,
+            },
+            excl_hl,
+        ),
+        reconciliation,
+    )
+
+
+def export_split_team_review_workbooks(
+    active_output_path: str | Path = "outputs/DNT_Active_Scientific_Review.xlsx",
+    excluded_output_path: str | Path = "outputs/DNT_Excluded_and_Pending_Datasets.xlsx",
+    **kwargs: Any,
+) -> tuple[Path, Path, dict[str, Any]]:
+    """Export DNT_Active_Scientific_Review.xlsx and DNT_Excluded_and_Pending_Datasets.xlsx."""
+    (act_dfs, act_hl), (exc_dfs, exc_hl), recon = build_split_team_review_workbooks(**kwargs)
+    p_act = _write_team_workbook(act_dfs, act_hl, Path(active_output_path))
+    p_exc = _write_team_workbook(exc_dfs, exc_hl, Path(excluded_output_path))
+    return p_act, p_exc, recon
