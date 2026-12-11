@@ -1,0 +1,48 @@
+{
+  "total_expected_files": 2289,
+  "in_cloud_verified_count": 875,
+  "missing_in_cloud_count": 1414,
+  "cloud_size_mismatches_count": 0,
+  "duplicate_cloud_paths_count": 0,
+  "size_mismatches": [],
+  "duplicate_paths": [],
+  "direct_cloud_retrieval_tests": [
+    {
+      "cloud_relative_path": "active/GSE222509/stage7b_differential_expression/deseq2_results.csv.gz",
+      "file_id": "1DEiTwwIHsa4vuJnLIDvMErzACXyVROCy",
+      "url": "https://drive.google.com/file/d/1DEiTwwIHsa4vuJnLIDvMErzACXyVROCy/view",
+      "remote_sha256_match": true,
+      "decompressed_source_sha256_match": true,
+      "rows_loaded_from_cloud": 50,
+      "columns_count": 15
+    },
+    {
+      "cloud_relative_path": "active/GSE222509/stage8a_registry/condition_gene_response_registry.csv.gz",
+      "file_id": "1VVNxSEdtwBIELdAu_AijYM8-MhYPrDgi",
+      "url": "https://drive.google.com/file/d/1VVNxSEdtwBIELdAu_AijYM8-MhYPrDgi/view",
+      "remote_sha256_match": true,
+      "decompressed_source_sha256_match": true,
+      "rows_loaded_from_cloud": 50,
+      "columns_count": 34
+    },
+    {
+      "cloud_relative_path": "active/GSE222509/stage8c_pathway/gsea_go_bp_results.csv.gz",
+      "file_id": "1fnUrChDm0cuiNZit3tU4H_kKs1WB1YU5",
+      "url": "https://drive.google.com/file/d/1fnUrChDm0cuiNZit3tU4H_kKs1WB1YU5/view",
+      "remote_sha256_match": true,
+      "decompressed_source_sha256_match": true,
+      "rows_loaded_from_cloud": 50,
+      "columns_count": 15
+    },
+    {
+      "cloud_relative_path": "active/GSE222509/stage8d_evidence/chemical_gene_pathway_evidence.csv.gz",
+      "file_id": "1vt6JeNhcVJmYoE-6pT5A26eog4d2jupO",
+      "url": "https://drive.google.com/file/d/1vt6JeNhcVJmYoE-6pT5A26eog4d2jupO/view",
+      "remote_sha256_match": true,
+      "decompressed_source_sha256_match": true,
+      "rows_loaded_from_cloud": 50,
+      "columns_count": 43
+    }
+  ],
+  "local_cleanup_status": "BLOCKED_1414_FILES_NOT_IN_CLOUD_AND_NO_SECONDARY_BACKUP"
+}

@@ -42,7 +42,8 @@ def _run_gdrive_json(args: list[str], max_retries: int = 8) -> Any:
 
 
 def main() -> None:
-    if OUT_JSON.exists():
+    fresh = "--fresh" in sys.argv
+    if OUT_JSON.exists() and not fresh:
         state = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     else:
         state = {
@@ -50,7 +51,9 @@ def main() -> None:
             "root_url": f"https://drive.google.com/drive/folders/{ROOT_FOLDER_ID}",
             "root_permissions": [],
             "folders_scanned": {},
+            "folder_ids": {},
             "files": {},
+            "duplicate_paths": [],
         }
 
     if not state.get("root_permissions"):
@@ -77,6 +80,8 @@ def main() -> None:
                 state.setdefault("folder_ids", {})[rel] = item["id"]
                 queue.append((item["id"], rel))
             else:
+                if rel in state["files"] and state["files"][rel].get("id") != item["id"]:
+                    state.setdefault("duplicate_paths", []).append({"path": rel, "id_existing": state["files"][rel]["id"], "id_duplicate": item["id"]})
                 state["files"][rel] = {
                     "id": item["id"],
                     "name": name,
