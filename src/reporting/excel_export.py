@@ -680,7 +680,7 @@ def _write_styled_workbook(sheet_dfs: dict[str, pd.DataFrame], output_path: str 
                 cell = ws.cell(row=r_idx, column=col_idx)
                 cell.border = thin_border
                 cell.alignment = Alignment(vertical="center")
-                if isinstance(cell.value, str) and cell.value.startswith(("https://", "http://")):
+                if isinstance(cell.value, str) and cell.value.startswith(("https://", "http://", "file:///")):
                     cell.hyperlink = cell.value
                     cell.font = link_font
                 else:
@@ -753,6 +753,15 @@ def build_consolidated_review_workbook_data(
 
     reg_df = pd.read_csv(reg_p) if reg_p.exists() else pd.DataFrame()
     ds_audit_df = pd.read_csv(ds_audit_p) if ds_audit_p.exists() else pd.DataFrame()
+    gdrive_manifest_p = Path("docs/results/scientific_audit/evidence/gdrive_migration_manifest.json")
+    gdrive_by_source: dict[str, dict[str, Any]] = {}
+    if gdrive_manifest_p.exists():
+        try:
+            _gm = json.loads(gdrive_manifest_p.read_text(encoding="utf-8"))
+            for _gf in _gm.get("files", []):
+                gdrive_by_source[str(_gf.get("local_source_path", "")).replace("\\", "/")] = _gf
+        except Exception:
+            gdrive_by_source = {}
     if val_reg_p.exists():
         import csv as _csv
         _lines = val_reg_p.read_text(encoding="utf-8").splitlines()
@@ -948,6 +957,15 @@ def build_consolidated_review_workbook_data(
             a_rec = art_map.get(rid)
             if a_rec is None:
                 a_rec = art_map.get(up_rid)
+
+            def _gdrive_link(rel_p: str) -> str:
+                for k, gf in gdrive_by_source.items():
+                    if k.endswith(rel_p):
+                        rp = str(gf["remote_path"]).replace("\\", "/")
+                        return "file:///" + rp.replace(" ", "%20")
+                return rel_p
+
+            s8d_gf = next((gf for k, gf in gdrive_by_source.items() if k.endswith(s8d_rel)), None)
             proc_results_rows.append({
                 "dataset_id": ds_id,
                 "geo_url": f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={ds_id}",
@@ -959,14 +977,15 @@ def build_consolidated_review_workbook_data(
                 "final_training_eligibility": final_elig,
                 "stage6_qc_metadata_url": f"https://github.com/bioprintingLabsInc/DNT-Organoid-AI/blob/feat/gse222509-tximport-correction/data/metadata/{ds_id}_canonical_metadata.json" if Path(f"data/metadata/{ds_id}_canonical_metadata.json").exists() else "NOT_REPORTED",
                 "stage7b_de_method": str(r["analysis_method"]),
-                "stage7b_differential_expression_path": s7b_rel,
-                "stage8a_registry_path": s8a_rel,
+                "stage7b_differential_expression_link": _gdrive_link(s7b_rel),
+                "stage8a_registry_link": _gdrive_link(s8a_rel),
                 "stage8b_coresponse_status": str(r["stage8b_predictive_eligibility"]),
-                "stage8c_go_kegg_path": s8c_rel,
-                "stage8d_evidence_path": s8d_rel,
+                "stage8c_go_kegg_link": _gdrive_link(s8c_rel),
+                "stage8d_evidence_link": _gdrive_link(s8d_rel),
+                "gdrive_folder_url": f"file:///G:/My%20Drive/DNT_Organoid_AI/active/{ds_id}",
                 "github_repo_or_release_url": gh_release_url,
-                "availability_scope": "EXCLUDED_FROM_INFERENCE" if dec == "NEEDS_REVIEW" else "GITHUB_RELEASE_PARQUET_PLANNED",
-                "stage8d_sha256": str(a_rec["stage8d_sha256"]) if a_rec is not None else "SEE_RUN_MANIFEST",
+                "availability_scope": "EXCLUDED_FROM_INFERENCE" if dec == "NEEDS_REVIEW" else ("GDRIVE_VERIFIED" if s8d_gf else "GITHUB_RELEASE_PARQUET_PLANNED"),
+                "stage8d_sha256": str(s8d_gf["source_sha256"]) if s8d_gf else (str(a_rec["stage8d_sha256"]) if a_rec is not None else "SEE_RUN_MANIFEST"),
             })
     comp_rows.append({
         "dataset_id": "GSE210682",
@@ -1007,11 +1026,12 @@ def build_consolidated_review_workbook_data(
         "final_training_eligibility": "PENDING_COLAB",
         "stage6_qc_metadata_url": "https://github.com/bioprintingLabsInc/DNT-Organoid-AI/blob/feat/gse222509-tximport-correction/data/metadata/GSE210682_canonical_metadata.json" if Path("data/metadata/GSE210682_canonical_metadata.json").exists() else "NOT_REPORTED",
         "stage7b_de_method": "salmon_colab_pending",
-        "stage7b_differential_expression_path": "PENDING",
-        "stage8a_registry_path": "PENDING",
+        "stage7b_differential_expression_link": "PENDING",
+        "stage8a_registry_link": "PENDING",
         "stage8b_coresponse_status": "PENDING",
-        "stage8c_go_kegg_path": "PENDING",
-        "stage8d_evidence_path": "PENDING",
+        "stage8c_go_kegg_link": "PENDING",
+        "stage8d_evidence_link": "PENDING",
+        "gdrive_folder_url": "file:///G:/My%20Drive/DNT_Organoid_AI/active/GSE210682",
         "github_repo_or_release_url": f"{repo_tree_base}/docs/results/scientific_audit",
         "availability_scope": "PENDING_COLAB",
         "stage8d_sha256": "PENDING",

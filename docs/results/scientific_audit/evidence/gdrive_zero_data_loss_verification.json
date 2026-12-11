@@ -1,0 +1,41 @@
+{
+  "total_source_files": 2289,
+  "verified_files": 2289,
+  "missing_files_count": 0,
+  "corrupted_files_count": 0,
+  "unverified_files_count": 0,
+  "missing_files": [],
+  "corrupted_files": [],
+  "retrieval_tests": [
+    {
+      "remote_path": "G:/My Drive/DNT_Organoid_AI/active/GSE222509/stage7b_differential_expression/deseq2_results.csv.gz",
+      "restored_local_path": "C:/Users/chari/AppData/Local/Temp/gdrive_restore_test_vavt0aet/active/GSE222509/stage7b_differential_expression/deseq2_results.csv",
+      "restored_sha256_match": true,
+      "sample_rows_loaded": 50
+    },
+    {
+      "remote_path": "G:/My Drive/DNT_Organoid_AI/active/GSE222509/stage8a_registry/condition_gene_response_registry.csv.gz",
+      "restored_local_path": "C:/Users/chari/AppData/Local/Temp/gdrive_restore_test_vavt0aet/active/GSE222509/stage8a_registry/condition_gene_response_registry.csv",
+      "restored_sha256_match": true,
+      "sample_rows_loaded": 50
+    },
+    {
+      "remote_path": "G:/My Drive/DNT_Organoid_AI/active/GSE222509/stage8c_pathway/gsea_go_bp_results.csv.gz",
+      "restored_local_path": "C:/Users/chari/AppData/Local/Temp/gdrive_restore_test_vavt0aet/active/GSE222509/stage8c_pathway/gsea_go_bp_results.csv",
+      "restored_sha256_match": true,
+      "sample_rows_loaded": 50
+    },
+    {
+      "remote_path": "G:/My Drive/DNT_Organoid_AI/active/GSE222509/stage8d_evidence/chemical_gene_pathway_evidence.csv.gz",
+      "restored_local_path": "C:/Users/chari/AppData/Local/Temp/gdrive_restore_test_vavt0aet/active/GSE222509/stage8d_evidence/chemical_gene_pathway_evidence.csv",
+      "restored_sha256_match": true,
+      "sample_rows_loaded": 50
+    }
+  ],
+  "local_files_preserved": true,
+  "source_inventory_csv": "docs/results/scientific_audit/evidence/source_scientific_inventory.csv",
+  "verification_breakdown": {
+    "VERIFIED_LOSSLESS_GZIP": 1819,
+    "VERIFIED_EXACT_COPY": 470
+  }
+}
