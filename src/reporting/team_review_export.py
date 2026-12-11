@@ -152,6 +152,7 @@ def _build_scientific_limitations(row: pd.Series) -> str:
     ctrl_n = row.get("control_n")
     lims: list[str] = []
 
+    rat = str(row.get("decision_rationale", ""))
     if dec == "PENDING" or ds == "GSE210682":
         return "FASTQ quantification pending on Google Colab (12 of 14 samples completed)."
     if dec == "NEEDS_REVIEW":
@@ -160,14 +161,27 @@ def _build_scientific_limitations(row: pd.Series) -> str:
         lims.append("Transcript-length-aware tximport + DESeq2 correction completed and held pending independent team review.")
     if dec == "EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING":
         lims.append("Mixture, biologic, or non-single-chemical exposure; excluded from single-chemical pooling.")
+    if "fractional_voom" in rat:
+        lims.append(
+            "Pending Statistical Approval: Gene-level fractional counts without transcript EffectiveLength; "
+            "rounded DESeq2 vs unrounded limma-voom differ on DEG counts despite 100% directional concordance — primary method awaiting statistical sign-off."
+        )
+    if "whole_organoid_pseudobulk_averaging" in rat:
+        lims.append(
+            "Resolution Limitation: Whole-organoid donor-level pseudobulk (author cell-type annotations not provided in GEO; "
+            "computational cell-type annotation remains feasible in a future phase)."
+        )
     if ds == "GSE232218":
-        lims.append("Legacy gene co-response network excluded pending scientific reassessment.")
+        lims.append("Legacy gene co-response network excluded pending scientific reassessment (curated reference networks remain valid alternatives).")
     else:
         lims.append("Gene co-response network not applicable (single-contrast or ineligible study design).")
 
     try:
         if pd.notna(trt_n) and pd.notna(ctrl_n) and (int(trt_n) == 2 or int(ctrl_n) == 2):
-            lims.append(f"Low biological replication ({int(trt_n)} treated vs {int(ctrl_n)} control).")
+            if ds in ("GSE335920", "GSE274212"):
+                lims.append(f"Low replication ({int(trt_n)} vs {int(ctrl_n)}); GEO source metadata does not explicitly state biological vs technical independence.")
+            else:
+                lims.append(f"Low biological replication ({int(trt_n)} vs {int(ctrl_n)}); verified via GEO sample/donor/culture metadata.")
     except Exception:
         pass
     return " ".join(lims)
@@ -301,6 +315,17 @@ def build_team_review_workbook_data(
     gsm_out_df = pd.DataFrame(gsm_rows)
 
     # 4. Scientific Results Sheet (272 rows: 271 evaluated + 1 pending GSE210682)
+    # Refresh acceptance_decision and decision_rationale from live reg_df
+    reg_lookup = {
+        (str(rr["dataset_id"]), str(rr["contrast_id"])): rr
+        for _, rr in reg_df.iterrows()
+    }
+    for idx_mc, row_mc in m_comp.iterrows():
+        key_mc = (str(row_mc["dataset_id"]), str(row_mc["contrast_id"]))
+        if key_mc in reg_lookup:
+            m_comp.at[idx_mc, "acceptance_decision"] = reg_lookup[key_mc]["acceptance_decision"]
+            m_comp.at[idx_mc, "decision_rationale"] = reg_lookup[key_mc]["decision_rationale"]
+
     proc_map = {
         (str(r["dataset_id"]), str(r["contrast_id"])): r
         for _, r in m_proc.iterrows()
@@ -329,13 +354,27 @@ def build_team_review_workbook_data(
         genes_eval = int(r["de_genes_tested"]) if pd.notna(r.get("de_genes_tested")) and str(r.get("de_genes_tested")).strip() != "" else "Pending"
         sig_degs = dstat["sig_degs"] if "sig_degs" in dstat else ("Pending" if dec == "PENDING" else "Not Reported")
 
-        p_row = proc_map.get((ds, cid))
-        de_url = _clean_text(p_row.get("stage7b_differential_expression_link"), "Not Available") if p_row is not None else "Pending"
-        reg_url = _clean_text(p_row.get("stage8a_registry_link"), "Not Available") if p_row is not None else "Pending"
-        go_url = _clean_text(p_row.get("stage8c_go_kegg_link"), "Not Available") if p_row is not None else "Pending"
-        ev_url = _clean_text(p_row.get("stage8d_evidence_link"), "Not Available") if p_row is not None else "Pending"
-        kegg_entry = cloud_files.get(f"active/{ds}/stage8c_pathway/gsea_kegg_results.csv.gz")
-        kegg_url = kegg_entry["url"] if kegg_entry else ("Pending" if dec == "PENDING" else "Not Available")
+        def _cloud_url(rel_key: str) -> str:
+            entry = cloud_files.get(rel_key)
+            if entry and entry.get("url"):
+                return str(entry["url"])
+            return "Pending" if dec == "PENDING" else "Not Available"
+
+        # Resolve directly from live gdrive_cloud_inventory.json so obsolete results cannot be linked
+        de_url = _cloud_url(f"active/{ds}/stage7b_differential_expression/deseq2_results.csv.gz")
+        if de_url == "Not Available":
+            de_url = _cloud_url(f"active/{ds}/stage7b_differential_expression/deseq2_results.csv")
+        reg_url = _cloud_url(f"active/{ds}/stage8a_registry/condition_gene_response_registry.csv.gz")
+        if reg_url == "Not Available":
+            reg_url = _cloud_url(f"active/{ds}/stage8a_registry/condition_gene_response_registry.csv")
+        go_url = _cloud_url(f"active/{ds}/stage8c_pathway/gsea_go_bp_results.csv.gz")
+        kegg_url = _cloud_url(f"active/{ds}/stage8c_pathway/gsea_kegg_results.csv.gz")
+        ev_url = _cloud_url(f"active/{ds}/stage8d_evidence/chemical_gene_pathway_evidence.csv.gz")
+        if ev_url == "Not Available":
+            ev_url = _cloud_url(f"active/{ds}/stage8d_evidence/chemical_gene_pathway_evidence.csv")
+
+        is_frac = "fractional_voom" in str(r.get("decision_rationale", ""))
+        approval_lbl = "Pending Statistical Approval (Fractional Method)" if is_frac else "Pending Review"
 
         if de_url.startswith("http"):
             hyperlinks[("Scientific Results", r_i, 7)] = ("Open DE Results", de_url)
@@ -365,8 +404,8 @@ def build_team_review_workbook_data(
             "KEGG Pathways": "Open KEGG Pathways" if kegg_url.startswith("http") else kegg_url,
             "Chemical-Gene-Pathway Evidence": "Open Evidence Table" if ev_url.startswith("http") else ev_url,
             "Scientific Limitations": _build_scientific_limitations(r),
-            "Dr. Lee Approval": "Pending Review",
-            "Dr. Pranav Approval": "Pending Review",
+            "Dr. Lee Approval": approval_lbl,
+            "Dr. Pranav Approval": approval_lbl,
             "Reviewer Comments": "",
         })
     results_df = pd.DataFrame(res_rows)

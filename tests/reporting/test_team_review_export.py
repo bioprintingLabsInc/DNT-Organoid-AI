@@ -84,12 +84,27 @@ def test_split_active_vs_excluded_workbooks_reconciliation(tmp_path: Path) -> No
     assert wb_exc.sheetnames == ["Overview", "Chemical & DNT Labels", "Dataset & Sample Metadata", "Scientific Results"]
 
     # Verify GSE63935 is split at comparison level (130 active, 2 excluded NEEDS_REVIEW)
-    act_res_df = openpyxl.load_workbook(p_act, read_only=True)["Scientific Results"]
+    wb_act_ro = openpyxl.load_workbook(p_act)
+    ws_act_res = wb_act_ro["Scientific Results"]
     exc_res_df = openpyxl.load_workbook(p_exc, read_only=True)["Scientific Results"]
-    act_gse63935 = sum(1 for r in act_res_df.iter_rows(min_row=2, values_only=True) if r[0] == "GSE63935")
+    act_gse63935 = sum(1 for r in ws_act_res.iter_rows(min_row=2, values_only=True) if r[0] == "GSE63935")
     exc_gse63935 = sum(1 for r in exc_res_df.iter_rows(min_row=2, values_only=True) if r[0] == "GSE63935")
     assert act_gse63935 == 130
     assert exc_gse63935 == 2
+
+    # Verify GSE213302 Stage 8C & 8D hyperlinks point to new recovery cloud IDs (not obsolete 5abf5d17)
+    gse213_rows = [row for row in ws_act_res.iter_rows(min_row=2) if row[0].value == "GSE213302"]
+    assert len(gse213_rows) == 20
+    assert "1hs-swYsuLUV3ZgLWIRPJPPKm0C-m-oVL" in gse213_rows[0][10].hyperlink.target
+    assert "1UMyv_xIzaeBf__54fuMmnxAOZEh4b7pY" in gse213_rows[0][11].hyperlink.target
+    assert "1fe952OpKkaHRKY4GSGW0FnVzVXQ2jFRV" in gse213_rows[0][12].hyperlink.target
+
+    # Verify all 44 fractional-count comparisons are flagged Pending Statistical Approval
+    frac_pending = sum(
+        1 for row in ws_act_res.iter_rows(min_row=2, values_only=True)
+        if row[14] == "Pending Statistical Approval (Fractional Method)"
+    )
+    assert frac_pending == 44
 
     # Verify prior workbooks were NOT modified
     assert hashlib.sha256(master_p.read_bytes()).hexdigest() == master_sha

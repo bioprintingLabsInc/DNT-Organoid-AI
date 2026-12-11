@@ -24,7 +24,14 @@ All **`216`** comparisons classified as `ACCEPT_WITH_LIMITATIONS` in [FINAL_271_
 
 ### 2.1 Low Replication (`184` Comparisons Across 7 Datasets)
 - **Datasets:** `GSE63935` (`130`, `2v4`), `GSE213302` (`20`, `2v2`), `GSE335920` (`18`, `2v2`), `GSE315127` (`9`, `2v2`), `GSE274212` (`3`, `2v2`), `GSE171566` (`3`, `2v4`/`2v7`), `GSE186814` (`1`, `2v2`).
-- **Biological Independence Verification:** Verified from `data/metadata/*_canonical_metadata.json` (`GSE63935`: `272` samples / `272` unique `biological_replicate_id`s; `GSE171566`: `158` / `158`; `GSE186814`: `2v2` independent donors; `GSE213302`, `GSE335920`, `GSE315127`, `GSE274212`: `2` independent biological replicates per treatment/control arm).
+- **Biological Independence Verification (Source Metadata & GEO Evidence):**
+  - `GSE186814` (`1` comparison, `2v2`): Verified **2 distinct human donors (`U1M`, `U2F`)** per arm (1 pooled sample of 3 organoids per donor per arm).
+  - `GSE171566` (`3` low-rep comparisons, `2v4`/`2v7`): GEO sample titles index **independent cultures** across donors `E3381-1`, `E3361-1`, `3391B`.
+  - `GSE213302` (`20` comparisons, `2v2`): GEO series design states **2 independent replicates per arm (A and B)** in `H9` hESCs.
+  - `GSE315127` (`9` comparisons, `2v2`): GEO titles report **2 replicates per arm per donor** (`HCF13`, `HCM3`, `HCM7`).
+  - `GSE63935` (`130` comparisons, `2v4`): **2 GEO libraries** per chemical/day in `H1` hESCs + **4 untreated control libraries** reused per day (biological vs technical independence beyond GEO library assignment not independently proven).
+  - `GSE335920` (`18` comparisons, `2v2`): **2 samples per donor line (`AG28049 *B`, `TD55`, `AG28057 *B`, `GM23476 *C`) per dose arm** — V21 notes *"biological vs technical not stated"* in GEO.
+  - `GSE274212` (`3` comparisons, `2v2`): **2 replicates per arm** in `ReNcell VM` (pooled from 6 neurospheres) — V21 notes *"independence of the two replicates not stated"* in GEO.
 - **Decision:** **Retained as `ACCEPT_WITH_LIMITATIONS` (`INHERENT_BIOLOGICAL_LIMITATION`)** under the agreed minimum `n >= 2` biological replicate rule.
 
 ### 2.2 Fractional Counts (`44` Comparisons Across 4 Datasets)
@@ -33,8 +40,14 @@ All **`216`** comparisons classified as `ACCEPT_WITH_LIMITATIONS` in [FINAL_271_
   - `GSE171566` (`14` comparisons): `GSE171566_counts.csv.gz` — **Salmon 6.1** (hg38 RefSeq) published by authors only as a gene-level count matrix; **no transcript `quant.sf` / `EffectiveLength` in GEO**.
   - `GSE324518` (`2` comparisons): `GSE324518_gene_expression.txt.gz` — **HISAT + featureCounts (v1.5.0-p3)** gene-level read counts (fractional multi-mapping); **no transcript `EffectiveLength`**.
   - `GSE335920` (`18` comparisons): `GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz` — gene-level counts; **no transcript `EffectiveLength`**.
-- **Statistical Appropriateness & Validation:** Unlike `GSE222509` (which had raw Salmon `quant.sf` with `EffectiveLength` and required `tximport` + `DESeq2`), `tximport` is **not applicable** to these 4 datasets because transcript-level quantifications are absent from GEO. Existing `deseq2_wald` results were benchmarked against unrounded `limma_voom_mor_v1` in [fractional_sensitivity_62_comparisons.csv](file:///C:/Projects/DNT-Organoid-AI/docs/results/scientific_audit/evidence/fractional_sensitivity_62_comparisons.csv): **all `44/44` comparisons achieved `100%` directional concordance (`dir = 1.0000`)** and `r(log2FC) = 0.8998–0.9857`.
-- **Decision:** **No unnecessary reprocessing**; retained as `ACCEPT_WITH_LIMITATIONS` (`UNRESOLVED_STATISTICAL_LIMITATION`) documenting gene-level fractional count provenance.
+- **Statistical Appropriateness, DEG Overlap & Primary Method Selection (`PENDING_STATISTICAL_APPROVAL`):**
+  - Unlike `GSE222509` (which had raw Salmon `quant.sf` with `EffectiveLength`), `tximport` is **not applicable** to these 4 datasets because transcript-level quantifications are absent from GEO.
+  - Comparing stored rounded `deseq2_wald` vs unrounded `limma_voom_mor_v1` in [fractional_sensitivity_62_comparisons.csv](file:///C:/Projects/DNT-Organoid-AI/docs/results/scientific_audit/evidence/fractional_sensitivity_62_comparisons.csv):
+    - `GSE166297` (`10`): `r_lfc = 0.9076–0.9804`, `r_stat = 0.9855–0.9967`, `sig_jaccard = 0.0000–0.9193`, `deseq2_sig = 25,884` vs `voom_sig = 26,524` (**`Acrylamide 6.5 uM`: `19` DESeq2 DEGs vs `0` limma-voom**).
+    - `GSE171566` (`14`): `r_lfc = 0.8622–0.9859`, `r_stat = 0.9552–0.9953`, `sig_jaccard = 0.0000–1.0000`, `deseq2_sig = 15,665` vs `voom_sig = 8,961` (**`Bisphenol A`: `1,218` DESeq2 DEGs vs `0` limma-voom**).
+    - `GSE324518` (`2`): `r_lfc = 0.9029–0.9677`, `r_stat = 0.9758–0.9879`, `sig_jaccard = 0.0035–1.0000`, `deseq2_sig = 283` vs `voom_sig = 1`.
+    - `GSE335920` (`18`, `847/9,600` non-integer cells in raw sample): `r_lfc = 0.8621–0.9817`, `r_stat = 0.8009–0.9945`, `sig_jaccard = 0.0000–0.6269`, `deseq2_sig = 28,705` vs `voom_sig = 58,286`.
+  - **Primary Method Rationale:** Because directional concordance (`1.0000`) does **not** resolve these DEG-count divergences on low-signal contrasts, `limma_voom_mor_v1` is statistically native for unrounded fractional counts without `EffectiveLength`, while `deseq2_wald` is currently stored. All **`44` fractional-count comparisons are explicitly flagged as `Pending Statistical Approval (Fractional Method)`** in `DNT_Active_Scientific_Review.xlsx` rather than implying final training readiness.
 
 ### 2.3 Single-Cell Pseudobulk Averaging (`7` Comparisons Across 5 Datasets)
 - **Direct `.h5ad` `obs` Inspection:**
@@ -43,7 +56,7 @@ All **`216`** comparisons classified as `ACCEPT_WITH_LIMITATIONS` in [FINAL_271_
   - `GSE252522` (`77,585` cells): `unique_cell_types = 1` (`neural_organoid`), `4v4` independent `donor_id`s per iPSC line (`409b2`, `fok4`).
   - `GSE286054` (`33,647` cells): `unique_cell_types = 1` (`cortical_organoid`), `8` control vs `6` treated independent `donor_id`s.
   - `GSE316010` (`129,656` cells): `unique_cell_types = 1` (`cerebral_organoid`), `6v6` independent `donor_id`s.
-- **Feasibility Assessment:** None of the 5 published `.h5ad` raw UMI objects include author cell-type or cluster annotations. Performing cell-type-specific pseudobulk would require fabricating/clustering unannotated labels without ground truth, whereas donor-level biological replication (`n = 2–8` donors/arm) IS verified.
+- **Resolution Limitation Assessment:** None of the 5 published `.h5ad` raw UMI objects include author cell-type or cluster annotations, whereas donor-level biological replication (`n = 2–8` donors/arm) IS verified. This is classified as a **cell-type resolution limitation** (`CELL_TYPE_RESOLUTION_LIMITATION`); scientifically validated computational cell-type annotation (e.g., marker-based or reference-mapped scRNA-seq annotation) remains feasible as a future enhancement.
 - **Decision:** **Retained as `ACCEPT_WITH_LIMITATIONS` (`INHERENT_BIOLOGICAL_LIMITATION`)**; whole-organoid donor-level pseudobulk `DESeq2` results are scientifically valid and preserved.
 
 ### 2.4 Gene Network Exclusion (`3` `GSE232218` Comparisons)
