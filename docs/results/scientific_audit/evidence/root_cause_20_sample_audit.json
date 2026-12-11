@@ -1,0 +1,253 @@
+{
+  "active_folder_count_without_max0": 20,
+  "active_folder_count_with_max0": 29,
+  "active_folder_names_with_max0": [
+    "GSE129241",
+    "GSE157676",
+    "GSE166297",
+    "GSE171566",
+    "GSE186814",
+    "GSE187006",
+    "GSE209962",
+    "GSE210682",
+    "GSE213302",
+    "GSE222509",
+    "GSE232218",
+    "GSE232669",
+    "GSE234766",
+    "GSE234767",
+    "GSE241071",
+    "GSE252522",
+    "GSE262517",
+    "GSE274212",
+    "GSE275931",
+    "GSE286054",
+    "GSE294524",
+    "GSE304103",
+    "GSE315127",
+    "GSE316010",
+    "GSE324518",
+    "GSE335920",
+    "GSE348515",
+    "GSE63935",
+    "UNASSIGNED"
+  ],
+  "workbook_reconciliation": {
+    "local_outputs": {
+      "size": 884485,
+      "sha256": "75980ca326d5b72b1b6afe3c2b318f1dbbd9a6cb1c7c5c414e8245b7d5b918ba"
+    },
+    "gdrive_mount": {
+      "size": 877357,
+      "sha256": "da73d722eebfd1e66403a7eadbf304f8a8e9545a558e50a1c16c5365f0d1eb8a"
+    },
+    "cloud_api": {
+      "file_id": "1Cn_K0tfR2eVrZ3vdpu6B9HMGyB6qIx4b",
+      "size": 877357,
+      "sha256": "da73d722eebfd1e66403a7eadbf304f8a8e9545a558e50a1c16c5365f0d1eb8a"
+    }
+  },
+  "sample_20_missing_files": [
+    {
+      "tier": "active",
+      "cloud_relative_path": "active/GSE166297/stage8c_pathway/gsea_kegg_contrast_GSE166297_exp_GSE16629_cf366d1d.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 2,
+      "cloud_api_first_id": "17B5db4yQ7SMY9s9Qpe6RtRpk3lsnmbm3",
+      "cloud_api_first_size": 62340,
+      "manifest_remote_bytes": 62340
+    },
+    {
+      "tier": "active",
+      "cloud_relative_path": "active/GSE166297/stage8c_pathway/gsea_kegg_results.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 20,
+      "cloud_api_first_id": "1b9Zy6erWmLwDHvcitpqWOj5LbjeiJY_5",
+      "cloud_api_first_size": 7447461,
+      "manifest_remote_bytes": 617197
+    },
+    {
+      "tier": "active",
+      "cloud_relative_path": "active/GSE166297/stage8c_pathway/statistically_eligible_universe.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 20,
+      "cloud_api_first_id": "17GpeqNAI6nu7l_NSlf5QUsh6CgxdrtXq",
+      "cloud_api_first_size": 77467953,
+      "manifest_remote_bytes": 12161265
+    },
+    {
+      "tier": "active",
+      "cloud_relative_path": "active/GSE171566/stage8d_evidence/chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_ba51166f.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "13YSgH7DgVj8I_rSd-UcLBVrDx7nwog_U",
+      "cloud_api_first_size": 9145175,
+      "manifest_remote_bytes": 9145175
+    },
+    {
+      "tier": "historical",
+      "cloud_relative_path": "historical/repaired_v2/RUN_20261202_201508_GSE316010_7618951e/chemical_gene_pathway_evidence.v2.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 20,
+      "cloud_api_first_id": "12mNUCbyBvI4QWb7JplgMnfN-DkueHG0S",
+      "cloud_api_first_size": 4742150,
+      "manifest_remote_bytes": 8717040
+    },
+    {
+      "tier": "historical",
+      "cloud_relative_path": "historical/repaired_v2/RUN_20261202_201508_GSE316010_7618951e/condition_gene_response_registry.v2.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 20,
+      "cloud_api_first_id": "1nKhLWTPC0jWXPlTXAy2KErHTkibv9Mep",
+      "cloud_api_first_size": 2266403,
+      "manifest_remote_bytes": 1617092
+    },
+    {
+      "tier": "historical",
+      "cloud_relative_path": "historical/repaired_v2/RUN_20261202_201508_GSE316010_7618951e/deseq2_results.v2.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 20,
+      "cloud_api_first_id": "1g7xE8oXnO_VhhvHBldCEY4DoPz-dygtO",
+      "cloud_api_first_size": 1980096,
+      "manifest_remote_bytes": 1649982
+    },
+    {
+      "tier": "historical",
+      "cloud_relative_path": "historical/repaired_v2/RUN_20261202_201508_GSE316010_7618951e/numerical_equivalence_report.json",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 20,
+      "cloud_api_first_id": "1_OfiJArNSi5aCQHqKSJrZ6WoNfJo9jGW",
+      "cloud_api_first_size": 2380,
+      "manifest_remote_bytes": 2162
+    },
+    {
+      "tier": "active_raw",
+      "cloud_relative_path": "active/UNASSIGNED/raw/.gitkeep",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 3,
+      "cloud_api_first_id": "1OKGOCJIaXevEsSYkDPLGlKu96g-eB1tP",
+      "cloud_api_first_size": 1,
+      "manifest_remote_bytes": 1
+    },
+    {
+      "tier": "active_raw",
+      "cloud_relative_path": "active/GSE294524/raw/GSE294524_counttable_justified.txt.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "1yAnL6eDHh4DOy69NkIyf0K2XgAcKVeQX",
+      "cloud_api_first_size": 733196,
+      "manifest_remote_bytes": 733196
+    },
+    {
+      "tier": "active_raw",
+      "cloud_relative_path": "active/GSE294524/raw/GSE294524_geo_brief.txt.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "1lTzuEQp6kj9_7EFI57kzZZev1c26OGqS",
+      "cloud_api_first_size": 3538,
+      "manifest_remote_bytes": 3538
+    },
+    {
+      "tier": "active_raw",
+      "cloud_relative_path": "active/GSE294524/raw/GSE294524_RAW.tar",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "194TN3vQGEeEI_MErRxEVQIr-_n4UZEn4",
+      "cloud_api_first_size": 38533120,
+      "manifest_remote_bytes": 38533120
+    },
+    {
+      "tier": "metadata",
+      "cloud_relative_path": "metadata/GSE262517_sample_mapping.csv",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "13zmOyXZGbduxu9K-bewxc-t6JlzAFXsa",
+      "cloud_api_first_size": 1272,
+      "manifest_remote_bytes": 1272
+    },
+    {
+      "tier": "metadata",
+      "cloud_relative_path": "metadata/GSE274212_canonical_metadata.json",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "1fT-BBqq78AbMskrE6qSUHVcZxou-rzt7",
+      "cloud_api_first_size": 68140,
+      "manifest_remote_bytes": 68140
+    },
+    {
+      "tier": "metadata",
+      "cloud_relative_path": "metadata/GSE274212_sample_mapping.csv",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "19EOPV-dnbo6XD-6WC8t3WrxW19mTN_bg",
+      "cloud_api_first_size": 902,
+      "manifest_remote_bytes": 902
+    },
+    {
+      "tier": "metadata",
+      "cloud_relative_path": "metadata/GSE275931_canonical_metadata.json",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "1-zS9AcWfO9A3PkUl0prZ5VOjTmFFaY03",
+      "cloud_api_first_size": 43163,
+      "manifest_remote_bytes": 43163
+    },
+    {
+      "tier": "superseded",
+      "cloud_relative_path": "superseded/GSE166297/RUN_20261129_205951_GSE166297_d364ac86/gsea_go_bp_contrast_GSE166297_exp_GSE16629_3e3e7d60.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "1C0nHRRzSiaAYW1EPt9SN0dvgmWvJqOyi",
+      "cloud_api_first_size": 769225,
+      "manifest_remote_bytes": 769225
+    },
+    {
+      "tier": "superseded",
+      "cloud_relative_path": "superseded/GSE166297/RUN_20261129_205951_GSE166297_d364ac86/gsea_go_bp_contrast_GSE166297_exp_GSE16629_8ac3d528.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "1HyvvDSnjWmqXoYHxbrLlKuexVBQcOrH5",
+      "cloud_api_first_size": 813212,
+      "manifest_remote_bytes": 813212
+    },
+    {
+      "tier": "superseded",
+      "cloud_relative_path": "superseded/GSE166297/RUN_20261129_205951_GSE166297_d364ac86/gsea_go_bp_contrast_GSE166297_exp_GSE16629_bde61479.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 1,
+      "cloud_api_first_id": "1GLpcJOhjcSSsEoimHWuDei-PHrCgRgBB",
+      "cloud_api_first_size": 809491,
+      "manifest_remote_bytes": 809491
+    },
+    {
+      "tier": "superseded",
+      "cloud_relative_path": "superseded/GSE166297/RUN_20261129_205951_GSE166297_d364ac86/gsea_go_bp_contrast_GSE166297_exp_GSE16629_cf366d1d.csv.gz",
+      "c_drive_exists": true,
+      "g_drive_exists": true,
+      "cloud_api_exact_match_count": 2,
+      "cloud_api_first_id": "13H48ncfoVsZccvBc_VCJkFb3KaIw6SYc",
+      "cloud_api_first_size": 786526,
+      "manifest_remote_bytes": 786526
+    }
+  ],
+  "sample_20_in_cloud_count": 20
+}

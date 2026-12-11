@@ -1059,7 +1059,11 @@ def build_consolidated_review_workbook_data(
         "stage8b_coresponse_status": "PENDING",
         "stage8c_go_kegg_link": "PENDING",
         "stage8d_evidence_link": "PENDING",
-        "gdrive_folder_url": "file:///G:/My%20Drive/DNT_Organoid_AI/active/GSE210682",
+        "gdrive_folder_url": (
+            f"https://drive.google.com/drive/folders/{gdrive_cloud_folders['active/GSE210682']}"
+            if "active/GSE210682" in gdrive_cloud_folders
+            else "file:///G:/My%20Drive/DNT_Organoid_AI/active/GSE210682"
+        ),
         "github_repo_or_release_url": f"{repo_tree_base}/docs/results/scientific_audit",
         "availability_scope": "PENDING_COLAB",
         "stage8d_sha256": "PENDING",

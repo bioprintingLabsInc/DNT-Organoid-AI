@@ -19,6 +19,11 @@ ROOT_FOLDER_ID = "1-yznMG_ufKBIgqAyKOucoL8H1w4k6Eae"
 OUT_JSON = REPO_ROOT / "docs/results/scientific_audit/evidence/gdrive_cloud_inventory.json"
 
 
+def build_ls_args(folder_id: str) -> list[str]:
+    """Build `gdrive readonly ls` arguments with unlimited pagination (--max 0)."""
+    return ["ls", folder_id, "--max", "0"]
+
+
 def _run_gdrive_json(args: list[str], max_retries: int = 8) -> Any:
     delay = 15.0
     cmd_str = "gdrive readonly " + " ".join(args) + " --json"
@@ -31,7 +36,7 @@ def _run_gdrive_json(args: list[str], max_retries: int = 8) -> Any:
             check=False,
         )
         if proc.returncode == 0 and proc.stdout.strip():
-            return json.loads(proc.stdout)
+            return json.loads(proc.stdout.lstrip("\ufeff"))
         err = (proc.stderr or proc.stdout or "").lower()
         if "ratelimitexceeded" in err or "quota exceeded" in err or "403" in err:
             time.sleep(min(delay, 65.0))
@@ -71,7 +76,7 @@ def main() -> None:
             continue
 
         time.sleep(1.0)
-        items = _run_gdrive_json(["ls", fid])
+        items = _run_gdrive_json(build_ls_args(fid))
         state["folders_scanned"][fid] = items
         for item in items:
             name = item["name"]

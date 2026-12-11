@@ -1,10 +1,10 @@
 {
   "gdrive_root": "G:\\My Drive\\DNT_Organoid_AI",
   "total_files": 2289,
-  "total_source_bytes": 132770865311,
-  "total_remote_bytes": 20236859894,
-  "total_source_gb": 123.653,
-  "total_remote_gb": 18.847,
+  "total_source_bytes": 146405187257,
+  "total_remote_bytes": 21390109948,
+  "total_source_gb": 136.35,
+  "total_remote_gb": 19.921,
   "local_files_deleted": false,
   "summary_by_tier": {
     "active": {
@@ -22,11 +22,11 @@
       "remote_gb": 11.238
     },
     "historical": {
-      "files": 105,
-      "source_bytes": 41144829852,
-      "remote_bytes": 2413544427,
-      "source_gb": 38.319,
-      "remote_gb": 2.248
+      "files": 139,
+      "source_bytes": 41159473990,
+      "remote_bytes": 2428188565,
+      "source_gb": 38.333,
+      "remote_gb": 2.261
     },
     "metadata": {
       "files": 37,
@@ -43,11 +43,11 @@
       "remote_gb": 0.056
     },
     "superseded": {
-      "files": 565,
-      "source_bytes": 7406192001,
-      "remote_bytes": 686054374,
-      "source_gb": 6.898,
-      "remote_gb": 0.639
+      "files": 828,
+      "source_bytes": 21025869809,
+      "remote_bytes": 1824660290,
+      "source_gb": 19.582,
+      "remote_gb": 1.699
     }
   },
   "files": [

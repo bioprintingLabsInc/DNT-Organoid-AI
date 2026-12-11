@@ -87,3 +87,32 @@ def test_isolated_gdrive_operation_without_local_runs(tmp_path: Path) -> None:
         assert len(dfs["Processed Scientific Results"]) == 272
         gse222_row = dfs["Processed Scientific Results"][dfs["Processed Scientific Results"]["dataset_id"] == "GSE222509"].iloc[0]
         assert gse222_row["availability_scope"] in ("GDRIVE_CLOUD_VERIFIED", "GDRIVE_VERIFIED")
+
+
+def test_audit_gdrive_cloud_unlimited_pagination_over_20_items(tmp_path: Path, monkeypatch) -> None:
+    """Regression test: audit_gdrive_cloud must pass --max 0 and handle >20 items per folder."""
+    import json
+    from scripts.storage import audit_gdrive_cloud as mod
+
+    assert "--max" in mod.build_ls_args("FOLDER_X")
+    assert "0" in mod.build_ls_args("FOLDER_X")
+
+    fake_items = [
+        {"id": f"id_{i:02d}", "name": f"file_{i:02d}.csv.gz", "mimeType": "application/gzip", "size": "1024", "modifiedTime": "2026-12-10T00:00:00Z"}
+        for i in range(35)
+    ]
+
+    def _fake_run(args: list[str], **_kwargs):
+        if args[0] == "permissions":
+            return [{"emailAddress": "owner@example.com", "role": "owner", "type": "user"}]
+        assert args == ["ls", mod.ROOT_FOLDER_ID, "--max", "0"]
+        return fake_items
+
+    out_json = tmp_path / "cloud_inv.json"
+    monkeypatch.setattr(mod, "OUT_JSON", out_json)
+    monkeypatch.setattr(mod, "_run_gdrive_json", _fake_run)
+    monkeypatch.setattr(mod.sys, "argv", ["audit_gdrive_cloud.py", "--fresh"])
+    mod.main()
+
+    saved = json.loads(out_json.read_text(encoding="utf-8"))
+    assert len(saved["files"]) == 35

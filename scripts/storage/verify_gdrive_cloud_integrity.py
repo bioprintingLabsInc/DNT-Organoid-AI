@@ -120,7 +120,11 @@ def main() -> None:
         "size_mismatches": size_mismatches,
         "duplicate_paths": cloud.get("duplicate_paths", []),
         "direct_cloud_retrieval_tests": direct_cloud_tests,
-        "local_cleanup_status": "BLOCKED_1414_FILES_NOT_IN_CLOUD_AND_NO_SECONDARY_BACKUP",
+        "local_cleanup_status": (
+            "BLOCKED_PENDING_SECONDARY_BACKUP_TEAM_ACCESS_AND_OWNER_APPROVAL"
+            if len(missing_rows) == 0 and len(size_mismatches) == 0
+            else f"BLOCKED_{len(missing_rows)}_FILES_NOT_IN_CLOUD_AND_NO_SECONDARY_BACKUP"
+        ),
     }
     Path("docs/results/scientific_audit/evidence/gdrive_cloud_verification_report.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
