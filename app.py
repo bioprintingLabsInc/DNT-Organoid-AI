@@ -25,6 +25,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.app.cloud_data import load_cloud_governance_bundle
 from src.app.dashboard_data import (
     answer_seven_research_questions,
     calculate_dashboard_metrics,
@@ -67,8 +68,20 @@ from src.reporting.excel_export import (
 
 @st.cache_resource
 def get_auth_manager() -> AuthenticationManager:
-    """Retrieve shared authentication manager."""
-    return AuthenticationManager()
+    """Retrieve shared authentication manager (with optional Streamlit secrets)."""
+    mgr = AuthenticationManager()
+    try:
+        if "auth_users" in st.secrets:
+            mgr.load_users_from_mapping(dict(st.secrets["auth_users"]))
+    except Exception:
+        pass
+    return mgr
+
+
+@st.cache_data(ttl=3600)
+def get_cloud_governance_bundle() -> dict[str, Any]:
+    """Load lightweight consolidated workbook & audit registers (<1 MB) without bulk archives."""
+    return load_cloud_governance_bundle()
 
 
 @st.cache_resource
@@ -166,9 +179,21 @@ if "current_user" not in st.session_state:
 current_user: UserAccount | None = st.session_state["current_user"]
 
 st.sidebar.markdown("### 🔐 Research Team Auth")
+_require_auth = False
+try:
+    import os as _os
+    _require_auth = _os.environ.get("DNT_REQUIRE_AUTH", "0") == "1" or (
+        "DNT_REQUIRE_AUTH" in st.secrets and str(st.secrets["DNT_REQUIRE_AUTH"]) == "1"
+    ) or ("auth_users" in st.secrets)
+except Exception:
+    import os as _os
+    _require_auth = _os.environ.get("DNT_REQUIRE_AUTH", "0") == "1"
+
 if current_user is None:
     all_users = auth_mgr.list_users()
-    if not all_users:
+    if not all_users and _require_auth:
+        st.sidebar.error("Auth is required, but no team accounts are configured in Streamlit Secrets (`[auth_users]`).")
+    elif not all_users:
         with st.sidebar.expander("🛠️ Bootstrap Admin Account", expanded=True):
             st.caption("No accounts registered. Create initial administrator:")
             b_username = st.text_input("Admin Username", key="boot_user_input")
@@ -240,6 +265,11 @@ else:
 
 st.sidebar.markdown("---")
 
+if _require_auth and current_user is None:
+    st.markdown('<div class="main-title">🔐 DNT Organoid AI: Private Research Team Portal</div>', unsafe_allow_html=True)
+    st.warning("Private authenticated access is enabled. Please sign in via the sidebar (`Team Sign In`) to access governed scientific data, Google Drive links, and review workbooks.")
+    st.stop()
+
 # -----------------------------------------------------------------------------
 # Top-Level Navigation
 # -----------------------------------------------------------------------------
@@ -247,6 +277,7 @@ st.sidebar.markdown("## 🧭 Navigation")
 nav_choice = st.sidebar.radio(
     "Select View",
     options=[
+        "☁️ Governed Cloud Explorer & Workbook",
         "📊 Master Pipeline Dashboard",
         "👥 Research Team Collaboration & Review",
         "🧬 Treatment-Response Explorer (Ad-Hoc)",
@@ -260,9 +291,141 @@ nav_choice = st.sidebar.radio(
 st.sidebar.markdown("---")
 
 # -----------------------------------------------------------------------------
+# VIEW 0: GOVERNED CLOUD EXPLORER & CONSOLIDATED WORKBOOK (CLOUD-SAFE)
+# -----------------------------------------------------------------------------
+if nav_choice == "☁️ Governed Cloud Explorer & Workbook":
+    st.markdown('<div class="main-title">☁️ DNT Organoid AI: Governed Cloud Explorer</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="subtitle">'
+        "Lightweight cloud portal reading the consolidated 8-sheet review workbook & audit registers with on-demand HTTPS Google Drive links (zero bulk archive memory load)."
+        "</div>",
+        unsafe_allow_html=True,
+    )
+    bundle = get_cloud_governance_bundle()
+    if not bundle.get("is_available"):
+        st.error("Consolidated review workbook (`outputs/DNT_Master_Consolidated_Review_Workbook.xlsx`) not found.")
+    else:
+        kpis = bundle["kpis"]
+        c1, c2, c3, c4, c5 = st.columns(5)
+        c1.metric("V21 Datasets", kpis["total_v21_datasets"])
+        c2.metric("Comparisons (+Pending)", kpis["total_comparisons_rows"])
+        c3.metric("By_Compound Entries", kpis["total_chemicals"])
+        c4.metric("GSM Sample Rows", kpis["total_gsm_rows"])
+        c5.metric("Validation Reqs", kpis["validation_requirements"])
+
+        st.info(
+            "**Governance & Review Hold Status:** "
+            "`GSE210682` FASTQ processing is **PENDING** (`12/14` Colab samples) | "
+            "`GSE222509` (`RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d`) is **CORRECTION_REQUIRED** (pending independent review) | "
+            "`GSE63935` has `130` `ACCEPT_WITH_LIMITATIONS` + `2` Day 16 **NEEDS_REVIEW** comparisons | "
+            "`GSE232218` Stage 8B is **QUARANTINED_EXCLUDED**."
+        )
+
+        if bundle.get("workbook_bytes"):
+            st.download_button(
+                label="⬇️ Download Consolidated Master Review Workbook (.xlsx)",
+                data=bundle["workbook_bytes"],
+                file_name="DNT_Master_Consolidated_Review_Workbook.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                type="primary",
+            )
+
+        t_sum, t_proc, t_chem, t_gsm, t_val = st.tabs([
+            "📊 Executive Summary & Datasets",
+            "🧬 Processed Scientific Results (DE / Pathways / Evidence)",
+            "🧪 Chemical & DNT Labels",
+            "📋 GEO / GSM Metadata",
+            "✅ Validation Reports",
+        ])
+
+        with t_sum:
+            st.subheader("Executive Reconciliation Summary")
+            st.dataframe(bundle["executive_summary"], use_container_width=True, hide_index=True)
+            st.subheader("Dataset Overview (All 52 V21 Datasets)")
+            st.dataframe(
+                bundle["datasets"],
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "geo_url": st.column_config.LinkColumn("GEO Link"),
+                    "github_metadata_url": st.column_config.LinkColumn("GitHub Metadata"),
+                },
+            )
+
+        with t_proc:
+            st.subheader("Processed Scientific Results & 3-Way Training Eligibility")
+            proc_df = bundle["processed_results"]
+            ds_opts = ["ALL"] + sorted(proc_df["dataset_id"].dropna().astype(str).unique().tolist()) if not proc_df.empty else ["ALL"]
+            ds_sel = st.selectbox("Filter by GEO Accession", ds_opts, key="cloud_proc_ds")
+            view_proc = proc_df if ds_sel == "ALL" else proc_df[proc_df["dataset_id"] == ds_sel]
+            st.dataframe(
+                view_proc,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "geo_url": st.column_config.LinkColumn("GEO"),
+                    "stage6_qc_metadata_url": st.column_config.LinkColumn("Stage 6 Metadata"),
+                    "stage7b_differential_expression_link": st.column_config.LinkColumn("Stage 7B DE (Drive)"),
+                    "stage8a_registry_link": st.column_config.LinkColumn("Stage 8A Registry (Drive)"),
+                    "stage8c_go_kegg_link": st.column_config.LinkColumn("Stage 8C GSEA (Drive)"),
+                    "stage8d_evidence_link": st.column_config.LinkColumn("Stage 8D Evidence (Drive)"),
+                    "gdrive_folder_url": st.column_config.LinkColumn("Drive Dataset Folder"),
+                    "github_repo_or_release_url": st.column_config.LinkColumn("GitHub"),
+                },
+            )
+            st.subheader("Treatment-Control Comparisons (271 Governed + 1 Pending)")
+            st.dataframe(
+                bundle["comparisons"],
+                use_container_width=True,
+                hide_index=True,
+                column_config={"geo_url": st.column_config.LinkColumn("GEO")},
+            )
+
+        with t_chem:
+            st.subheader("Chemical & DNT Reference Labels (131 V21 Entries / 119 Filtered Candidates)")
+            only_119 = st.checkbox("Show only 119 Filtered Single-Chemical Candidates", value=False, key="cloud_119_chk")
+            chem_df = bundle["chemicals"]
+            if only_119 and "in_v21_119_candidates" in chem_df.columns:
+                chem_df = chem_df[chem_df["in_v21_119_candidates"] == True]
+            st.dataframe(
+                chem_df,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "dnt_evidence_url": st.column_config.LinkColumn("Evidence Source"),
+                    "geo_primary_dataset_url": st.column_config.LinkColumn("Primary GEO"),
+                },
+            )
+
+        with t_gsm:
+            st.subheader("GEO / GSM Sample Metadata (3,089 Rows / 2,544 Unique GSMs)")
+            gsm_df = bundle["gsm_metadata"]
+            gsm_ds_opts = ["ALL"] + sorted(gsm_df["Dataset ID"].dropna().astype(str).unique().tolist()) if not gsm_df.empty else ["ALL"]
+            gsm_ds_sel = st.selectbox("Filter GSMs by GEO Accession", gsm_ds_opts, key="cloud_gsm_ds")
+            view_gsm = gsm_df if gsm_ds_sel == "ALL" else gsm_df[gsm_df["Dataset ID"] == gsm_ds_sel]
+            st.dataframe(
+                view_gsm,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "gsm_url": st.column_config.LinkColumn("GSM Link"),
+                    "geo_dataset_url": st.column_config.LinkColumn("GEO Dataset"),
+                    "dnt_evidence_url": st.column_config.LinkColumn("DNT Evidence"),
+                },
+            )
+
+        with t_val:
+            st.subheader("Master Scientific Validation Register (L1–L5)")
+            st.dataframe(bundle["validation_register"], use_container_width=True, hide_index=True)
+            with st.expander("GSE222509 tximport + DESeq2 Scientific Correction Report", expanded=False):
+                st.markdown(bundle["gse222509_tximport_report_md"])
+            with st.expander("Master Scientific Validation Package", expanded=False):
+                st.markdown(bundle["master_validation_package_md"])
+
+# -----------------------------------------------------------------------------
 # VIEW 1: MASTER PIPELINE DASHBOARD (PHASE A INTEGRATION)
 # -----------------------------------------------------------------------------
-if nav_choice == "📊 Master Pipeline Dashboard":
+elif nav_choice == "📊 Master Pipeline Dashboard":
     st.markdown('<div class="main-title">📊 DNT Organoid AI: Master Pipeline Dashboard</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="subtitle">'

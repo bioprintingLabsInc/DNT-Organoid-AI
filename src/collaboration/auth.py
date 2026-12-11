@@ -91,7 +91,7 @@ class AuthenticationManager:
         self._load_users()
 
     def _load_users(self) -> None:
-        """Load user accounts from the secure storage file."""
+        """Load user accounts from disk and optional DNT_AUTH_USERS_JSON env."""
         if self.storage_path.exists():
             try:
                 with open(self.storage_path, "r", encoding="utf-8") as f:
@@ -101,6 +101,33 @@ class AuthenticationManager:
                         self._users[acc.username] = acc
             except Exception as exc:
                 logger.error(f"Failed to load users from {self.storage_path}: {exc}")
+
+        env_users_json = os.environ.get("DNT_AUTH_USERS_JSON")
+        if env_users_json:
+            try:
+                parsed = json.loads(env_users_json)
+                self.load_users_from_mapping(parsed)
+            except Exception as exc:
+                logger.error(f"Failed to parse DNT_AUTH_USERS_JSON: {exc}")
+
+    def load_users_from_mapping(self, mapping: dict[str, dict[str, Any]]) -> None:
+        """Load pre-hashed team accounts (e.g. from Streamlit st.secrets['auth_users'])."""
+        now_str = datetime.now(timezone.utc).isoformat()
+        for uname, cfg in mapping.items():
+            if not isinstance(cfg, dict) or not cfg.get("password_hash") or not cfg.get("salt"):
+                continue
+            role_val = cfg.get("role", "reviewer")
+            role_enum = UserRole(role_val) if isinstance(role_val, str) else role_val
+            acc = UserAccount(
+                username=str(uname).strip(),
+                role=role_enum,
+                password_hash=str(cfg["password_hash"]),
+                salt=str(cfg["salt"]),
+                email=str(cfg.get("email", "")),
+                created_at_utc=str(cfg.get("created_at_utc", now_str)),
+                is_active=bool(cfg.get("is_active", True)),
+            )
+            self._users[acc.username] = acc
 
     def _save_users(self) -> None:
         """Save user accounts securely to disk."""
