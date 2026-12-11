@@ -53,3 +53,37 @@ def test_gdrive_lossless_compression_staging_and_checksum_verification(tmp_path:
     # Tamper check: wrong expected checksum must raise ValueError
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         mgr.stage_to_local_temp(rec.remote_path, expected_remote_sha256="0" * 64)
+
+
+def test_isolated_gdrive_operation_without_local_runs(tmp_path: Path) -> None:
+    """Verify pipeline retrieval & dashboard/workbook operate from Google Drive without local runs."""
+    import json
+    from src.app.dashboard_data import load_governed_active_runs
+    from src.reporting.excel_export import build_consolidated_review_workbook_data
+
+    gdrive_root = Path(r"G:\My Drive\DNT_Organoid_AI")
+    if not gdrive_root.exists():
+        pytest.skip("G:\\My Drive\\DNT_Organoid_AI not mounted")
+
+    # Simulate an isolated workspace with an EMPTY local runs directory
+    empty_runs = tmp_path / "empty_outputs_runs"
+    empty_runs.mkdir(parents=True)
+
+    # 1. Verify GoogleDriveStorageManager retrieves active GSE222509 Stage 7B & 8A from Google Drive
+    manifest = json.loads(Path("docs/results/scientific_audit/evidence/gdrive_migration_manifest.json").read_text(encoding="utf-8"))
+    rec_7b = next(r for r in manifest["files"] if r["dataset_id"] == "GSE222509" and r["stage_folder"] == "stage7b_differential_expression" and "deseq2_results.csv" in r["remote_path"])
+    mgr = GoogleDriveStorageManager(gdrive_root=gdrive_root, local_temp_root=tmp_path / "compute_cache")
+    df_7b = mgr.read_dataframe(rec_7b["remote_path"], expected_source_sha256=rec_7b["source_sha256"], nrows=25)
+    assert len(df_7b) == 25
+    assert "log2_fold_change" in df_7b.columns
+
+    # 2. Verify dashboard & consolidated workbook operate with empty local runs_dir
+    gov = load_governed_active_runs(base_output_dir=empty_runs)
+    assert gov["governed_run_ids"]["GSE222509"] == "RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d"
+
+    inv_p = Path(r"C:\Users\chari\Downloads\challange\dataset\DNT_MASTER_INVENTORY_v21_corrected (1).xlsx")
+    if inv_p.exists():
+        dfs = build_consolidated_review_workbook_data(inventory_path=inv_p, runs_dir=empty_runs)
+        assert len(dfs["Processed Scientific Results"]) == 272
+        gse222_row = dfs["Processed Scientific Results"][dfs["Processed Scientific Results"]["dataset_id"] == "GSE222509"].iloc[0]
+        assert gse222_row["availability_scope"] == "GDRIVE_VERIFIED"

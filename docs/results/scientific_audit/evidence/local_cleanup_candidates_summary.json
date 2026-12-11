@@ -1,0 +1,69 @@
+{
+  "total_cleanup_candidates": 2289,
+  "total_expected_recovery_bytes": 146405187257,
+  "total_expected_recovery_gb": 136.35,
+  "breakdown_by_category": {
+    "data/manifests": {
+      "files": 4,
+      "bytes": 466472,
+      "gb": 0.0
+    },
+    "data/metadata": {
+      "files": 37,
+      "bytes": 7427070,
+      "gb": 0.007
+    },
+    "data/raw": {
+      "files": 81,
+      "bytes": 12244631314,
+      "gb": 11.404
+    },
+    "data/references": {
+      "files": 9,
+      "bytes": 70869752,
+      "gb": 0.066
+    },
+    "outputs/DNT_Master_Consolidated_Review_Workbook.xlsx": {
+      "files": 1,
+      "bytes": 863997,
+      "gb": 0.001
+    },
+    "outputs/DNT_Master_Processed_Dataset_GSE232218.xlsx": {
+      "files": 1,
+      "bytes": 13109553,
+      "gb": 0.012
+    },
+    "outputs/repaired_v2": {
+      "files": 105,
+      "bytes": 41144829852,
+      "gb": 38.319
+    },
+    "outputs/reports": {
+      "files": 2,
+      "bytes": 70458,
+      "gb": 0.0
+    },
+    "outputs/runs": {
+      "files": 2046,
+      "bytes": 92922898897,
+      "gb": 86.541
+    },
+    "scratch/gse166297_geo_metadata.csv": {
+      "files": 1,
+      "bytes": 9387,
+      "gb": 0.0
+    },
+    "scratch/inspect_gse166297_metadata.py": {
+      "files": 1,
+      "bytes": 1614,
+      "gb": 0.0
+    },
+    "scratch/test_justified.txt.gz": {
+      "files": 1,
+      "bytes": 8891,
+      "gb": 0.0
+    }
+  },
+  "deletion_status": "NOT_DELETED_PENDING_CLOUD_SYNC_SECONDARY_BACKUP_AND_OWNER_APPROVAL",
+  "csv_path": "docs\\results\\scientific_audit\\evidence\\local_cleanup_candidates.csv"
+}
