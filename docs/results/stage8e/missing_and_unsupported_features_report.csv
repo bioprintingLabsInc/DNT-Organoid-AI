@@ -1,18 +1,21 @@
 canonical_compound_id,original_name,chemical_class,resolution_status,missing_or_unsupported,reason
 2_butoxypropanoic_acid_2bpa,2-Butoxypropanoic acid (2BPA),ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,comptox_dtxsid; chembl_id,Standard organic small molecule.
-arsenic,Arsenic,METAL_OR_INORGANIC,RESOLVED,descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
-cadmium,Cadmium,METAL_OR_INORGANIC,RESOLVED,descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
+arsenic,Arsenic,METAL_OR_INORGANIC,PARTIALLY_RESOLVED,descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
+butylated_hydroxyanisole_bha,Butylated hydroxyanisole (BHA),ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,,"Standard organic small molecule. GEO reports 'Butylated hydroxyanisole' / 'BHA' without specifying 2-BHA vs 3-BHA; commercial BHA (CAS 25013-16-5) is a mixture (~90% 3-BHA 2-tert-butyl-4-methoxyphenol, CAS 121-00-6 + ~10% 2-BHA). Mapped to predominant 3-BHA isomer with explicit caveat."
+cadmium,Cadmium,METAL_OR_INORGANIC,PARTIALLY_RESOLVED,descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
 dg,DG,UNRESOLVED_OR_AMBIGUOUS,UNRESOLVED,pubchem_cid; cas_rn; comptox_dtxsid; chembl_id; smiles; descriptors; morgan_fingerprint,Not applicable: unresolved or ambiguous chemical identity.
+dioxin,Dioxin,ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,,"Standard organic small molecule. GEO reports generic 'Dioxin' without specifying congener; mapped to 2,3,7,8-TCDD as standard DNT reference congener with explicit ambiguity caveat."
 exenatide,Exenatide,PEPTIDE_OR_BIOLOGIC,PARTIALLY_RESOLVED,comptox_dtxsid; descriptors; morgan_fingerprint,Not applicable: peptide/biologic macromolecule; use sequence/biologic features instead.
 ficoll_400,Ficoll 400,POLYMER_OR_MACROMOLECULE,UNRESOLVED,pubchem_cid; cas_rn; comptox_dtxsid; chembl_id; smiles; descriptors; morgan_fingerprint,Not applicable: polymer/macromolecule without fixed small-molecule structure.
 glucosamine,Glucosamine,ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,comptox_dtxsid,Standard organic small molecule.
 glycogen,Glycogen,POLYMER_OR_MACROMOLECULE,RESOLVED,chembl_id; descriptors; morgan_fingerprint,Not applicable: polymer/macromolecule without fixed small-molecule structure.
-lead_acetate,Lead acetate,METAL_OR_INORGANIC,RESOLVED,chembl_id; descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
+kainate,Kainate,ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,,Standard organic small molecule. GEO reports anionic/salt name 'Kainate' without specifying counterion; mapped to kainic acid parent.
+lead_acetate,Lead acetate,METAL_OR_INORGANIC,PARTIALLY_RESOLVED,chembl_id; descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
 liraglutide,Liraglutide,PEPTIDE_OR_BIOLOGIC,RESOLVED,descriptors; morgan_fingerprint,Not applicable: peptide/biologic macromolecule; use sequence/biologic features instead.
 maneb,Maneb,ORGANOMETALLIC,PARTIALLY_RESOLVED,comptox_dtxsid; descriptors; morgan_fingerprint,Not applicable: organometallic/coordination species; standard organic parameterization unreliable.
-manganese,Manganese,METAL_OR_INORGANIC,RESOLVED,chembl_id; descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
+manganese,Manganese,METAL_OR_INORGANIC,PARTIALLY_RESOLVED,chembl_id; descriptors; morgan_fingerprint,Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.
 methylmercury,Methylmercury,ORGANOMETALLIC,RESOLVED,chembl_id; descriptors; morgan_fingerprint,Not applicable: organometallic/coordination species; standard organic parameterization unreliable.
-monosodium_glutamate,Monosodium glutamate,SALT_OR_IONIC_ORGANIC,PARTIALLY_RESOLVED,comptox_dtxsid,Salt/ionic organic form with counterion (NC(CCC(=O)[O-])C(=O)O; O; [Na+]); parent standardized.
+monosodium_glutamate,Monosodium glutamate,SALT_OR_IONIC_ORGANIC,PARTIALLY_RESOLVED,comptox_dtxsid,Salt/ionic organic form with counterion (O; [Na+]); parent standardized. GEO explicitly specifies monosodium salt; [Na+] counterion separated from glutamate parent.
 peg_3350,PEG 3350,POLYMER_OR_MACROMOLECULE,UNRESOLVED,pubchem_cid; cas_rn; comptox_dtxsid; chembl_id; smiles; descriptors; morgan_fingerprint,Not applicable: polymer/macromolecule without fixed small-molecule structure.
 pvp_polyvinylpyrrolidone,PVP (polyvinylpyrrolidone),POLYMER_OR_MACROMOLECULE,RESOLVED,descriptors; morgan_fingerprint,Not applicable: polymer/macromolecule without fixed small-molecule structure.
 semaglutide,Semaglutide,PEPTIDE_OR_BIOLOGIC,RESOLVED,chembl_id; descriptors; morgan_fingerprint,Not applicable: peptide/biologic macromolecule; use sequence/biologic features instead.

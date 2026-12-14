@@ -1,4 +1,4 @@
-# Stage 8E — Scientific Validation Report
+# Stage 8E — Scientific Validation Report (Post-Audit Revision)
 
 **Date (UTC):** 2026-12-14  
 **Branch:** `feat/stage8e-chemical-characterization`  
@@ -13,39 +13,34 @@
 - `DNT_Master_Consolidated_Review_Workbook.xlsx` (`Chemical & DNT Labels`): `119` chemicals flagged `in_v21_119_candidates == True` (`100%` set match with `v21_filtered_execution_manifest.json`).
 - `FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv`: `271` total evaluated comparisons (`249` `ACCEPT` / `ACCEPT_WITH_LIMITATIONS`, `19` `EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING`, `2` `NEEDS_REVIEW`, `1` `CORRECTION_REQUIRED`).
   - `115` distinct compound names appear in the `249` active comparisons (`113` exact + `2` case-variant matches: `Valproic Acid` <-> `Valproic acid` and `L-ascorbic acid (Vitamin C)` <-> `L-ascorbic acid (vitamin C)`).
-  - The remaining `4` candidate chemicals (`Kainate`, `Methadone`, `Diphenhydramine` in pending `GSE210682`; `Phenytoin` in `CORRECTION_REQUIRED` `GSE222509`) account for the full `119`.
+  - The remaining `4` candidate chemicals (`Kainate`, `Methadone`, `Diphenhydramine` in pending `GSE210682`; `Phenytoin` in `CORRECTION_REQUIRED` `GSE222509`) account for the full `119` (`115 + 4 = 119`).
 
 ---
 
-## 2. Quantitative Validation Summary (119 Candidate Chemicals)
+## 2. Reconciled Quantitative Coverage Summary (119 Candidate Chemicals)
 
-| Metric | Count | Notes |
+| Metric | Count | Reconciled Breakdown |
 |---|---:|---|
-| Total candidate chemicals | **119** | 100% coverage of v21 119 candidates |
-| Fully resolved identities | **110** | PubChem CID + CAS RN + CompTox DTXSID + structure/category |
-| Partially resolved identities | **6** | `2-Butoxypropanoic acid (2BPA)`, `Exenatide`, `Glucosamine`, `Maneb`, `Monosodium glutamate`, `Vincristine` (PubChem CID + CAS + SMILES present; DTXSID absent in PubChem RegistryID xrefs) |
-| Unresolved identities | **3** | `DG` (ambiguous abbreviation in GSE213302), `Ficoll 400` (polymer), `PEG 3350` (polymer) |
-| Valid RDKit physicochemical descriptors | **105** | `102` `ORGANIC_SMALL_MOLECULE` + `3` `SALT_OR_IONIC_ORGANIC` (`100%` of eligible organic/salt compounds) |
+| Total candidate chemicals | **119** | `100%` of v21 119 candidates |
+| Fully resolved identities | **103** | PubChem CID + CAS RN + PubChem-derived CompTox DTXSID + unambiguous small-molecule/polymer/biologic class |
+| Partially resolved identities | **13** | `6` lacking `DTXSID` in PubChem RegistryID xrefs (`2BPA`, `Exenatide`, `Glucosamine`, `Maneb`, `Monosodium glutamate`, `Vincristine`) + `7` with GEO tested-form/isomer/salt ambiguity (`BHA`, `Dioxin`, `Arsenic`, `Cadmium`, `Manganese`, `Lead acetate`, `Kainate`) |
+| Unresolved identities | **3** | `DG` (ambiguous abbreviation in `GSE213302`), `Ficoll 400` (polymer), `PEG 3350` (polymer) (`103 + 13 + 3 = 119`) |
+| Valid RDKit physicochemical descriptors | **105** | `102` `ORGANIC_SMALL_MOLECULE` + `3` `SALT_OR_IONIC_ORGANIC` (`102 + 3 = 105`; `100%` of eligible organic/salt compounds) |
 | Valid RDKit Morgan fingerprints | **105** | `radius=2`, `nbits=2048`, `includeChirality=True`, `rdkit=2026.09.3` |
 | Chemicals with ChEMBL targets/MOAs | **30** | `38` curated ChEMBL mechanism records with PubMed/ChEMBL references |
-| Unsupported for small-molecule QSAR | **14** | `4` metals/inorganics, `2` organometallics, `4` polymers, `3` peptides/biologics, `1` ambiguous (`DG`) |
+| Unsupported for small-molecule QSAR | **14** | `4` `METAL_OR_INORGANIC` + `2` `ORGANOMETALLIC` + `4` `POLYMER_OR_MACROMOLECULE` + `3` `PEPTIDE_OR_BIOLOGIC` + `1` `UNRESOLVED_OR_AMBIGUOUS` (`105 + 14 = 119`) |
 
 ---
 
-## 3. Governance & Scientific Validation Checks
+## 3. Experimental Form, Isomer, Salt, and Database Provenance Audit
 
-1. **Identity & Cross-Database Consistency:** Verified PubChem CID, CAS Registry Number (check-digit validated), EPA CompTox DTXSID (via PubChem RegistryID cross-references), ChEMBL ID (matched by exact InChIKey first, then exact name), Canonical/Isomeric SMILES, InChI, and InChIKey.
-2. **Computational vs. Experimental Property Separation:** All 10 RDKit descriptors (`molecular_weight`, `logp`, `tpsa`, `hbd`, `hba`, `rotatable_bonds`, `formal_charge`, `heavy_atom_count`, `ring_count`, `fraction_csp3`) are explicitly tagged `property_source = COMPUTATIONAL_RDKIT` separately from PubChem reference fields (`pubchem_xlogp`, `pubchem_mw`).
-3. **Salt & Stereoisomer Handling:** Tested salt/ionic forms (`Monosodium glutamate`, `Naproxen sodium`, `Kainate`) preserve tested-form identifiers separately from RDKit `LargestFragmentChooser` + `Uncharger` parent structures.
-4. **Metals, Organometallics, Polymers, Biologics, and Ambiguous Chemicals:** Explicitly blocked from organic QSAR descriptor/fingerprint calculation (`Arsenic`, `Cadmium`, `Manganese`, `Lead acetate`, `Methylmercury`, `Maneb`, `PEG 3350`, `PVP (polyvinylpyrrolidone)`, `Ficoll 400`, `Glycogen`, `Exenatide`, `Liraglutide`, `Semaglutide`, `DG`). No identifiers or structures were fabricated.
-5. **DNT Label Leakage Prevention:** `assert_no_label_leakage` verified across `chemical_identity_registry.csv`, `molecular_descriptor_matrix.csv`, `molecular_fingerprint_matrix.csv`, `chemical_target_mechanism_registry.csv`, and `compound_to_experimental_contrast_mapping.csv`.
-6. **Transcriptomics-Only Fallback & Splitting Support:** `221` of `249` active accepted comparisons have full chemical descriptors/fingerprints; `28` active comparisons (metals, polymers, biologics, `DG`) retain `transcriptomics_only_eligible = True` with `chemical_descriptors_available = False`. Compound-safe (`compound_group_id_for_splitting`), structure-aware (`scaffold_id_for_splitting`), and study-safe (`study_family_id_for_splitting`) keys are provided for future leak-free CV.
-
----
-
-## 4. Scientific Limitations & Future Training Eligibility
-
-- **No Premature Predictive Claims:** Stage 8E establishes the chemical feature layer only; no AI/ML model training or comparative QSAR/hybrid benchmarking has been initiated.
-- **Unresolved/Non-Small-Molecule Coverage:** `14` candidate chemicals (`28` active comparisons) cannot be represented by standard organic small-molecule descriptors/fingerprints and must either use transcriptomics-only models or specialized inorganic/biologic representations.
-- **Target/MOA Coverage:** ChEMBL curated mechanism records cover `30` of `119` chemicals (`38` records); remaining chemicals lack direct ChEMBL mechanism annotations and must not have targets inferred from differential gene expression.
-- **Pending Owner/Team Review:** Stage 8E remains on `feat/stage8e-chemical-characterization` pending independent review and owner approval prior to merging or model training.
+1. **GEO Tested-Form Verification (Beyond CAS/PubChem First Match):**
+   - **BHA (`Butylated hydroxyanisole (BHA)`):** Flagged `ISOMER_MIXTURE_AMBIGUITY_IN_GEO` and `PARTIALLY_RESOLVED`. GEO reports `Butylated hydroxyanisole` / `BHA` without specifying pure 2-BHA vs 3-BHA; commercial BHA (CAS `25013-16-5`) is a mixture (~90% 3-BHA `2-tert-butyl-4-methoxyphenol`, CAS `121-00-6` + ~10% 2-BHA). Mapped to predominant 3-BHA with explicit caveat.
+   - **Dioxin:** Flagged `CLASS_NAME_AMBIGUOUS_IN_GEO` and `PARTIALLY_RESOLVED` (GEO reports generic `Dioxin`; mapped to `2,3,7,8-TCDD` with explicit caveat).
+   - **Metals & Metal Salts (`Arsenic`, `Cadmium`, `Manganese`, `Lead acetate`):** Flagged `METAL_SALT_FORM_UNSPECIFIED_IN_GEO` / `METAL_SALT_HYDRATE_UNSPECIFIED_IN_GEO` and `PARTIALLY_RESOLVED`; blocked from organic QSAR descriptors (`descriptors_applicable = False`).
+   - **Organic Salts & Counterions (`Monosodium glutamate`, `Naproxen sodium`, `Amprolium`, `Kainate`):** Tested-form counterions (`[Na+]`, `O; [Na+]`, `[Cl-]`) are separated cleanly from standardized parents via RDKit `LargestFragmentChooser` + `Uncharger`. `Kainate` is flagged `SALT_COUNTERION_UNSPECIFIED_IN_GEO`.
+   - **Stereoisomers:** RDKit `FindMolChiralCenters(..., includeUnassigned=True)` classifies `43` compounds with `defined_stereochemistry`, `14` with `unspecified_stereocenter_or_racemic` (e.g., `Thalidomide`, `Ibuprofen`, `Fluoxetine`, `Methadone`, `Permethrin`, `2BPA`, `PGBE`), `59` `achiral_no_stereocenters`, and `3` unresolved (`DG`, `Ficoll 400`, `PEG 3350`).
+2. **EPA CompTox `DTXSID` Provenance:** All `110` populated `comptox_dtxsid` values are explicitly tagged `dtxsid_source = PUBCHEM_REGISTRYID_XREF` (derived from PubChem `xrefs/RegistryID`), NOT direct EPA CompTox CTX API verification.
+3. **CTD Implementation Status:** `CTD` is **NOT_IMPLEMENTED** (`stage8e_data_provenance_manifest.json` records `CTD: NOT_IMPLEMENTED`). No CTD targets or interactions are claimed.
+4. **Chemical Grouping, Scaffold Grouping & Leakage Prevention:** `compound_to_experimental_contrast_mapping.csv` provides `compound_group_id_for_splitting` (`118` groups via `parent_inchikey_connectivity`), `scaffold_id_for_splitting` (`64` Murcko scaffolds), and `study_family_id_for_splitting` (`dataset_id`). `assert_no_label_leakage` verified across all generated matrices.
+5. **Separation of Feature Availability from Training Eligibility:** `compound_to_experimental_contrast_mapping.csv` separates `chemical_descriptors_available` / `chemical_fingerprints_available` (`221` active contrasts with descriptors; `28` transcriptomics-only fallback) from `transcriptomics_register_accepted` (`249`) and `final_training_eligibility_status` (`PENDING_INDEPENDENT_REVIEW` / `EXCLUDED_OR_HOLD`).

@@ -39,6 +39,7 @@ class ChemicalIdentityRecord:
     cas_rn: str | None = None
     pubchem_cid: int | None = None
     comptox_dtxsid: str | None = None
+    dtxsid_source: str | None = None
     chembl_id: str | None = None
     canonical_smiles: str | None = None
     isomeric_smiles: str | None = None
@@ -51,6 +52,7 @@ class ChemicalIdentityRecord:
     molecular_formula: str | None = None
     chemical_class: str = ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS.value
     tested_chemical_form: str = ""
+    geo_tested_form_verification: str = "NAME_ONLY_FROM_GEO"
     parent_compound: str | None = None
     salt_or_counterion: str | None = None
     stereoisomer_note: str | None = None

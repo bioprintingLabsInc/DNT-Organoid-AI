@@ -112,6 +112,8 @@ def run_stage8e(
                 "has_pubchem_cid": ident.pubchem_cid is not None,
                 "has_cas_rn": ident.cas_rn is not None,
                 "has_dtxsid": ident.comptox_dtxsid is not None,
+                "dtxsid_source": ident.dtxsid_source,
+                "geo_tested_form_verification": ident.geo_tested_form_verification,
                 "has_chembl_id": ident.chembl_id is not None,
                 "has_smiles": ident.canonical_smiles is not None,
                 "has_inchikey": ident.inchikey is not None,
@@ -248,7 +250,12 @@ def run_stage8e(
                         "study_family_id_for_splitting": row["dataset_id"],
                         "chemical_descriptors_available": bool(desc_m and desc_m.descriptors_applicable),
                         "chemical_fingerprints_available": bool(fp_m and fp_m.fingerprint_applicable),
-                        "transcriptomics_only_eligible": row["acceptance_decision"] in ("ACCEPT", "ACCEPT_WITH_LIMITATIONS"),
+                        "transcriptomics_register_accepted": row["acceptance_decision"] in ("ACCEPT", "ACCEPT_WITH_LIMITATIONS"),
+                        "final_training_eligibility_status": (
+                            "PENDING_INDEPENDENT_REVIEW"
+                            if row["acceptance_decision"] in ("ACCEPT", "ACCEPT_WITH_LIMITATIONS")
+                            else "EXCLUDED_OR_HOLD"
+                        ),
                     }
                 )
     map_df = pd.DataFrame(mapping_rows)
@@ -281,12 +288,12 @@ def run_stage8e(
         "category_breakdown": cat_counts,
         "contrast_mapping_summary": {
             "total_register_contrasts": len(mapping_rows),
-            "active_accepted_contrasts": sum(1 for m in mapping_rows if m["transcriptomics_only_eligible"]),
+            "active_accepted_contrasts": sum(1 for m in mapping_rows if m["transcriptomics_register_accepted"]),
             "active_contrasts_with_chemical_descriptors": sum(
-                1 for m in mapping_rows if m["transcriptomics_only_eligible"] and m["chemical_descriptors_available"]
+                1 for m in mapping_rows if m["transcriptomics_register_accepted"] and m["chemical_descriptors_available"]
             ),
             "active_contrasts_transcriptomics_only_fallback": sum(
-                1 for m in mapping_rows if m["transcriptomics_only_eligible"] and not m["chemical_descriptors_available"]
+                1 for m in mapping_rows if m["transcriptomics_register_accepted"] and not m["chemical_descriptors_available"]
             ),
         },
     }
@@ -327,9 +334,10 @@ def run_stage8e(
             "include_chirality": MORGAN_INCLUDE_CHIRALITY,
         },
         "databases_queried": {
-            "PubChem_PUG_REST": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
-            "EPA_CompTox_DTXSID_via_PubChem_RegistryID": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/xrefs/RegistryID/JSON",
-            "ChEMBL_REST_API": "https://www.ebi.ac.uk/chembl/api/data",
+            "PubChem_PUG_REST": "IMPLEMENTED_AND_VALIDATED (https://pubchem.ncbi.nlm.nih.gov/rest/pug)",
+            "EPA_CompTox_DTXSID": "PUBCHEM_REGISTRYID_XREF_ONLY (direct EPA CompTox CTX API not queried)",
+            "ChEMBL_REST_API": "IMPLEMENTED_AND_VALIDATED (https://www.ebi.ac.uk/chembl/api/data)",
+            "CTD": "NOT_IMPLEMENTED (not queried; no CTD targets claimed)",
         },
         "cache_directory": str(cache_dir),
         "governance": {

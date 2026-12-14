@@ -11,15 +11,23 @@
     "canonical_compound_id": "arsenic",
     "original_name": "Arsenic",
     "chemical_class": "METAL_OR_INORGANIC",
-    "resolution_status": "RESOLVED",
+    "resolution_status": "PARTIALLY_RESOLVED",
     "missing_or_unsupported": "descriptors; morgan_fingerprint",
     "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
+  },
+  {
+    "canonical_compound_id": "butylated_hydroxyanisole_bha",
+    "original_name": "Butylated hydroxyanisole (BHA)",
+    "chemical_class": "ORGANIC_SMALL_MOLECULE",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "",
+    "reason": "Standard organic small molecule. GEO reports 'Butylated hydroxyanisole' / 'BHA' without specifying 2-BHA vs 3-BHA; commercial BHA (CAS 25013-16-5) is a mixture (~90% 3-BHA 2-tert-butyl-4-methoxyphenol, CAS 121-00-6 + ~10% 2-BHA). Mapped to predominant 3-BHA isomer with explicit caveat."
   },
   {
     "canonical_compound_id": "cadmium",
     "original_name": "Cadmium",
     "chemical_class": "METAL_OR_INORGANIC",
-    "resolution_status": "RESOLVED",
+    "resolution_status": "PARTIALLY_RESOLVED",
     "missing_or_unsupported": "descriptors; morgan_fingerprint",
     "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
   },
@@ -30,6 +38,14 @@
     "resolution_status": "UNRESOLVED",
     "missing_or_unsupported": "pubchem_cid; cas_rn; comptox_dtxsid; chembl_id; smiles; descriptors; morgan_fingerprint",
     "reason": "Not applicable: unresolved or ambiguous chemical identity."
+  },
+  {
+    "canonical_compound_id": "dioxin",
+    "original_name": "Dioxin",
+    "chemical_class": "ORGANIC_SMALL_MOLECULE",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "",
+    "reason": "Standard organic small molecule. GEO reports generic 'Dioxin' without specifying congener; mapped to 2,3,7,8-TCDD as standard DNT reference congener with explicit ambiguity caveat."
   },
   {
     "canonical_compound_id": "exenatide",
@@ -64,10 +80,18 @@
     "reason": "Not applicable: polymer/macromolecule without fixed small-molecule structure."
   },
   {
+    "canonical_compound_id": "kainate",
+    "original_name": "Kainate",
+    "chemical_class": "ORGANIC_SMALL_MOLECULE",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "",
+    "reason": "Standard organic small molecule. GEO reports anionic/salt name 'Kainate' without specifying counterion; mapped to kainic acid parent."
+  },
+  {
     "canonical_compound_id": "lead_acetate",
     "original_name": "Lead acetate",
     "chemical_class": "METAL_OR_INORGANIC",
-    "resolution_status": "RESOLVED",
+    "resolution_status": "PARTIALLY_RESOLVED",
     "missing_or_unsupported": "chembl_id; descriptors; morgan_fingerprint",
     "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
   },
@@ -91,7 +115,7 @@
     "canonical_compound_id": "manganese",
     "original_name": "Manganese",
     "chemical_class": "METAL_OR_INORGANIC",
-    "resolution_status": "RESOLVED",
+    "resolution_status": "PARTIALLY_RESOLVED",
     "missing_or_unsupported": "chembl_id; descriptors; morgan_fingerprint",
     "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
   },
@@ -109,7 +133,7 @@
     "chemical_class": "SALT_OR_IONIC_ORGANIC",
     "resolution_status": "PARTIALLY_RESOLVED",
     "missing_or_unsupported": "comptox_dtxsid",
-    "reason": "Salt/ionic organic form with counterion (NC(CCC(=O)[O-])C(=O)O; O; [Na+]); parent standardized."
+    "reason": "Salt/ionic organic form with counterion (O; [Na+]); parent standardized. GEO explicitly specifies monosodium salt; [Na+] counterion separated from glutamate parent."
   },
   {
     "canonical_compound_id": "peg_3350",

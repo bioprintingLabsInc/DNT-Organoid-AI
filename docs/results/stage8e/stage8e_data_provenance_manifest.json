@@ -1,6 +1,6 @@
 {
   "stage": "Stage 8E \u2014 Chemical Identity and Molecular Characterization",
-  "generated_at_utc": "2026-12-14T02:17:45.951898+00:00",
+  "generated_at_utc": "2026-12-14T05:37:26.996106+00:00",
   "software_versions": {
     "rdkit": "2026.09.3",
     "pandas": "3.0.3"
@@ -12,9 +12,10 @@
     "include_chirality": true
   },
   "databases_queried": {
-    "PubChem_PUG_REST": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
-    "EPA_CompTox_DTXSID_via_PubChem_RegistryID": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/xrefs/RegistryID/JSON",
-    "ChEMBL_REST_API": "https://www.ebi.ac.uk/chembl/api/data"
+    "PubChem_PUG_REST": "IMPLEMENTED_AND_VALIDATED (https://pubchem.ncbi.nlm.nih.gov/rest/pug)",
+    "EPA_CompTox_DTXSID": "PUBCHEM_REGISTRYID_XREF_ONLY (direct EPA CompTox CTX API not queried)",
+    "ChEMBL_REST_API": "IMPLEMENTED_AND_VALIDATED (https://www.ebi.ac.uk/chembl/api/data)",
+    "CTD": "NOT_IMPLEMENTED (not queried; no CTD targets claimed)"
   },
   "cache_directory": "C:\\Projects\\DNT-Organoid-AI\\data\\cache\\stage8e",
   "governance": {

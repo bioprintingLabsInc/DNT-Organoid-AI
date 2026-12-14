@@ -72,11 +72,20 @@ def standardize_smiles_with_rdkit(smiles: str | None) -> dict[str, Any]:
     salt_parts: list[str] = []
     if has_multiple_frags:
         for frag in frags:
-            f_smi = Chem.MolToSmiles(frag, isomericSmiles=False, canonical=True)
-            if f_smi != parent_canon:
-                salt_parts.append(f_smi)
+            f_uncharged = Chem.ToSmiles(uncharger.uncharge(frag), isomericSmiles=False, canonical=True) if hasattr(Chem, "ToSmiles") else Chem.MolToSmiles(uncharger.uncharge(frag), isomericSmiles=False, canonical=True)
+            if f_uncharged != parent_canon:
+                salt_parts.append(Chem.MolToSmiles(frag, isomericSmiles=False, canonical=True))
 
-    has_stereo = "@" in tested_iso or "/" in tested_iso or "\\" in tested_iso
+    chiral_centers = Chem.FindMolChiralCenters(parent_mol, includeUnassigned=True)
+    has_unassigned_chiral = any(tag == "?" for _, tag in chiral_centers)
+    has_defined_stereo = "@" in tested_iso or "/" in tested_iso or "\\" in tested_iso
+    if has_unassigned_chiral:
+        stereo_note = "unspecified_stereocenter_or_racemic"
+    elif has_defined_stereo:
+        stereo_note = "defined_stereochemistry"
+    else:
+        stereo_note = "achiral_no_stereocenters"
+
     return {
         "valid": True,
         "has_multiple_frags": has_multiple_frags,
@@ -91,7 +100,7 @@ def standardize_smiles_with_rdkit(smiles: str | None) -> dict[str, Any]:
         "parent_inchikey_connectivity": parent_conn,
         "murcko_scaffold_smiles": scaffold_smiles,
         "salt_or_counterion": "; ".join(salt_parts) if salt_parts else None,
-        "stereoisomer_note": "defined_stereochemistry" if has_stereo else "unspecified_or_achiral",
+        "stereoisomer_note": stereo_note,
         "rdkit_version": rdkit.__version__,
     }
 

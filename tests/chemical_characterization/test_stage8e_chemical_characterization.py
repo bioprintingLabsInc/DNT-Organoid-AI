@@ -166,10 +166,26 @@ def test_generated_stage8e_deliverables_and_contrast_mapping() -> None:
 
     cov = json.loads((STAGE8E_OUT / "chemical_feature_coverage_report.json").read_text(encoding="utf-8"))
     assert cov["total_candidate_chemicals"] == 119
+    assert cov["resolved_identities"] == 103
+    assert cov["partially_resolved_identities"] == 13
+    assert cov["unresolved_identities"] == 3
     assert cov["valid_molecular_descriptors"] == 105
     assert cov["valid_molecular_fingerprints"] == 105
     assert cov["contrast_mapping_summary"]["total_register_contrasts"] == 271
     assert cov["contrast_mapping_summary"]["active_accepted_contrasts"] == 249
+
+    id_df = pd.read_csv(STAGE8E_OUT / "chemical_identity_registry.csv")
+    bha_row = id_df[id_df["original_name"] == "Butylated hydroxyanisole (BHA)"].iloc[0]
+    assert bha_row["geo_tested_form_verification"] == "ISOMER_MIXTURE_AMBIGUITY_IN_GEO"
+    assert bha_row["resolution_status"] == "PARTIALLY_RESOLVED"
+    assert bha_row["dtxsid_source"] == "PUBCHEM_REGISTRYID_XREF"
+
+    msg_row = id_df[id_df["original_name"] == "Monosodium glutamate"].iloc[0]
+    assert msg_row["salt_or_counterion"] == "O; [Na+]"
+
+    prov = json.loads((STAGE8E_OUT / "stage8e_data_provenance_manifest.json").read_text(encoding="utf-8"))
+    assert prov["databases_queried"]["CTD"].startswith("NOT_IMPLEMENTED")
+    assert prov["databases_queried"]["EPA_CompTox_DTXSID"].startswith("PUBCHEM_REGISTRYID_XREF_ONLY")
 
     desc_df = pd.read_csv(STAGE8E_OUT / "molecular_descriptor_matrix.csv")
     fp_df = pd.read_csv(STAGE8E_OUT / "molecular_fingerprint_matrix.csv")
@@ -177,6 +193,10 @@ def test_generated_stage8e_deliverables_and_contrast_mapping() -> None:
     assert_no_label_leakage(fp_df.columns, "generated_fingerprint_matrix")
 
     map_df = pd.read_csv(STAGE8E_OUT / "compound_to_experimental_contrast_mapping.csv")
+    assert "final_training_eligibility_status" in map_df.columns
+    assert set(map_df[map_df["transcriptomics_register_accepted"]]["final_training_eligibility_status"]) == {
+        "PENDING_INDEPENDENT_REVIEW"
+    }
     # Case-insensitive normalization bridges Valproic Acid & L-ascorbic acid (Vitamin C)
     vpa_rows = map_df[map_df["canonical_compound_id"] == canonicalize_compound_key("Valproic Acid")]
     assert not vpa_rows.empty

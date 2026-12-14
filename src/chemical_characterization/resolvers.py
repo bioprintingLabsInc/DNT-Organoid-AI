@@ -27,7 +27,6 @@ from src.chemical_characterization.models import (
 
 PUBCHEM_BASE = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 CHEMBL_BASE = "https://www.ebi.ac.uk/chembl/api/data"
-CTD_BATCH_URL = "https://ctdbase.org/tools/batchQuery.go"
 
 CURATED_QUERY_ALIASES: dict[str, str] = {
     "2,6-Di-tert-butylphenol (DTBP)": "2,6-Di-tert-butylphenol",
@@ -85,6 +84,49 @@ SPECIAL_CATEGORY_OVERRIDES: dict[str, tuple[ChemicalCategory, str]] = {
     "Liraglutide": (ChemicalCategory.PEPTIDE_OR_BIOLOGIC, "Acylated GLP-1 analogue peptide biologic."),
     "Semaglutide": (ChemicalCategory.PEPTIDE_OR_BIOLOGIC, "Acylated GLP-1 analogue peptide biologic."),
     "DG": (ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS, "Abbreviation 'DG' in GSE213302 metadata is ambiguous without verified full chemical name in source publication."),
+}
+
+GEO_FORM_VERIFICATION_NOTES: dict[str, tuple[str, str]] = {
+    "Butylated hydroxyanisole (BHA)": (
+        "ISOMER_MIXTURE_AMBIGUITY_IN_GEO",
+        "GEO reports 'Butylated hydroxyanisole' / 'BHA' without specifying 2-BHA vs 3-BHA; commercial BHA (CAS 25013-16-5) is a mixture (~90% 3-BHA 2-tert-butyl-4-methoxyphenol, CAS 121-00-6 + ~10% 2-BHA). Mapped to predominant 3-BHA isomer with explicit caveat.",
+    ),
+    "Dioxin": (
+        "CLASS_NAME_AMBIGUOUS_IN_GEO",
+        "GEO reports generic 'Dioxin' without specifying congener; mapped to 2,3,7,8-TCDD as standard DNT reference congener with explicit ambiguity caveat.",
+    ),
+    "Arsenic": (
+        "METAL_SALT_FORM_UNSPECIFIED_IN_GEO",
+        "GEO reports elemental 'Arsenic' without specifying tested inorganic salt/oxidation state (e.g., sodium arsenite vs arsenate).",
+    ),
+    "Cadmium": (
+        "METAL_SALT_FORM_UNSPECIFIED_IN_GEO",
+        "GEO reports elemental 'Cadmium' without specifying tested salt form (e.g., CdCl2).",
+    ),
+    "Manganese": (
+        "METAL_SALT_FORM_UNSPECIFIED_IN_GEO",
+        "GEO reports elemental 'Manganese' without specifying tested salt form (e.g., MnCl2).",
+    ),
+    "Lead acetate": (
+        "METAL_SALT_HYDRATE_UNSPECIFIED_IN_GEO",
+        "GEO reports 'Lead acetate' (lead(II) acetate); anhydrous vs trihydrate form not specified.",
+    ),
+    "Monosodium glutamate": (
+        "SALT_FORM_EXPLICIT_IN_GEO",
+        "GEO explicitly specifies monosodium salt; [Na+] counterion separated from glutamate parent.",
+    ),
+    "Naproxen sodium": (
+        "SALT_FORM_EXPLICIT_IN_GEO",
+        "GEO explicitly specifies sodium salt; [Na+] counterion separated from naproxen parent.",
+    ),
+    "Kainate": (
+        "SALT_COUNTERION_UNSPECIFIED_IN_GEO",
+        "GEO reports anionic/salt name 'Kainate' without specifying counterion; mapped to kainic acid parent.",
+    ),
+    "DG": (
+        "UNRESOLVED_ABBREVIATION_IN_GEO",
+        "GEO metadata reports 'DG' without full chemical name; kept unresolved.",
+    ),
 }
 
 
@@ -198,6 +240,7 @@ def resolve_chemical_identity(
             standardized_name=None,
             chemical_class=ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS.value,
             tested_chemical_form=original_name,
+            geo_tested_form_verification="UNRESOLVED_ABBREVIATION_IN_GEO",
             resolution_status=ResolutionStatus.UNRESOLVED.value,
             resolution_sources=[],
             resolution_notes=override[1],
@@ -334,9 +377,24 @@ def resolve_chemical_identity(
                     )
                 )
 
-    # Determine resolution status
+    # Determine resolution status and GEO tested-form verification status
+    geo_verif_entry = GEO_FORM_VERIFICATION_NOTES.get(original_name)
+    geo_verif_status = geo_verif_entry[0] if geo_verif_entry else "NAME_ONLY_FROM_GEO"
+    if geo_verif_entry:
+        cat_note = f"{cat_note} {geo_verif_entry[1]}".strip()
+
+    ambiguous_geo_statuses = {
+        "ISOMER_MIXTURE_AMBIGUITY_IN_GEO",
+        "CLASS_NAME_AMBIGUOUS_IN_GEO",
+        "METAL_SALT_FORM_UNSPECIFIED_IN_GEO",
+        "METAL_SALT_HYDRATE_UNSPECIFIED_IN_GEO",
+        "SALT_COUNTERION_UNSPECIFIED_IN_GEO",
+    }
+
     if pubchem_cid is not None and (rd_std.get("valid") or override is not None):
-        if cas_rn and dtxsid:
+        if geo_verif_status in ambiguous_geo_statuses:
+            res_status = ResolutionStatus.PARTIALLY_RESOLVED.value
+        elif cas_rn and dtxsid:
             res_status = ResolutionStatus.RESOLVED.value
         else:
             res_status = ResolutionStatus.PARTIALLY_RESOLVED.value
@@ -367,6 +425,7 @@ def resolve_chemical_identity(
         cas_rn=cas_rn,
         pubchem_cid=pubchem_cid,
         comptox_dtxsid=dtxsid,
+        dtxsid_source="PUBCHEM_REGISTRYID_XREF" if dtxsid else None,
         chembl_id=chembl_id,
         canonical_smiles=rd_std.get("tested_canonical_smiles") or raw_canon_smi,
         isomeric_smiles=rd_std.get("tested_isomeric_smiles") or raw_iso_smi,
@@ -379,6 +438,7 @@ def resolve_chemical_identity(
         molecular_formula=rd_std.get("tested_formula") or pubchem_props.get("MolecularFormula"),
         chemical_class=chem_cat.value,
         tested_chemical_form=original_name,
+        geo_tested_form_verification=geo_verif_status,
         parent_compound=std_name if chem_cat in (ChemicalCategory.ORGANIC_SMALL_MOLECULE, ChemicalCategory.SALT_OR_IONIC_ORGANIC) else None,
         salt_or_counterion=rd_std.get("salt_or_counterion"),
         stereoisomer_note=rd_std.get("stereoisomer_note"),
