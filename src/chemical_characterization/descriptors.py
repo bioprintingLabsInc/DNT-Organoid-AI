@@ -112,12 +112,18 @@ def compute_descriptors_for_identity(
 ) -> PhysicochemicalDescriptorRecord:
     """Compute RDKit physicochemical descriptors on standardized parent structure when applicable."""
     applicable, reason = can_compute_organic_descriptors(identity.chemical_class)
-    smiles_for_calc = identity.parent_canonical_smiles or identity.canonical_smiles
+    smiles_for_calc = identity.parent_isomeric_smiles or identity.parent_canonical_smiles or identity.canonical_smiles
+    model_allowed = applicable and bool(smiles_for_calc) and identity.scientific_feature_eligibility == "ELIGIBLE"
     if not applicable or not smiles_for_calc:
         return PhysicochemicalDescriptorRecord(
             canonical_compound_id=identity.canonical_compound_id,
             original_name=identity.original_name,
             chemical_class=identity.chemical_class,
+            feature_computed=False,
+            identity_verification_status=identity.identity_verification_status,
+            scientific_feature_eligibility=identity.scientific_feature_eligibility,
+            model_input_allowed=False,
+            quarantine_reason=identity.quarantine_reason,
             descriptors_applicable=False,
             applicability_reason=reason if not applicable else "Missing valid parent SMILES for descriptor calculation.",
             property_source="NOT_APPLICABLE" if not applicable else "MISSING",
@@ -132,6 +138,11 @@ def compute_descriptors_for_identity(
             canonical_compound_id=identity.canonical_compound_id,
             original_name=identity.original_name,
             chemical_class=identity.chemical_class,
+            feature_computed=False,
+            identity_verification_status=identity.identity_verification_status,
+            scientific_feature_eligibility=identity.scientific_feature_eligibility,
+            model_input_allowed=False,
+            quarantine_reason=identity.quarantine_reason,
             descriptors_applicable=False,
             applicability_reason="RDKit failed to parse parent SMILES.",
             property_source="MISSING",
@@ -144,6 +155,11 @@ def compute_descriptors_for_identity(
         canonical_compound_id=identity.canonical_compound_id,
         original_name=identity.original_name,
         chemical_class=identity.chemical_class,
+        feature_computed=True,
+        identity_verification_status=identity.identity_verification_status,
+        scientific_feature_eligibility=identity.scientific_feature_eligibility,
+        model_input_allowed=model_allowed,
+        quarantine_reason=identity.quarantine_reason,
         descriptors_applicable=True,
         applicability_reason=reason,
         property_source="COMPUTATIONAL_RDKIT",
@@ -171,11 +187,23 @@ def compute_morgan_fingerprint_for_identity(
 ) -> MolecularFingerprintRecord:
     """Compute RDKit Morgan fingerprint on parent isomeric/canonical SMILES when applicable."""
     applicable, reason = can_compute_organic_descriptors(identity.chemical_class)
-    smiles_for_fp = identity.isomeric_smiles or identity.parent_canonical_smiles or identity.canonical_smiles
+    # Preserve stereochemistry on standardized parent (never fall back to non-isomeric canonical SMILES if isomeric is available)
+    smiles_for_fp = (
+        identity.parent_isomeric_smiles
+        or identity.isomeric_smiles
+        or identity.parent_canonical_smiles
+        or identity.canonical_smiles
+    )
+    model_allowed = applicable and bool(smiles_for_fp) and identity.scientific_feature_eligibility == "ELIGIBLE"
     if not applicable or not smiles_for_fp:
         return MolecularFingerprintRecord(
             canonical_compound_id=identity.canonical_compound_id,
             original_name=identity.original_name,
+            feature_computed=False,
+            identity_verification_status=identity.identity_verification_status,
+            scientific_feature_eligibility=identity.scientific_feature_eligibility,
+            model_input_allowed=False,
+            quarantine_reason=identity.quarantine_reason,
             fingerprint_applicable=False,
             applicability_reason=reason if not applicable else "Missing valid SMILES for fingerprint calculation.",
             radius=radius,
@@ -189,6 +217,11 @@ def compute_morgan_fingerprint_for_identity(
         return MolecularFingerprintRecord(
             canonical_compound_id=identity.canonical_compound_id,
             original_name=identity.original_name,
+            feature_computed=False,
+            identity_verification_status=identity.identity_verification_status,
+            scientific_feature_eligibility=identity.scientific_feature_eligibility,
+            model_input_allowed=False,
+            quarantine_reason=identity.quarantine_reason,
             fingerprint_applicable=False,
             applicability_reason="RDKit failed to parse SMILES for fingerprint.",
             radius=radius,
@@ -196,12 +229,6 @@ def compute_morgan_fingerprint_for_identity(
             include_chirality=include_chirality,
             rdkit_version=rdkit.__version__,
         )
-
-    # For salts/ionic organics, compute fingerprint on standardized parent when multi-fragment
-    if identity.chemical_class == ChemicalCategory.SALT_OR_IONIC_ORGANIC.value and identity.parent_canonical_smiles:
-        pmol = Chem.MolFromSmiles(identity.parent_canonical_smiles)
-        if pmol is not None:
-            mol = pmol
 
     gen = rdFingerprintGenerator.GetMorganGenerator(
         radius=radius,
@@ -213,6 +240,11 @@ def compute_morgan_fingerprint_for_identity(
     return MolecularFingerprintRecord(
         canonical_compound_id=identity.canonical_compound_id,
         original_name=identity.original_name,
+        feature_computed=True,
+        identity_verification_status=identity.identity_verification_status,
+        scientific_feature_eligibility=identity.scientific_feature_eligibility,
+        model_input_allowed=model_allowed,
+        quarantine_reason=identity.quarantine_reason,
         fingerprint_applicable=True,
         applicability_reason=reason,
         radius=radius,

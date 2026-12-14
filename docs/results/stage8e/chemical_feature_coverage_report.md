@@ -1,6 +1,6 @@
 # Stage 8E Chemical Feature Coverage Report
 
-- **Generated (UTC):** 2026-12-14T05:37:26.996106+00:00
+- **Generated (UTC):** 2026-12-14T05:51:35.458416+00:00
 - **Total candidate chemicals:** 119
 - **Fully resolved identities (PubChem + CAS + DTXSID + structure/category):** 103
 - **Partially resolved identities:** 13

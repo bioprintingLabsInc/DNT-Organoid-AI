@@ -241,15 +241,20 @@ def resolve_chemical_identity(
             chemical_class=ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS.value,
             tested_chemical_form=original_name,
             geo_tested_form_verification="UNRESOLVED_ABBREVIATION_IN_GEO",
+            identity_verification_status="UNRESOLVED",
+            scientific_feature_eligibility="QUARANTINED_AMBIGUOUS_IDENTITY",
+            quarantine_reason=override[1],
             resolution_status=ResolutionStatus.UNRESOLVED.value,
             resolution_sources=[],
             resolution_notes=override[1],
         )
         return rec, {"pubchem_xlogp": None, "pubchem_mw": None, "errors": []}, []
 
-    # 1. PubChem lookup
+    # 1. PubChem lookup (with multi-CID ambiguity check and CAS-to-CID round-trip verification)
     pubchem_props: dict[str, Any] = {}
     pubchem_cid: int | None = None
+    pubchem_candidate_cids_count = 0
+    cas_roundtrip_verified = False
     dtxsid: str | None = None
     synonyms: list[str] = []
     cas_rn: str | None = None
@@ -263,6 +268,13 @@ def resolve_chemical_identity(
         "RotatableBondCount,HeavyAtomCount,Charge,Title"
     )
     for term in _candidate_query_terms(original_name):
+        cids_url = f"{PUBCHEM_BASE}/compound/name/{quote(term)}/cids/JSON"
+        cids_res = client.get_json("pubchem_cids", term, cids_url)
+        if cids_res.get("ok") and isinstance(cids_res.get("payload"), dict):
+            cids_list = cids_res["payload"].get("IdentifierList", {}).get("CID", [])
+            if cids_list:
+                pubchem_candidate_cids_count = len(cids_list)
+
         url = f"{PUBCHEM_BASE}/compound/name/{quote(term)}/property/{prop_fields}/JSON"
         res = client.get_json("pubchem_props", term, url)
         if res.get("ok") and isinstance(res.get("payload"), dict):
@@ -270,6 +282,8 @@ def resolve_chemical_identity(
             if props:
                 pubchem_props = props[0]
                 pubchem_cid = int(pubchem_props["CID"])
+                if pubchem_candidate_cids_count == 0:
+                    pubchem_candidate_cids_count = len(props)
                 matched_query = term
                 sources_used.append("PubChem")
                 break
@@ -294,7 +308,22 @@ def resolve_chemical_identity(
             infos = syn_res["payload"].get("InformationList", {}).get("Information", [])
             if infos:
                 synonyms = [str(s) for s in infos[0].get("Synonym", [])[:50]]
-                cas_rn = _extract_cas_from_synonyms(synonyms)
+                cand_cases = [
+                    s.strip()
+                    for s in synonyms
+                    if re.fullmatch(r"\d{2,7}-\d{2}-\d", s.strip()) and validate_cas_check_digit(s.strip())
+                ]
+                for cand_cas in cand_cases[:5]:
+                    cas_cids_url = f"{PUBCHEM_BASE}/compound/name/{quote(cand_cas)}/cids/JSON"
+                    cas_res = client.get_json("pubchem_cas_cids", cand_cas, cas_cids_url)
+                    if cas_res.get("ok") and isinstance(cas_res.get("payload"), dict):
+                        cas_cids = cas_res["payload"].get("IdentifierList", {}).get("CID", [])
+                        if pubchem_cid in cas_cids:
+                            cas_rn = cand_cas
+                            cas_roundtrip_verified = True
+                            break
+                if cas_rn is None and cand_cases:
+                    cas_rn = cand_cases[0]
 
     # 2. RDKit structure standardization
     raw_iso_smi = pubchem_props.get("SMILES") or pubchem_props.get("IsomericSMILES")
@@ -320,6 +349,36 @@ def resolve_chemical_identity(
 
     if rd_std.get("valid"):
         sources_used.append("RDKit")
+
+    # Determine resolution status, GEO tested-form verification status, and quarantine eligibility
+    geo_verif_entry = GEO_FORM_VERIFICATION_NOTES.get(original_name)
+    geo_verif_status = geo_verif_entry[0] if geo_verif_entry else "NAME_ONLY_FROM_GEO"
+    if geo_verif_entry:
+        cat_note = f"{cat_note} {geo_verif_entry[1]}".strip()
+
+    ambiguous_geo_statuses = {
+        "ISOMER_MIXTURE_AMBIGUITY_IN_GEO",
+        "CLASS_NAME_AMBIGUOUS_IN_GEO",
+        "METAL_SALT_FORM_UNSPECIFIED_IN_GEO",
+        "METAL_SALT_HYDRATE_UNSPECIFIED_IN_GEO",
+        "SALT_COUNTERION_UNSPECIFIED_IN_GEO",
+    }
+
+    is_quarantined_ambiguous = geo_verif_status in ambiguous_geo_statuses or chem_cat == ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS
+    is_small_mol = chem_cat in (ChemicalCategory.ORGANIC_SMALL_MOLECULE, ChemicalCategory.SALT_OR_IONIC_ORGANIC)
+
+    if is_quarantined_ambiguous:
+        id_verif_status = "AMBIGUOUS_OR_UNVERIFIED_TESTED_FORM"
+        sci_elig = "QUARANTINED_AMBIGUOUS_IDENTITY"
+        quar_reason = cat_note
+    elif is_small_mol and rd_std.get("valid"):
+        id_verif_status = "VERIFIED_SALT_FROM_GEO_AND_PUBCHEM" if geo_verif_status == "SALT_FORM_EXPLICIT_IN_GEO" else "VERIFIED_STRUCTURE_FROM_PUBCHEM"
+        sci_elig = "ELIGIBLE"
+        quar_reason = None
+    else:
+        id_verif_status = "NON_SMALL_MOLECULE_CATEGORY"
+        sci_elig = "NOT_APPLICABLE"
+        quar_reason = None
 
     # 3. ChEMBL lookup (prefer exact InChIKey match, fallback to name search)
     chembl_id: str | None = None
@@ -372,24 +431,13 @@ def resolve_chemical_identity(
                         supporting_evidence=f"ChEMBL curated mechanism (direct_interaction={mec.get('direct_interaction')}, max_phase={mec.get('max_phase')})",
                         evidence_source="ChEMBL",
                         confidence="HIGH" if mec.get("direct_interaction") == 1 else "MEDIUM",
+                        scientific_feature_eligibility="QUARANTINED_AMBIGUOUS_IDENTITY" if is_quarantined_ambiguous else "ELIGIBLE",
+                        model_input_allowed=not is_quarantined_ambiguous,
+                        quarantine_reason=quar_reason,
                         literature_references="; ".join(refs) if refs else "ChEMBL_curated",
                         database_identifiers=f"ChEMBL:{chembl_id}" + (f"; Target:{t_id}" if t_id else ""),
                     )
                 )
-
-    # Determine resolution status and GEO tested-form verification status
-    geo_verif_entry = GEO_FORM_VERIFICATION_NOTES.get(original_name)
-    geo_verif_status = geo_verif_entry[0] if geo_verif_entry else "NAME_ONLY_FROM_GEO"
-    if geo_verif_entry:
-        cat_note = f"{cat_note} {geo_verif_entry[1]}".strip()
-
-    ambiguous_geo_statuses = {
-        "ISOMER_MIXTURE_AMBIGUITY_IN_GEO",
-        "CLASS_NAME_AMBIGUOUS_IN_GEO",
-        "METAL_SALT_FORM_UNSPECIFIED_IN_GEO",
-        "METAL_SALT_HYDRATE_UNSPECIFIED_IN_GEO",
-        "SALT_COUNTERION_UNSPECIFIED_IN_GEO",
-    }
 
     if pubchem_cid is not None and (rd_std.get("valid") or override is not None):
         if geo_verif_status in ambiguous_geo_statuses:
@@ -424,6 +472,8 @@ def resolve_chemical_identity(
         synonyms=synonyms,
         cas_rn=cas_rn,
         pubchem_cid=pubchem_cid,
+        pubchem_candidate_cids_count=pubchem_candidate_cids_count,
+        cas_roundtrip_verified=cas_roundtrip_verified,
         comptox_dtxsid=dtxsid,
         dtxsid_source="PUBCHEM_REGISTRYID_XREF" if dtxsid else None,
         chembl_id=chembl_id,
@@ -432,6 +482,7 @@ def resolve_chemical_identity(
         inchi=rd_std.get("tested_inchi") or pubchem_props.get("InChI"),
         inchikey=rd_std.get("tested_inchikey") or pubchem_props.get("InChIKey"),
         parent_canonical_smiles=rd_std.get("parent_canonical_smiles"),
+        parent_isomeric_smiles=rd_std.get("parent_isomeric_smiles"),
         parent_inchikey=rd_std.get("parent_inchikey"),
         parent_inchikey_connectivity=rd_std.get("parent_inchikey_connectivity"),
         murcko_scaffold_smiles=rd_std.get("murcko_scaffold_smiles"),
@@ -439,6 +490,9 @@ def resolve_chemical_identity(
         chemical_class=chem_cat.value,
         tested_chemical_form=original_name,
         geo_tested_form_verification=geo_verif_status,
+        identity_verification_status=id_verif_status,
+        scientific_feature_eligibility=sci_elig,
+        quarantine_reason=quar_reason,
         parent_compound=std_name if chem_cat in (ChemicalCategory.ORGANIC_SMALL_MOLECULE, ChemicalCategory.SALT_OR_IONIC_ORGANIC) else None,
         salt_or_counterion=rd_std.get("salt_or_counterion"),
         stereoisomer_note=rd_std.get("stereoisomer_note"),

@@ -1,12 +1,16 @@
 {
-  "generated_at_utc": "2026-12-14T05:37:26.996106+00:00",
+  "generated_at_utc": "2026-12-14T05:51:35.458416+00:00",
   "total_candidate_chemicals": 119,
   "resolved_identities": 103,
   "partially_resolved_identities": 13,
   "unresolved_identities": 3,
   "valid_molecular_descriptors": 105,
+  "eligible_molecular_descriptors_unquarantined": 102,
   "valid_molecular_fingerprints": 105,
+  "eligible_molecular_fingerprints_unquarantined": 102,
+  "quarantined_ambiguous_chemicals": 8,
   "chemicals_with_supported_targets": 30,
+  "chemicals_with_eligible_targets_unquarantined": 30,
   "total_target_mechanism_records": 38,
   "category_breakdown": {
     "ORGANIC_SMALL_MOLECULE": 102,
@@ -20,7 +24,8 @@
   "contrast_mapping_summary": {
     "total_register_contrasts": 271,
     "active_accepted_contrasts": 249,
-    "active_contrasts_with_chemical_descriptors": 223,
-    "active_contrasts_transcriptomics_only_fallback": 26
+    "active_contrasts_with_computed_chemical_features": 223,
+    "active_contrasts_with_chemical_descriptors": 220,
+    "active_contrasts_transcriptomics_only_fallback": 29
   }
 }

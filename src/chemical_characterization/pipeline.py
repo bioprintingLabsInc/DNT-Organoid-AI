@@ -110,10 +110,15 @@ def run_stage8e(
                 "chemical_class": ident.chemical_class,
                 "resolution_status": ident.resolution_status,
                 "has_pubchem_cid": ident.pubchem_cid is not None,
+                "pubchem_candidate_cids_count": ident.pubchem_candidate_cids_count,
                 "has_cas_rn": ident.cas_rn is not None,
+                "cas_roundtrip_verified": ident.cas_roundtrip_verified,
                 "has_dtxsid": ident.comptox_dtxsid is not None,
                 "dtxsid_source": ident.dtxsid_source,
                 "geo_tested_form_verification": ident.geo_tested_form_verification,
+                "identity_verification_status": ident.identity_verification_status,
+                "scientific_feature_eligibility": ident.scientific_feature_eligibility,
+                "quarantine_reason": ident.quarantine_reason,
                 "has_chembl_id": ident.chembl_id is not None,
                 "has_smiles": ident.canonical_smiles is not None,
                 "has_inchikey": ident.inchikey is not None,
@@ -172,6 +177,11 @@ def run_stage8e(
         row: dict[str, Any] = {
             "canonical_compound_id": fp.canonical_compound_id,
             "original_name": fp.original_name,
+            "feature_computed": fp.feature_computed,
+            "identity_verification_status": fp.identity_verification_status,
+            "scientific_feature_eligibility": fp.scientific_feature_eligibility,
+            "model_input_allowed": fp.model_input_allowed,
+            "quarantine_reason": fp.quarantine_reason,
             "fingerprint_applicable": fp.fingerprint_applicable,
             "on_bits_count": fp.on_bits_count,
         }
@@ -195,6 +205,9 @@ def run_stage8e(
         "supporting_evidence",
         "evidence_source",
         "confidence",
+        "scientific_feature_eligibility",
+        "model_input_allowed",
+        "quarantine_reason",
         "literature_references",
         "database_identifiers",
     ]
@@ -248,8 +261,12 @@ def run_stage8e(
                         "compound_group_id_for_splitting": group_id,
                         "scaffold_id_for_splitting": ident_m.murcko_scaffold_smiles if ident_m else None,
                         "study_family_id_for_splitting": row["dataset_id"],
-                        "chemical_descriptors_available": bool(desc_m and desc_m.descriptors_applicable),
-                        "chemical_fingerprints_available": bool(fp_m and fp_m.fingerprint_applicable),
+                        "chemical_features_computed": bool(desc_m and desc_m.feature_computed),
+                        "chemical_descriptors_available": bool(desc_m and desc_m.model_input_allowed),
+                        "chemical_fingerprints_available": bool(fp_m and fp_m.model_input_allowed),
+                        "chemical_identity_verification_status": ident_m.identity_verification_status if ident_m else "UNRESOLVED",
+                        "chemical_scientific_feature_eligibility": ident_m.scientific_feature_eligibility if ident_m else "NOT_IN_CANDIDATE_LIST",
+                        "chemical_quarantine_reason": ident_m.quarantine_reason if ident_m else None,
                         "transcriptomics_register_accepted": row["acceptance_decision"] in ("ACCEPT", "ACCEPT_WITH_LIMITATIONS"),
                         "final_training_eligibility_status": (
                             "PENDING_INDEPENDENT_REVIEW"
@@ -267,9 +284,13 @@ def run_stage8e(
     n_resolved = sum(1 for r in identities if r.resolution_status == ResolutionStatus.RESOLVED.value)
     n_partial = sum(1 for r in identities if r.resolution_status == ResolutionStatus.PARTIALLY_RESOLVED.value)
     n_unres = sum(1 for r in identities if r.resolution_status == ResolutionStatus.UNRESOLVED.value)
-    n_desc = sum(1 for d in descriptors if d.descriptors_applicable)
-    n_fp = sum(1 for f in fingerprints if f.fingerprint_applicable)
+    n_desc = sum(1 for d in descriptors if d.feature_computed)
+    n_desc_eligible = sum(1 for d in descriptors if d.model_input_allowed)
+    n_fp = sum(1 for f in fingerprints if f.feature_computed)
+    n_fp_eligible = sum(1 for f in fingerprints if f.model_input_allowed)
+    n_quarantined = sum(1 for r in identities if r.scientific_feature_eligibility == "QUARANTINED_AMBIGUOUS_IDENTITY")
     n_tgt_chems = len({t.canonical_compound_id for t in targets})
+    n_tgt_eligible_chems = len({t.canonical_compound_id for t in targets if t.model_input_allowed})
 
     cat_counts: dict[str, int] = {}
     for r in identities:
@@ -282,13 +303,20 @@ def run_stage8e(
         "partially_resolved_identities": n_partial,
         "unresolved_identities": n_unres,
         "valid_molecular_descriptors": n_desc,
+        "eligible_molecular_descriptors_unquarantined": n_desc_eligible,
         "valid_molecular_fingerprints": n_fp,
+        "eligible_molecular_fingerprints_unquarantined": n_fp_eligible,
+        "quarantined_ambiguous_chemicals": n_quarantined,
         "chemicals_with_supported_targets": n_tgt_chems,
+        "chemicals_with_eligible_targets_unquarantined": n_tgt_eligible_chems,
         "total_target_mechanism_records": len(targets),
         "category_breakdown": cat_counts,
         "contrast_mapping_summary": {
             "total_register_contrasts": len(mapping_rows),
             "active_accepted_contrasts": sum(1 for m in mapping_rows if m["transcriptomics_register_accepted"]),
+            "active_contrasts_with_computed_chemical_features": sum(
+                1 for m in mapping_rows if m["transcriptomics_register_accepted"] and m["chemical_features_computed"]
+            ),
             "active_contrasts_with_chemical_descriptors": sum(
                 1 for m in mapping_rows if m["transcriptomics_register_accepted"] and m["chemical_descriptors_available"]
             ),

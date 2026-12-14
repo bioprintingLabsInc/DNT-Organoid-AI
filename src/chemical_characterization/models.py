@@ -38,6 +38,8 @@ class ChemicalIdentityRecord:
     synonyms: list[str] = field(default_factory=list)
     cas_rn: str | None = None
     pubchem_cid: int | None = None
+    pubchem_candidate_cids_count: int = 0
+    cas_roundtrip_verified: bool = False
     comptox_dtxsid: str | None = None
     dtxsid_source: str | None = None
     chembl_id: str | None = None
@@ -46,6 +48,7 @@ class ChemicalIdentityRecord:
     inchi: str | None = None
     inchikey: str | None = None
     parent_canonical_smiles: str | None = None
+    parent_isomeric_smiles: str | None = None
     parent_inchikey: str | None = None
     parent_inchikey_connectivity: str | None = None
     murcko_scaffold_smiles: str | None = None
@@ -53,6 +56,9 @@ class ChemicalIdentityRecord:
     chemical_class: str = ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS.value
     tested_chemical_form: str = ""
     geo_tested_form_verification: str = "NAME_ONLY_FROM_GEO"
+    identity_verification_status: str = "UNVERIFIED"
+    scientific_feature_eligibility: str = "NOT_APPLICABLE"
+    quarantine_reason: str | None = None
     parent_compound: str | None = None
     salt_or_counterion: str | None = None
     stereoisomer_note: str | None = None
@@ -75,6 +81,11 @@ class PhysicochemicalDescriptorRecord:
     canonical_compound_id: str
     original_name: str
     chemical_class: str
+    feature_computed: bool
+    identity_verification_status: str
+    scientific_feature_eligibility: str
+    model_input_allowed: bool
+    quarantine_reason: str | None
     descriptors_applicable: bool
     applicability_reason: str
     property_source: str  # COMPUTATIONAL_RDKIT | NOT_APPLICABLE | MISSING
@@ -102,6 +113,11 @@ class MolecularFingerprintRecord:
 
     canonical_compound_id: str
     original_name: str
+    feature_computed: bool
+    identity_verification_status: str
+    scientific_feature_eligibility: str
+    model_input_allowed: bool
+    quarantine_reason: str | None
     fingerprint_applicable: bool
     applicability_reason: str
     radius: int = 2
@@ -125,6 +141,9 @@ class TargetMechanismRecord:
     supporting_evidence: str
     evidence_source: str
     confidence: str
+    scientific_feature_eligibility: str
+    model_input_allowed: bool
+    quarantine_reason: str | None
     literature_references: str
     database_identifiers: str
 

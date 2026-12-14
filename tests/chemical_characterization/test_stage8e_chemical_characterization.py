@@ -19,6 +19,7 @@ from src.chemical_characterization.governance import (
     can_compute_organic_descriptors,
     canonicalize_compound_key,
     convert_concentration_to_um,
+    load_governed_chemical_features,
     validate_cas_check_digit,
 )
 from src.chemical_characterization.models import ChemicalCategory, ChemicalIdentityRecord
@@ -96,6 +97,35 @@ def test_salt_and_stereoisomer_separation() -> None:
     assert std["parent_canonical_smiles"] == "CCCC(CCC)C(=O)O"
     assert "[Na+]" in (std["salt_or_counterion"] or "")
 
+    # Chiral salt stereochemistry preservation (L-glutamate vs D-glutamate)
+    l_salt = standardize_smiles_with_rdkit("C(CC(=O)O)[C@@H](C(=O)[O-])N.[Na+]")
+    d_salt = standardize_smiles_with_rdkit("C(CC(=O)O)[C@H](C(=O)[O-])N.[Na+]")
+    assert "@" in (l_salt["parent_isomeric_smiles"] or "")
+    assert l_salt["parent_isomeric_smiles"] != d_salt["parent_isomeric_smiles"]
+    fp_l = compute_morgan_fingerprint_for_identity(
+        ChemicalIdentityRecord(
+            canonical_compound_id="l_glu",
+            original_name="L-MSG",
+            standardized_name="L-MSG",
+            parent_canonical_smiles=l_salt["parent_canonical_smiles"],
+            parent_isomeric_smiles=l_salt["parent_isomeric_smiles"],
+            chemical_class=ChemicalCategory.SALT_OR_IONIC_ORGANIC.value,
+            scientific_feature_eligibility="ELIGIBLE",
+        )
+    )
+    fp_d = compute_morgan_fingerprint_for_identity(
+        ChemicalIdentityRecord(
+            canonical_compound_id="d_glu",
+            original_name="D-MSG",
+            standardized_name="D-MSG",
+            parent_canonical_smiles=d_salt["parent_canonical_smiles"],
+            parent_isomeric_smiles=d_salt["parent_isomeric_smiles"],
+            chemical_class=ChemicalCategory.SALT_OR_IONIC_ORGANIC.value,
+            scientific_feature_eligibility="ELIGIBLE",
+        )
+    )
+    assert fp_l.bit_vector != fp_d.bit_vector
+
     # Stereoisomer note
     iso = standardize_smiles_with_rdkit("C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O")
     assert iso["valid"] is True
@@ -170,18 +200,27 @@ def test_generated_stage8e_deliverables_and_contrast_mapping() -> None:
     assert cov["partially_resolved_identities"] == 13
     assert cov["unresolved_identities"] == 3
     assert cov["valid_molecular_descriptors"] == 105
+    assert cov["eligible_molecular_descriptors_unquarantined"] == 102
     assert cov["valid_molecular_fingerprints"] == 105
+    assert cov["eligible_molecular_fingerprints_unquarantined"] == 102
+    assert cov["quarantined_ambiguous_chemicals"] == 8
     assert cov["contrast_mapping_summary"]["total_register_contrasts"] == 271
     assert cov["contrast_mapping_summary"]["active_accepted_contrasts"] == 249
+    assert cov["contrast_mapping_summary"]["active_contrasts_with_computed_chemical_features"] == 223
+    assert cov["contrast_mapping_summary"]["active_contrasts_with_chemical_descriptors"] == 220
+    assert cov["contrast_mapping_summary"]["active_contrasts_transcriptomics_only_fallback"] == 29
 
     id_df = pd.read_csv(STAGE8E_OUT / "chemical_identity_registry.csv")
+    assert int(id_df["cas_roundtrip_verified"].sum()) == 116
     bha_row = id_df[id_df["original_name"] == "Butylated hydroxyanisole (BHA)"].iloc[0]
     assert bha_row["geo_tested_form_verification"] == "ISOMER_MIXTURE_AMBIGUITY_IN_GEO"
     assert bha_row["resolution_status"] == "PARTIALLY_RESOLVED"
+    assert bha_row["scientific_feature_eligibility"] == "QUARANTINED_AMBIGUOUS_IDENTITY"
     assert bha_row["dtxsid_source"] == "PUBCHEM_REGISTRYID_XREF"
 
     msg_row = id_df[id_df["original_name"] == "Monosodium glutamate"].iloc[0]
     assert msg_row["salt_or_counterion"] == "O; [Na+]"
+    assert "@" in str(msg_row["parent_isomeric_smiles"])
 
     prov = json.loads((STAGE8E_OUT / "stage8e_data_provenance_manifest.json").read_text(encoding="utf-8"))
     assert prov["databases_queried"]["CTD"].startswith("NOT_IMPLEMENTED")
@@ -202,3 +241,30 @@ def test_generated_stage8e_deliverables_and_contrast_mapping() -> None:
     assert not vpa_rows.empty
     assert bool(vpa_rows["matched_stage8e_chemical"].all()) is True
     assert bool(vpa_rows["chemical_descriptors_available"].all()) is True
+
+
+def test_quarantine_and_leakage_negative_guards(tmp_path: Path) -> None:
+    """Negative tests: quarantined chemicals and DNT labels cannot enter downstream model inputs."""
+    gov_desc = load_governed_chemical_features(STAGE8E_OUT / "molecular_descriptor_matrix.csv")
+    assert len(gov_desc) == 102
+    quarantined_names = {"Butylated hydroxyanisole (BHA)", "Dioxin", "Kainate", "Arsenic", "DG"}
+    assert set(gov_desc["original_name"]).isdisjoint(quarantined_names)
+
+    gov_fp = load_governed_chemical_features(STAGE8E_OUT / "molecular_fingerprint_matrix.csv")
+    assert len(gov_fp) == 102
+    assert set(gov_fp["original_name"]).isdisjoint(quarantined_names)
+
+    gov_tgt = load_governed_chemical_features(STAGE8E_OUT / "chemical_target_mechanism_registry.csv")
+    assert set(gov_tgt["original_name"]).isdisjoint(quarantined_names)
+
+    # Injecting a DNT label column must raise ValueError
+    leaked_csv = tmp_path / "leaked_features.csv"
+    gov_desc.assign(dnt_label="POSITIVE").to_csv(leaked_csv, index=False)
+    with pytest.raises(ValueError, match="DNT label leakage detected"):
+        load_governed_chemical_features(leaked_csv)
+
+    # Removing governance columns must raise ValueError
+    ungoverned_csv = tmp_path / "ungoverned_features.csv"
+    gov_desc.drop(columns=["model_input_allowed"]).to_csv(ungoverned_csv, index=False)
+    with pytest.raises(ValueError, match="Governance columns missing"):
+        load_governed_chemical_features(ungoverned_csv)

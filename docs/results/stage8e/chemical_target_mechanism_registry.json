@@ -9,6 +9,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=b90e0da7-f702-4f09-9488-74f2bb20e9ac",
     "database_identifiers": "ChEMBL:CHEMBL185; Target:CHEMBL1952"
   },
@@ -22,6 +25,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:12724731",
     "database_identifiers": "ChEMBL:CHEMBL185; Target:CHEMBL2311221"
   },
@@ -35,6 +41,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:12724731",
     "database_identifiers": "ChEMBL:CHEMBL185; Target:CHEMBL2311222"
   },
@@ -48,6 +57,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:12660052; PubMed:15662292; PubMed:15987694; PubMed:17884974; PubMed:20862299; Wikipedia:Acetaminophen#Mechanism_of_action",
     "database_identifiers": "ChEMBL:CHEMBL112; Target:CHEMBL2094253"
   },
@@ -61,6 +73,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:15987694; Wikipedia:Acetaminophen#Mechanism_of_action",
     "database_identifiers": "ChEMBL:CHEMBL112; Target:CHEMBL2243"
   },
@@ -74,6 +89,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:15987694; PubMed:20862299; Wikipedia:Acetaminophen#Mechanism_of_action",
     "database_identifiers": "ChEMBL:CHEMBL112; Target:CHEMBL4794"
   },
@@ -87,6 +105,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "ISBN:9780702034718 PP. 626-627",
     "database_identifiers": "ChEMBL:CHEMBL1082; Target:CHEMBL2354204"
   },
@@ -100,6 +121,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:17131625; PubMed:17258197; Wikipedia:Aspirin#Mechanism_of_action",
     "database_identifiers": "ChEMBL:CHEMBL25; Target:CHEMBL2094253"
   },
@@ -113,6 +137,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=03dc50f9-c7bd-4c0c-8bbb-c1216ec90c95",
     "database_identifiers": "ChEMBL:CHEMBL820; Target:CHEMBL2311221"
   },
@@ -126,6 +153,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:15208697; PubMed:23205958",
     "database_identifiers": "ChEMBL:CHEMBL108; Target:CHEMBL2331043"
   },
@@ -139,6 +169,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=1315f89d-f530-4dff-98e5-27d51617d4a1",
     "database_identifiers": "ChEMBL:CHEMBL803; Target:CHEMBL2311221"
   },
@@ -152,6 +185,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=1315f89d-f530-4dff-98e5-27d51617d4a1",
     "database_identifiers": "ChEMBL:CHEMBL803; Target:CHEMBL2311222"
   },
@@ -165,6 +201,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=1315f89d-f530-4dff-98e5-27d51617d4a1",
     "database_identifiers": "ChEMBL:CHEMBL803; Target:CHEMBL2363042"
   },
@@ -178,6 +217,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:16891588; PubMed:16956592; PubMed:16971495",
     "database_identifiers": "ChEMBL:CHEMBL384467; Target:CHEMBL2034"
   },
@@ -191,6 +233,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "FDA:label/2015/022200s015s016s017s018lbl.pdf",
     "database_identifiers": "ChEMBL:CHEMBL414357; Target:CHEMBL1784"
   },
@@ -204,6 +249,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=4906457e-30ad-4da7-b3ac-bb9e6651a670#nlm34090-1",
     "database_identifiers": "ChEMBL:CHEMBL596; Target:CHEMBL233"
   },
@@ -217,6 +265,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "FDA:label/2012/203388lbl.pdf",
     "database_identifiers": "ChEMBL:CHEMBL473417; Target:CHEMBL5971"
   },
@@ -230,6 +281,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=8fbde87b-d0d9-4a62-b8a3-9320cbb727a5; PubMed:21826146; PubMed:22293240",
     "database_identifiers": "ChEMBL:CHEMBL493287"
   },
@@ -243,6 +297,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=740e054b-faac-7c27-f06d-a56efb699355; PubMed:23115527",
     "database_identifiers": "ChEMBL:CHEMBL467; Target:CHEMBL2095215"
   },
@@ -256,6 +313,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "ISBN:0443-059748 PP. 229; Wikipedia:Ibuprofen",
     "database_identifiers": "ChEMBL:CHEMBL521; Target:CHEMBL2094253"
   },
@@ -269,6 +329,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:20436884",
     "database_identifiers": "ChEMBL:CHEMBL547; Target:CHEMBL2363069"
   },
@@ -282,6 +345,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "FDA:label/2017/209112s000lbl.pdf",
     "database_identifiers": "ChEMBL:CHEMBL196"
   },
@@ -295,6 +361,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
     "database_identifiers": "ChEMBL:CHEMBL4084119; Target:CHEMBL1784"
   },
@@ -308,6 +377,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=185181e3-c004-4d61-b992-5df94fe57a90",
     "database_identifiers": "ChEMBL:CHEMBL127; Target:CHEMBL2354204"
   },
@@ -321,6 +393,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=9ab8ce16-f7de-41d4-a4c8-1c742621b6d5",
     "database_identifiers": "ChEMBL:CHEMBL34259; Target:CHEMBL202"
   },
@@ -334,6 +409,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:17521299; PubMed:17604186; PubMed:17607546; PubMed:17612049",
     "database_identifiers": "ChEMBL:CHEMBL1200806; Target:CHEMBL2094253"
   },
@@ -347,6 +425,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=2)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "Other:http://cancerres.aacrjournals.org/content/64/7_Supplement/925.1; PubMed:15573115",
     "database_identifiers": "ChEMBL:CHEMBL507361; Target:CHEMBL3587"
   },
@@ -360,6 +441,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=2)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "Other:http://cancerres.aacrjournals.org/content/64/7_Supplement/925.1; PubMed:15573115",
     "database_identifiers": "ChEMBL:CHEMBL507361; Target:CHEMBL2964"
   },
@@ -373,6 +457,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=4de55a80-67d6-42c0-a6fc-57b89400c5b3; Wikipedia:Pediculicide; Wikipedia:Permethrin; Wikipedia:Pyrethroid",
     "database_identifiers": "ChEMBL:CHEMBL1525; Target:CHEMBL2362985"
   },
@@ -386,6 +473,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "FDA:label/2016/008762s055,010151s042lbl.pdf; PubMed:15208697; PubMed:23205958",
     "database_identifiers": "ChEMBL:CHEMBL16; Target:CHEMBL2331043"
   },
@@ -399,6 +489,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:10637364; PubMed:16402123",
     "database_identifiers": "ChEMBL:CHEMBL526; Target:CHEMBL2093872"
   },
@@ -412,6 +505,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "FDA:label/2015/006188s024lbl.pdf; PubMed:21851752; Wikipedia:Propylthiouracil",
     "database_identifiers": "ChEMBL:CHEMBL1518; Target:CHEMBL1839"
   },
@@ -425,6 +521,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:8641212; Wikipedia:Iodothyronine_deiodinase; Wikipedia:Propylthiouracil",
     "database_identifiers": "ChEMBL:CHEMBL1518; Target:CHEMBL2019"
   },
@@ -438,6 +537,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=b6b45969-a64a-4ce3-b3b6-157d2568a301",
     "database_identifiers": "ChEMBL:CHEMBL38; Target:CHEMBL2363069"
   },
@@ -451,6 +553,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:22552008; PubMed:25043012",
     "database_identifiers": "ChEMBL:CHEMBL468; Target:CHEMBL3833061"
   },
@@ -464,6 +569,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=51452b31-ff68-4e0c-b982-c15502ebf1d3#nlm34090-1; Wikipedia:Thyroid_hormone; Wikipedia:Thyroid_hormone_receptor",
     "database_identifiers": "ChEMBL:CHEMBL1544; Target:CHEMBL2111462"
   },
@@ -477,6 +585,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "PubMed:10812195",
     "database_identifiers": "ChEMBL:CHEMBL109; Target:CHEMBL1911"
   },
@@ -490,6 +601,9 @@
     "supporting_evidence": "ChEMBL curated mechanism (direct_interaction=1, max_phase=4)",
     "evidence_source": "ChEMBL",
     "confidence": "HIGH",
+    "scientific_feature_eligibility": "ELIGIBLE",
+    "model_input_allowed": true,
+    "quarantine_reason": null,
     "literature_references": "DailyMed:setid=0f943869-41a2-4f7e-943d-dd8c17996dd8#nlm34090-1; Wikipedia:Estrogen_receptor",
     "database_identifiers": "ChEMBL:CHEMBL135; Target:CHEMBL206"
   }
