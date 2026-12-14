@@ -1,0 +1,146 @@
+[
+  {
+    "canonical_compound_id": "2_butoxypropanoic_acid_2bpa",
+    "original_name": "2-Butoxypropanoic acid (2BPA)",
+    "chemical_class": "ORGANIC_SMALL_MOLECULE",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "comptox_dtxsid; chembl_id",
+    "reason": "Standard organic small molecule."
+  },
+  {
+    "canonical_compound_id": "arsenic",
+    "original_name": "Arsenic",
+    "chemical_class": "METAL_OR_INORGANIC",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "descriptors; morgan_fingerprint",
+    "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
+  },
+  {
+    "canonical_compound_id": "cadmium",
+    "original_name": "Cadmium",
+    "chemical_class": "METAL_OR_INORGANIC",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "descriptors; morgan_fingerprint",
+    "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
+  },
+  {
+    "canonical_compound_id": "dg",
+    "original_name": "DG",
+    "chemical_class": "UNRESOLVED_OR_AMBIGUOUS",
+    "resolution_status": "UNRESOLVED",
+    "missing_or_unsupported": "pubchem_cid; cas_rn; comptox_dtxsid; chembl_id; smiles; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: unresolved or ambiguous chemical identity."
+  },
+  {
+    "canonical_compound_id": "exenatide",
+    "original_name": "Exenatide",
+    "chemical_class": "PEPTIDE_OR_BIOLOGIC",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "comptox_dtxsid; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: peptide/biologic macromolecule; use sequence/biologic features instead."
+  },
+  {
+    "canonical_compound_id": "ficoll_400",
+    "original_name": "Ficoll 400",
+    "chemical_class": "POLYMER_OR_MACROMOLECULE",
+    "resolution_status": "UNRESOLVED",
+    "missing_or_unsupported": "pubchem_cid; cas_rn; comptox_dtxsid; chembl_id; smiles; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: polymer/macromolecule without fixed small-molecule structure."
+  },
+  {
+    "canonical_compound_id": "glucosamine",
+    "original_name": "Glucosamine",
+    "chemical_class": "ORGANIC_SMALL_MOLECULE",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "comptox_dtxsid",
+    "reason": "Standard organic small molecule."
+  },
+  {
+    "canonical_compound_id": "glycogen",
+    "original_name": "Glycogen",
+    "chemical_class": "POLYMER_OR_MACROMOLECULE",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "chembl_id; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: polymer/macromolecule without fixed small-molecule structure."
+  },
+  {
+    "canonical_compound_id": "lead_acetate",
+    "original_name": "Lead acetate",
+    "chemical_class": "METAL_OR_INORGANIC",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "chembl_id; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
+  },
+  {
+    "canonical_compound_id": "liraglutide",
+    "original_name": "Liraglutide",
+    "chemical_class": "PEPTIDE_OR_BIOLOGIC",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "descriptors; morgan_fingerprint",
+    "reason": "Not applicable: peptide/biologic macromolecule; use sequence/biologic features instead."
+  },
+  {
+    "canonical_compound_id": "maneb",
+    "original_name": "Maneb",
+    "chemical_class": "ORGANOMETALLIC",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "comptox_dtxsid; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: organometallic/coordination species; standard organic parameterization unreliable."
+  },
+  {
+    "canonical_compound_id": "manganese",
+    "original_name": "Manganese",
+    "chemical_class": "METAL_OR_INORGANIC",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "chembl_id; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid."
+  },
+  {
+    "canonical_compound_id": "methylmercury",
+    "original_name": "Methylmercury",
+    "chemical_class": "ORGANOMETALLIC",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "chembl_id; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: organometallic/coordination species; standard organic parameterization unreliable."
+  },
+  {
+    "canonical_compound_id": "monosodium_glutamate",
+    "original_name": "Monosodium glutamate",
+    "chemical_class": "SALT_OR_IONIC_ORGANIC",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "comptox_dtxsid",
+    "reason": "Salt/ionic organic form with counterion (NC(CCC(=O)[O-])C(=O)O; O; [Na+]); parent standardized."
+  },
+  {
+    "canonical_compound_id": "peg_3350",
+    "original_name": "PEG 3350",
+    "chemical_class": "POLYMER_OR_MACROMOLECULE",
+    "resolution_status": "UNRESOLVED",
+    "missing_or_unsupported": "pubchem_cid; cas_rn; comptox_dtxsid; chembl_id; smiles; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: polymer/macromolecule without fixed small-molecule structure."
+  },
+  {
+    "canonical_compound_id": "pvp_polyvinylpyrrolidone",
+    "original_name": "PVP (polyvinylpyrrolidone)",
+    "chemical_class": "POLYMER_OR_MACROMOLECULE",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "descriptors; morgan_fingerprint",
+    "reason": "Not applicable: polymer/macromolecule without fixed small-molecule structure."
+  },
+  {
+    "canonical_compound_id": "semaglutide",
+    "original_name": "Semaglutide",
+    "chemical_class": "PEPTIDE_OR_BIOLOGIC",
+    "resolution_status": "RESOLVED",
+    "missing_or_unsupported": "chembl_id; descriptors; morgan_fingerprint",
+    "reason": "Not applicable: peptide/biologic macromolecule; use sequence/biologic features instead."
+  },
+  {
+    "canonical_compound_id": "vincristine",
+    "original_name": "Vincristine",
+    "chemical_class": "ORGANIC_SMALL_MOLECULE",
+    "resolution_status": "PARTIALLY_RESOLVED",
+    "missing_or_unsupported": "comptox_dtxsid",
+    "reason": "Standard organic small molecule."
+  }
+]

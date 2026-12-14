@@ -1,0 +1,119 @@
+"""Scientific governance guards for Stage 8E chemical characterization."""
+
+from __future__ import annotations
+
+import re
+from typing import Iterable
+
+from src.chemical_characterization.models import ChemicalCategory
+
+# Outcome/label fields that MUST NEVER appear in predictive feature matrices.
+FORBIDDEN_LEAKAGE_COLUMNS: frozenset[str] = frozenset(
+    {
+        "dnt_label",
+        "dnt_outcome_label",
+        "dnt_classification",
+        "label_confidence",
+        "dnt_label_confidence",
+        "oecd_377_reference_class",
+        "dnt_evidence_sources",
+        "dnt_evidence_source",
+        "dnt_evidence_url",
+        "toxicity_classification",
+        "single_chemical_training_eligible",
+    }
+)
+
+APPLICABLE_ORGANIC_CATEGORIES: frozenset[ChemicalCategory] = frozenset(
+    {
+        ChemicalCategory.ORGANIC_SMALL_MOLECULE,
+        ChemicalCategory.SALT_OR_IONIC_ORGANIC,
+    }
+)
+
+MASS_CONCENTRATION_TO_G_PER_L: dict[str, float] = {
+    "g/l": 1.0,
+    "mg/ml": 1.0,
+    "mg/l": 1e-3,
+    "ug/ml": 1e-3,
+    "µg/ml": 1e-3,
+    "ug/l": 1e-6,
+    "µg/l": 1e-6,
+    "ng/ml": 1e-6,
+}
+
+MOLAR_TO_UM: dict[str, float] = {
+    "m": 1e6,
+    "mol/l": 1e6,
+    "mm": 1e3,
+    "mmol/l": 1e3,
+    "um": 1.0,
+    "µm": 1.0,
+    "umol/l": 1.0,
+    "µmol/l": 1.0,
+    "nm": 1e-3,
+    "nmol/l": 1e-3,
+    "pm": 1e-6,
+}
+
+
+def canonicalize_compound_key(name: str) -> str:
+    """Create a stable canonical compound identifier from a compound name."""
+    cleaned = re.sub(r"[^a-z0-9]+", "_", name.strip().lower()).strip("_")
+    return cleaned or "unknown_compound"
+
+
+def validate_cas_check_digit(cas: str) -> bool:
+    """Validate CAS Registry Number format and check digit."""
+    m = re.fullmatch(r"(\d{2,7})-(\d{2})-(\d)", cas.strip())
+    if not m:
+        return False
+    digits = m.group(1) + m.group(2)
+    check = int(m.group(3))
+    total = sum(int(d) * (idx + 1) for idx, d in enumerate(reversed(digits)))
+    return (total % 10) == check
+
+
+def can_compute_organic_descriptors(category: ChemicalCategory | str) -> tuple[bool, str]:
+    """Determine whether conventional RDKit small-molecule descriptors/fingerprints apply."""
+    cat = ChemicalCategory(category) if not isinstance(category, ChemicalCategory) else category
+    if cat in APPLICABLE_ORGANIC_CATEGORIES:
+        return True, f"Applicable: {cat.value} has defined organic small-molecule structure."
+    reasons = {
+        ChemicalCategory.METAL_OR_INORGANIC: "Not applicable: metal/inorganic species; conventional organic QSAR descriptors invalid.",
+        ChemicalCategory.ORGANOMETALLIC: "Not applicable: organometallic/coordination species; standard organic parameterization unreliable.",
+        ChemicalCategory.POLYMER_OR_MACROMOLECULE: "Not applicable: polymer/macromolecule without fixed small-molecule structure.",
+        ChemicalCategory.PEPTIDE_OR_BIOLOGIC: "Not applicable: peptide/biologic macromolecule; use sequence/biologic features instead.",
+        ChemicalCategory.MIXTURE: "Not applicable: multi-component mixture without single-structure representation.",
+        ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS: "Not applicable: unresolved or ambiguous chemical identity.",
+    }
+    return False, reasons.get(cat, f"Not applicable: {cat.value}.")
+
+
+def assert_no_label_leakage(columns: Iterable[str], context: str = "feature matrix") -> None:
+    """Raise ValueError if any DNT outcome/label column appears in predictive feature outputs."""
+    col_set = {str(c).strip().lower() for c in columns}
+    leaked = sorted(col_set & FORBIDDEN_LEAKAGE_COLUMNS)
+    if leaked:
+        raise ValueError(f"DNT label leakage detected in {context}: {leaked}")
+
+
+def convert_concentration_to_um(
+    value: float | None,
+    unit: str | None,
+    mw_tested_form: float | None,
+    tested_form_verified: bool,
+) -> tuple[float | None, str]:
+    """Convert concentration to micromolar (uM) ONLY when units and tested-form MW are verified."""
+    if value is None or not unit:
+        return None, "missing_value_or_unit"
+    u = unit.strip().lower()
+    if u in MOLAR_TO_UM:
+        return float(value) * MOLAR_TO_UM[u], "direct_molar_conversion"
+    if u in MASS_CONCENTRATION_TO_G_PER_L:
+        if not tested_form_verified or mw_tested_form is None or mw_tested_form <= 0:
+            return None, "blocked_unverified_tested_form_or_mw"
+        g_per_l = float(value) * MASS_CONCENTRATION_TO_G_PER_L[u]
+        um = (g_per_l / float(mw_tested_form)) * 1e6
+        return um, "converted_via_verified_tested_form_mw"
+    return None, f"unsupported_unit:{unit}"

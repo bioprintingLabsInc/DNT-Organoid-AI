@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-12-14T02:17:45.951898+00:00",
+  "total_candidate_chemicals": 119,
+  "resolved_identities": 110,
+  "partially_resolved_identities": 6,
+  "unresolved_identities": 3,
+  "valid_molecular_descriptors": 105,
+  "valid_molecular_fingerprints": 105,
+  "chemicals_with_supported_targets": 30,
+  "total_target_mechanism_records": 38,
+  "category_breakdown": {
+    "ORGANIC_SMALL_MOLECULE": 102,
+    "SALT_OR_IONIC_ORGANIC": 3,
+    "METAL_OR_INORGANIC": 4,
+    "UNRESOLVED_OR_AMBIGUOUS": 1,
+    "PEPTIDE_OR_BIOLOGIC": 3,
+    "POLYMER_OR_MACROMOLECULE": 4,
+    "ORGANOMETALLIC": 2
+  },
+  "contrast_mapping_summary": {
+    "total_register_contrasts": 271,
+    "active_accepted_contrasts": 249,
+    "active_contrasts_with_chemical_descriptors": 223,
+    "active_contrasts_transcriptomics_only_fallback": 26
+  }
+}

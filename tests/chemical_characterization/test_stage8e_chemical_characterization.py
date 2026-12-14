@@ -1,0 +1,184 @@
+"""Unit, scientific governance, and integration tests for Stage 8E."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from src.chemical_characterization.descriptors import (
+    compute_descriptors_for_identity,
+    compute_morgan_fingerprint_for_identity,
+    standardize_smiles_with_rdkit,
+    tanimoto_similarity,
+)
+from src.chemical_characterization.governance import (
+    assert_no_label_leakage,
+    can_compute_organic_descriptors,
+    canonicalize_compound_key,
+    convert_concentration_to_um,
+    validate_cas_check_digit,
+)
+from src.chemical_characterization.models import ChemicalCategory, ChemicalIdentityRecord
+from src.chemical_characterization.pipeline import run_stage8e
+
+
+STAGE8E_OUT = Path("docs/results/stage8e")
+
+
+def test_cas_check_digit_validation() -> None:
+    assert validate_cas_check_digit("99-66-1") is True  # Valproic acid
+    assert validate_cas_check_digit("80-05-7") is True  # Bisphenol A
+    assert validate_cas_check_digit("99-66-9") is False
+    assert validate_cas_check_digit("not-a-cas") is False
+
+
+def test_descriptor_and_fingerprint_reproducibility_and_tanimoto() -> None:
+    ident_dep = ChemicalIdentityRecord(
+        canonical_compound_id="diethyl_phthalate",
+        original_name="Diethyl phthalate",
+        standardized_name="Diethyl phthalate",
+        canonical_smiles="CCOC(=O)c1ccccc1C(=O)OCC",
+        isomeric_smiles="CCOC(=O)c1ccccc1C(=O)OCC",
+        parent_canonical_smiles="CCOC(=O)c1ccccc1C(=O)OCC",
+        chemical_class=ChemicalCategory.ORGANIC_SMALL_MOLECULE.value,
+    )
+    ident_dprp = ChemicalIdentityRecord(
+        canonical_compound_id="dipropyl_phthalate",
+        original_name="Dipropyl phthalate",
+        standardized_name="Dipropyl phthalate",
+        canonical_smiles="CCCOC(=O)c1ccccc1C(=O)OCCC",
+        isomeric_smiles="CCCOC(=O)c1ccccc1C(=O)OCCC",
+        parent_canonical_smiles="CCCOC(=O)c1ccccc1C(=O)OCCC",
+        chemical_class=ChemicalCategory.ORGANIC_SMALL_MOLECULE.value,
+    )
+    ident_vpa = ChemicalIdentityRecord(
+        canonical_compound_id="valproic_acid",
+        original_name="Valproic acid",
+        standardized_name="Valproic acid",
+        canonical_smiles="CCCC(CCC)C(=O)O",
+        isomeric_smiles="CCCC(CCC)C(=O)O",
+        parent_canonical_smiles="CCCC(CCC)C(=O)O",
+        chemical_class=ChemicalCategory.ORGANIC_SMALL_MOLECULE.value,
+    )
+
+    d1 = compute_descriptors_for_identity(ident_dep)
+    d2 = compute_descriptors_for_identity(ident_dep)
+    assert d1 == d2
+    assert d1.descriptors_applicable is True
+    assert d1.property_source == "COMPUTATIONAL_RDKIT"
+    assert d1.heavy_atom_count == 16
+
+    fp_dep_1 = compute_morgan_fingerprint_for_identity(ident_dep)
+    fp_dep_2 = compute_morgan_fingerprint_for_identity(ident_dep)
+    fp_dprp = compute_morgan_fingerprint_for_identity(ident_dprp)
+    fp_vpa = compute_morgan_fingerprint_for_identity(ident_vpa)
+
+    assert fp_dep_1.bit_vector == fp_dep_2.bit_vector
+    assert fp_dep_1.nbits == 2048
+    assert fp_dep_1.radius == 2
+    assert fp_dep_1.include_chirality is True
+
+    sim_self = tanimoto_similarity(fp_dep_1.bit_vector, fp_dep_2.bit_vector)
+    sim_analog = tanimoto_similarity(fp_dep_1.bit_vector, fp_dprp.bit_vector)
+    sim_unrelated = tanimoto_similarity(fp_dep_1.bit_vector, fp_vpa.bit_vector)
+    assert sim_self == pytest.approx(1.0)
+    assert sim_analog > sim_unrelated
+
+
+def test_salt_and_stereoisomer_separation() -> None:
+    # Sodium valproate salt vs parent valproic acid
+    std = standardize_smiles_with_rdkit("CCCC(CCC)C(=O)[O-].[Na+]")
+    assert std["valid"] is True
+    assert std["has_multiple_frags"] is True
+    assert std["parent_canonical_smiles"] == "CCCC(CCC)C(=O)O"
+    assert "[Na+]" in (std["salt_or_counterion"] or "")
+
+    # Stereoisomer note
+    iso = standardize_smiles_with_rdkit("C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O")
+    assert iso["valid"] is True
+    assert iso["stereoisomer_note"] == "defined_stereochemistry"
+
+
+def test_metals_polymers_biologics_and_ambiguous_blocked() -> None:
+    for cat in (
+        ChemicalCategory.METAL_OR_INORGANIC,
+        ChemicalCategory.ORGANOMETALLIC,
+        ChemicalCategory.POLYMER_OR_MACROMOLECULE,
+        ChemicalCategory.PEPTIDE_OR_BIOLOGIC,
+        ChemicalCategory.MIXTURE,
+        ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS,
+    ):
+        ok, _ = can_compute_organic_descriptors(cat)
+        assert ok is False
+
+
+def test_concentration_conversion_governance() -> None:
+    # Blocked when tested form is unverified
+    val, status = convert_concentration_to_um(10.0, "ug/mL", mw_tested_form=144.21, tested_form_verified=False)
+    assert val is None
+    assert status == "blocked_unverified_tested_form_or_mw"
+
+    # Allowed when tested form and MW are verified
+    val_ok, status_ok = convert_concentration_to_um(144.21, "ug/mL", mw_tested_form=144.21, tested_form_verified=True)
+    assert val_ok == pytest.approx(1000.0)
+    assert status_ok == "converted_via_verified_tested_form_mw"
+
+
+def test_no_label_leakage_guard() -> None:
+    assert_no_label_leakage(["canonical_compound_id", "molecular_weight", "logp"], context="test")
+    with pytest.raises(ValueError, match="DNT label leakage detected"):
+        assert_no_label_leakage(["canonical_compound_id", "dnt_label"], context="test")
+
+
+def test_unseen_chemical_and_api_failure_graceful_fallback(tmp_path: Path) -> None:
+    res = run_stage8e(
+        chemicals=["Valproic acid", "UNSEEN_NONEXISTENT_CHEMICAL_XYZ_999"],
+        output_dir=tmp_path / "stage8e_unseen",
+        cache_dir=Path("data/cache/stage8e"),
+        offline_only=True,
+    )
+    assert res.total_chemicals == 2
+    assert res.valid_descriptors_count == 1
+    assert res.unresolved_count == 1
+
+
+def test_duplicate_detection_via_parent_inchikey(tmp_path: Path) -> None:
+    res = run_stage8e(
+        chemicals=["Valproic acid", "2-Propylpentanoic acid"],
+        output_dir=tmp_path / "stage8e_dup",
+        cache_dir=tmp_path / "cache_dup",
+        offline_only=False,
+    )
+    id_df = pd.read_csv(res.artifacts["identity_csv"])
+    dups = id_df[id_df["is_duplicate_of"].notna()]
+    assert len(dups) == 1
+
+
+def test_generated_stage8e_deliverables_and_contrast_mapping() -> None:
+    assert (STAGE8E_OUT / "chemical_identity_registry.csv").exists()
+    assert (STAGE8E_OUT / "molecular_descriptor_matrix.csv").exists()
+    assert (STAGE8E_OUT / "molecular_fingerprint_matrix.csv").exists()
+    assert (STAGE8E_OUT / "chemical_target_mechanism_registry.csv").exists()
+    assert (STAGE8E_OUT / "compound_to_experimental_contrast_mapping.csv").exists()
+
+    cov = json.loads((STAGE8E_OUT / "chemical_feature_coverage_report.json").read_text(encoding="utf-8"))
+    assert cov["total_candidate_chemicals"] == 119
+    assert cov["valid_molecular_descriptors"] == 105
+    assert cov["valid_molecular_fingerprints"] == 105
+    assert cov["contrast_mapping_summary"]["total_register_contrasts"] == 271
+    assert cov["contrast_mapping_summary"]["active_accepted_contrasts"] == 249
+
+    desc_df = pd.read_csv(STAGE8E_OUT / "molecular_descriptor_matrix.csv")
+    fp_df = pd.read_csv(STAGE8E_OUT / "molecular_fingerprint_matrix.csv")
+    assert_no_label_leakage(desc_df.columns, "generated_descriptor_matrix")
+    assert_no_label_leakage(fp_df.columns, "generated_fingerprint_matrix")
+
+    map_df = pd.read_csv(STAGE8E_OUT / "compound_to_experimental_contrast_mapping.csv")
+    # Case-insensitive normalization bridges Valproic Acid & L-ascorbic acid (Vitamin C)
+    vpa_rows = map_df[map_df["canonical_compound_id"] == canonicalize_compound_key("Valproic Acid")]
+    assert not vpa_rows.empty
+    assert bool(vpa_rows["matched_stage8e_chemical"].all()) is True
+    assert bool(vpa_rows["chemical_descriptors_available"].all()) is True

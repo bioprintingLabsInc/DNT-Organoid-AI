@@ -1,0 +1,120 @@
+canonical_compound_id,original_name,standardized_name,chemical_class,resolution_status,has_pubchem_cid,has_cas_rn,has_dtxsid,has_chembl_id,has_smiles,has_inchikey,descriptors_applicable,fingerprint_applicable,n_targets_found,is_duplicate_of,api_errors,resolution_notes
+2_6_di_tert_butylphenol_dtbp,"2,6-Di-tert-butylphenol (DTBP)","2,6-Di-tert-butylphenol",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+2_butoxypropanoic_acid_2bpa,2-Butoxypropanoic acid (2BPA),2-Butoxypropanoic acid,ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,True,True,False,False,True,True,True,True,0,,,Standard organic small molecule.
+2_imidazolidinethione,2-Imidazolidinethione,Ethylenethiourea,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+4_hydroxy_tamoxifen,4-hydroxy-tamoxifen,4'-Hydroxytamoxifen,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,False,True,True,True,True,0,,,Standard organic small molecule.
+5_fluorouracil,5-Fluorouracil,5-Fluorouracil,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,3,,,Standard organic small molecule.
+acetaminophen,Acetaminophen,Acetaminophen,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,3,,,Standard organic small molecule.
+acetamiprid_ace,Acetamiprid (ACE),N-((6-Chloro-3-pyridinyl)methyl)-N'-cyano-N-methylethanimidamide,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+acrylamide,Acrylamide,Acrylamide,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+amiodarone,Amiodarone,Amiodarone,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+amoxicillin,Amoxicillin,Amoxicillin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+amprolium,Amprolium,Amprolium,SALT_OR_IONIC_ORGANIC,RESOLVED,True,True,True,True,True,True,True,True,0,,,Salt/ionic organic form with counterion ([Cl-]); parent standardized.
+antioxidant_168_ao168,Antioxidant 168 (AO168),"Tris(2,4-di-tert-butylphenyl) phosphite",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,False,True,True,True,True,0,,,Standard organic small molecule.
+antioxidant_2246_ao2246,Antioxidant 2246 (AO2246),"2,2'-Methylenebis(4-methyl-6-tert-butylphenol)",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+arabinose,Arabinose,L-Arabinose,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+arsenic,Arsenic,Arsenic,METAL_OR_INORGANIC,RESOLVED,True,True,True,True,True,True,False,False,0,,,Metalloid/inorganic arsenic exposure; conventional organic QSAR descriptors not applicable.
+aspirin,Aspirin,Aspirin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+bht_cho,BHT-CHO,"3,5-Di-tert-butyl-4-hydroxybenzaldehyde",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+bht_cooh,BHT-COOH,"3,5-Di-tert-butyl-4-hydroxybenzoic acid",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+bht_quinol,BHT-quinol,"2,6-Di(tert-butyl)-4-hydroxy-4-methyl-2,5-cyclohexadien-1-one",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,False,True,True,True,True,0,,,Standard organic small molecule.
+bht_quinone_bht_q,BHT-quinone (BHT-Q),"2,6-Di-t-butyl-p-benzoquinone",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+bmaa,BMAA,beta-(N-Methylamino)-L-alanine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+benzene,Benzene,Benzene,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+bioallethrin,Bioallethrin,Bioallethrin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+bisindolylmaleimide_i,Bisindolylmaleimide I,"3-(1-(3-(Dimethylamino)propyl)-1H-indol-3-yl)-4-(1H-indol-3-yl)-1H-pyrrole-2,5-dione",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+bisphenol_a,Bisphenol A,Bisphenol A,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+busulfan,Busulfan,Busulfan,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+butylated_hydroxyanisole_bha,Butylated hydroxyanisole (BHA),Butylated Hydroxyanisole,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+butylated_hydroxytoluene_bht,Butylated hydroxytoluene (BHT),"2,6-Di-tert-butyl-4-methylphenol",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+chir99021,CHIR99021,Laduviglusib,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+cadmium,Cadmium,Cadmium,METAL_OR_INORGANIC,RESOLVED,True,True,True,True,True,True,False,False,0,,,Heavy metal cadmium exposure; conventional organic QSAR descriptors not applicable.
+carbamazepine,Carbamazepine,Carbamazepine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+carbenicillin,Carbenicillin,Carbenicillin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+cefepime,Cefepime,Cefepime,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+chlorpyrifos,Chlorpyrifos,Chlorpyrifos,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+cholesterol,Cholesterol,Cholesterol,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+cocaine,Cocaine,Cocaine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+cyclopamine,Cyclopamine,Cyclopamine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+cycloxaprid_cyc,Cycloxaprid (CYC),Cycloxaprid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+cytarabine_ara_c,Cytarabine (Ara-C),Cytarabine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,3,,,Standard organic small molecule.
+deab_n_n_diethylaminobenzaldehyde,"DEAB (N,N-diethylaminobenzaldehyde)",4-(Diethylamino)benzaldehyde,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+dg,DG,,UNRESOLVED_OR_AMBIGUOUS,UNRESOLVED,False,False,False,False,False,False,False,False,0,,,Abbreviation 'DG' in GSE213302 metadata is ambiguous without verified full chemical name in source publication.
+dexamethasone,Dexamethasone,Dexamethasone,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+diazinon,Diazinon,Diazinon,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+diethyl_phthalate_dep,Diethyl phthalate (DEP),Diethyl Phthalate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+dioxin,Dioxin,"2,3,7,8-Tetrachlorodibenzo-P-Dioxin",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+dipentyl_phthalate_dpp,Dipentyl phthalate (DPP),Dipentyl phthalate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+diphenhydramine,Diphenhydramine,Diphenhydramine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+dipropyl_phthalate_dprp,Dipropyl phthalate (DPrP),Dipropyl phthalate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+dolutegravir,Dolutegravir,Dolutegravir,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+dopamine,Dopamine,Dopamine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+doxycycline,Doxycycline,"4-(Dimethylamino)-1,5,10,11,12a-pentahydroxy-6-methyl-3,12-dioxo-3,4,4a,5,5a,6,12,12a-octahydrotetracene-2-carboximidic acid",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,False,True,True,True,True,0,,,Standard organic small molecule.
+exenatide,Exenatide,Exenatide,PEPTIDE_OR_BIOLOGIC,PARTIALLY_RESOLVED,True,True,False,True,True,True,False,False,1,,,39-amino-acid GLP-1 receptor agonist peptide biologic.
+fentanyl,Fentanyl,Fentanyl,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+ficoll_400,Ficoll 400,,POLYMER_OR_MACROMOLECULE,UNRESOLVED,False,False,False,False,False,False,False,False,0,,,Polysaccharide copolymer (~400 kDa); no single fixed small-molecule structure.
+fluoxetine,Fluoxetine,Fluoxetine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+fructose,Fructose,D-Fructose,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+gbr_12909,GBR 12909,Vanoxerine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+gdc_0449,GDC-0449,Vismodegib,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+glucosamine,Glucosamine,D-Glucosamine,ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,True,True,False,True,True,True,True,True,1,,,Standard organic small molecule.
+glycerol,Glycerol,Glycerol,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+glycogen,Glycogen,Glycogen,POLYMER_OR_MACROMOLECULE,RESOLVED,True,True,True,False,True,True,False,False,0,,,Branched glucose polysaccharide polymer; no single fixed small-molecule structure.
+glyphosate,Glyphosate,Glyphosate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+hydroxyurea,Hydroxyurea,Hydroxyurea,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+ibuprofen,Ibuprofen,"Ibuprofen, (+-)-",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+imidacloprid_imi,Imidacloprid (IMI),Imidacloprid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+imidaclothiz_imz,Imidaclothiz (IMZ),Imidaclothiz,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+isotretinoin,Isotretinoin,Isotretinoin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+k252a,K252a,K252a,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+kainate,Kainate,alpha-Kainic acid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+l_741_626,"L-741,626","L-741,626",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+l_ascorbic_acid_vitamin_c,L-ascorbic acid (vitamin C),L-Ascorbic Acid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+l_phenylalanine,L-phenylalanine,L-Phenylalanine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+lde225,LDE225,Sonidegib,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+lactose,Lactose,beta-Lactose,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,False,True,True,True,True,0,,,Standard organic small molecule.
+lead_acetate,Lead acetate,Lead diacetate,METAL_OR_INORGANIC,RESOLVED,True,True,True,False,True,True,False,False,0,,,Inorganic/metal salt (lead acetate); conventional organic QSAR descriptors not applicable.
+liraglutide,Liraglutide,Liraglutide,PEPTIDE_OR_BIOLOGIC,RESOLVED,True,True,True,True,True,True,False,False,1,,,Acylated GLP-1 analogue peptide biologic.
+maltose,Maltose,Maltose,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+maneb,Maneb,Maneb,ORGANOMETALLIC,PARTIALLY_RESOLVED,True,True,False,True,True,True,False,False,0,,,Polymeric organomanganese dithiocarbamate fungicide; standard small-molecule organic parameterization unreliable.
+manganese,Manganese,Manganese,METAL_OR_INORGANIC,RESOLVED,True,True,True,False,True,True,False,False,0,,,Transition metal manganese exposure; conventional organic QSAR descriptors not applicable.
+meropenem,Meropenem,Meropenem,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+methadone,Methadone,Methadone,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+methamphetamine,Methamphetamine,Methamphetamine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+methotrexate,Methotrexate,Methotrexate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+methylmercury,Methylmercury,Methyl mercury,ORGANOMETALLIC,RESOLVED,True,True,True,False,True,True,False,False,0,,,Organometallic mercury compound; standard organic parameterization unreliable.
+monosodium_glutamate,Monosodium glutamate,Monosodium Glutamate,SALT_OR_IONIC_ORGANIC,PARTIALLY_RESOLVED,True,True,False,True,True,True,True,True,0,,,Salt/ionic organic form with counterion (NC(CCC(=O)[O-])C(=O)O; O; [Na+]); parent standardized.
+montelukast,Montelukast,Montelukast,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+naproxen_sodium,Naproxen sodium,Naproxen Sodium,SALT_OR_IONIC_ORGANIC,RESOLVED,True,True,True,True,True,True,True,True,1,,,Salt/ionic organic form with counterion (COc1ccc2cc(C(C)C(=O)[O-])ccc2c1; [Na+]); parent standardized.
+okadaic_acid,Okadaic acid,Okadaic Acid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+oleic_acid,Oleic acid,Oleic Acid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+ouabain,Ouabain,Ouabain,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+pd0325901,PD0325901,"N-((2R)-2,3-Dihydroxypropoxy)-3,4-difluoro-2-((2-fluoro-4-iodophenyl)amino)benzamide",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,2,,,Standard organic small molecule.
+pd166866,PD166866,PD-166866,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+peg_3350,PEG 3350,,POLYMER_OR_MACROMOLECULE,UNRESOLVED,False,False,False,False,False,False,False,False,0,,,Polyethylene glycol polymer (~3350 Da average MW); no single fixed small-molecule structure.
+pvp_polyvinylpyrrolidone,PVP (polyvinylpyrrolidone),N-vinyl-2-pyrrolidone,POLYMER_OR_MACROMOLECULE,RESOLVED,True,True,True,True,True,True,False,False,0,,,Polyvinylpyrrolidone polymer; no single fixed small-molecule structure.
+permethrin,Permethrin,Permethrin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+phenytoin,Phenytoin,Phenytoin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+propofol,Propofol,Propofol,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+propylene_glycol_butyl_ether_pgbe,Propylene glycol butyl ether (PGBE),n-Butoxy-2-propanol,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+propylthiouracil,Propylthiouracil,Propylthiouracil,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,2,,,Standard organic small molecule.
+resveratrol,Resveratrol,Resveratrol,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+retinoic_acid_all_trans,Retinoic acid (all-trans),Retinoic Acid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+rotenone,Rotenone,Rotenone,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+saccharin,Saccharin,Saccharin,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+semaglutide,Semaglutide,Semaglutide,PEPTIDE_OR_BIOLOGIC,RESOLVED,True,True,True,False,True,True,False,False,0,,,Acylated GLP-1 analogue peptide biologic.
+sorbitol,Sorbitol,Sorbitol,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+sucrose,Sucrose,Sucrose,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+tamoxifen,Tamoxifen,Tamoxifen,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+thalidomide,Thalidomide,Thalidomide,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+tri_n_butyl_phosphate_tnbp,Tri-n-butyl phosphate (TnBP),Tributyl Phosphate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+triethyl_phosphate_tep,Triethyl phosphate (TEP),Triethyl Phosphate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+triiodothyronine_t3,Triiodothyronine (T3),Liothyronine,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+triphenyl_phosphate_tphp,Triphenyl phosphate (TPHP),Triphenyl Phosphate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+tris_1_3_dichloro_2_propyl_phosphate_tdcipp,"Tris(1,3-dichloro-2-propyl) phosphate (TDCIPP)","Tris(1,3-dichloro-2-propyl) phosphate",ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+tris_2_chloroethyl_phosphate_tcep,Tris(2-chloroethyl) phosphate (TCEP),Tris(2-chloroethyl) phosphate,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+u0126,U0126,U0126,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+valproic_acid,Valproic acid,Valproic Acid,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
+vincristine,Vincristine,Vincristine,ORGANIC_SMALL_MOLECULE,PARTIALLY_RESOLVED,True,True,False,True,True,True,True,True,0,,,Standard organic small molecule.
+tert_butylhydroquinone_tbhq,tert-Butylhydroquinone (TBHQ),Tert-Butylhydroquinone,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,0,,,Standard organic small molecule.
+estradiol,β-Estradiol,Estradiol,ORGANIC_SMALL_MOLECULE,RESOLVED,True,True,True,True,True,True,True,True,1,,,Standard organic small molecule.
