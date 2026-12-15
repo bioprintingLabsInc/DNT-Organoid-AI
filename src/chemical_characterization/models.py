@@ -56,6 +56,8 @@ class ChemicalIdentityRecord:
     chemical_class: str = ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS.value
     tested_chemical_form: str = ""
     geo_tested_form_verification: str = "NAME_ONLY_FROM_GEO"
+    database_identity_verification: str = "UNVERIFIED"
+    experimental_form_verification: str = "NAME_ONLY_FROM_GEO_UNVERIFIED_EXPERIMENTAL_FORM"
     identity_verification_status: str = "UNVERIFIED"
     scientific_feature_eligibility: str = "NOT_APPLICABLE"
     quarantine_reason: str | None = None

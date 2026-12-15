@@ -19,6 +19,7 @@ from src.chemical_characterization.governance import (
     can_compute_organic_descriptors,
     canonicalize_compound_key,
     convert_concentration_to_um,
+    load_diagnostic_chemical_features_unfiltered,
     load_governed_chemical_features,
     validate_cas_check_digit,
 )
@@ -212,7 +213,11 @@ def test_generated_stage8e_deliverables_and_contrast_mapping() -> None:
 
     id_df = pd.read_csv(STAGE8E_OUT / "chemical_identity_registry.csv")
     assert int(id_df["cas_roundtrip_verified"].sum()) == 116
+    assert (id_df["database_identity_verification"] == "PUBCHEM_CAS_ROUNDTRIP_VERIFIED").sum() == 116
+    assert (id_df["experimental_form_verification"] == "NAME_ONLY_FROM_GEO_STEREO_UNSPECIFIED_OR_RACEMIC").sum() == 14
     bha_row = id_df[id_df["original_name"] == "Butylated hydroxyanisole (BHA)"].iloc[0]
+    assert bha_row["database_identity_verification"] == "PUBCHEM_CAS_ROUNDTRIP_VERIFIED"
+    assert bha_row["experimental_form_verification"] == "ISOMER_MIXTURE_AMBIGUITY_IN_GEO"
     assert bha_row["geo_tested_form_verification"] == "ISOMER_MIXTURE_AMBIGUITY_IN_GEO"
     assert bha_row["resolution_status"] == "PARTIALLY_RESOLVED"
     assert bha_row["scientific_feature_eligibility"] == "QUARANTINED_AMBIGUOUS_IDENTITY"
@@ -244,11 +249,20 @@ def test_generated_stage8e_deliverables_and_contrast_mapping() -> None:
 
 
 def test_quarantine_and_leakage_negative_guards(tmp_path: Path) -> None:
-    """Negative tests: quarantined chemicals and DNT labels cannot enter downstream model inputs."""
+    """Negative tests: quarantined chemicals and DNT labels cannot enter production model inputs."""
+    # Production loader must not allow bypassing quarantine filtering
+    with pytest.raises(TypeError):
+        load_governed_chemical_features(STAGE8E_OUT / "molecular_descriptor_matrix.csv", exclude_quarantined=False)  # type: ignore[call-arg]
+
     gov_desc = load_governed_chemical_features(STAGE8E_OUT / "molecular_descriptor_matrix.csv")
     assert len(gov_desc) == 102
     quarantined_names = {"Butylated hydroxyanisole (BHA)", "Dioxin", "Kainate", "Arsenic", "DG"}
     assert set(gov_desc["original_name"]).isdisjoint(quarantined_names)
+
+    # Diagnostic loader is separate and retains all 119 rows for auditing while still blocking DNT label leakage
+    diag_desc = load_diagnostic_chemical_features_unfiltered(STAGE8E_OUT / "molecular_descriptor_matrix.csv")
+    assert len(diag_desc) == 119
+    assert not set(diag_desc["original_name"]).isdisjoint(quarantined_names)
 
     gov_fp = load_governed_chemical_features(STAGE8E_OUT / "molecular_fingerprint_matrix.csv")
     assert len(gov_fp) == 102

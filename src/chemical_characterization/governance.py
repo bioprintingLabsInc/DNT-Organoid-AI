@@ -100,27 +100,39 @@ def assert_no_label_leakage(columns: Iterable[str], context: str = "feature matr
 
 def load_governed_chemical_features(
     feature_csv_path: str | "Path",
-    exclude_quarantined: bool = True,
 ) -> "pd.DataFrame":
-    """Load Stage 8E feature matrix for downstream modeling with strict quarantine & leakage guards.
+    """Load Stage 8E feature matrix for production modeling with mandatory quarantine & leakage guards.
 
-    Raises ValueError if forbidden DNT label columns are present, or if ``exclude_quarantined=False``
-    is passed without explicit opt-in, and strictly filters to ``model_input_allowed == True``
-    and ``scientific_feature_eligibility == 'ELIGIBLE'`` when ``exclude_quarantined=True``.
+    Quarantine filtering is mandatory and cannot be bypassed: only rows with
+    ``model_input_allowed == True`` and ``scientific_feature_eligibility == 'ELIGIBLE'``
+    are returned, and forbidden DNT label columns always raise ``ValueError``.
     """
     import pandas as pd
 
     df = pd.read_csv(feature_csv_path)
     assert_no_label_leakage(df.columns, context=str(feature_csv_path))
-    if exclude_quarantined:
-        if "model_input_allowed" not in df.columns or "scientific_feature_eligibility" not in df.columns:
-            raise ValueError(
-                f"Governance columns missing in {feature_csv_path}; cannot verify quarantine status."
-            )
-        df = df[
-            (df["model_input_allowed"] == True)  # noqa: E712
-            & (df["scientific_feature_eligibility"] == "ELIGIBLE")
-        ].reset_index(drop=True)
+    if "model_input_allowed" not in df.columns or "scientific_feature_eligibility" not in df.columns:
+        raise ValueError(
+            f"Governance columns missing in {feature_csv_path}; cannot verify quarantine status."
+        )
+    return df[
+        (df["model_input_allowed"] == True)  # noqa: E712
+        & (df["scientific_feature_eligibility"] == "ELIGIBLE")
+    ].reset_index(drop=True)
+
+
+def load_diagnostic_chemical_features_unfiltered(
+    feature_csv_path: str | "Path",
+) -> "pd.DataFrame":
+    """Load Stage 8E feature matrix for offline scientific auditing/diagnostics only.
+
+    Includes quarantined/non-applicable rows for coverage inspection; still enforces
+    ``assert_no_label_leakage`` and MUST NOT be used for production model training inputs.
+    """
+    import pandas as pd
+
+    df = pd.read_csv(feature_csv_path)
+    assert_no_label_leakage(df.columns, context=f"diagnostic:{feature_csv_path}")
     return df
 
 

@@ -241,7 +241,9 @@ def resolve_chemical_identity(
             chemical_class=ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS.value,
             tested_chemical_form=original_name,
             geo_tested_form_verification="UNRESOLVED_ABBREVIATION_IN_GEO",
-            identity_verification_status="UNRESOLVED",
+            database_identity_verification="UNRESOLVED",
+            experimental_form_verification="UNRESOLVED_ABBREVIATION_IN_GEO",
+            identity_verification_status="DB:UNRESOLVED | EXP:UNRESOLVED_ABBREVIATION_IN_GEO",
             scientific_feature_eligibility="QUARANTINED_AMBIGUOUS_IDENTITY",
             quarantine_reason=override[1],
             resolution_status=ResolutionStatus.UNRESOLVED.value,
@@ -367,16 +369,24 @@ def resolve_chemical_identity(
     is_quarantined_ambiguous = geo_verif_status in ambiguous_geo_statuses or chem_cat == ChemicalCategory.UNRESOLVED_OR_AMBIGUOUS
     is_small_mol = chem_cat in (ChemicalCategory.ORGANIC_SMALL_MOLECULE, ChemicalCategory.SALT_OR_IONIC_ORGANIC)
 
+
+
+    if geo_verif_entry:
+        exp_verif_status = geo_verif_status
+    elif rd_std.get("stereoisomer_note") == "unspecified_stereocenter_or_racemic":
+        exp_verif_status = "NAME_ONLY_FROM_GEO_STEREO_UNSPECIFIED_OR_RACEMIC"
+    else:
+        exp_verif_status = "NAME_ONLY_FROM_GEO_UNVERIFIED_EXPERIMENTAL_FORM"
+
+
+
     if is_quarantined_ambiguous:
-        id_verif_status = "AMBIGUOUS_OR_UNVERIFIED_TESTED_FORM"
         sci_elig = "QUARANTINED_AMBIGUOUS_IDENTITY"
         quar_reason = cat_note
     elif is_small_mol and rd_std.get("valid"):
-        id_verif_status = "VERIFIED_SALT_FROM_GEO_AND_PUBCHEM" if geo_verif_status == "SALT_FORM_EXPLICIT_IN_GEO" else "VERIFIED_STRUCTURE_FROM_PUBCHEM"
         sci_elig = "ELIGIBLE"
         quar_reason = None
     else:
-        id_verif_status = "NON_SMALL_MOLECULE_CATEGORY"
         sci_elig = "NOT_APPLICABLE"
         quar_reason = None
 
@@ -439,6 +449,17 @@ def resolve_chemical_identity(
                     )
                 )
 
+    if pubchem_cid is not None and cas_roundtrip_verified:
+        db_verif_status = "PUBCHEM_CAS_ROUNDTRIP_VERIFIED"
+    elif pubchem_cid is not None:
+        db_verif_status = "PUBCHEM_RESOLVED_NO_CAS_ROUNDTRIP"
+    elif chembl_id is not None:
+        db_verif_status = "CHEMBL_ONLY"
+    else:
+        db_verif_status = "UNRESOLVED"
+
+    id_verif_status = f"DB:{db_verif_status} | EXP:{exp_verif_status}"
+
     if pubchem_cid is not None and (rd_std.get("valid") or override is not None):
         if geo_verif_status in ambiguous_geo_statuses:
             res_status = ResolutionStatus.PARTIALLY_RESOLVED.value
@@ -490,6 +511,8 @@ def resolve_chemical_identity(
         chemical_class=chem_cat.value,
         tested_chemical_form=original_name,
         geo_tested_form_verification=geo_verif_status,
+        database_identity_verification=db_verif_status,
+        experimental_form_verification=exp_verif_status,
         identity_verification_status=id_verif_status,
         scientific_feature_eligibility=sci_elig,
         quarantine_reason=quar_reason,
