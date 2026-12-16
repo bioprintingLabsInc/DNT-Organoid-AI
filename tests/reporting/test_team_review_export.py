@@ -72,8 +72,8 @@ def test_split_active_vs_excluded_workbooks_reconciliation(tmp_path: Path) -> No
         excluded_output_path=tmp_path / "DNT_Excluded_and_Pending_Datasets.xlsx",
     )
     assert p_act.exists() and p_exc.exists()
-    assert recon["active"]["comparisons"] == 249
-    assert recon["excluded_and_pending"]["comparisons"] == 23
+    assert recon["active"]["comparisons"] == 250
+    assert recon["excluded_and_pending"]["comparisons"] == 22
     assert recon["union_checks"]["total_comparisons_union"] == 272
     assert recon["union_checks"]["gsms_lost"] == 0
     assert recon["union_checks"]["total_unique_gsms_union"] == 2544

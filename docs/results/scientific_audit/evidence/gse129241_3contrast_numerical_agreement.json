@@ -1,0 +1,158 @@
+{
+  "day_1": {
+    "matched": 5108,
+    "pearson_r_nes": 1.0,
+    "spearman_rho_nes": 1.0,
+    "pearson_r_padj": 1.0,
+    "dir_concordance_all": 1.0,
+    "dir_concordance_sig": 1.0,
+    "sig_rec": 487,
+    "sig_ref": 487,
+    "sig_overlap": 487,
+    "top_nes_outliers": [
+      {
+        "pathway_id": "GO:1904046",
+        "pathway_name": "negative regulation of vascular endothelial growth factor production",
+        "pathway_size": 25,
+        "enrichment_score": -0.4932,
+        "enrichmentScore": -0.491024715857839,
+        "normalized_enrichment_score": -1.3229,
+        "NES": -1.31698629034551,
+        "adjusted_p_value": 0.3317,
+        "p.adjust": 0.334733078548249,
+        "abs_nes_diff": 0.005913709654489896,
+        "abs_padj_diff": 0.003033078548249024
+      },
+      {
+        "pathway_id": "GO:0048520",
+        "pathway_name": "positive regulation of behavior",
+        "pathway_size": 26,
+        "enrichment_score": 0.2759,
+        "enrichmentScore": 0.275932800461151,
+        "normalized_enrichment_score": 0.7116,
+        "NES": 0.711550015387775,
+        "adjusted_p_value": 0.9351,
+        "p.adjust": 0.9350925367803,
+        "abs_nes_diff": 4.998461222505135e-05,
+        "abs_padj_diff": 7.463219700021284e-06
+      },
+      {
+        "pathway_id": "GO:0032922",
+        "pathway_name": "circadian regulation of gene expression",
+        "pathway_size": 67,
+        "enrichment_score": -0.3379,
+        "enrichmentScore": -0.337890275833564,
+        "normalized_enrichment_score": -1.0818,
+        "NES": -1.08184997149961,
+        "adjusted_p_value": 0.5245,
+        "p.adjust": 0.524543027315671,
+        "abs_nes_diff": 4.997149960983549e-05,
+        "abs_padj_diff": 4.302731567107365e-05
+      }
+    ]
+  },
+  "day_21": {
+    "matched": 5108,
+    "pearson_r_nes": 0.999306,
+    "spearman_rho_nes": 0.99929,
+    "pearson_r_padj": 0.999974,
+    "dir_concordance_all": 0.999804,
+    "dir_concordance_sig": 1.0,
+    "sig_rec": 205,
+    "sig_ref": 206,
+    "sig_overlap": 205,
+    "top_nes_outliers": [
+      {
+        "pathway_id": "GO:1904046",
+        "pathway_name": "negative regulation of vascular endothelial growth factor production",
+        "pathway_size": 25,
+        "enrichment_score": -0.4723,
+        "enrichmentScore": 0.480966985386975,
+        "normalized_enrichment_score": -1.3878,
+        "NES": 1.27537638580252,
+        "adjusted_p_value": 0.357,
+        "p.adjust": 0.514849137036576,
+        "abs_nes_diff": 2.6631763858025197,
+        "abs_padj_diff": 0.157849137036576
+      },
+      {
+        "pathway_id": "GO:0001707",
+        "pathway_name": "mesoderm formation",
+        "pathway_size": 75,
+        "enrichment_score": 0.5215,
+        "enrichmentScore": 0.521467671341758,
+        "normalized_enrichment_score": 1.6906,
+        "NES": 1.69055000654281,
+        "adjusted_p_value": 0.021,
+        "p.adjust": 0.0210120479617256,
+        "abs_nes_diff": 4.999345719003401e-05,
+        "abs_padj_diff": 1.2047961725599604e-05
+      },
+      {
+        "pathway_id": "GO:0035592",
+        "pathway_name": "establishment of protein localization to extracellular region",
+        "pathway_size": 372,
+        "enrichment_score": 0.3244,
+        "enrichmentScore": 0.324427196634046,
+        "normalized_enrichment_score": 1.2589,
+        "NES": 1.25885002608963,
+        "adjusted_p_value": 0.2257,
+        "p.adjust": 0.225747202025184,
+        "abs_nes_diff": 4.997391036987153e-05,
+        "abs_padj_diff": 4.720202518398997e-05
+      }
+    ]
+  },
+  "day_50_56": {
+    "matched": 5108,
+    "pearson_r_nes": 1.0,
+    "spearman_rho_nes": 0.999999,
+    "pearson_r_padj": 0.999995,
+    "dir_concordance_all": 1.0,
+    "dir_concordance_sig": 1.0,
+    "sig_rec": 129,
+    "sig_ref": 129,
+    "sig_overlap": 129,
+    "top_nes_outliers": [
+      {
+        "pathway_id": "GO:1904046",
+        "pathway_name": "negative regulation of vascular endothelial growth factor production",
+        "pathway_size": 25,
+        "enrichment_score": -0.4963,
+        "enrichmentScore": -0.474156593902219,
+        "normalized_enrichment_score": -1.3725,
+        "NES": -1.31135531999555,
+        "adjusted_p_value": 0.4667,
+        "p.adjust": 0.524419165734115,
+        "abs_nes_diff": 0.06114468000444995,
+        "abs_padj_diff": 0.05771916573411495
+      },
+      {
+        "pathway_id": "GO:0006417",
+        "pathway_name": "regulation of translation",
+        "pathway_size": 451,
+        "enrichment_score": -0.2463,
+        "enrichmentScore": -0.246526716733265,
+        "normalized_enrichment_score": -1.042,
+        "NES": -1.04278559299415,
+        "adjusted_p_value": 0.6894,
+        "p.adjust": 0.687529443434955,
+        "abs_nes_diff": 0.0007855929941500417,
+        "abs_padj_diff": 0.0018705565650449785
+      },
+      {
+        "pathway_id": "GO:0060338",
+        "pathway_name": "regulation of type I interferon-mediated signaling pathway",
+        "pathway_size": 44,
+        "enrichment_score": -0.291,
+        "enrichmentScore": -0.291172662423822,
+        "normalized_enrichment_score": -0.9033,
+        "NES": -0.903858914048287,
+        "adjusted_p_value": 0.9026,
+        "p.adjust": 0.900854122448143,
+        "abs_nes_diff": 0.000558914048287007,
+        "abs_padj_diff": 0.0017458775518569558
+      }
+    ]
+  }
+}

@@ -574,6 +574,13 @@ def build_split_team_review_workbooks(
     xl = pd.ExcelFile(master_workbook_path, engine="openpyxl")
     m_comp = xl.parse("Treatment-Control Comparisons")
     m_ds = xl.parse("Dataset Overview")
+    reg_df = pd.read_csv(acceptance_register_path)
+    reg_lookup = {(str(rr["dataset_id"]), str(rr["contrast_id"])): rr for _, rr in reg_df.iterrows()}
+    for idx_mc, row_mc in m_comp.iterrows():
+        key_mc = (str(row_mc["dataset_id"]), str(row_mc["contrast_id"]))
+        if key_mc in reg_lookup:
+            m_comp.at[idx_mc, "acceptance_decision"] = reg_lookup[key_mc]["acceptance_decision"]
+            m_comp.at[idx_mc, "decision_rationale"] = reg_lookup[key_mc]["decision_rationale"]
 
     full_res = full_dfs["Scientific Results"]
     full_chem = full_dfs["Chemical & DNT Labels"]

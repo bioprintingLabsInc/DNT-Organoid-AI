@@ -102,6 +102,10 @@
     "GSE63935": {
       "folder_id": "1V6ZhsPx9UYMIzYrIw5Rc08siBCVUeZ_t",
       "active_comparisons": 130
+    },
+    "GSE222509": {
+      "folder_id": "1RY57Wzq6t2zlN7xY9xvbhc57g7IfcnRU",
+      "active_comparisons": 1
     }
   },
   "files": {
@@ -23510,7 +23514,101 @@
       "permissions": {
         "is_public": false
       }
+    },
+    "GSE222509/stage7b/contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control": {
+      "dataset_id": "GSE222509",
+      "stage": "stage7b",
+      "contrast_id": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control",
+      "filename": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_20_76937f1db4__stage7b_differential_expression.csv",
+      "id": "1tewrrecLpywALUqt0HfYVBnf2wTdZTTi",
+      "url": "https://drive.google.com/file/d/1tewrrecLpywALUqt0HfYVBnf2wTdZTTi/view",
+      "size_bytes": 7178602,
+      "row_count": 24950,
+      "sha256": "e877aefe0f756e818fda5cc754baf4e180fee23d2733b59ac697893118608d2b",
+      "numeric_sums": {
+        "log2_fold_change": 6637.115200000011,
+        "p_value": 7327.155977702523,
+        "adjusted_p_value_bh": 9934.528465221605
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE222509\\stage7b_differential_expression\\deseq2_results.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE222509/stage8a/contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control": {
+      "dataset_id": "GSE222509",
+      "stage": "stage8a",
+      "contrast_id": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control",
+      "filename": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_20_76937f1db4__stage8a_gene_response.csv",
+      "id": "1Dn-0fD6XMtMDMw9rXet6Pl1PPZ_Sao8c",
+      "url": "https://drive.google.com/file/d/1Dn-0fD6XMtMDMw9rXet6Pl1PPZ_Sao8c/view",
+      "size_bytes": 15918483,
+      "row_count": 24950,
+      "sha256": "afde509a83a8afe9b6d7d6bedc01f99eb35b78a2a34cba7b14a053b92fdd5142",
+      "numeric_sums": {
+        "log2_fold_change": 6637.115200000011,
+        "p_value": 7327.155977702523
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE222509\\stage8a_registry\\condition_gene_response_registry.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE222509/stage8c_go/contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control": {
+      "dataset_id": "GSE222509",
+      "stage": "stage8c_go",
+      "contrast_id": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control",
+      "filename": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_20_76937f1db4__stage8c_go_bp_pathways.csv",
+      "id": "1WklmZb_QTgjoc594nHMLRNi06Z1gVb3_",
+      "url": "https://drive.google.com/file/d/1WklmZb_QTgjoc594nHMLRNi06Z1gVb3_/view",
+      "size_bytes": 2468315,
+      "row_count": 4715,
+      "sha256": "ec73d49f6a33c2b62e69e641456c0a7a477176109fc6c2f5675d4d832ae1fe35",
+      "numeric_sums": {
+        "p_value": 1588.5348882601284
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE222509\\stage8c_pathway\\gsea_go_bp_results.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE222509/stage8c_kegg/contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control": {
+      "dataset_id": "GSE222509",
+      "stage": "stage8c_kegg",
+      "contrast_id": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control",
+      "filename": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_20_76937f1db4__stage8c_kegg_pathways.csv",
+      "id": "1I1iJpS0cJ1su66SEg6UABqkJ1rCFeYl1",
+      "url": "https://drive.google.com/file/d/1I1iJpS0cJ1su66SEg6UABqkJ1rCFeYl1/view",
+      "size_bytes": 186482,
+      "row_count": 343,
+      "sha256": "a8ff7485366869fc5e712dd48bc28572f68836603a5e0d0a04526935281bdb46",
+      "numeric_sums": {
+        "p_value": 105.44311512141395
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE222509\\stage8c_pathway\\gsea_kegg_results.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE222509/stage8d/contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control": {
+      "dataset_id": "GSE222509",
+      "stage": "stage8d",
+      "contrast_id": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control",
+      "filename": "contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_20_76937f1db4__stage8d_chemical_gene_pathway_evidence.csv",
+      "id": "1nWU3xUtQLcWgjYT1sh8qN4TMj_BYk0S3",
+      "url": "https://drive.google.com/file/d/1nWU3xUtQLcWgjYT1sh8qN4TMj_BYk0S3/view",
+      "size_bytes": 101943920,
+      "row_count": 129633,
+      "sha256": "30ccba4546adda5636bf08b58fed176dda92d324c9aa71c9faf644e23a8ea68a",
+      "numeric_sums": {
+        "log2_fold_change": 21964.266499999037,
+        "p_value": 9804.957979047082
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE222509\\stage8d_evidence\\chemical_gene_pathway_evidence.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
     }
   },
-  "updated_at": "2026-12-16T20:02:42.084186+00:00"
+  "updated_at": "2026-12-16T20:33:00.766710+00:00"
 }
