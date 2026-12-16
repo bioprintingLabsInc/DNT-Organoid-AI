@@ -12,7 +12,7 @@
 |---|---:|---|
 | Active datasets covered | **25** | All `ACCEPT` / `ACCEPT_WITH_LIMITATIONS` datasets in `FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv` |
 | Active comparisons covered | **249** | `100%` comparison-level coverage |
-| Readable uncompressed CSVs created | **1,242** | `249 × 5` stages (`1,245`) minus `3` `GSE129241` `stage8c_go` contrasts whose source `gsea_go_bp_results.csv` has `0` data rows |
+| Readable uncompressed CSVs created | **1,245** | `249 × 5` stages (`100%` comparison-specific CSVs in `Scientific_Review/`, including recovered `GSE129241` GO BP) |
 | Total cloud storage consumed | **33.509 GiB** | Uploaded directly via `gdrive mutate upload` without exhausting local disk (`C:`/`G:`) |
 | Existing `.csv.gz` archives deleted | **0** | All original compressed archives preserved untouched |
 | Google Drive permissions | **Restricted (`is_public: False`)** | Owner-only (`manavvanga@gmail.com`); verified via `gdrive readonly permissions` |
@@ -25,8 +25,8 @@
 - **Workbook Hyperlink Audit (`outputs/DNT_Active_Scientific_Review.xlsx`):**
   - Total `Scientific Results` rows: **`249`**
   - Total result hyperlinks checked (`5` stages × `249`): **`1,245`**
-  - Direct `Scientific_Review` comparison-specific CSV links: **`1,242`**
-  - Uncompressed CSV fallback links (`GSE129241` 0-row `gsea_go_bp_results.csv`): **`3`**
+  - Direct `Scientific_Review` comparison-specific CSV links: **`1,245`**
+  - Uncompressed CSV fallback links: **`0`**
   - Missing / `.csv.gz` / obsolete links: **`0`**
   - `Pending Statistical Approval` flags preserved: **`44`**
   - Preserved unchanged workbooks: `DNT_Master_Consolidated_Review_Workbook.xlsx`, `DNT_Team_Scientific_Review.xlsx`, `DNT_Excluded_and_Pending_Datasets.xlsx`.

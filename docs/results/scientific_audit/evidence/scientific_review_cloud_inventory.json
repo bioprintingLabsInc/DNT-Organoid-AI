@@ -375,14 +375,14 @@
       "stage": "stage8d",
       "contrast_id": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_1",
       "filename": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE1292_4390f5ed7d__stage8d_chemical_gene_pathway_evidence.csv",
-      "id": "1NEWmK0uG1p0SJbYBqkF9D-eJK74wwuM4",
-      "url": "https://drive.google.com/file/d/1NEWmK0uG1p0SJbYBqkF9D-eJK74wwuM4/view",
-      "size_bytes": 21096821,
-      "row_count": 29195,
-      "sha256": "e47494cded642b84e35ec857d121cb24e5359f3f012f1f09d323a30859ba4778",
+      "id": "1MIQflLj-I1QSZUkGiiczC65_RakVC_qz",
+      "url": "https://drive.google.com/file/d/1MIQflLj-I1QSZUkGiiczC65_RakVC_qz/view",
+      "size_bytes": 116482460,
+      "row_count": 147768,
+      "sha256": "a2e4a72194d56edcc261f38b67f0d65c9d4f53b29f4b926644c159606552874e",
       "numeric_sums": {
-        "log2_fold_change": 1428.5226057225113,
-        "p_value": 6344.210409652673
+        "log2_fold_change": 20202.61930157198,
+        "p_value": 6875.140130662487
       },
       "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE129241\\stage8d_evidence\\chemical_gene_pathway_evidence.csv.gz",
       "permissions": {
@@ -394,14 +394,14 @@
       "stage": "stage8d",
       "contrast_id": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_21",
       "filename": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129_a22ff34456__stage8d_chemical_gene_pathway_evidence.csv",
-      "id": "1DIh1P7htIjGGA1zti0q50yJZ6lJqPkdX",
-      "url": "https://drive.google.com/file/d/1DIh1P7htIjGGA1zti0q50yJZ6lJqPkdX/view",
-      "size_bytes": 20877411,
-      "row_count": 28967,
-      "sha256": "02830e3f22d7a686229fc5179a3520412c415f05b9ad39c2458b1b7449c8378b",
+      "id": "1b5DiKsTzyOfGByM6C5iglHdFhirkmDp1",
+      "url": "https://drive.google.com/file/d/1b5DiKsTzyOfGByM6C5iglHdFhirkmDp1/view",
+      "size_bytes": 107089949,
+      "row_count": 136541,
+      "sha256": "ce7fe689e2f14f55372cae9096b57cdadf8dbfa5208864c2e6cd5487e67991ea",
       "numeric_sums": {
-        "log2_fold_change": 3630.517550087501,
-        "p_value": 15528.689785361823
+        "log2_fold_change": 42022.06870323071,
+        "p_value": 48483.244408328486
       },
       "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE129241\\stage8d_evidence\\chemical_gene_pathway_evidence.csv.gz",
       "permissions": {
@@ -413,14 +413,14 @@
       "stage": "stage8d",
       "contrast_id": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_50_56",
       "filename": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE_ecf5ff01f0__stage8d_chemical_gene_pathway_evidence.csv",
-      "id": "1vqENjhJy6gv3d1KqJVcBa0ds7yjhWHZ5",
-      "url": "https://drive.google.com/file/d/1vqENjhJy6gv3d1KqJVcBa0ds7yjhWHZ5/view",
-      "size_bytes": 22496441,
-      "row_count": 30325,
-      "sha256": "c0c236e9fc96a376610f4af9b9d3b675823af41eb962b11a6a71fdb4e0681c14",
+      "id": "1zPReSZsYrTEUIoAFWh3UGkSqh5S675wt",
+      "url": "https://drive.google.com/file/d/1zPReSZsYrTEUIoAFWh3UGkSqh5S675wt/view",
+      "size_bytes": 123584580,
+      "row_count": 153079,
+      "sha256": "228bd1078ffa42ce92811a6bb42f20470989b75034b0739d86ba1c7c5f8a08cf",
       "numeric_sums": {
-        "log2_fold_change": 744.400968766665,
-        "p_value": 14829.701166809999
+        "log2_fold_change": 7204.867344856534,
+        "p_value": 44354.071724118454
       },
       "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE129241\\stage8d_evidence\\chemical_gene_pathway_evidence.csv.gz",
       "permissions": {
@@ -23456,7 +23456,61 @@
       "permissions": {
         "is_public": false
       }
+    },
+    "GSE129241/stage8c_go/rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_1": {
+      "dataset_id": "GSE129241",
+      "stage": "stage8c_go",
+      "contrast_id": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_1",
+      "filename": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE1292_4390f5ed7d__stage8c_go_bp_pathways.csv",
+      "id": "1zjluYuhJ4wS_7EF6xBg7EXofb1QUyC2O",
+      "url": "https://drive.google.com/file/d/1zjluYuhJ4wS_7EF6xBg7EXofb1QUyC2O/view",
+      "size_bytes": 2735370,
+      "row_count": 5108,
+      "sha256": "c747fc402323b46c07872dbc9d75161c4ea640f757f7dc611f89cca1e4a5329e",
+      "numeric_sums": {
+        "p_value": 1631.5394761541372
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE129241\\stage8c_pathway\\gsea_go_bp_results.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE129241/stage8c_go/rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_21": {
+      "dataset_id": "GSE129241",
+      "stage": "stage8c_go",
+      "contrast_id": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_21",
+      "filename": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129_a22ff34456__stage8c_go_bp_pathways.csv",
+      "id": "1qbenDy-PkDBcahG_fcUKT_ANTX04A5N7",
+      "url": "https://drive.google.com/file/d/1qbenDy-PkDBcahG_fcUKT_ANTX04A5N7/view",
+      "size_bytes": 2628780,
+      "row_count": 5108,
+      "sha256": "c2f2971170df42d3dbb1f8e6a2687eb5078729b7e381b893ccbc90ff01288979",
+      "numeric_sums": {
+        "p_value": 2147.3554883645397
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE129241\\stage8c_pathway\\gsea_go_bp_results.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE129241/stage8c_go/rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_50_56": {
+      "dataset_id": "GSE129241",
+      "stage": "stage8c_go",
+      "contrast_id": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_50_56",
+      "filename": "rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE_ecf5ff01f0__stage8c_go_bp_pathways.csv",
+      "id": "134tcx7DBiEeMHmSNX3KPlWRsnLJgr4ZC",
+      "url": "https://drive.google.com/file/d/134tcx7DBiEeMHmSNX3KPlWRsnLJgr4ZC/view",
+      "size_bytes": 2828402,
+      "row_count": 5108,
+      "sha256": "972599e717cf36070b9350ad3b2a25a12671bfa1b0cca0ac20834f705e89a29a",
+      "numeric_sums": {
+        "p_value": 2185.5401499285563
+      },
+      "source_file": "G:\\My Drive\\DNT_Organoid_AI\\active\\GSE129241\\stage8c_pathway\\gsea_go_bp_results.csv.gz",
+      "permissions": {
+        "is_public": false
+      }
     }
   },
-  "updated_at": "2026-12-16T07:35:05.292007+00:00"
+  "updated_at": "2026-12-16T20:02:42.084186+00:00"
 }
