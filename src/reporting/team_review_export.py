@@ -274,7 +274,7 @@ def build_team_review_workbook_data(
         new_url = _clean_text(ra.get("newly_discovered_direct_url"), "Not Audited")
         new_disp = "View Reference" if new_url.startswith("http") else new_url
         if new_url.startswith("http"):
-            hyperlinks[("Chemical & DNT Labels", r_i, 7)] = (new_disp, new_url)
+            hyperlinks[("Chemical & DNT Labels", r_i, 9)] = (new_disp, new_url)
         chem_rows.append({
             "Chemical Name": cname,
             "Candidate Status": "Candidate Chemical (119)" if is_cand else "Excluded (Mixture / Biologic / Vehicle)",
@@ -283,6 +283,8 @@ def build_team_review_workbook_data(
             "Scientific Evidence & Labeling Rationale": rationale,
             "Literature Reference": disp_ref,
             "New Regulatory Evidence": _clean_text(ra.get("newly_discovered_evidence_summary"), "Not Audited"),
+            "Contradictory / Null Evidence": _clean_text(ra.get("contradictory_evidence"), "Not Audited"),
+            "WoE Category": _clean_text(ra.get("woe_category"), "Not Audited"),
             "New Direct Reference": new_disp,
             "Evidence Strength": _clean_text(ra.get("evidence_strength"), "Not Audited"),
             "Proposed Classification": _clean_text(ra.get("proposed_dnt_label"), "Pending Audit"),
