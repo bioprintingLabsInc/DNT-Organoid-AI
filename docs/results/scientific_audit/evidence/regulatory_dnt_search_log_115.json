@@ -1,0 +1,4047 @@
+[
+  {
+    "chemical": "2,6-Di-tert-butylphenol (DTBP)",
+    "search_name": "2,6-Di-tert-butylphenol",
+    "cas_rn": "128-39-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"2,6-Di-tert-butylphenol\"[Title/Abstract] OR \"128-39-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"2,6-Di-tert-butylphenol\"[Title/Abstract] OR \"128-39-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"2,6-Di-tert-butylphenol\" OR \"128-39-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "2-Butoxypropanoic acid (2BPA)",
+    "search_name": "2-Butoxypropanoic acid",
+    "cas_rn": "14620-87-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"2-Butoxypropanoic acid\"[Title/Abstract] OR \"14620-87-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"2-Butoxypropanoic acid\"[Title/Abstract] OR \"14620-87-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"2-Butoxypropanoic acid\" OR \"14620-87-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Acetamiprid (ACE)",
+    "search_name": "Acetamiprid",
+    "cas_rn": "160430-64-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Acetamiprid\"[Title/Abstract] OR \"160430-64-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 26,
+        "top_pmids": [
+          "35106090",
+          "31260498",
+          "27782041",
+          "26731104",
+          "40653378"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Acetamiprid\"[Title/Abstract] OR \"160430-64-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 11,
+        "top_pmids": [
+          "35106090",
+          "33136351",
+          "39563333",
+          "35229877",
+          "39415959"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Acetamiprid\" OR \"160430-64-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Antioxidant 168 (AO168)",
+    "search_name": "Tris(2,4-di-tert-butylphenyl) phosphite",
+    "cas_rn": "31570-04-4",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Tris(2,4-di-tert-butylphenyl) phosphite\"[Title/Abstract] OR \"31570-04-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Tris(2,4-di-tert-butylphenyl) phosphite\"[Title/Abstract] OR \"31570-04-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Tris(2,4-di-tert-butylphenyl) phosphite\" OR \"31570-04-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Antioxidant 2246 (AO2246)",
+    "search_name": "2,2'-Methylenebis(6-tert-butyl-4-methylphenol)",
+    "cas_rn": "119-47-1",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"2,2'-Methylenebis(6-tert-butyl-4-methylphenol)\"[Title/Abstract] OR \"119-47-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"2,2'-Methylenebis(6-tert-butyl-4-methylphenol)\"[Title/Abstract] OR \"119-47-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"2,2'-Methylenebis(6-tert-butyl-4-methylphenol)\" OR \"119-47-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "BHT-CHO",
+    "search_name": "3,5-di-tert-butyl-4-hydroxybenzaldehyde",
+    "cas_rn": "1620-98-0",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"3,5-di-tert-butyl-4-hydroxybenzaldehyde\"[Title/Abstract] OR \"1620-98-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"3,5-di-tert-butyl-4-hydroxybenzaldehyde\"[Title/Abstract] OR \"1620-98-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"3,5-di-tert-butyl-4-hydroxybenzaldehyde\" OR \"1620-98-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "BHT-COOH",
+    "search_name": "3,5-di-tert-butyl-4-hydroxybenzoic acid",
+    "cas_rn": "1421-49-4",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"3,5-di-tert-butyl-4-hydroxybenzoic acid\"[Title/Abstract] OR \"1421-49-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"3,5-di-tert-butyl-4-hydroxybenzoic acid\"[Title/Abstract] OR \"1421-49-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"3,5-di-tert-butyl-4-hydroxybenzoic acid\" OR \"1421-49-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "BHT-quinol",
+    "search_name": "BHT-quinol",
+    "cas_rn": "10396-80-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"BHT-quinol\"[Title/Abstract] OR \"10396-80-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"BHT-quinol\"[Title/Abstract] OR \"10396-80-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"BHT-quinol\" OR \"10396-80-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "BHT-quinone (BHT-Q)",
+    "search_name": "2,6-di-tert-butyl-1,4-benzoquinone",
+    "cas_rn": "719-22-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"2,6-di-tert-butyl-1,4-benzoquinone\"[Title/Abstract] OR \"719-22-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"2,6-di-tert-butyl-1,4-benzoquinone\"[Title/Abstract] OR \"719-22-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"2,6-di-tert-butyl-1,4-benzoquinone\" OR \"719-22-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Butylated hydroxytoluene (BHT)",
+    "search_name": "Butylated hydroxytoluene",
+    "cas_rn": "128-37-0",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Butylated hydroxytoluene\"[Title/Abstract] OR \"128-37-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "41786268"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Butylated hydroxytoluene\"[Title/Abstract] OR \"128-37-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Butylated hydroxytoluene\" OR \"128-37-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "CHIR99021",
+    "search_name": "CHIR99021",
+    "cas_rn": "252917-06-9",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"CHIR99021\"[Title/Abstract] OR \"252917-06-9\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 18,
+        "top_pmids": [
+          "41467429",
+          "29198828",
+          "28738501",
+          "34299091",
+          "23643533"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"CHIR99021\"[Title/Abstract] OR \"252917-06-9\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"CHIR99021\" OR \"252917-06-9\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Cholesterol",
+    "search_name": "Cholesterol",
+    "cas_rn": "57-88-5",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Cholesterol\"[Title/Abstract] OR \"57-88-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 212,
+        "top_pmids": [
+          "37914940",
+          "40314187",
+          "38242545",
+          "38259499",
+          "38897716"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Cholesterol\"[Title/Abstract] OR \"57-88-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 19,
+        "top_pmids": [
+          "32435599",
+          "26919959",
+          "20301473",
+          "21745491",
+          "29735526"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Cholesterol\" OR \"57-88-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Cycloxaprid (CYC)",
+    "search_name": "Cycloxaprid",
+    "cas_rn": "1203791-41-6",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Cycloxaprid\"[Title/Abstract] OR \"1203791-41-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "38462195"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Cycloxaprid\"[Title/Abstract] OR \"1203791-41-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Cycloxaprid\" OR \"1203791-41-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "DEAB (N,N-diethylaminobenzaldehyde)",
+    "search_name": "4-(Diethylamino)benzaldehyde",
+    "cas_rn": "120-21-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"4-(Diethylamino)benzaldehyde\"[Title/Abstract] OR \"120-21-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"4-(Diethylamino)benzaldehyde\"[Title/Abstract] OR \"120-21-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"4-(Diethylamino)benzaldehyde\" OR \"120-21-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "DG",
+    "search_name": "DG",
+    "cas_rn": null,
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "\"DG\"[Title/Abstract] AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 243,
+        "top_pmids": [
+          "29625071",
+          "37881439",
+          "36793868",
+          "31271426",
+          "29410010"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "\"DG\"[Title/Abstract] AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "23439118",
+          "37398396"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"DG\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Diethyl phthalate (DEP)",
+    "search_name": "Diethyl phthalate",
+    "cas_rn": "84-66-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Diethyl phthalate\"[Title/Abstract] OR \"84-66-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 7,
+        "top_pmids": [
+          "32045779",
+          "24418706",
+          "29414342",
+          "40318837",
+          "32361062"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Diethyl phthalate\"[Title/Abstract] OR \"84-66-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "31351310",
+          "21745491",
+          "16759976",
+          "40516672"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Diethyl phthalate\" OR \"84-66-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Dipentyl phthalate (DPP)",
+    "search_name": "Dipentyl phthalate",
+    "cas_rn": "131-18-0",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Dipentyl phthalate\"[Title/Abstract] OR \"131-18-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "42456843"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Dipentyl phthalate\"[Title/Abstract] OR \"131-18-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "34401750",
+          "21745491"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Dipentyl phthalate\" OR \"131-18-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Dipropyl phthalate (DPrP)",
+    "search_name": "Dipropyl phthalate",
+    "cas_rn": "131-16-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Dipropyl phthalate\"[Title/Abstract] OR \"131-16-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Dipropyl phthalate\"[Title/Abstract] OR \"131-16-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Dipropyl phthalate\" OR \"131-16-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Dopamine",
+    "search_name": "Dopamine",
+    "cas_rn": "51-61-6",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Dopamine\"[Title/Abstract] OR \"51-61-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1313,
+        "top_pmids": [
+          "26276628",
+          "24315522",
+          "30201220",
+          "36008036",
+          "34848247"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Dopamine\"[Title/Abstract] OR \"51-61-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 19,
+        "top_pmids": [
+          "38876425",
+          "31809766",
+          "37961675",
+          "34283520",
+          "15995732"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Dopamine\" OR \"51-61-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Exenatide",
+    "search_name": "Exenatide",
+    "cas_rn": "141758-74-9",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Exenatide\"[Title/Abstract] OR \"141758-74-9\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "34820702",
+          "41227362"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Exenatide\"[Title/Abstract] OR \"141758-74-9\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Exenatide\" OR \"141758-74-9\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "GBR 12909",
+    "search_name": "GBR 12909",
+    "cas_rn": "67469-69-6",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"GBR 12909\"[Title/Abstract] OR \"67469-69-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 9,
+        "top_pmids": [
+          "25136890",
+          "31766654",
+          "32575563",
+          "41263793",
+          "37646112"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"GBR 12909\"[Title/Abstract] OR \"67469-69-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"GBR 12909\" OR \"67469-69-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Imidacloprid (IMI)",
+    "search_name": "Imidacloprid",
+    "cas_rn": "138261-41-3",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Imidacloprid\"[Title/Abstract] OR \"138261-41-3\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 35,
+        "top_pmids": [
+          "37149154",
+          "27782041",
+          "39185675",
+          "26731104",
+          "28385489"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Imidacloprid\"[Title/Abstract] OR \"138261-41-3\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 7,
+        "top_pmids": [
+          "33136351",
+          "39563333",
+          "35229877",
+          "39415959",
+          "36652124"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Imidacloprid\" OR \"138261-41-3\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Imidaclothiz (IMZ)",
+    "search_name": "Imidaclothiz",
+    "cas_rn": "105843-36-5",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Imidaclothiz\"[Title/Abstract] OR \"105843-36-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "38462195"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Imidaclothiz\"[Title/Abstract] OR \"105843-36-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Imidaclothiz\" OR \"105843-36-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "L-741,626",
+    "search_name": "L-741,626",
+    "cas_rn": "81226-60-0",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"L-741,626\"[Title/Abstract] OR \"81226-60-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "30745415",
+          "21414250"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"L-741,626\"[Title/Abstract] OR \"81226-60-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"L-741,626\" OR \"81226-60-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Liraglutide",
+    "search_name": "Liraglutide",
+    "cas_rn": "204656-20-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Liraglutide\"[Title/Abstract] OR \"204656-20-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 3,
+        "top_pmids": [
+          "41000293",
+          "41513169",
+          "43021933"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Liraglutide\"[Title/Abstract] OR \"204656-20-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Liraglutide\" OR \"204656-20-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Manganese",
+    "search_name": "Manganese",
+    "cas_rn": "7439-96-5",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Manganese\"[Title/Abstract] OR \"7439-96-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 163,
+        "top_pmids": [
+          "24556010",
+          "20957078",
+          "34993981",
+          "23632092",
+          "34687639"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Manganese\"[Title/Abstract] OR \"7439-96-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 13,
+        "top_pmids": [
+          "26096925",
+          "33848192",
+          "20176068",
+          "39654776",
+          "39160887"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Manganese\" OR \"7439-96-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Methamphetamine",
+    "search_name": "Methamphetamine",
+    "cas_rn": "537-46-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Methamphetamine\"[Title/Abstract] OR \"537-46-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 87,
+        "top_pmids": [
+          "31928040",
+          "29899665",
+          "9433666",
+          "28178739",
+          "25817857"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Methamphetamine\"[Title/Abstract] OR \"537-46-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 10,
+        "top_pmids": [
+          "32304732",
+          "34985532",
+          "16130031",
+          "29765835",
+          "39091864"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Methamphetamine\" OR \"537-46-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Methotrexate",
+    "search_name": "Methotrexate",
+    "cas_rn": "59-05-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Methotrexate\"[Title/Abstract] OR \"59-05-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 22,
+        "top_pmids": [
+          "24550419",
+          "39166365",
+          "28543445",
+          "10223582",
+          "7945010"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Methotrexate\"[Title/Abstract] OR \"59-05-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "36686821",
+          "26826604",
+          "36802495",
+          "33766063"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Methotrexate\" OR \"59-05-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Montelukast",
+    "search_name": "Montelukast",
+    "cas_rn": "158966-92-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Montelukast\"[Title/Abstract] OR \"158966-92-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "22178932",
+          "32303879",
+          "39129058",
+          "41716483"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Montelukast\"[Title/Abstract] OR \"158966-92-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Montelukast\" OR \"158966-92-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Ouabain",
+    "search_name": "Ouabain",
+    "cas_rn": "630-60-4",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Ouabain\"[Title/Abstract] OR \"630-60-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 8,
+        "top_pmids": [
+          "35283722",
+          "29567111",
+          "35110381",
+          "30921643",
+          "29902467"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Ouabain\"[Title/Abstract] OR \"630-60-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Ouabain\" OR \"630-60-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "PD0325901",
+    "search_name": "PD0325901",
+    "cas_rn": "391210-10-9",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"PD0325901\"[Title/Abstract] OR \"391210-10-9\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 6,
+        "top_pmids": [
+          "30815939",
+          "21057530",
+          "25869623",
+          "40234095",
+          "28280456"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"PD0325901\"[Title/Abstract] OR \"391210-10-9\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"PD0325901\" OR \"391210-10-9\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Propylene glycol butyl ether (PGBE)",
+    "search_name": "Propylene glycol butyl ether",
+    "cas_rn": "5131-66-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Propylene glycol butyl ether\"[Title/Abstract] OR \"5131-66-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "41106325"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Propylene glycol butyl ether\"[Title/Abstract] OR \"5131-66-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Propylene glycol butyl ether\" OR \"5131-66-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Semaglutide",
+    "search_name": "Semaglutide",
+    "cas_rn": "910463-68-2",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Semaglutide\"[Title/Abstract] OR \"910463-68-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 13,
+        "top_pmids": [
+          "39405916",
+          "42755517",
+          "42754274",
+          "41724218",
+          "42481504"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Semaglutide\"[Title/Abstract] OR \"910463-68-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "42898736"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Semaglutide\" OR \"910463-68-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Tri-n-butyl phosphate (TnBP)",
+    "search_name": "Tributyl phosphate",
+    "cas_rn": "126-73-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Tributyl phosphate\"[Title/Abstract] OR \"126-73-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "38614325",
+          "41655881"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Tributyl phosphate\"[Title/Abstract] OR \"126-73-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Tributyl phosphate\" OR \"126-73-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Triethyl phosphate (TEP)",
+    "search_name": "Triethyl phosphate",
+    "cas_rn": "78-40-0",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Triethyl phosphate\"[Title/Abstract] OR \"78-40-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "38583538",
+          "41699836"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Triethyl phosphate\"[Title/Abstract] OR \"78-40-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Triethyl phosphate\" OR \"78-40-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Triiodothyronine (T3)",
+    "search_name": "Triiodothyronine",
+    "cas_rn": "6893-02-3",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Triiodothyronine\"[Title/Abstract] OR \"6893-02-3\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 92,
+        "top_pmids": [
+          "32644339",
+          "40680733",
+          "25666160",
+          "32687511",
+          "18279780"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Triiodothyronine\"[Title/Abstract] OR \"6893-02-3\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "25523853",
+          "36519295"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Triiodothyronine\" OR \"6893-02-3\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Triphenyl phosphate (TPHP)",
+    "search_name": "Triphenyl phosphate",
+    "cas_rn": "115-86-6",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Triphenyl phosphate\"[Title/Abstract] OR \"115-86-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 31,
+        "top_pmids": [
+          "30096480",
+          "40997732",
+          "40184967",
+          "28963974",
+          "30420131"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Triphenyl phosphate\"[Title/Abstract] OR \"115-86-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Triphenyl phosphate\" OR \"115-86-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Tris(1,3-dichloro-2-propyl) phosphate (TDCIPP)",
+    "search_name": "TDCIPP",
+    "cas_rn": "13674-87-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"TDCIPP\"[Title/Abstract] OR \"13674-87-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 16,
+        "top_pmids": [
+          "28963974",
+          "32229360",
+          "29605586",
+          "30420131",
+          "38599507"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"TDCIPP\"[Title/Abstract] OR \"13674-87-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"TDCIPP\" OR \"13674-87-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Tris(2-chloroethyl) phosphate (TCEP)",
+    "search_name": "Tris(2-chloroethyl) phosphate",
+    "cas_rn": "115-96-8",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Tris(2-chloroethyl) phosphate\"[Title/Abstract] OR \"115-96-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 11,
+        "top_pmids": [
+          "30612050",
+          "30943442",
+          "27018022",
+          "28963974",
+          "21255595"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Tris(2-chloroethyl) phosphate\"[Title/Abstract] OR \"115-96-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Tris(2-chloroethyl) phosphate\" OR \"115-96-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "tert-Butylhydroquinone (TBHQ)",
+    "search_name": "tert-Butylhydroquinone",
+    "cas_rn": "1948-33-0",
+    "prior_dnt_label": "UNLABELED",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"tert-Butylhydroquinone\"[Title/Abstract] OR \"1948-33-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "41786268"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"tert-Butylhydroquinone\"[Title/Abstract] OR \"1948-33-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "42508075"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"tert-Butylhydroquinone\" OR \"1948-33-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Bioallethrin",
+    "search_name": "Bioallethrin",
+    "cas_rn": "260359-57-7",
+    "prior_dnt_label": "AMBIGUOUS",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Bioallethrin\"[Title/Abstract] OR \"260359-57-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Bioallethrin\"[Title/Abstract] OR \"260359-57-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Bioallethrin\" OR \"260359-57-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Dolutegravir",
+    "search_name": "Dolutegravir",
+    "cas_rn": "1051375-16-6",
+    "prior_dnt_label": "AMBIGUOUS",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Dolutegravir\"[Title/Abstract] OR \"1051375-16-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 9,
+        "top_pmids": [
+          "36558984",
+          "37909174",
+          "38828282",
+          "36896351",
+          "41235110"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Dolutegravir\"[Title/Abstract] OR \"1051375-16-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "40014129"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Dolutegravir\" OR \"1051375-16-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Fentanyl",
+    "search_name": "Fentanyl",
+    "cas_rn": "437-38-7",
+    "prior_dnt_label": "AMBIGUOUS",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Fentanyl\"[Title/Abstract] OR \"437-38-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 48,
+        "top_pmids": [
+          "38695625",
+          "24964978",
+          "25558192",
+          "34486466",
+          "29765353"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Fentanyl\"[Title/Abstract] OR \"437-38-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "17312200",
+          "42148195"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Fentanyl\" OR \"437-38-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "L-phenylalanine",
+    "search_name": "L-phenylalanine",
+    "cas_rn": "63-91-2",
+    "prior_dnt_label": "AMBIGUOUS",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"L-phenylalanine\"[Title/Abstract] OR \"63-91-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "30055544",
+          "25725765",
+          "18502400",
+          "32682829",
+          "38795820"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"L-phenylalanine\"[Title/Abstract] OR \"63-91-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"L-phenylalanine\" OR \"63-91-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Propofol",
+    "search_name": "Propofol",
+    "cas_rn": "2078-54-8",
+    "prior_dnt_label": "AMBIGUOUS",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Propofol\"[Title/Abstract] OR \"2078-54-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 76,
+        "top_pmids": [
+          "37184193",
+          "31304656",
+          "37157197",
+          "28657957",
+          "21424308"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Propofol\"[Title/Abstract] OR \"2078-54-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "17312200"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Propofol\" OR \"2078-54-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "2-Imidazolidinethione",
+    "search_name": "2-Imidazolidinethione",
+    "cas_rn": "96-45-7",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"2-Imidazolidinethione\"[Title/Abstract] OR \"96-45-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"2-Imidazolidinethione\"[Title/Abstract] OR \"96-45-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"2-Imidazolidinethione\" OR \"96-45-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "5-Fluorouracil",
+    "search_name": "5-Fluorouracil",
+    "cas_rn": "51-21-8",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"5-Fluorouracil\"[Title/Abstract] OR \"51-21-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 9,
+        "top_pmids": [
+          "20149836",
+          "12719709",
+          "28123791",
+          "22152030",
+          "34621107"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"5-Fluorouracil\"[Title/Abstract] OR \"51-21-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 8,
+        "top_pmids": [
+          "10854125",
+          "23948354",
+          "27140876",
+          "32205227",
+          "28280649"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"5-Fluorouracil\" OR \"51-21-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Acrylamide",
+    "search_name": "Acrylamide",
+    "cas_rn": "79-06-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Acrylamide\"[Title/Abstract] OR \"79-06-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 26,
+        "top_pmids": [
+          "33805345",
+          "32369990",
+          "30336559",
+          "29473799",
+          "20557718"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Acrylamide\"[Title/Abstract] OR \"79-06-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 12,
+        "top_pmids": [
+          "29423527",
+          "42169863",
+          "16973444",
+          "23707562",
+          "16154914"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Acrylamide\" OR \"79-06-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Amiodarone",
+    "search_name": "Amiodarone",
+    "cas_rn": "1951-25-3",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Amiodarone\"[Title/Abstract] OR \"1951-25-3\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "33528983",
+          "34104391",
+          "30055033",
+          "25468615",
+          "16651298"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Amiodarone\"[Title/Abstract] OR \"1951-25-3\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "43086508"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Amiodarone\" OR \"1951-25-3\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Amprolium",
+    "search_name": "Amprolium",
+    "cas_rn": "121-25-5",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Amprolium\"[Title/Abstract] OR \"121-25-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Amprolium\"[Title/Abstract] OR \"121-25-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Amprolium\" OR \"121-25-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Arsenic",
+    "search_name": "Arsenic",
+    "cas_rn": "7440-38-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Arsenic\"[Title/Abstract] OR \"7440-38-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 188,
+        "top_pmids": [
+          "24556010",
+          "19911313",
+          "34993981",
+          "28726320",
+          "29902778"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Arsenic\"[Title/Abstract] OR \"7440-38-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 18,
+        "top_pmids": [
+          "29873257",
+          "22296744",
+          "26388044",
+          "32428649",
+          "30297612"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Arsenic\" OR \"7440-38-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "BMAA",
+    "search_name": "beta-N-methylamino-L-alanine",
+    "cas_rn": "15920-93-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"beta-N-methylamino-L-alanine\"[Title/Abstract] OR \"15920-93-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 11,
+        "top_pmids": [
+          "24339036",
+          "19692667",
+          "32682829",
+          "24194910",
+          "24798087"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"beta-N-methylamino-L-alanine\"[Title/Abstract] OR \"15920-93-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"beta-N-methylamino-L-alanine\" OR \"15920-93-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Benzene",
+    "search_name": "Benzene",
+    "cas_rn": "71-43-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Benzene\"[Title/Abstract] OR \"71-43-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 10,
+        "top_pmids": [
+          "30189537",
+          "25978799",
+          "40963595",
+          "35337833",
+          "23353758"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Benzene\"[Title/Abstract] OR \"71-43-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 10,
+        "top_pmids": [
+          "39012987",
+          "23738354",
+          "30818198",
+          "10379810",
+          "25367778"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Benzene\" OR \"71-43-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Bisindolylmaleimide I",
+    "search_name": "Bisindolylmaleimide I",
+    "cas_rn": "133052-90-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Bisindolylmaleimide I\"[Title/Abstract] OR \"133052-90-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Bisindolylmaleimide I\"[Title/Abstract] OR \"133052-90-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Bisindolylmaleimide I\" OR \"133052-90-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Bisphenol A",
+    "search_name": "Bisphenol A",
+    "cas_rn": "80-05-7",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Bisphenol A\"[Title/Abstract] OR \"80-05-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 251,
+        "top_pmids": [
+          "40806654",
+          "37855918",
+          "31324317",
+          "32979994",
+          "19911313"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Bisphenol A\"[Title/Abstract] OR \"80-05-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 43,
+        "top_pmids": [
+          "23994667",
+          "41034487",
+          "32517692",
+          "18188738",
+          "31326715"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Bisphenol A\" OR \"80-05-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Busulfan",
+    "search_name": "Busulfan",
+    "cas_rn": "55-98-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Busulfan\"[Title/Abstract] OR \"55-98-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "23276622",
+          "29481611",
+          "17531776",
+          "22494849"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Busulfan\"[Title/Abstract] OR \"55-98-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Busulfan\" OR \"55-98-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Butylated hydroxyanisole (BHA)",
+    "search_name": "Butylated hydroxyanisole",
+    "cas_rn": "25013-16-5",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Butylated hydroxyanisole\"[Title/Abstract] OR \"25013-16-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Butylated hydroxyanisole\"[Title/Abstract] OR \"25013-16-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Butylated hydroxyanisole\" OR \"25013-16-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Cadmium",
+    "search_name": "Cadmium",
+    "cas_rn": "7440-43-9",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Cadmium\"[Title/Abstract] OR \"7440-43-9\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 160,
+        "top_pmids": [
+          "19911313",
+          "31271426",
+          "34056147",
+          "31042271",
+          "23632092"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Cadmium\"[Title/Abstract] OR \"7440-43-9\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 14,
+        "top_pmids": [
+          "26096925",
+          "21093366",
+          "38338592",
+          "38550236",
+          "25224535"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Cadmium\" OR \"7440-43-9\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Carbamazepine",
+    "search_name": "Carbamazepine",
+    "cas_rn": "298-46-4",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Carbamazepine\"[Title/Abstract] OR \"298-46-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 118,
+        "top_pmids": [
+          "36795901",
+          "24851285",
+          "35737815",
+          "39548057",
+          "36292706"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Carbamazepine\"[Title/Abstract] OR \"298-46-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 3,
+        "top_pmids": [
+          "27871720",
+          "19330496",
+          "24324971"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Carbamazepine\" OR \"298-46-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Chlorpyrifos",
+    "search_name": "Chlorpyrifos",
+    "cas_rn": "2921-88-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Chlorpyrifos\"[Title/Abstract] OR \"2921-88-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 240,
+        "top_pmids": [
+          "24556010",
+          "30894343",
+          "10852851",
+          "36320807",
+          "27325068"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Chlorpyrifos\"[Title/Abstract] OR \"2921-88-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 6,
+        "top_pmids": [
+          "25567057",
+          "39312839",
+          "20211722",
+          "42364883",
+          "10596300"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Chlorpyrifos\" OR \"2921-88-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Cocaine",
+    "search_name": "Cocaine",
+    "cas_rn": "50-36-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Cocaine\"[Title/Abstract] OR \"50-36-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 125,
+        "top_pmids": [
+          "25184982",
+          "34844702",
+          "32032728",
+          "25963901",
+          "27834787"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Cocaine\"[Title/Abstract] OR \"50-36-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "2164624"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Cocaine\" OR \"50-36-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Cyclopamine",
+    "search_name": "Cyclopamine",
+    "cas_rn": "4449-51-8",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Cyclopamine\"[Title/Abstract] OR \"4449-51-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 21,
+        "top_pmids": [
+          "33525864",
+          "23696546",
+          "17273793",
+          "24240054",
+          "26405049"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Cyclopamine\"[Title/Abstract] OR \"4449-51-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "39276773",
+          "37214939"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Cyclopamine\" OR \"4449-51-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Cytarabine (Ara-C)",
+    "search_name": "Cytarabine",
+    "cas_rn": "147-94-4",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Cytarabine\"[Title/Abstract] OR \"147-94-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "10223582"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Cytarabine\"[Title/Abstract] OR \"147-94-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "28169005",
+          "17112293"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Cytarabine\" OR \"147-94-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Dexamethasone",
+    "search_name": "Dexamethasone",
+    "cas_rn": "50-02-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Dexamethasone\"[Title/Abstract] OR \"50-02-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 230,
+        "top_pmids": [
+          "28538237",
+          "29173790",
+          "38597338",
+          "36690169",
+          "35943347"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Dexamethasone\"[Title/Abstract] OR \"50-02-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "40122282",
+          "24512004",
+          "32874398",
+          "41386556",
+          "23598851"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Dexamethasone\" OR \"50-02-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Diazinon",
+    "search_name": "Diazinon",
+    "cas_rn": "333-41-5",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Diazinon\"[Title/Abstract] OR \"333-41-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 45,
+        "top_pmids": [
+          "30894343",
+          "16102884",
+          "31251962",
+          "24342266",
+          "36347328"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Diazinon\"[Title/Abstract] OR \"333-41-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Diazinon\" OR \"333-41-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Dioxin",
+    "search_name": "2,3,7,8-Tetrachlorodibenzo-p-dioxin",
+    "cas_rn": "1746-01-6",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"2,3,7,8-Tetrachlorodibenzo-p-dioxin\"[Title/Abstract] OR \"1746-01-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 36,
+        "top_pmids": [
+          "24637425",
+          "31075589",
+          "33296778",
+          "9339820",
+          "18227101"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"2,3,7,8-Tetrachlorodibenzo-p-dioxin\"[Title/Abstract] OR \"1746-01-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "17009211",
+          "12554432",
+          "27613106",
+          "18098033"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"2,3,7,8-Tetrachlorodibenzo-p-dioxin\" OR \"1746-01-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Fluoxetine",
+    "search_name": "Fluoxetine",
+    "cas_rn": "54910-89-3",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Fluoxetine\"[Title/Abstract] OR \"54910-89-3\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 86,
+        "top_pmids": [
+          "30651174",
+          "33857522",
+          "30452150",
+          "25572308",
+          "27698430"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Fluoxetine\"[Title/Abstract] OR \"54910-89-3\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 11,
+        "top_pmids": [
+          "19330496",
+          "29151792",
+          "15995731",
+          "36423854",
+          "36127134"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Fluoxetine\" OR \"54910-89-3\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "GDC-0449",
+    "search_name": "GDC-0449",
+    "cas_rn": "879085-55-9",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"GDC-0449\"[Title/Abstract] OR \"879085-55-9\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"GDC-0449\"[Title/Abstract] OR \"879085-55-9\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "28302010"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"GDC-0449\" OR \"879085-55-9\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Hydroxyurea",
+    "search_name": "Hydroxyurea",
+    "cas_rn": "127-07-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Hydroxyurea\"[Title/Abstract] OR \"127-07-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 13,
+        "top_pmids": [
+          "32298430",
+          "23296434",
+          "34971013",
+          "37013901",
+          "27171262"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Hydroxyurea\"[Title/Abstract] OR \"127-07-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "28443181",
+          "33844009",
+          "19407858",
+          "17712860"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Hydroxyurea\" OR \"127-07-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Isotretinoin",
+    "search_name": "Isotretinoin",
+    "cas_rn": "4759-48-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Isotretinoin\"[Title/Abstract] OR \"4759-48-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "38978488",
+          "30828405",
+          "7925185",
+          "15470719",
+          "40314831"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Isotretinoin\"[Title/Abstract] OR \"4759-48-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Isotretinoin\" OR \"4759-48-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "K252a",
+    "search_name": "K252a",
+    "cas_rn": "99533-80-9",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"K252a\"[Title/Abstract] OR \"99533-80-9\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 6,
+        "top_pmids": [
+          "25052836",
+          "25745432",
+          "37986936",
+          "23142577",
+          "21375801"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"K252a\"[Title/Abstract] OR \"99533-80-9\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"K252a\" OR \"99533-80-9\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "LDE225",
+    "search_name": "LDE225",
+    "cas_rn": "956697-53-3",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"LDE225\"[Title/Abstract] OR \"956697-53-3\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"LDE225\"[Title/Abstract] OR \"956697-53-3\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "28302010"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"LDE225\" OR \"956697-53-3\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Lead acetate",
+    "search_name": "Lead acetate",
+    "cas_rn": "301-04-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Lead acetate\"[Title/Abstract] OR \"301-04-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 32,
+        "top_pmids": [
+          "30978363",
+          "27051198",
+          "31552095",
+          "10814846",
+          "39104440"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Lead acetate\"[Title/Abstract] OR \"301-04-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "34515019",
+          "9200139",
+          "22677474",
+          "42987682"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Lead acetate\" OR \"301-04-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Maneb",
+    "search_name": "Maneb",
+    "cas_rn": "12427-38-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Maneb\"[Title/Abstract] OR \"12427-38-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 8,
+        "top_pmids": [
+          "33368748",
+          "15509894",
+          "30529917",
+          "38288970",
+          "22634143"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Maneb\"[Title/Abstract] OR \"12427-38-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "41780647"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Maneb\" OR \"12427-38-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Methylmercury",
+    "search_name": "Methylmercury",
+    "cas_rn": "16056-34-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Methylmercury\"[Title/Abstract] OR \"16056-34-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 315,
+        "top_pmids": [
+          "31324317",
+          "24556010",
+          "37164037",
+          "30102975",
+          "36176303"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Methylmercury\"[Title/Abstract] OR \"16056-34-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 20,
+        "top_pmids": [
+          "27411811",
+          "30360881",
+          "29061950",
+          "12835120",
+          "21613230"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Methylmercury\" OR \"16056-34-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Monosodium glutamate",
+    "search_name": "Monosodium glutamate",
+    "cas_rn": "142-47-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Monosodium glutamate\"[Title/Abstract] OR \"142-47-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 11,
+        "top_pmids": [
+          "41366813",
+          "30508817",
+          "34755371",
+          "28614713",
+          "32625571"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Monosodium glutamate\"[Title/Abstract] OR \"142-47-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "32625571",
+          "35090980",
+          "41289354",
+          "40542117"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Monosodium glutamate\" OR \"142-47-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Okadaic acid",
+    "search_name": "Okadaic acid",
+    "cas_rn": "78111-17-8",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Okadaic acid\"[Title/Abstract] OR \"78111-17-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "26153680"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Okadaic acid\"[Title/Abstract] OR \"78111-17-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "33035983"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Okadaic acid\" OR \"78111-17-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "PD166866",
+    "search_name": "PD166866",
+    "cas_rn": "192705-79-6",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"PD166866\"[Title/Abstract] OR \"192705-79-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "35833364"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"PD166866\"[Title/Abstract] OR \"192705-79-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"PD166866\" OR \"192705-79-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Permethrin",
+    "search_name": "Permethrin",
+    "cas_rn": "52645-53-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Permethrin\"[Title/Abstract] OR \"52645-53-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 14,
+        "top_pmids": [
+          "30894343",
+          "28735887",
+          "33848594",
+          "28385489",
+          "40967503"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Permethrin\"[Title/Abstract] OR \"52645-53-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "24814001"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Permethrin\" OR \"52645-53-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Propylthiouracil",
+    "search_name": "Propylthiouracil",
+    "cas_rn": "51-52-5",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Propylthiouracil\"[Title/Abstract] OR \"51-52-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 35,
+        "top_pmids": [
+          "33349844",
+          "22511519",
+          "27233481",
+          "32746752",
+          "28973696"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Propylthiouracil\"[Title/Abstract] OR \"51-52-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "30085217",
+          "38824743"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Propylthiouracil\" OR \"51-52-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Retinoic acid (all-trans)",
+    "search_name": "Retinoic acid",
+    "cas_rn": "302-79-4",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Retinoic acid\"[Title/Abstract] OR \"302-79-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 278,
+        "top_pmids": [
+          "20301487",
+          "34616060",
+          "31081818",
+          "29634397",
+          "33198395"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Retinoic acid\"[Title/Abstract] OR \"302-79-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 6,
+        "top_pmids": [
+          "32992153",
+          "34345845",
+          "26662846",
+          "26498558",
+          "18620782"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Retinoic acid\" OR \"302-79-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Rotenone",
+    "search_name": "Rotenone",
+    "cas_rn": "83-79-4",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Rotenone\"[Title/Abstract] OR \"83-79-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 27,
+        "top_pmids": [
+          "32369990",
+          "30877797",
+          "29428530",
+          "35182163",
+          "33871813"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Rotenone\"[Title/Abstract] OR \"83-79-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 3,
+        "top_pmids": [
+          "29423527",
+          "37213015",
+          "25948382"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Rotenone\" OR \"83-79-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Thalidomide",
+    "search_name": "Thalidomide",
+    "cas_rn": "50-35-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Thalidomide\"[Title/Abstract] OR \"50-35-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 15,
+        "top_pmids": [
+          "32958185",
+          "20087185",
+          "33981330",
+          "27693314",
+          "19428696"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Thalidomide\"[Title/Abstract] OR \"50-35-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "21788198",
+          "23592958",
+          "20544693",
+          "11365265",
+          "23598851"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Thalidomide\" OR \"50-35-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "U0126",
+    "search_name": "U0126",
+    "cas_rn": "109511-58-2",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"U0126\"[Title/Abstract] OR \"109511-58-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 26,
+        "top_pmids": [
+          "25563324",
+          "15761253",
+          "34019587",
+          "15328027",
+          "18573488"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"U0126\"[Title/Abstract] OR \"109511-58-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"U0126\" OR \"109511-58-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Valproic acid",
+    "search_name": "Valproic acid",
+    "cas_rn": "99-66-1",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Valproic acid\"[Title/Abstract] OR \"99-66-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 594,
+        "top_pmids": [
+          "38748979",
+          "28472621",
+          "38926573",
+          "37995702",
+          "32768086"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Valproic acid\"[Title/Abstract] OR \"99-66-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 12,
+        "top_pmids": [
+          "32205227",
+          "33524444",
+          "32114065",
+          "39691158",
+          "33111190"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Valproic acid\" OR \"99-66-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Vincristine",
+    "search_name": "Vincristine",
+    "cas_rn": "57-22-7",
+    "prior_dnt_label": "POSITIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Vincristine\"[Title/Abstract] OR \"57-22-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "22665535",
+          "23670202",
+          "27479651",
+          "32911859",
+          "9049886"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Vincristine\"[Title/Abstract] OR \"57-22-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 3,
+        "top_pmids": [
+          "7656116",
+          "26891067",
+          "24512004"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Vincristine\" OR \"57-22-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "4-hydroxy-tamoxifen",
+    "search_name": "4-hydroxy-tamoxifen",
+    "cas_rn": "82413-23-8",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"4-hydroxy-tamoxifen\"[Title/Abstract] OR \"82413-23-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"4-hydroxy-tamoxifen\"[Title/Abstract] OR \"82413-23-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"4-hydroxy-tamoxifen\" OR \"82413-23-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Acetaminophen",
+    "search_name": "Acetaminophen",
+    "cas_rn": "103-90-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Acetaminophen\"[Title/Abstract] OR \"103-90-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 126,
+        "top_pmids": [
+          "38592388",
+          "40288780",
+          "31664451",
+          "34556849",
+          "37184193"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Acetaminophen\"[Title/Abstract] OR \"103-90-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "29180113",
+          "33120276"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Acetaminophen\" OR \"103-90-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Amoxicillin",
+    "search_name": "Amoxicillin",
+    "cas_rn": "26787-78-0",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Amoxicillin\"[Title/Abstract] OR \"26787-78-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 8,
+        "top_pmids": [
+          "36396078",
+          "40767573",
+          "33167981",
+          "33405195",
+          "34954867"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Amoxicillin\"[Title/Abstract] OR \"26787-78-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "42684416"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Amoxicillin\" OR \"26787-78-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Arabinose",
+    "search_name": "Arabinose",
+    "cas_rn": "5328-37-0",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Arabinose\"[Title/Abstract] OR \"5328-37-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Arabinose\"[Title/Abstract] OR \"5328-37-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Arabinose\" OR \"5328-37-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Aspirin",
+    "search_name": "Aspirin",
+    "cas_rn": "50-78-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Aspirin\"[Title/Abstract] OR \"50-78-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 20,
+        "top_pmids": [
+          "36797292",
+          "34783495",
+          "34049958",
+          "33118024",
+          "38262066"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Aspirin\"[Title/Abstract] OR \"50-78-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "29180113",
+          "22512666"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Aspirin\" OR \"50-78-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Carbenicillin",
+    "search_name": "Carbenicillin",
+    "cas_rn": "4697-36-3",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Carbenicillin\"[Title/Abstract] OR \"4697-36-3\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Carbenicillin\"[Title/Abstract] OR \"4697-36-3\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Carbenicillin\" OR \"4697-36-3\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Cefepime",
+    "search_name": "Cefepime",
+    "cas_rn": "88040-23-7",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Cefepime\"[Title/Abstract] OR \"88040-23-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "29551974"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Cefepime\"[Title/Abstract] OR \"88040-23-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "29137682",
+          "19909894",
+          "21679790",
+          "41675743"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Cefepime\" OR \"88040-23-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Doxycycline",
+    "search_name": "Doxycycline",
+    "cas_rn": "7164-70-7",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Doxycycline\"[Title/Abstract] OR \"7164-70-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 31,
+        "top_pmids": [
+          "39415995",
+          "30169712",
+          "20040243",
+          "28654036",
+          "41708889"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Doxycycline\"[Title/Abstract] OR \"7164-70-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "32968789",
+          "34211430"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Doxycycline\" OR \"7164-70-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Ficoll 400",
+    "search_name": "Ficoll 400",
+    "cas_rn": null,
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "\"Ficoll 400\"[Title/Abstract] AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "\"Ficoll 400\"[Title/Abstract] AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Ficoll 400\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Fructose",
+    "search_name": "Fructose",
+    "cas_rn": "57-48-7",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Fructose\"[Title/Abstract] OR \"57-48-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 23,
+        "top_pmids": [
+          "19860886",
+          "30004004",
+          "29953887",
+          "34974534",
+          "24470127"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Fructose\"[Title/Abstract] OR \"57-48-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Fructose\" OR \"57-48-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Glucosamine",
+    "search_name": "Glucosamine",
+    "cas_rn": "3416-24-8",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Glucosamine\"[Title/Abstract] OR \"3416-24-8\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "41286887",
+          "34360815",
+          "34837638",
+          "40288156",
+          "43132332"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Glucosamine\"[Title/Abstract] OR \"3416-24-8\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Glucosamine\" OR \"3416-24-8\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Glycerol",
+    "search_name": "Glycerol",
+    "cas_rn": "56-81-5",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Glycerol\"[Title/Abstract] OR \"56-81-5\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 34,
+        "top_pmids": [
+          "37100381",
+          "36259739",
+          "32293200",
+          "38469646",
+          "31702995"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Glycerol\"[Title/Abstract] OR \"56-81-5\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 5,
+        "top_pmids": [
+          "32625340",
+          "37476082",
+          "35504408",
+          "14555416",
+          "18273450"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Glycerol\" OR \"56-81-5\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Glycogen",
+    "search_name": "Glycogen",
+    "cas_rn": "9005-79-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Glycogen\"[Title/Abstract] OR \"9005-79-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 147,
+        "top_pmids": [
+          "34337898",
+          "34130600",
+          "35115156",
+          "39510449",
+          "34187232"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Glycogen\"[Title/Abstract] OR \"9005-79-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 3,
+        "top_pmids": [
+          "40541264",
+          "12209194",
+          "35653343"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Glycogen\" OR \"9005-79-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Glyphosate",
+    "search_name": "Glyphosate",
+    "cas_rn": "1071-83-6",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Glyphosate\"[Title/Abstract] OR \"1071-83-6\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 37,
+        "top_pmids": [
+          "30894343",
+          "29705695",
+          "28032142",
+          "38808598",
+          "27566494"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Glyphosate\"[Title/Abstract] OR \"1071-83-6\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "29843729",
+          "22202229",
+          "37922104",
+          "21798302"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Glyphosate\" OR \"1071-83-6\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Ibuprofen",
+    "search_name": "Ibuprofen",
+    "cas_rn": "58560-75-1",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Ibuprofen\"[Title/Abstract] OR \"58560-75-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 45,
+        "top_pmids": [
+          "40288780",
+          "37039501",
+          "29700828",
+          "34502381",
+          "40548426"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Ibuprofen\"[Title/Abstract] OR \"58560-75-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "37806324",
+          "37213015"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Ibuprofen\" OR \"58560-75-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "L-ascorbic acid (vitamin C)",
+    "search_name": "L-ascorbic acid (vitamin C)",
+    "cas_rn": "50-81-7",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"L-ascorbic acid (vitamin C)\"[Title/Abstract] OR \"50-81-7\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"L-ascorbic acid (vitamin C)\"[Title/Abstract] OR \"50-81-7\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"L-ascorbic acid (vitamin C)\" OR \"50-81-7\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Lactose",
+    "search_name": "Lactose",
+    "cas_rn": "5965-66-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Lactose\"[Title/Abstract] OR \"5965-66-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 13,
+        "top_pmids": [
+          "30043349",
+          "33334305",
+          "23158507",
+          "21034388",
+          "32128665"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Lactose\"[Title/Abstract] OR \"5965-66-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "12042465",
+          "31659427"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Lactose\" OR \"5965-66-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Maltose",
+    "search_name": "Maltose",
+    "cas_rn": "69-79-4",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Maltose\"[Title/Abstract] OR \"69-79-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 8,
+        "top_pmids": [
+          "30549282",
+          "28722160",
+          "31040020",
+          "21815896",
+          "34296201"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Maltose\"[Title/Abstract] OR \"69-79-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Maltose\" OR \"69-79-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Meropenem",
+    "search_name": "Meropenem",
+    "cas_rn": "96036-03-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Meropenem\"[Title/Abstract] OR \"96036-03-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 6,
+        "top_pmids": [
+          "37443518",
+          "23178136",
+          "33553063",
+          "39374132",
+          "43188044"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Meropenem\"[Title/Abstract] OR \"96036-03-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "42071809",
+          "42684416"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Meropenem\" OR \"96036-03-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Naproxen sodium",
+    "search_name": "Naproxen sodium",
+    "cas_rn": "26159-34-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Naproxen sodium\"[Title/Abstract] OR \"26159-34-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Naproxen sodium\"[Title/Abstract] OR \"26159-34-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "28898774"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Naproxen sodium\" OR \"26159-34-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Oleic acid",
+    "search_name": "Oleic acid",
+    "cas_rn": "112-80-1",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Oleic acid\"[Title/Abstract] OR \"112-80-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 7,
+        "top_pmids": [
+          "26091965",
+          "39535077",
+          "40871700",
+          "38746168",
+          "38331351"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Oleic acid\"[Title/Abstract] OR \"112-80-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 8,
+        "top_pmids": [
+          "34532024",
+          "18328408",
+          "11358108",
+          "24007740",
+          "10913226"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Oleic acid\" OR \"112-80-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "PEG 3350",
+    "search_name": "PEG 3350",
+    "cas_rn": null,
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "\"PEG 3350\"[Title/Abstract] AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "\"PEG 3350\"[Title/Abstract] AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"PEG 3350\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "PVP (polyvinylpyrrolidone)",
+    "search_name": "PVP (polyvinylpyrrolidone)",
+    "cas_rn": "88-12-0",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"PVP (polyvinylpyrrolidone)\"[Title/Abstract] OR \"88-12-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"PVP (polyvinylpyrrolidone)\"[Title/Abstract] OR \"88-12-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"PVP (polyvinylpyrrolidone)\" OR \"88-12-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_DNT",
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Resveratrol",
+    "search_name": "Resveratrol",
+    "cas_rn": "501-36-0",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Resveratrol\"[Title/Abstract] OR \"501-36-0\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 61,
+        "top_pmids": [
+          "24606795",
+          "36066854",
+          "25468938",
+          "35231462",
+          "35420459"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Resveratrol\"[Title/Abstract] OR \"501-36-0\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "38311823",
+          "32414101"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Resveratrol\" OR \"501-36-0\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Saccharin",
+    "search_name": "Saccharin",
+    "cas_rn": "81-07-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Saccharin\"[Title/Abstract] OR \"81-07-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 14,
+        "top_pmids": [
+          "18718452",
+          "27254754",
+          "33304235",
+          "26040449",
+          "31401662"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Saccharin\"[Title/Abstract] OR \"81-07-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 0,
+        "top_pmids": []
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Saccharin\" OR \"81-07-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "PubMed_Regulatory",
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Sorbitol",
+    "search_name": "Sorbitol",
+    "cas_rn": "50-70-4",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Sorbitol\"[Title/Abstract] OR \"50-70-4\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "32418522",
+          "32298908",
+          "36209774",
+          "22634143"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Sorbitol\"[Title/Abstract] OR \"50-70-4\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 2,
+        "top_pmids": [
+          "12595928",
+          "33713301"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Sorbitol\" OR \"50-70-4\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Sucrose",
+    "search_name": "Sucrose",
+    "cas_rn": "57-50-1",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Sucrose\"[Title/Abstract] OR \"57-50-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 121,
+        "top_pmids": [
+          "31273699",
+          "37643989",
+          "27420164",
+          "38937163",
+          "32785118"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Sucrose\"[Title/Abstract] OR \"57-50-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 4,
+        "top_pmids": [
+          "25626534",
+          "21356549",
+          "1515040",
+          "42109457"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Sucrose\" OR \"57-50-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "Tamoxifen",
+    "search_name": "Tamoxifen",
+    "cas_rn": "10540-29-1",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Tamoxifen\"[Title/Abstract] OR \"10540-29-1\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 24,
+        "top_pmids": [
+          "25583694",
+          "20938464",
+          "34488822",
+          "23939222",
+          "37762220"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Tamoxifen\"[Title/Abstract] OR \"10540-29-1\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 1,
+        "top_pmids": [
+          "20816505"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Tamoxifen\" OR \"10540-29-1\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  },
+  {
+    "chemical": "\u03b2-Estradiol",
+    "search_name": "Estradiol",
+    "cas_rn": "50-28-2",
+    "prior_dnt_label": "NEGATIVE",
+    "queries": [
+      {
+        "source": "PubMed_DNT",
+        "query": "(\"Estradiol\"[Title/Abstract] OR \"50-28-2\"[Text Word]) AND (\"developmental neurotoxicity\"[Title/Abstract] OR \"neurodevelopmental\"[Title/Abstract] OR \"developmental neurotoxicant\"[Title/Abstract] OR \"neural progenitor\"[Title/Abstract] OR \"brain organoid\"[Title/Abstract])",
+        "hit_count": 102,
+        "top_pmids": [
+          "35293284",
+          "30037831",
+          "28341582",
+          "33497491",
+          "26417776"
+        ]
+      },
+      {
+        "source": "PubMed_Regulatory",
+        "query": "(\"Estradiol\"[Title/Abstract] OR \"50-28-2\"[Text Word]) AND (\"EFSA\"[Title/Abstract] OR \"EPA\"[Title/Abstract] OR \"OECD\"[Title/Abstract] OR \"NTP\"[Title/Abstract] OR \"ECHA\"[Title/Abstract] OR \"FDA\"[Title/Abstract]) AND (\"neurotoxicity\"[Title/Abstract] OR \"developmental\"[Title/Abstract])",
+        "hit_count": 17,
+        "top_pmids": [
+          "23994667",
+          "29097150",
+          "29151792",
+          "23454450",
+          "40956119"
+        ]
+      },
+      {
+        "source": "EuropePMC_DNT_Reg",
+        "query": "(\"Estradiol\" OR \"50-28-2\") AND (\"developmental neurotoxicity\" OR \"neurodevelopmental toxicity\" OR \"OECD TG 426\" OR \"EFSA\" OR \"EPA\")",
+        "hit_count": 0
+      }
+    ],
+    "unsuccessful_sources": [
+      "EuropePMC_DNT_Reg"
+    ]
+  }
+]

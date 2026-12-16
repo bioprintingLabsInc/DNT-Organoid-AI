@@ -249,6 +249,13 @@ def build_team_review_workbook_data(
 
     hyperlinks: dict[tuple[str, int, int], tuple[str, str]] = {}
 
+    reg_audit_map: dict[str, dict[str, Any]] = {}
+    reg_audit_p = Path("docs/results/scientific_audit/REGULATORY_DNT_EVIDENCE_AUDIT_115_CHEMICALS.csv")
+    if reg_audit_p.exists():
+        ra_df = pd.read_csv(reg_audit_p)
+        for _, rar in ra_df.iterrows():
+            reg_audit_map[str(rar["normalised_compound"]).strip().lower()] = rar.to_dict()
+
     # 2. Chemical & DNT Labels Sheet (131 rows)
     chem_rows = []
     for r_i, (_, r) in enumerate(m_chem.iterrows()):
@@ -263,6 +270,11 @@ def build_team_review_workbook_data(
         disp_ref = _descriptive_ref_label(ev_url, ev_src)
         if ev_url.startswith("http"):
             hyperlinks[("Chemical & DNT Labels", r_i, 5)] = (disp_ref, ev_url)
+        ra = reg_audit_map.get(cname.strip().lower(), {})
+        new_url = _clean_text(ra.get("newly_discovered_direct_url"), "Not Audited")
+        new_disp = "View Reference" if new_url.startswith("http") else new_url
+        if new_url.startswith("http"):
+            hyperlinks[("Chemical & DNT Labels", r_i, 7)] = (new_disp, new_url)
         chem_rows.append({
             "Chemical Name": cname,
             "Candidate Status": "Candidate Chemical (119)" if is_cand else "Excluded (Mixture / Biologic / Vehicle)",
@@ -270,6 +282,10 @@ def build_team_review_workbook_data(
             "Label Confidence": conf,
             "Scientific Evidence & Labeling Rationale": rationale,
             "Literature Reference": disp_ref,
+            "New Regulatory Evidence": _clean_text(ra.get("newly_discovered_evidence_summary"), "Not Audited"),
+            "New Direct Reference": new_disp,
+            "Evidence Strength": _clean_text(ra.get("evidence_strength"), "Not Audited"),
+            "Proposed Classification": _clean_text(ra.get("proposed_dnt_label"), "Pending Audit"),
             "Dr. Lee Correction / Approval": "Pending Review",
             "Dr. Pranav Correction / Approval": "Pending Review",
             "Reviewer Comments": "",
