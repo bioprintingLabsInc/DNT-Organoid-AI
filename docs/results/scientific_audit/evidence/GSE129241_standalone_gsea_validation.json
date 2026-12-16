@@ -1,0 +1,29 @@
+{
+  "dataset_id": "GSE129241",
+  "upstream_stage7b_8a_kegg_run_id": "RUN_20261204_214650_GSE129241_28d28990",
+  "recovered_stage8c_gobp_stage8d_run_id": "RUN_20261216_183914_GSE129241_RECOVERY_2f10535b",
+  "go_bp_recovered_rows_total": 15324,
+  "go_bp_evaluated_per_contrast": 5108,
+  "go_bp_significant_padj_lt_0_05": {
+    "day_1": 487,
+    "day_21": 205,
+    "day_50_56": 129
+  },
+  "kegg_preserved_rows": 1044,
+  "kegg_max_nes_diff_vs_original": 0.0,
+  "kegg_max_padj_diff_vs_original": 4.495e-09,
+  "stage8d_recovered_rows_total": 437388,
+  "standalone_reference_gsea_validation_day1": {
+    "reference_method": "clusterProfiler::gseGO (org.Hs.eg.db, ont=BP, minGSSize=15, maxGSSize=500, pvalueCutoff=1.0, nPermSimple=1000, eps=0, seed=42)",
+    "matched_pathways": 5108,
+    "max_nes_diff": 0.005913709654489896,
+    "max_padj_diff": 0.003033078548249024,
+    "significant_overlap_padj_lt_0_05": "487 / 487 (100%)"
+  },
+  "all_25_active_datasets_empty_file_audit": {
+    "total_files_audited": 1245,
+    "header_only_zero_row_files": 0,
+    "files_under_10_rows": 0,
+    "min_row_count_observed": 316
+  }
+}

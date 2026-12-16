@@ -1,0 +1,70 @@
+{
+  "recovery_run_id": "RUN_20261216_183914_GSE129241_RECOVERY_2f10535b",
+  "source_run_dir": "C:\\Users\\chari\\AppData\\Local\\Temp\\gse129241_src_0t6xs96q\\RUN_20261204_214650_GSE129241_28d28990",
+  "dataset_id": "GSE129241",
+  "stages_1_to_7_recalculated": false,
+  "loaded_stage7b_csv": "C:\\Users\\chari\\AppData\\Local\\Temp\\gse129241_src_0t6xs96q\\RUN_20261204_214650_GSE129241_28d28990\\deseq2_results.csv",
+  "loaded_stage8a_csv": "C:\\Users\\chari\\AppData\\Local\\Temp\\gse129241_src_0t6xs96q\\RUN_20261204_214650_GSE129241_28d28990\\condition_gene_response_registry.csv",
+  "overall_status": "PASSED",
+  "stage_8c_pathway": {
+    "stage_id": "stage_8c_pathway",
+    "stage_name": "Pathway & Signaling GSEA",
+    "status": "PASSED",
+    "start_time_utc": "2026-12-16T18:39:14.336123+00:00",
+    "end_time_utc": "2026-12-16T18:52:24.232911+00:00",
+    "duration_seconds": 789.8967857999996,
+    "output_files": [
+      "gsea_go_bp_results.csv",
+      "gsea_kegg_results.csv",
+      "statistically_eligible_universe.csv",
+      "stage8c_checkpoints.json"
+    ],
+    "metrics": {
+      "contrasts_evaluated": 3,
+      "completed_contrasts": 3,
+      "go_pathways": 15324,
+      "kegg_pathways": 1044,
+      "eligible_universe": 66591,
+      "resumed_contrasts": 0,
+      "completed_empty_contrasts": 0,
+      "failed_contrasts": 0
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "stage_8d_evidence": {
+    "stage_id": "stage_8d_evidence",
+    "stage_name": "Compound-Gene-Pathway Evidence",
+    "status": "PASSED",
+    "start_time_utc": "2026-12-16T18:52:24.542273+00:00",
+    "end_time_utc": "2026-12-16T18:52:54.363815+00:00",
+    "duration_seconds": 29.821543099998962,
+    "output_files": [
+      "chemical_gene_pathway_evidence.csv"
+    ],
+    "metrics": {
+      "total_evidence_records": 437388,
+      "pathway_evidence_status": "AVAILABLE",
+      "is_qc_valid": true,
+      "contrasts_evaluated": 3
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "stage_8c_errors": [],
+  "artifacts": {
+    "gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_de102d9a.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_de102d9a.csv",
+    "gsea_kegg_rel_cond_exp_GSE129241_01_valpr_de102d9a.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_kegg_rel_cond_exp_GSE129241_01_valpr_de102d9a.csv",
+    "gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_a2573eee.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_a2573eee.csv",
+    "gsea_kegg_rel_cond_exp_GSE129241_01_valpr_a2573eee.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_kegg_rel_cond_exp_GSE129241_01_valpr_a2573eee.csv",
+    "gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_3c580cc4.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_3c580cc4.csv",
+    "gsea_kegg_rel_cond_exp_GSE129241_01_valpr_3c580cc4.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_kegg_rel_cond_exp_GSE129241_01_valpr_3c580cc4.csv",
+    "stage8c_checkpoints.json": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\stage8c_checkpoints.json",
+    "gsea_go_bp_results.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_go_bp_results.csv",
+    "gsea_kegg_results.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\gsea_kegg_results.csv",
+    "statistically_eligible_universe.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\statistically_eligible_universe.csv",
+    "retained_non_entrez_genes.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\retained_non_entrez_genes.csv",
+    "chemical_gene_pathway_evidence.csv": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\chemical_gene_pathway_evidence.csv",
+    "stage8d_evidence_integrity.json": "outputs\\runs\\RUN_20261216_183914_GSE129241_RECOVERY_2f10535b\\stage8d_evidence_integrity.json"
+  }
+}

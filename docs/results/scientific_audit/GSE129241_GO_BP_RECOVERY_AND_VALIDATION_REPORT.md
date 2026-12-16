@@ -38,3 +38,18 @@ Using `src/pipeline/stage8_recovery.py::run_stage8_downstream_recovery` from the
   - **Max `NES` difference:** `0.005914`
   - **Max `p.adjust` difference:** `0.003033`
   - **Significant pathway overlap (`padj < 0.05`):** **`487 / 487` (`100%`)**
+
+---
+
+## 4. All-25-Dataset Header-Only Output Audit & Provenance Update
+
+- **25-Dataset / 1,245-File Audit (`scientific_review_cloud_inventory.json`):**
+  - **Total comparison-specific files audited:** `1,245` (`249` active comparisons × `5` analytical outputs)
+  - **Header-only (`row_count == 0`) files:** **`0`**
+  - **Files with `< 10` rows:** **`0`** (minimum observed row count across all `1,245` files is **`316`**)
+  - **Conclusion:** `GSE129241` Stage 8C GO BP was the sole empty output across all `25` active datasets, caused by the pre-`bbe0819` zero-tie `NaN` failure (a computational defect, now resolved). No other dataset has missing or empty scientific outputs.
+- **Provenance & Committed Artifacts:**
+  - `FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv`: Preserves upstream Stage 7B, Stage 8A, and KEGG `run_id = RUN_20261204_214650_GSE129241_28d28990`, and explicitly references `RUN_20261216_183914_GSE129241_RECOVERY_2f10535b` for recovered GO BP and Stage 8D results.
+  - Recovery script: `scripts/recovery/recover_gse129241_go_bp.py`
+  - Recovery manifest: `docs/results/scientific_audit/evidence/GSE129241_stage8_recovery_manifest.json`
+  - Standalone validation & 25-dataset audit evidence: `docs/results/scientific_audit/evidence/GSE129241_standalone_gsea_validation.json`
