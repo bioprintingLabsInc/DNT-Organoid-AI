@@ -193,6 +193,8 @@ def build_team_review_workbook_data(
     cloud_inventory_path: str | Path = "docs/results/scientific_audit/evidence/gdrive_cloud_inventory.json",
     runs_dir: str | Path = "outputs/runs",
     metadata_dir: str | Path = "data/metadata",
+    scientific_review_inventory_path: str | Path | None = "docs/results/scientific_audit/evidence/scientific_review_cloud_inventory.json",
+    prefer_readable_links: bool = False,
 ) -> tuple[dict[str, pd.DataFrame], dict[tuple[str, int, int], tuple[str, str]]]:
     """Build the 4 simplified review sheets and cell-level hyperlink metadata.
 
@@ -209,6 +211,11 @@ def build_team_review_workbook_data(
     reg_df = pd.read_csv(acceptance_register_path)
     cloud = json.loads(Path(cloud_inventory_path).read_text(encoding="utf-8"))
     cloud_files = cloud.get("files", {})
+    sr_files: dict[str, Any] = {}
+    if prefer_readable_links and scientific_review_inventory_path:
+        sr_path = Path(scientific_review_inventory_path)
+        if sr_path.exists():
+            sr_files = json.loads(sr_path.read_text(encoding="utf-8")).get("files", {})
 
     de_stats, meta_info = _extract_de_stats_and_gsms(reg_df, Path(runs_dir), Path(metadata_dir))
 
@@ -360,18 +367,53 @@ def build_team_review_workbook_data(
                 return str(entry["url"])
             return "Pending" if dec == "PENDING" else "Not Available"
 
-        # Resolve directly from live gdrive_cloud_inventory.json so obsolete results cannot be linked
-        de_url = _cloud_url(f"active/{ds}/stage7b_differential_expression/deseq2_results.csv.gz")
-        if de_url == "Not Available":
-            de_url = _cloud_url(f"active/{ds}/stage7b_differential_expression/deseq2_results.csv")
-        reg_url = _cloud_url(f"active/{ds}/stage8a_registry/condition_gene_response_registry.csv.gz")
-        if reg_url == "Not Available":
-            reg_url = _cloud_url(f"active/{ds}/stage8a_registry/condition_gene_response_registry.csv")
-        go_url = _cloud_url(f"active/{ds}/stage8c_pathway/gsea_go_bp_results.csv.gz")
-        kegg_url = _cloud_url(f"active/{ds}/stage8c_pathway/gsea_kegg_results.csv.gz")
-        ev_url = _cloud_url(f"active/{ds}/stage8d_evidence/chemical_gene_pathway_evidence.csv.gz")
-        if ev_url == "Not Available":
-            ev_url = _cloud_url(f"active/{ds}/stage8d_evidence/chemical_gene_pathway_evidence.csv")
+        def _readable_or_cloud(stage_key: str, fallback_rel_keys: list[str]) -> str:
+            if sr_files and dec in ("ACCEPT", "ACCEPT_WITH_LIMITATIONS"):
+                sr_entry = sr_files.get(f"{ds}/{stage_key}/{cid}") or sr_files.get(f"{ds}/{stage_key}/__DATASET__")
+                if sr_entry and sr_entry.get("url"):
+                    return str(sr_entry["url"])
+            for rk in fallback_rel_keys:
+                u = _cloud_url(rk)
+                if u not in ("Not Available", "Pending"):
+                    return u
+            return "Pending" if dec == "PENDING" else "Not Available"
+
+        # Prefer verified comparison-specific readable CSVs in Scientific_Review/, falling back to live cloud inventory
+        de_url = _readable_or_cloud(
+            "stage7b",
+            [
+                f"active/{ds}/stage7b_differential_expression/deseq2_results.csv.gz",
+                f"active/{ds}/stage7b_differential_expression/deseq2_results.csv",
+            ],
+        )
+        reg_url = _readable_or_cloud(
+            "stage8a",
+            [
+                f"active/{ds}/stage8a_registry/condition_gene_response_registry.csv.gz",
+                f"active/{ds}/stage8a_registry/condition_gene_response_registry.csv",
+            ],
+        )
+        go_url = _readable_or_cloud(
+            "stage8c_go",
+            [
+                f"active/{ds}/stage8c_pathway/gsea_go_bp_results.csv.gz",
+                f"active/{ds}/stage8c_pathway/gsea_go_bp_results.csv",
+            ],
+        )
+        kegg_url = _readable_or_cloud(
+            "stage8c_kegg",
+            [
+                f"active/{ds}/stage8c_pathway/gsea_kegg_results.csv.gz",
+                f"active/{ds}/stage8c_pathway/gsea_kegg_results.csv",
+            ],
+        )
+        ev_url = _readable_or_cloud(
+            "stage8d",
+            [
+                f"active/{ds}/stage8d_evidence/chemical_gene_pathway_evidence.csv.gz",
+                f"active/{ds}/stage8d_evidence/chemical_gene_pathway_evidence.csv",
+            ],
+        )
 
         is_frac = "fractional_voom" in str(r.get("decision_rationale", ""))
         approval_lbl = "Pending Statistical Approval (Fractional Method)" if is_frac else "Pending Review"
@@ -523,6 +565,7 @@ def build_split_team_review_workbooks(
     dict[str, Any],
 ]:
     """Split team review data at comparison level into Active vs Excluded/Pending workbooks."""
+    kwargs.setdefault("prefer_readable_links", True)
     full_dfs, full_hl = build_team_review_workbook_data(
         master_workbook_path=master_workbook_path,
         acceptance_register_path=acceptance_register_path,

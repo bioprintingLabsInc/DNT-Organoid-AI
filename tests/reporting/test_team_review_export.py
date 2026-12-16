@@ -92,12 +92,20 @@ def test_split_active_vs_excluded_workbooks_reconciliation(tmp_path: Path) -> No
     assert act_gse63935 == 130
     assert exc_gse63935 == 2
 
-    # Verify GSE213302 Stage 8C & 8D hyperlinks point to new recovery cloud IDs (not obsolete 5abf5d17)
+    # Verify GSE213302 Stage 8C & 8D hyperlinks point to verified readable Scientific_Review CSVs
+    import json
+
+    sr_files = json.loads(
+        Path("docs/results/scientific_audit/evidence/scientific_review_cloud_inventory.json").read_text(encoding="utf-8")
+    )["files"]
+    sr_gse213_go = {v["url"] for k, v in sr_files.items() if k.startswith("GSE213302/stage8c_go/")}
+    sr_gse213_kegg = {v["url"] for k, v in sr_files.items() if k.startswith("GSE213302/stage8c_kegg/")}
+    sr_gse213_ev = {v["url"] for k, v in sr_files.items() if k.startswith("GSE213302/stage8d/")}
     gse213_rows = [row for row in ws_act_res.iter_rows(min_row=2) if row[0].value == "GSE213302"]
     assert len(gse213_rows) == 20
-    assert "1hs-swYsuLUV3ZgLWIRPJPPKm0C-m-oVL" in gse213_rows[0][10].hyperlink.target
-    assert "1UMyv_xIzaeBf__54fuMmnxAOZEh4b7pY" in gse213_rows[0][11].hyperlink.target
-    assert "1fe952OpKkaHRKY4GSGW0FnVzVXQ2jFRV" in gse213_rows[0][12].hyperlink.target
+    assert gse213_rows[0][10].hyperlink.target in sr_gse213_go
+    assert gse213_rows[0][11].hyperlink.target in sr_gse213_kegg
+    assert gse213_rows[0][12].hyperlink.target in sr_gse213_ev
 
     # Verify all 44 fractional-count comparisons are flagged Pending Statistical Approval
     frac_pending = sum(
