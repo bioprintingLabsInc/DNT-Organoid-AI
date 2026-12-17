@@ -5,24 +5,27 @@
 
 ## 1. WoE Distribution (`115` Chemicals)
 
-- `WOE_CONTRADICTORY`: **22**
+- `WOE_CONTRADICTORY`: **23**
 - `WOE_CONTRADICTORY_COI_DISCLOSED`: **1**
 - `WOE_CONTRADICTORY_REGULATORY_REASSESSMENT`: **1**
 - `WOE_CONTRADICTORY_SPECIES_CONCORDANCE`: **2**
 - `WOE_HIGH`: **3**
 - `WOE_HIGH_NULL`: **1**
-- `WOE_INSUFFICIENT`: **24**
-- `WOE_LOW`: **19**
-- `WOE_MODERATE`: **41**
+- `WOE_INSUFFICIENT`: **33**
+- `WOE_LOW`: **20**
+- `WOE_MODERATE`: **30**
 - `WOE_MODERATE_NAMS_ONLY`: **1**
 
-## 2. Proposed Classification Updates (`18` Chemicals, `PENDING_SCIENTIFIC_APPROVAL`)
+## 2. Proposed Classification Updates (`21` Chemicals, `PENDING_SCIENTIFIC_APPROVAL`)
 
 | Chemical | Prior Label | Proposed Label | WoE Category | Direct Reference | Contradictory / Key Evidence |
 |---|---|---|---|---|---|
 | Acetamiprid (ACE) | UNLABELED | **PROPOSED_AMBIGUOUS** | `WOE_CONTRADICTORY_REGULATORY_REASSESSMENT` | https://doi.org/10.2903/j.efsa.2025.9639 | EFSA 2025 (doi:10.2903/j.efsa.2025.9639) notes ongoing DNT testing strategy & unresolved EU renewal data requirements under Reg (EC) 1107/2009. |
 | Amoxicillin | NEGATIVE | **PROPOSED_AMBIGUOUS** | `WOE_CONTRADICTORY` | https://pubmed.ncbi.nlm.nih.gov/40767573/ | None identified in retrieved abstracts. |
+| Antioxidant 2246 (AO2246) | UNLABELED | **PROPOSED_POSITIVE** | `WOE_LOW` | https://pubmed.ncbi.nlm.nih.gov/37586501/ | Zebrafish-only evidence; no mammalian OECD TG 426 DNT study or regulatory DNT dossier identified. |
+| Butylated hydroxytoluene (BHT) | UNLABELED | **PROPOSED_AMBIGUOUS** | `WOE_CONTRADICTORY` | https://pubmed.ncbi.nlm.nih.gov/7191588/ | Rat 500 mg/kg/day (PMID:7191588) caused body-weight loss and lactation neurobehavioral deficits; mouse 3-gen (PMID:8475510) showed inconsistent accele |
 | Cycloxaprid (CYC) | UNLABELED | **PROPOSED_AMBIGUOUS** | `WOE_LOW` | https://pubmed.ncbi.nlm.nih.gov/38462195/ | Single screening publication; no regulatory DNT dossier or independent mammalian replication. |
+| DEAB (N,N-diethylaminobenzaldehyde) | UNLABELED | **PROPOSED_POSITIVE** | `WOE_LOW` | https://pubmed.ncbi.nlm.nih.gov/23013828/ | Ocular/retinal neurodevelopmental model using tool compound DEAB in zebrafish; lacks mammalian systemic DNT guideline data. PMC13438623 & PMID:1113315 |
 | Diethyl phthalate (DEP) | UNLABELED | **PROPOSED_AMBIGUOUS** | `WOE_CONTRADICTORY` | https://pubmed.ncbi.nlm.nih.gov/32045779/ | EPA inert reassessment found no overt animal neurotoxicity; human systematic review (PMID:32045779) found slight/indeterminate consistency. |
 | Dipentyl phthalate (DPP) | UNLABELED | **PROPOSED_AMBIGUOUS** | `WOE_LOW` | https://pubmed.ncbi.nlm.nih.gov/42456843/ | ECHA SVHC classification is driven by reproductive toxicity; direct mammalian guideline DNT studies are sparse. |
 | Fructose | NEGATIVE | **PROPOSED_AMBIGUOUS** | `WOE_CONTRADICTORY` | https://pubmed.ncbi.nlm.nih.gov/19860886/ | None identified in retrieved abstracts. |

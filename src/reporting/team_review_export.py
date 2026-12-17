@@ -288,6 +288,12 @@ def build_team_review_workbook_data(
             "New Direct Reference": new_disp,
             "Evidence Strength": _clean_text(ra.get("evidence_strength"), "Not Audited"),
             "Proposed Classification": _clean_text(ra.get("proposed_dnt_label"), "Pending Audit"),
+            "Investigation Round": _clean_text(ra.get("investigation_round"), "Not Audited"),
+            "Circular Overlap Check": (
+                f"EXCLUDED_OVERLAP ({_clean_text(ra.get('circularity_check_notes'), '')})"
+                if str(ra.get("circular_overlap_with_rnaseq_dataset", "")).lower() == "true"
+                else _clean_text(ra.get("circularity_check_notes"), "Independent (No GEO Overlap)")
+            ),
             "Dr. Lee Correction / Approval": "Pending Review",
             "Dr. Pranav Correction / Approval": "Pending Review",
             "Reviewer Comments": "",
