@@ -1585,27 +1585,92 @@ def run_governed_pipeline(
         if mock_deseq2_runner is not None:
             logger.info("Invoking mock DESeq2 runner for testing.")
             de_dataset = mock_deseq2_runner(contrast_dataset)
-        elif has_frac_counts:
-            logger.info("Unrounded fractional/estimated counts detected; invoking edgeR TMM + limma-voom runner (no integer rounding, no TPM conflation).")
-            from src.differential_expression.limma_voom_runner import run_limma_voom_pipeline
-            de_dataset = run_limma_voom_pipeline(
-                contrast_dataset=contrast_dataset,
-                harmonized_dataset=harmonized,
-                sample_metadata=sanitized_metadata.get("samples", []),
-                r_binary_path=config.r_binary_path,
-                timeout_seconds=config.timeout_seconds,
-            )
         else:
-            logger.info("Invoking official Bioconductor DESeq2 runner.")
-            de_dataset = run_differential_expression(
-                contrast_dataset=contrast_dataset,
-                normalized_dataset=normalized,
-                harmonized_dataset=harmonized,
-                sample_metadata=sanitized_metadata.get("samples", []),
-                r_binary_path=config.r_binary_path,
-                strict_version_check=True,
-                r_timeout_seconds=config.timeout_seconds,
+            from src.differential_expression.method_selector import (
+                InputScale,
+                StatisticalMethodChoice,
+                assess_replication_and_design,
+                select_statistical_method,
+                verify_matrix_numeric_provenance,
             )
+            hmat = harmonized.matrix
+            mat_df = pd.DataFrame(dict(zip(hmat.sample_ids, hmat.columns)), index=hmat.gene_ids) if hmat is not None else pd.DataFrame()
+            pprov = sanitized_metadata.get("processing_provenance", {}) or {}
+            quant_tool = str(pprov.get("software_pipeline") or pprov.get("quantification_method") or "")
+            declared_scale = InputScale.FRACTIONAL_ESTIMATED_COUNTS if has_frac_counts else InputScale.RAW_INTEGER_COUNTS
+            prov_audit = verify_matrix_numeric_provenance(
+                mat_df,
+                declared_scale=declared_scale,
+                is_log_transformed=pprov.get("is_log_transformed"),
+            )
+            rep_audit = assess_replication_and_design(sanitized_metadata, design_formula=config.design_formula or "~ condition")
+            method_dec = select_statistical_method(prov_audit, rep_audit, quantification_tool=quant_tool)
+
+            if method_dec.selected_method == StatisticalMethodChoice.BLOCKED_NEEDS_USER_INPUT or not method_dec.is_training_eligible:
+                st7b_dur = time.perf_counter() - t0
+                st7b_end = datetime.now(timezone.utc).isoformat()
+                stage_records["stage_7b_deseq2"] = StageExecutionRecord(
+                    stage_id="stage_7b_deseq2",
+                    stage_name="Differential Molecular Response",
+                    status=StageStatus.BLOCKED,
+                    start_time_utc=st7b_start,
+                    end_time_utc=st7b_end,
+                    duration_seconds=st7b_dur,
+                    metrics={
+                        "reason": method_dec.rationale,
+                        "is_exploratory_only": method_dec.is_exploratory_only,
+                        "missing_metadata_requests": list(method_dec.missing_metadata_requests),
+                    },
+                    warnings=(method_dec.user_facing_explanation,),
+                )
+                return _finalize_run(
+                    run_id=run_id,
+                    dataset_id=config.dataset_id,
+                    route_name=effective_route,
+                    overall_status=StageStatus.BLOCKED,
+                    stage_records=stage_records,
+                    created_artifacts=created_artifacts,
+                    run_dir=run_dir,
+                    run_store=run_store,
+                    config=config,
+                    software_versions=software_versions,
+                    input_assets_manifest=input_assets_manifest,
+                    start_iso=start_iso,
+                    logger=logger,
+                    error_message=method_dec.user_facing_explanation,
+                )
+
+            if method_dec.selected_method == StatisticalMethodChoice.EDGER_TMM_QLF:
+                logger.info(f"MethodSelector selected edgeR-TMM ({method_dec.rationale}).")
+                from src.differential_expression.limma_voom_runner import run_edger_tmm_pipeline
+                de_dataset = run_edger_tmm_pipeline(
+                    contrast_dataset=contrast_dataset,
+                    harmonized_dataset=harmonized,
+                    sample_metadata=sanitized_metadata.get("samples", []),
+                    r_binary_path=config.r_binary_path,
+                    timeout_seconds=config.timeout_seconds,
+                )
+            elif method_dec.selected_method == StatisticalMethodChoice.LIMMA_VOOM_MOR_V1:
+                logger.info(f"MethodSelector selected limma-voom ({method_dec.rationale}).")
+                from src.differential_expression.limma_voom_runner import run_limma_voom_pipeline
+                de_dataset = run_limma_voom_pipeline(
+                    contrast_dataset=contrast_dataset,
+                    harmonized_dataset=harmonized,
+                    sample_metadata=sanitized_metadata.get("samples", []),
+                    r_binary_path=config.r_binary_path,
+                    timeout_seconds=config.timeout_seconds,
+                )
+            else:
+                logger.info(f"MethodSelector selected DESeq2 ({method_dec.rationale}).")
+                de_dataset = run_differential_expression(
+                    contrast_dataset=contrast_dataset,
+                    normalized_dataset=normalized,
+                    harmonized_dataset=harmonized,
+                    sample_metadata=sanitized_metadata.get("samples", []),
+                    r_binary_path=config.r_binary_path,
+                    strict_version_check=True,
+                    r_timeout_seconds=config.timeout_seconds,
+                )
         st7b_dur = time.perf_counter() - t0
         st7b_end = datetime.now(timezone.utc).isoformat()
 
@@ -1729,7 +1794,7 @@ def run_governed_pipeline(
                     _design_matrix.append({
                         "sample_id": _sid,
                         "condition": _arm,
-                        "biological_replicate_id": _meta_val(_sm.get("biological_replicate_id")) or _sid,
+                        "biological_replicate_id": _meta_val(_sm.get("biological_replicate_id")),
                         "biological_source_id": _meta_val(_sm.get("biological_source_id")),
                         "batch_id": _batch_val,
                         "organoid_context_id": _meta_val(_sm.get("organoid_context_id")),
@@ -1739,8 +1804,8 @@ def run_governed_pipeline(
                 "contrast_id": _cr.contrast_id,
                 "relationship_id": getattr(_cr, "relationship_id", None),
                 "status": str(getattr(_cr, "status", "ELIGIBLE")),
-                "analysis_method": getattr(_cr, "analysis_method", None) or ("limma_trend" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else ("limma_voom_median_of_ratios" if (getattr(_cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts) else "deseq2_wald")),
-                "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("moderated_t" if (effective_route == "PROCESSED_EXPRESSION_PIPELINE" or getattr(_cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts) else "wald"),
+                "analysis_method": getattr(_cr, "analysis_method", None) or ("limma_trend" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else (getattr(_cr, "de_version", "") if getattr(_cr, "de_version", "") in ("edger_tmm_qlf", "limma_voom_mor_v1") else ("limma_voom_median_of_ratios" if has_frac_counts else "deseq2_wald"))),
+                "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("quasi_likelihood_f" if getattr(_cr, "de_version", "") == "edger_tmm_qlf" else ("moderated_t" if (effective_route == "PROCESSED_EXPRESSION_PIPELINE" or getattr(_cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts) else "wald")),
                 "design_formula": _formula,
                 "design_rationale": getattr(_cr, "design_rationale", ""),
                 "covariates_included": _covs,

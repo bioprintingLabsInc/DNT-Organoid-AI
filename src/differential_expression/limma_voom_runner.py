@@ -19,22 +19,28 @@ from src.normalization.r_bridge import resolve_r_binary
 from src.response_builder.models import ContrastStatus, Status as BuildStatus
 
 R_LIMMA_VOOM_SCRIPT = Path("scripts/r/run_limma_voom.R")
+R_EDGER_TMM_SCRIPT = Path("scripts/r/run_edger_tmm.R")
 
 
-def run_limma_voom_pipeline(
+def _run_r_count_de_pipeline(
     *,
     contrast_dataset: Any,
     harmonized_dataset: Any,
     sample_metadata: list[dict[str, Any]],
+    r_script: Path,
+    de_version: str,
+    stat_col: str,
+    p_col: str,
+    fdr_col: str,
     r_binary_path: str = "Rscript",
     timeout_seconds: int = 600,
 ) -> DifferentialExpressionDataset:
-    """Execute Bioconductor edgeR::calcNormFactors + limma::voom on unrounded fractional counts."""
+    """Shared execution bridge for R count-based DE runners (limma-voom and edgeR-TMM)."""
     r_bin = resolve_r_binary(r_binary_path)
     if not r_bin:
-        raise RuntimeError("Could not resolve Rscript binary for limma-voom.")
-    if not R_LIMMA_VOOM_SCRIPT.exists():
-        raise FileNotFoundError(f"Missing R script: {R_LIMMA_VOOM_SCRIPT}")
+        raise RuntimeError(f"Could not resolve Rscript binary for {de_version}.")
+    if not r_script.exists():
+        raise FileNotFoundError(f"Missing R script: {r_script}")
 
     hmat = harmonized_dataset.matrix
     if hmat is None:
@@ -109,17 +115,17 @@ def run_limma_voom_pipeline(
                                 bval = str(bv)
                                 break
                         bs_val = sm.get("biological_source_id") or ""
-                        w.writerow([sid, arm, bval or "B1", str(bs_val) or "S1"])
+                        w.writerow([sid, arm, bval, str(bs_val)])
 
             proc = subprocess.run(
-                [r_bin, str(R_LIMMA_VOOM_SCRIPT), str(c_tsv), str(s_tsv), str(o_json), formula_str],
+                [r_bin, str(r_script), str(c_tsv), str(s_tsv), str(o_json), formula_str],
                 capture_output=True,
                 text=True,
                 timeout=timeout_seconds,
                 check=False,
             )
             if proc.returncode != 0 or not o_json.exists():
-                raise RuntimeError(f"limma-voom failed for {c.contrast_id}: {proc.stderr or proc.stdout}")
+                raise RuntimeError(f"{de_version} failed for {c.contrast_id}: {proc.stderr or proc.stdout}")
             out_data = json.loads(o_json.read_text(encoding="utf-8"))
 
         gene_res = tuple(
@@ -129,9 +135,9 @@ def run_limma_voom_pipeline(
                 base_mean=float(r["base_mean"]),
                 log2_fold_change=float(r["logFC"]),
                 lfc_standard_error=None,
-                wald_statistic=float(r["t"]),
-                p_value=float(r["P.Value"]),
-                adjusted_p_value_bh=float(r["adj.P.Val"]),
+                wald_statistic=float(r[stat_col]),
+                p_value=float(r[p_col]),
+                adjusted_p_value_bh=float(r[fdr_col]),
             )
             for r in out_data.get("results", [])
         )
@@ -167,7 +173,7 @@ def run_limma_voom_pipeline(
                 total_input_genes_count=len(gene_rows),
                 status=ContrastStatus.ELIGIBLE,
                 r_environment_info={"r_version": out_data.get("r_version"), "packages": out_data.get("packages")},
-                de_version="limma_voom_mor_v1",
+                de_version=de_version,
             )
         )
 
@@ -178,5 +184,51 @@ def run_limma_voom_pipeline(
         source_asset_id=getattr(contrast_dataset, "source_asset_id", "asset_1"),
         reference_identity=getattr(contrast_dataset, "reference_identity", "ensembl_112"),
         builder_version=getattr(contrast_dataset, "builder_version", "1.0.0"),
+        de_version=de_version,
+    )
+
+
+def run_limma_voom_pipeline(
+    *,
+    contrast_dataset: Any,
+    harmonized_dataset: Any,
+    sample_metadata: list[dict[str, Any]],
+    r_binary_path: str = "Rscript",
+    timeout_seconds: int = 600,
+) -> DifferentialExpressionDataset:
+    """Execute DESeq2 median-of-ratios size factors + limma::voom on unrounded fractional counts."""
+    return _run_r_count_de_pipeline(
+        contrast_dataset=contrast_dataset,
+        harmonized_dataset=harmonized_dataset,
+        sample_metadata=sample_metadata,
+        r_script=R_LIMMA_VOOM_SCRIPT,
         de_version="limma_voom_mor_v1",
+        stat_col="t",
+        p_col="P.Value",
+        fdr_col="adj.P.Val",
+        r_binary_path=r_binary_path,
+        timeout_seconds=timeout_seconds,
+    )
+
+
+def run_edger_tmm_pipeline(
+    *,
+    contrast_dataset: Any,
+    harmonized_dataset: Any,
+    sample_metadata: list[dict[str, Any]],
+    r_binary_path: str = "Rscript",
+    timeout_seconds: int = 600,
+) -> DifferentialExpressionDataset:
+    """Execute Bioconductor edgeR::calcNormFactors(TMM) + glmQLFit/glmQLFTest on unrounded counts."""
+    return _run_r_count_de_pipeline(
+        contrast_dataset=contrast_dataset,
+        harmonized_dataset=harmonized_dataset,
+        sample_metadata=sample_metadata,
+        r_script=R_EDGER_TMM_SCRIPT,
+        de_version="edger_tmm_qlf",
+        stat_col="stat_f",
+        p_col="PValue",
+        fdr_col="FDR",
+        r_binary_path=r_binary_path,
+        timeout_seconds=timeout_seconds,
     )

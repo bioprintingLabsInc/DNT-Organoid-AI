@@ -219,7 +219,7 @@ class DesignResolver:
                 idx = contrast.control_sample_ids.index(sid) if sid in contrast.control_sample_ids else -1
                 if 0 <= idx < len(contrast.control_biological_replicate_ids):
                     return str(contrast.control_biological_replicate_ids[idx]).strip()
-            return sid
+            return f"__MISSING_BIO_REP__{sid}"
 
         # 1. Check technical replicates and biological replication
         trt_bio_reps = [get_bio_rep(s, is_trt=True) for s in trt_samples]

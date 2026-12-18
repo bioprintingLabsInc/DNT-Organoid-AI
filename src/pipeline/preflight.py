@@ -437,7 +437,8 @@ def run_dataset_preflight(
                 samples_by_cond.setdefault(cid, []).append(sid)
                 rep_obj = s.get("biological_replicate_id")
                 rep_val = rep_obj.get("normalized_value", rep_obj.get("original_value")) if isinstance(rep_obj, dict) else rep_obj
-                bio_reps_by_cond.setdefault(cid, set()).add(str(rep_val or sid).strip())
+                if rep_val and str(rep_val).strip().lower() not in {"unknown", "not_reported", "none", "na"}:
+                    bio_reps_by_cond.setdefault(cid, set()).add(str(rep_val).strip())
 
         for rel in relationships:
             rid = rel.get("relationship_id", "unknown_rel")
@@ -551,8 +552,12 @@ def run_dataset_preflight(
         cid = s.get("condition_id")
         if cid:
             rep_val = s.get("biological_replicate_id")
-            rep_str = str(rep_val.get("normalized_value", rep_val.get("original_value", s.get("sample_id")))) if isinstance(rep_val, dict) else str(rep_val or s.get("sample_id"))
-            cond_bio_reps.setdefault(cid, set()).add(rep_str)
+            if isinstance(rep_val, dict):
+                rep_str = rep_val.get("normalized_value") or rep_val.get("original_value")
+                if rep_str and str(rep_val.get("value_status", "")).lower() not in {"not_reported", "unknown", "missing"}:
+                    cond_bio_reps.setdefault(cid, set()).add(str(rep_str).strip())
+            elif rep_val and str(rep_val).strip().lower() not in {"unknown", "not_reported", "none", "na"}:
+                cond_bio_reps.setdefault(cid, set()).add(str(rep_val).strip())
     within_study_eligible = any(len(reps) >= 10 for reps in cond_bio_reps.values())
 
     treated_chems: set[str] = set()

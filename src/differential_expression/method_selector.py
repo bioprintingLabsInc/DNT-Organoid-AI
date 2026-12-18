@@ -338,6 +338,22 @@ def select_statistical_method(
             limitations=tuple(limitations),
         )
 
+    if provenance.provenance_conflicts:
+        missing_reqs.append("clarification of matrix quantification_method, normalization_status, and expression_scale")
+        return MethodSelectionDecision(
+            selected_method=StatisticalMethodChoice.BLOCKED_NEEDS_USER_INPUT,
+            is_training_eligible=False,
+            is_exploratory_only=False,
+            requires_user_input=True,
+            missing_metadata_requests=tuple(dict.fromkeys(missing_reqs)),
+            user_facing_explanation=(
+                "Provenance conflict detected; inferential analysis blocked to prevent invalid modeling: "
+                + "; ".join(provenance.provenance_conflicts)
+            ),
+            rationale="Matrix provenance conflict.",
+            limitations=tuple(limitations),
+        )
+
     # Deterministic method routing by verified scale
     q_low = quantification_tool.strip().lower()
     if provenance.observed_scale == InputScale.PRECOMPUTED_DEG_TABLE:
@@ -350,7 +366,7 @@ def select_statistical_method(
         method = StatisticalMethodChoice.LIMMA_TREND
         rationale = "Already-normalized continuous expression -> log2(x+1) without repeat depth normalization + limma-trend (eBayes trend=TRUE, robust=TRUE)."
     elif provenance.observed_scale == InputScale.FRACTIONAL_ESTIMATED_COUNTS:
-        if "rsem" in q_low or not prefer_edger_for_fractional:
+        if "rsem" in q_low or "featurecounts" in q_low or not prefer_edger_for_fractional:
             method = StatisticalMethodChoice.LIMMA_VOOM_MOR_V1
             rationale = "Unnormalized fractional/estimated gene counts without EffectiveLength -> limma-voom (no integer rounding)."
         else:

@@ -73,15 +73,21 @@ def test_already_normalized_matrix_routes_to_limma_trend() -> None:
     rng = np.random.default_rng(3)
     base = rng.uniform(20.0, 200.0, size=30)
     cols = ["ctrl_b0_t0", "ctrl_b1_t0", "ctrl_b2_t0", "trt_b0_t0", "trt_b1_t0", "trt_b2_t0"]
-    # Equalized library depth / median-of-ratios (size factors ~1.0, std ~ 0)
     df = pd.DataFrame({c: base for c in cols})
-    prov = verify_matrix_numeric_provenance(df, declared_scale=InputScale.FRACTIONAL_ESTIMATED_COUNTS)
-    assert prov.is_already_library_normalized is True
-    assert any("already library-size-normalized" in c for c in prov.provenance_conflicts)
     rep = assess_replication_and_design(_bio_meta(n_bio_per_arm=3))
-    dec = select_statistical_method(prov, rep)
-    assert dec.selected_method == StatisticalMethodChoice.LIMMA_TREND
-    assert dec.is_training_eligible is True
+
+    # Provenance conflict (already normalized declared as unnormalized fractional) -> blocked
+    prov_conflict = verify_matrix_numeric_provenance(df, declared_scale=InputScale.FRACTIONAL_ESTIMATED_COUNTS)
+    assert prov_conflict.is_already_library_normalized is True
+    assert any("already library-size-normalized" in c for c in prov_conflict.provenance_conflicts)
+    dec_conflict = select_statistical_method(prov_conflict, rep)
+    assert dec_conflict.selected_method == StatisticalMethodChoice.BLOCKED_NEEDS_USER_INPUT
+
+    # Consistent normalized provenance -> routes cleanly to limma_trend
+    prov_ok = verify_matrix_numeric_provenance(df, declared_scale=InputScale.NORMALIZED_CONTINUOUS)
+    dec_ok = select_statistical_method(prov_ok, rep)
+    assert dec_ok.selected_method == StatisticalMethodChoice.LIMMA_TREND
+    assert dec_ok.is_training_eligible is True
 
 
 def test_technical_replicates_only_excluded_from_supervised_training() -> None:
@@ -115,6 +121,107 @@ def test_batch_confounded_and_unknown_scale_blocked() -> None:
     assert dec_conf.is_training_eligible is False
 
     prov_unk = verify_matrix_numeric_provenance(pd.DataFrame(), declared_scale=InputScale.UNKNOWN)
-    dec_unk = select_statistical_method(prov_unk, _bio_meta_ok := assess_replication_and_design(_bio_meta(n_bio_per_arm=2)))
+    dec_unk = select_statistical_method(prov_unk, assess_replication_and_design(_bio_meta(n_bio_per_arm=2)))
     assert dec_unk.selected_method == StatisticalMethodChoice.BLOCKED_NEEDS_USER_INPUT
     assert dec_unk.requires_user_input is True
+
+
+def test_e2e_orchestrator_executes_edger_tmm_limma_voom_and_blocks_conflicts(tmp_path) -> None:
+    """End-to-end run_governed_pipeline execution with real R 4.4.3 for edgeR-TMM, limma-voom, and provenance blocking."""
+    import json
+    from src.pipeline.models import AnalysisRunConfig, StageStatus
+    from src.pipeline.orchestrator import run_governed_pipeline
+    from tests.pipeline.test_stage8_universal_corrections import _two_contrast_meta
+
+    rng = np.random.default_rng(99)
+    sids = ["GSM_C1", "GSM_C2", "GSM_C3", "GSM_T1", "GSM_T2", "GSM_T3", "GSM_L1", "GSM_L2", "GSM_L3"]
+    genes = pd.read_csv("data/references/ensembl_human_genes_v112.tsv", sep="\t", nrows=30)["ensembl_gene_id"].tolist()
+
+    # 1. Salmon fractional estimated counts -> executes real edgeR-TMM in R 4.4.3
+    salmon_path = tmp_path / "salmon_frac.tsv"
+    salmon_df = pd.DataFrame({"Geneid": genes})
+    for idx, s in enumerate(sids):
+        base = rng.uniform(30.0, 300.0, size=len(genes)) * (1.0 + 0.15 * idx)
+        if s.startswith("GSM_T"):
+            base[:5] *= 4.0
+        salmon_df[s] = np.round(base, 3) + 0.37  # fractional
+    salmon_df.to_csv(salmon_path, sep="\t", index=False)
+
+    meta_salmon = _two_contrast_meta("E2E_SALMON", salmon_path)
+    meta_salmon["processing_provenance"] = {
+        "matrix_value_type": "estimated_counts",
+        "is_log_transformed": False,
+        "software_pipeline": "Salmon 1.10",
+        "reference_annotation": "Ensembl 112",
+    }
+    res_edger = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="E2E_SALMON",
+            input_path=salmon_path,
+            canonical_metadata=meta_salmon,
+            output_base_dir=tmp_path / "runs_edger",
+            force_route="BULK_RAW_COUNT_PIPELINE",
+            enable_stage8a=False,
+            enable_stage8b=False,
+            enable_stage8c=False,
+            enable_stage8d=False,
+        )
+    )
+    assert res_edger.stage_records["stage_7b_deseq2"].status == StageStatus.PASSED
+    ev_edger = json.loads(res_edger.artifacts["statistical_design_evidence.json"].read_text(encoding="utf-8"))
+    assert ev_edger["contrasts"][0]["analysis_method"] == "edger_tmm_qlf"
+    assert ev_edger["contrasts"][0]["test_statistic_type"] == "quasi_likelihood_f"
+
+    # 2. featureCounts fractional counts (GSE324518 pattern) -> executes real limma-voom in R 4.4.3
+    meta_fc = _two_contrast_meta("E2E_FC", salmon_path)
+    meta_fc["processing_provenance"] = {
+        "matrix_value_type": "estimated_counts",
+        "is_log_transformed": False,
+        "software_pipeline": "featureCounts v1.5.0-p3",
+        "reference_annotation": "Ensembl 112",
+    }
+    res_voom = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="E2E_FC",
+            input_path=salmon_path,
+            canonical_metadata=meta_fc,
+            output_base_dir=tmp_path / "runs_voom",
+            force_route="BULK_RAW_COUNT_PIPELINE",
+            enable_stage8a=False,
+            enable_stage8b=False,
+            enable_stage8c=False,
+            enable_stage8d=False,
+        )
+    )
+    assert res_voom.stage_records["stage_7b_deseq2"].status == StageStatus.PASSED
+    ev_voom = json.loads(res_voom.artifacts["statistical_design_evidence.json"].read_text(encoding="utf-8"))
+    assert ev_voom["contrasts"][0]["analysis_method"] == "limma_voom_mor_v1"
+    assert ev_voom["contrasts"][0]["test_statistic_type"] == "moderated_t"
+
+    # 3. Already-normalized counts (equalized size factors) declared as raw counts -> BLOCKED by provenance conflict
+    norm_path = tmp_path / "already_norm.tsv"
+    base_vec = rng.uniform(40.0, 400.0, size=len(genes)) + 0.25
+    norm_df = pd.DataFrame({"Geneid": genes, **{s: base_vec for s in sids}})
+    norm_df.to_csv(norm_path, sep="\t", index=False)
+    meta_norm = _two_contrast_meta("E2E_NORM_CONFLICT", norm_path)
+    meta_norm["processing_provenance"] = {
+        "matrix_value_type": "estimated_counts",
+        "is_log_transformed": False,
+        "software_pipeline": "Salmon 1.10",
+        "reference_annotation": "Ensembl 112",
+    }
+    res_blk = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="E2E_NORM_CONFLICT",
+            input_path=norm_path,
+            canonical_metadata=meta_norm,
+            output_base_dir=tmp_path / "runs_blk",
+            force_route="BULK_RAW_COUNT_PIPELINE",
+            enable_stage8a=False,
+            enable_stage8b=False,
+            enable_stage8c=False,
+            enable_stage8d=False,
+        )
+    )
+    assert res_blk.stage_records["stage_7b_deseq2"].status == StageStatus.BLOCKED
+    assert "already library-size-normalized" in res_blk.stage_records["stage_7b_deseq2"].warnings[0]
