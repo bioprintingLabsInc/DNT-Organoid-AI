@@ -1,0 +1,120 @@
+{
+  "folder_id": "1u6-SD3-K1L-U1CHxlnOgcFc-phiJapD5",
+  "folder_url": "https://drive.google.com/drive/folders/1u6-SD3-K1L-U1CHxlnOgcFc-phiJapD5",
+  "is_public": false,
+  "files_verified": 16,
+  "files": [
+    {
+      "filename": "chemical_feature_coverage_report.json",
+      "id": "1H5leKNvt1QwbE8sjHoBZnFGen1OXFp-c",
+      "size_bytes": 1125,
+      "sha256": "a4695131a8563bc728e164d031d0577fd9999f7565c4c19814d1ec05b1568f49",
+      "url": "https://drive.google.com/file/d/1H5leKNvt1QwbE8sjHoBZnFGen1OXFp-c/view"
+    },
+    {
+      "filename": "chemical_feature_coverage_report.md",
+      "id": "1IukHYJUTx1Y1mnbKAgxlqy00Mfy-iKoa",
+      "size_bytes": 700,
+      "sha256": "05642c246c4413506465747b5aae7a94039d20b830d1b9bca576d115b664597f",
+      "url": "https://drive.google.com/file/d/1IukHYJUTx1Y1mnbKAgxlqy00Mfy-iKoa/view"
+    },
+    {
+      "filename": "chemical_identity_registry.csv",
+      "id": "1_g3HlVi_kVjEu_OVMxhOk0XmSGKIBOl9",
+      "size_bytes": 184198,
+      "sha256": "b76ba9de649947ec7fa547dd597ae82ae1cfb9429eb8f74f9a761493d0bb39ec",
+      "url": "https://drive.google.com/file/d/1_g3HlVi_kVjEu_OVMxhOk0XmSGKIBOl9/view"
+    },
+    {
+      "filename": "chemical_identity_registry.json",
+      "id": "1cVY90PGqy9QbR6su-p69FtopJ6yNZMIw",
+      "size_bytes": 312329,
+      "sha256": "fee930709716af37c42d2b25b43778399dff4788727b430ec7f02d5ce98984b4",
+      "url": "https://drive.google.com/file/d/1cVY90PGqy9QbR6su-p69FtopJ6yNZMIw/view"
+    },
+    {
+      "filename": "chemical_identity_resolution_audit.csv",
+      "id": "1Evc4z_4rxivCMAja9JH0vBYbUHIXAfQd",
+      "size_bytes": 49413,
+      "sha256": "75ed3eb7ef3e2740f0c0875690c0d081711a4261b53639dd12f96181ebeddb27",
+      "url": "https://drive.google.com/file/d/1Evc4z_4rxivCMAja9JH0vBYbUHIXAfQd/view"
+    },
+    {
+      "filename": "chemical_identity_resolution_audit.json",
+      "id": "1jtb0OUaQsU8NNETFOh_Y-yceLiZNARXI",
+      "size_bytes": 141804,
+      "sha256": "e7c09f01561aabc2f13bd28daf6428fa1615c8178f1db6d879ff786c378e3b2d",
+      "url": "https://drive.google.com/file/d/1jtb0OUaQsU8NNETFOh_Y-yceLiZNARXI/view"
+    },
+    {
+      "filename": "chemical_target_mechanism_registry.csv",
+      "id": "1-wpPIocaDjFhFff9NE_kCBym4-2cyuxc",
+      "size_bytes": 11531,
+      "sha256": "d19bd2a3157701d9580fddca4207655b7ed48d0a0058d9827dce43156e88a666",
+      "url": "https://drive.google.com/file/d/1-wpPIocaDjFhFff9NE_kCBym4-2cyuxc/view"
+    },
+    {
+      "filename": "chemical_target_mechanism_registry.json",
+      "id": "1s1mKMyOVCCfCfT9NR4HQvujbECmqteFq",
+      "size_bytes": 27320,
+      "sha256": "5803a73ec9e8d5529cc780c05a28751665a31de8be47ed83b93809a83c004ad3",
+      "url": "https://drive.google.com/file/d/1s1mKMyOVCCfCfT9NR4HQvujbECmqteFq/view"
+    },
+    {
+      "filename": "compound_to_experimental_contrast_mapping.csv",
+      "id": "1tU0N7D8_iTXN_bmG6dLDUlbMaxTS8FqK",
+      "size_bytes": 130992,
+      "sha256": "cdea2613dc829b517877ec3d928626e764841795696914296b95a2f163c79a42",
+      "url": "https://drive.google.com/file/d/1tU0N7D8_iTXN_bmG6dLDUlbMaxTS8FqK/view"
+    },
+    {
+      "filename": "missing_and_unsupported_features_report.csv",
+      "id": "1ytU6_MG-duAjtB0lJ_6l7c27VcxIMv_U",
+      "size_bytes": 4268,
+      "sha256": "89de4ce8f92b48f8ef5c4b8b208b8ddfffbced9d21ac8364a01dc10efb6af51f",
+      "url": "https://drive.google.com/file/d/1ytU6_MG-duAjtB0lJ_6l7c27VcxIMv_U/view"
+    },
+    {
+      "filename": "missing_and_unsupported_features_report.json",
+      "id": "1XU9A-bTS0LidT_gccakTArq3RsoDp9pb",
+      "size_bytes": 7821,
+      "sha256": "881e2e0136a7c1dcbdb31c4d178127cd3458d047dbef4a49a2d1513fbcbee78a",
+      "url": "https://drive.google.com/file/d/1XU9A-bTS0LidT_gccakTArq3RsoDp9pb/view"
+    },
+    {
+      "filename": "molecular_descriptor_matrix.csv",
+      "id": "1xC7NYVz-4E8EcTJHXwh42h7qzfpKhKZI",
+      "size_bytes": 41745,
+      "sha256": "98bfecf333202f9d1675f58c645ee88fd713d8c5a607d850bcf867d4aec07b80",
+      "url": "https://drive.google.com/file/d/1xC7NYVz-4E8EcTJHXwh42h7qzfpKhKZI/view"
+    },
+    {
+      "filename": "molecular_fingerprint_matrix.csv",
+      "id": "13UbAarHYyMpFVdKFOK3KyjIwD765qRkv",
+      "size_bytes": 939754,
+      "sha256": "df5ce9cb03ea62a7e48d86417dbd7e46c58535637363363d9e1748ca429c397b",
+      "url": "https://drive.google.com/file/d/13UbAarHYyMpFVdKFOK3KyjIwD765qRkv/view"
+    },
+    {
+      "filename": "stage8e_data_provenance_manifest.json",
+      "id": "1sBS-O9rD3zP-_6I9rKikOVAQTFZH6qfR",
+      "size_bytes": 1036,
+      "sha256": "78df1bbe1028472d70f888091a3c6f69b0408ae32e4b6f8e1525cdf4afb4d21c",
+      "url": "https://drive.google.com/file/d/1sBS-O9rD3zP-_6I9rKikOVAQTFZH6qfR/view"
+    },
+    {
+      "filename": "STAGE8E_IMPLEMENTATION_DOCUMENTATION.md",
+      "id": "1VsZn2JzdIE2_Po7moGI4yLFXzwlVzxDC",
+      "size_bytes": 3259,
+      "sha256": "e7cfb89ee59de70a4fb1030430c78698e797b32171cb5f0ae9d37256039b2add",
+      "url": "https://drive.google.com/file/d/1VsZn2JzdIE2_Po7moGI4yLFXzwlVzxDC/view"
+    },
+    {
+      "filename": "STAGE8E_SCIENTIFIC_VALIDATION_REPORT.md",
+      "id": "13UqqbLqxIbtGEWWELG0_-PRB4raFPQyo",
+      "size_bytes": 8607,
+      "sha256": "5f7b58663faf3fa39719b0456ed8048c10dca820aa7e207f02871a20488fd77f",
+      "url": "https://drive.google.com/file/d/13UqqbLqxIbtGEWWELG0_-PRB4raFPQyo/view"
+    }
+  ]
+}
