@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_PENDING_APPROVAL",
+  "total_reprocessing_comparisons": 34,
+  "exploratory_only_preserved_comparisons": 10,
+  "datasets": {
+    "GSE171566": {
+      "comparisons": 14,
+      "target_method": "edger_tmm_qlf",
+      "runner": "scripts/r/run_edger_tmm.R",
+      "input_matrix": "data/raw/GSE171566/GSE171566_counts.csv.gz"
+    },
+    "GSE324518": {
+      "comparisons": 2,
+      "target_method": "limma_voom_mor_v1",
+      "runner": "scripts/r/run_limma_voom.R",
+      "input_matrix": "data/raw/GSE324518/GSE324518_gene_expression.txt.gz (unrounded read_count_*)"
+    },
+    "GSE335920": {
+      "comparisons": 18,
+      "target_method": "limma_voom_mor_v1",
+      "runner": "scripts/r/run_limma_voom.R",
+      "input_matrix": "data/raw/GSE335920/GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz"
+    }
+  },
+  "preserved_exploratory_only": {
+    "GSE166297": {
+      "comparisons": 10,
+      "method": "limma_trend",
+      "reason": "technical_replicates_only_N_bio_1"
+    }
+  }
+}

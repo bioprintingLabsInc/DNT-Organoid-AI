@@ -274,7 +274,7 @@ def run_dataset_preflight(
                                 category=PreflightCategory.FILE_FORMAT,
                                 severity=PreflightSeverity.WARNING,
                                 check_name="count_fractional_estimates",
-                                message="Count matrix contains fractional values (e.g. Salmon/RSEM/tximport estimates); requires justified nearest-integer discretization for DESeq2.",
+                                message="Count matrix contains fractional values (e.g. Salmon/RSEM/featureCounts); requires edgeR-TMM, limma-voom, or tximport rather than silent integer rounding.",
                                 requires_approval=True,
                             ))
             except Exception as exc:
@@ -414,6 +414,20 @@ def run_dataset_preflight(
         ))
     else:
         # Map samples to condition
+        from src.differential_expression.method_selector import assess_replication_and_design, ReplicateClassification
+        rep_audit = assess_replication_and_design(metadata, design_formula=config.design_formula or "~ condition")
+        if rep_audit.classification == ReplicateClassification.UNKNOWN:
+            findings.append(PreflightFinding(
+                category=PreflightCategory.REPLICATE_COUNTS,
+                severity=PreflightSeverity.WARNING,
+                check_name="unknown_biological_replicate_ids",
+                message=(
+                    f"{len(rep_audit.unknown_replicate_samples)} sample(s) have missing or unverified biological_replicate_id; "
+                    "missing IDs do not establish biological independence. Please provide verified biological_replicate_id values."
+                ),
+                requires_approval=True,
+            ))
+
         samples_by_cond: dict[str, list[str]] = {}
         bio_reps_by_cond: dict[str, set[str]] = {}
         for s in metadata.get("samples", []):

@@ -3,7 +3,7 @@
 **Milestone 1 Scope:** **Transcriptomics-Only Pipeline (`Stages 1–8D`)**  
 **Stage 8E Disposition:** **Deferred to Milestone 2** (integrated and preserved intact from `stage8e-implementation-freeze-v1` / `6629eca`; chemical descriptors, molecular fingerprints, and chemical characterization features are **excluded** from Milestone 1 model training).  
 **Branch:** `feat/gse222509-tximport-correction`  
-**Regression Baseline:** `54 passed, 2 skipped` across Stage 8B, Stage 8E, preflight, universal corrections, and team review export (`task-16405`).
+**Universal Safeguards:** Implemented [method_selector.py](file:///C:/Projects/DNT-Organoid-AI/src/differential_expression/method_selector.py), [run_edger_tmm.R](file:///C:/Projects/DNT-Organoid-AI/scripts/r/run_edger_tmm.R) (with [environment-r.yaml](file:///C:/Projects/DNT-Organoid-AI/scripts/r/environment-r.yaml)), and [preflight.py](file:///C:/Projects/DNT-Organoid-AI/src/pipeline/preflight.py) replicate/provenance checks. Prepared [TARGETED_REPROCESSING_MANIFEST_34_COMPARISONS.json](file:///C:/Projects/DNT-Organoid-AI/docs/results/scientific_audit/TARGETED_REPROCESSING_MANIFEST_34_COMPARISONS.json) (`34` comps) while preserving `GSE166297` (`10` comps) as `EXPLORATORY_ONLY`.
 
 ---
 
