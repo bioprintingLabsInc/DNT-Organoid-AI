@@ -1,70 +1,135 @@
 {
-  "run_id": "RUN_STAGE8B_CROSS_CONDITION_20261218_004315",
-  "timestamp_utc": "2026-12-18T01:17:13.494224+00:00",
+  "run_id": "RUN_STAGE8B_VALIDATED_20261218_021428",
+  "timestamp_utc": "2026-12-18T02:14:28.962233+00:00",
+  "acceptance_criteria": {
+    "min_independent_chemicals": 8,
+    "collapse_repeated_chemicals": true,
+    "fdr_method": "benjamini_hochberg_full_universe",
+    "max_fdr": 0.05,
+    "min_abs_spearman_r": 0.7,
+    "require_deterministic_sha256": true,
+    "require_zero_partition_leakage": true,
+    "require_scipy_bh_match_tol": 1e-10
+  },
   "datasets": {
     "GSE63935": {
-      "accepted_contrasts": 130,
-      "excluded_contrasts": 2,
+      "active_register_run_id": "RUN_20261209_180407_GSE63935_COMPLETE_0d981142",
+      "stage8a_upstream_run_id": "RUN_20261208_045655_GSE63935_53e3e750",
+      "stage8a_csv": "outputs/runs/RUN_20261208_045655_GSE63935_53e3e750/condition_gene_response_registry.csv",
+      "stage8a_csv_sha256": "9283fef68cce6920d492782cb1bf8e4056e98ebf5faf3e5c95d18a8c0deacd68",
+      "accepted_contrasts_in_register": 130,
       "unique_chemicals": 66,
-      "shared_control": "Day 16 & Day 21 shared untreated controls; 66 chemicals x 2 durations",
-      "contrast_level_eligible": true,
-      "inferred_edges": 39433,
-      "topology_nodes": 1125,
-      "max_observed_fdr": 0.0,
-      "min_abs_correlation": 0.700003,
-      "max_abs_correlation": 1.0,
-      "edges_csv_sha256": "16a979420e08007323c4fcdf5f213d0408e713697a79d25bf2b43df3f8a2c819",
-      "topology_csv_sha256": "ae6ac4f375f51a86df05439768b2e0eb0752c89eab30193aac1d01aa7060f9c0",
-      "chemical_collapsed_eligible": true,
-      "chemical_collapsed_edges": 5811
+      "effective_independent_profiles": 66,
+      "eligible": true,
+      "status": "VALID",
+      "reason": "Empirical cross-condition response coordination; non-causal observational association.",
+      "evaluated_genes": 2000,
+      "inferred_edges": 5811,
+      "hypothesis_universe_pairs": 1999000,
+      "qc_valid": true,
+      "max_observed_fdr": 2.103994950936332e-08,
+      "min_abs_correlation": 0.7000313119716105,
+      "topology_nodes": 728,
+      "detected_modules": 15,
+      "deterministic_reproducible": true,
+      "edges_csv_sha256": "118ebe065df170f7fb87dca77bd213df7adc2bd7b67b0a33e9b35d9732839548",
+      "scipy_bh_verification": {
+        "verified": true,
+        "max_fdr_diff": 3.308722450212111e-24,
+        "ref_edges": 5811
+      },
+      "bootstrap_stability": {
+        "mean_jaccard": 0.518,
+        "min_jaccard": 0.4032,
+        "resamples": [
+          0.5691,
+          0.646,
+          0.4311,
+          0.5405,
+          0.4032
+        ]
+      },
+      "training_partition_test": {
+        "train_chemicals": 52,
+        "held_out_chemicals": 14,
+        "train_network_eligible": true,
+        "train_network_edges": 7631,
+        "partition_isolation_passed": true,
+        "violations": [],
+        "frozen_projection_relearned": false,
+        "frozen_projection_edges": 874
+      }
     },
     "GSE213302": {
-      "accepted_contrasts": 20,
-      "excluded_contrasts": 0,
+      "active_register_run_id": "RUN_20261211_170517_GSE213302_RECOVERY_839dda35",
+      "stage8a_upstream_run_id": "RUN_20261201_233112_GSE213302_5abf5d17",
+      "stage8a_csv": "outputs/runs/RUN_20261201_233112_GSE213302_5abf5d17/condition_gene_response_registry.csv",
+      "stage8a_csv_sha256": "84088601c81873ef83a92ec06bff4d161f2a35295b9a38a1a77c6caf768b7089",
+      "accepted_contrasts_in_register": 20,
       "unique_chemicals": 20,
-      "shared_control": "Single shared NSC control; 20 unique chemicals",
-      "contrast_level_eligible": true,
-      "inferred_edges": 9924,
-      "topology_nodes": 1666,
-      "max_observed_fdr": 0.000579,
-      "min_abs_correlation": 0.700752,
-      "max_abs_correlation": 1.0,
-      "edges_csv_sha256": "585f14da5de051eb11136dc746e3a9f8c72e4aed1b1c4267cec1b79e7a9448e2",
-      "topology_csv_sha256": "409b5e4f5efc142c868324af1ecd9fb8aee9656f89005e13725989b38d3e4815",
-      "chemical_collapsed_eligible": true,
-      "chemical_collapsed_edges": 9924
+      "effective_independent_profiles": 20,
+      "eligible": true,
+      "status": "VALID",
+      "reason": "Empirical cross-condition response coordination; non-causal observational association.",
+      "evaluated_genes": 2000,
+      "inferred_edges": 6188,
+      "hypothesis_universe_pairs": 1999000,
+      "qc_valid": true,
+      "max_observed_fdr": 0.04920412178611909,
+      "min_abs_correlation": 0.7473684210526315,
+      "topology_nodes": 1029,
+      "detected_modules": 92,
+      "deterministic_reproducible": true,
+      "edges_csv_sha256": "c12372a9e8de8e3825cf86a5dc2ad420a21e411837b4f9fcf4295daa6650eec3",
+      "scipy_bh_verification": {
+        "verified": true,
+        "max_fdr_diff": 6.938893903907228e-18,
+        "ref_edges": 6188
+      },
+      "bootstrap_stability": {
+        "mean_jaccard": 0.4079,
+        "min_jaccard": 0.3207,
+        "resamples": [
+          0.4595,
+          0.4096,
+          0.4074,
+          0.4421,
+          0.3207
+        ]
+      },
+      "training_partition_test": {
+        "train_chemicals": 16,
+        "held_out_chemicals": 4,
+        "train_network_eligible": true,
+        "train_network_edges": 4909,
+        "partition_isolation_passed": true,
+        "violations": [],
+        "frozen_projection_relearned": false,
+        "frozen_projection_edges": 0
+      }
     },
     "GSE166297": {
-      "accepted_contrasts": 10,
-      "excluded_contrasts": 0,
+      "active_register_run_id": "RUN_20261130_003542_GSE166297_dc34efac",
+      "stage8a_upstream_run_id": "RUN_20261130_003542_GSE166297_dc34efac",
+      "stage8a_csv": "outputs/runs/RUN_20261130_003542_GSE166297_dc34efac/condition_gene_response_registry.csv",
+      "stage8a_csv_sha256": "8fc9a9e55c7c9074432f6ce16a7d92b4446e5064cf0a0520dd56d12b50e47459",
+      "accepted_contrasts_in_register": 10,
       "unique_chemicals": 5,
-      "shared_control": "Single shared control; 5 repeated chemicals x 2 concentrations",
-      "contrast_level_eligible": true,
-      "inferred_edges": 59671,
-      "topology_nodes": 2000,
-      "max_observed_fdr": 0.021666,
-      "min_abs_correlation": 0.709091,
-      "max_abs_correlation": 1.0,
-      "edges_csv_sha256": "738e82822d85e14034af081b0bfe0e8bbc4b612c3f650a9aed936db0e1031616",
-      "topology_csv_sha256": "19f628913482b21fa542454668239c9f9e67a496595ff3cdb943fa67925dd6ee",
-      "chemical_collapsed_eligible": false,
-      "chemical_collapsed_edges": null
+      "effective_independent_profiles": 10,
+      "eligible": false,
+      "status": "INSUFFICIENT_CHEMICALS",
+      "reason": "Insufficient chemical diversity: found 5 chemical(s), but minimum required is min_chemicals=8. Multiple conditions of the same compound or related cell lines do not constitute independent evidence for general co-response networks.",
+      "evaluated_genes": 57952,
+      "inferred_edges": 0,
+      "hypothesis_universe_pairs": 0,
+      "qc_valid": true
     }
   },
   "reference_network": {
-    "source_file": "data\\references\\human_neural_reference_network_v1.tsv",
+    "source_file": "data/references/human_neural_reference_network_v1.tsv",
     "relationship_type": "ESTABLISHED_REFERENCE_INTERACTION",
     "edge_count": 24,
     "qc_valid": true,
     "topology_nodes": 30
-  },
-  "training_partition_leakage_test": {
-    "dataset": "GSE213302",
-    "train_chemicals": 16,
-    "held_out_chemicals": 4,
-    "train_network_eligible": true,
-    "train_network_edges": 18160,
-    "partition_isolation_passed": true,
-    "violations": []
   }
 }

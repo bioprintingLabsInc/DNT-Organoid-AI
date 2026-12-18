@@ -1,30 +1,20 @@
-# Stage 8B Integration and Scientific Validation Report
+# Stage 8B Integration and Scientific Validation Report (Corrected)
 
-**Run ID:** `RUN_STAGE8B_CROSS_CONDITION_20261218_004315`  
-**Scope:** Independent integration of within-study co-expression (`within_study.py`), cross-condition co-response (`cross_condition.py`), and biological reference networks (`reference_network.py` / `runner.py`) without repeating validated RNA-seq, DE, GO, KEGG, or Stage 8D analyses.
+**Validated Run ID:** `RUN_STAGE8B_VALIDATED_20261218_021428`  
+**Scope:** Full-universe BH FDR correction, chemical-collapsed independence gating, unified orchestrator/preflight/standalone rules, Stage 8A provenance verification, bootstrap stability, `scipy` reference verification, and frozen-network inference for future user submissions.
 
-## 1. Architecture & Preflight Corrections
-- **Orchestrator ([orchestrator.py](file:///C:/Projects/DNT-Organoid-AI/src/pipeline/orchestrator.py#L1848-L2045)):** Decoupled within-study co-expression (`analyze_within_study_coexpression`) from cross-condition co-response (`analyze_cross_condition_coresponse`), exporting `stage8b_cross_condition_edges.csv` and `stage8b_cross_condition_topology.csv` when eligible and enforcing training-partition isolation (`verify_partition_isolation`) whenever `training_chemical_ids` or `held_out_chemical_ids` are supplied.
-- **Preflight ([preflight.py](file:///C:/Projects/DNT-Organoid-AI/src/pipeline/preflight.py#L521-L560)):** Evaluates homogeneous-arm `N_bio >= 10` (within-study) and `>= 8` contrasts / `>= 4` chemicals (cross-condition) independently, blocking Stage 8B only when both are ineligible.
+## 1. Corrections Applied
+1. **Full-Universe BH FDR ([cross_condition.py](file:///C:/Projects/DNT-Organoid-AI/src/features/coresponse/cross_condition.py), [within_study.py](file:///C:/Projects/DNT-Organoid-AI/src/features/coresponse/within_study.py)):** Vectorized BH FDR across all `M = G*(G-1)/2` finite gene pairs (`1,999,000` pairs for `2,000` genes) before filtering by `|r| >= 0.7` and `FDR <= 0.05`.
+2. **Repeated-Chemical & Shared-Control Dependence:** Default `min_chemicals = 8` and `collapse_repeated_chemicals = True` (median per `compound_id`) enforced uniformly across `cross_condition.py`, [orchestrator.py](file:///C:/Projects/DNT-Organoid-AI/src/pipeline/orchestrator.py), [preflight.py](file:///C:/Projects/DNT-Organoid-AI/src/pipeline/preflight.py), and [run_stage8b_cross_condition_validation.py](file:///C:/Projects/DNT-Organoid-AI/scripts/production/run_stage8b_cross_condition_validation.py).
+3. **Frozen Submission Projection ([runner.py](file:///C:/Projects/DNT-Organoid-AI/src/features/coresponse/runner.py), [models.py](file:///C:/Projects/DNT-Organoid-AI/src/pipeline/models.py), [orchestrator.py](file:///C:/Projects/DNT-Organoid-AI/src/pipeline/orchestrator.py)):** `apply_frozen_coresponse_network` projects new submissions onto a frozen training-derived network (`relearned = False`) without relearning edges.
 
-## 2. Empirical Validation Results (`GSE63935`, `GSE213302`, `GSE166297`)
+## 2. Empirical Validation Results & Predefined Acceptance Criteria
 
-| Dataset | Accepted Contrasts | Excluded Contrasts | Unique Chemicals | Contrast-Level Edges (`|r|>=0.7`, `FDR<0.05`) | Max FDR | Topology Nodes | Chemical-Collapsed Eligible (`>=8` chems) | Chemical-Collapsed Edges | Final Stage 8B Disposition |
-|---|---:|---:|---:|---:|---:|---:|---|---:|---|
-| **GSE63935** | 130 | 2 (`NEEDS_REVIEW`) | 66 | 39,433 | 0.000000 | 1,125 | **YES** (66 >= 8) | 5,811 | **PASSED (`ELIGIBLE_CROSS_CONDITION_TRAINING_ONLY`)** |
-| **GSE213302** | 20 | 0 | 20 | 9,924 | 0.000579 | 1,666 | **YES** (20 >= 8) | 9,924 | **PASSED (`ELIGIBLE_CROSS_CONDITION_TRAINING_ONLY`)** |
-| **GSE166297** | 10 | 0 | 5 | 59,671 (exploratory) | 0.021666 | 2,000 | **NO** (5 < 8) | — | **BLOCKED (`BLOCKED_REPEATED_CHEMICAL_DEPENDENCE`)** |
+| Dataset | Active Register Run ID | Verified Stage 8A Source Run ID (SHA-256 prefix) | Unique Chems | Edges (`|r|>=0.7`, full BH `FDR<=0.05`) | Max FDR (`scipy` diff) | Topology Nodes (Modules) | Deterministic SHA-256 | Bootstrap Mean Jaccard (5x80%) | 80/20 Partition Isolation / Frozen Proj | Disposition |
+|---|---|---|---:|---:|---|---:|---|---|---|
+| **GSE63935** | `RUN_20261209_180407_GSE63935_COMPLETE_0d981142` | `RUN_20261208_045655_GSE63935_53e3e750` (`9283fef6`) | 66 | 5,811 | `2.10e-08` (`3.31e-24`) | 728 (15) | `True` (`118ebe06`) | `0.5180` (min `0.4032`) | `PASS` (0 viol; frozen `relearned=False`, `874` edges) | **VALIDATED (Pending Approval)** |
+| **GSE213302** | `RUN_20261211_170517_GSE213302_RECOVERY_839dda35` | `RUN_20261201_233112_GSE213302_5abf5d17` (`84088601`) | 20 | 6,188 | `0.0492` (`6.94e-18`) | 1,029 (92) | `True` (`c12372a9`) | `0.4079` (min `0.3207`) | `PASS` (0 viol; frozen `relearned=False`) | **VALIDATED (Pending Approval)** |
+| **GSE166297** | `RUN_20261130_003542_GSE166297_dc34efac` | `RUN_20261130_003542_GSE166297_dc34efac` (`8fc9a9e5`) | 5 | 0 | — | — | — | — | — | **INELIGIBLE (`INSUFFICIENT_CHEMICALS`: 5 < 8)** |
 
-- **Shared-Control & Repeated-Chemical Sensitivity:**
-  - `GSE63935` (`66` chemicals × 2 durations sharing Day 16/Day 21 controls): collapsing repeated durations/concentrations per chemical retains `66 >= 8` independent profiles and `5,811` significant co-response edges.
-  - `GSE213302` (`20` unique chemicals sharing 1 NSC control): 1:1 contrast-to-chemical (`9,924` edges).
-  - `GSE166297` (`5` chemicals × 2 doses sharing 1 control): fails chemical-collapsed independence (`5 < 8`), demonstrating that raw contrast count (`10 >= 8`) was inflated by repeated concentrations of the same 5 chemicals.
-- **Training-Only Partition Isolation (`GSE213302` 80/20 chemical-safe split):** `16` training chemicals / `4` held-out chemicals -> `18,160` training-only edges, `partition_isolation_passed = True`, `0` leakage violations.
-- **Reference Network Separation:** `data/references/human_neural_reference_network_v1.tsv` (`ESTABLISHED_REFERENCE_INTERACTION`, `24` edges, `30` nodes, `qc_valid = True`) exported separately to `reference_network/`.
-- **Quarantined Legacy Run:** `GSE232218` (`3` comparisons) remains `QUARANTINED_EXCLUDED`.
-
-## 3. Updated 271-Comparison Stage 8B Eligibility
-- `ELIGIBLE_CROSS_CONDITION_TRAINING_ONLY`: **150** (`GSE63935` × 130 + `GSE213302` × 20; must be learned strictly within training partitions after chemical-safe splitting).
-- `BLOCKED_REPEATED_CHEMICAL_DEPENDENCE`: **10** (`GSE166297` × 10).
-- `BLOCKED_SCIENTIFIC_INELIGIBLE`: **108** (remaining single-contrast, `< 4` chemical, `NEEDS_REVIEW`, or `EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING` comparisons; within-study `N_bio >= 10` remains `0/271`).
-- `QUARANTINED_EXCLUDED`: **3** (`GSE232218` × 3).
+- **Reference Network:** `data/references/human_neural_reference_network_v1.tsv` (`ESTABLISHED_REFERENCE_INTERACTION`, `24` edges, `30` nodes, `qc_valid = True`) kept strictly separate.
+- **271-Comparison Register:** `150` `VALIDATED_PENDING_APPROVAL_CROSS_CONDITION_TRAINING_ONLY`, `10` `BLOCKED_REPEATED_CHEMICAL_DEPENDENCE`, `108` `BLOCKED_SCIENTIFIC_INELIGIBLE`, `3` `QUARANTINED_EXCLUDED` (`GSE232218`).

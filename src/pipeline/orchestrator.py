@@ -1846,7 +1846,33 @@ def run_governed_pipeline(
     # Invariant: Respect data eligibility requirements.
     # A single contrast (or single study) cannot infer empirical data-adaptive co-response modules.
     network_summary: Any = None
-    if config.enable_stage8b:
+    if config.enable_stage8b and getattr(config, "frozen_coresponse_network", None) is not None:
+        t0 = time.perf_counter()
+        st8b_start = datetime.now(timezone.utc).isoformat()
+        from src.features.coresponse.runner import apply_frozen_coresponse_network
+        resp_genes = sorted({
+            r.canonical_ensembl_gene_id
+            for r in (registry.records if registry is not None else ())
+            if r.adjusted_p_value is not None and r.adjusted_p_value < 0.05
+        })
+        frozen_res = apply_frozen_coresponse_network(
+            frozen_network=config.frozen_coresponse_network,
+            responsive_genes=resp_genes,
+            output_topology_csv=run_dir / "stage8b_frozen_projected_topology.csv",
+        )
+        if (run_dir / "stage8b_frozen_projected_topology.csv").exists():
+            created_artifacts["stage8b_frozen_projected_topology.csv"] = run_dir / "stage8b_frozen_projected_topology.csv"
+        stage_records["stage_8b_coresponse"] = StageExecutionRecord(
+            stage_id="stage_8b_coresponse",
+            stage_name="Gene Co-Response & Network Modules",
+            status=StageStatus.PASSED,
+            start_time_utc=st8b_start,
+            end_time_utc=datetime.now(timezone.utc).isoformat(),
+            duration_seconds=time.perf_counter() - t0,
+            output_files=("stage8b_frozen_projected_topology.csv",) if (run_dir / "stage8b_frozen_projected_topology.csv").exists() else (),
+            metrics=frozen_res,
+        )
+    elif config.enable_stage8b:
         t0 = time.perf_counter()
         st8b_start = datetime.now(timezone.utc).isoformat()
 

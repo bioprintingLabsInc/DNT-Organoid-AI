@@ -43,7 +43,7 @@ from src.features.cross_study.models import (
 def validate_cross_condition_eligibility(
     registry: ConditionGeneResponseRegistry,
     min_conditions: int = 8,
-    min_chemicals: int = 4,
+    min_chemicals: int = 8,
     training_chemicals: set[str] | None = None,
 ) -> tuple[bool, int, int, str]:
     """Validate whether an experimental registry contains sufficient independent chemical conditions.
@@ -98,7 +98,8 @@ def analyze_cross_condition_coresponse(
     network_id: str | None = None,
     network_name: str | None = None,
     min_conditions: int = 8,
-    min_chemicals: int = 4,
+    min_chemicals: int = 8,
+    collapse_repeated_chemicals: bool = True,
     method: str = "spearman",
     metric_column: str = "log2_fold_change",  # or "wald_statistic"
     min_abs_correlation: float = 0.7,
@@ -220,7 +221,16 @@ def analyze_cross_condition_coresponse(
         return empty_net, summary
 
     df_records = pd.DataFrame(rows)
-    # Pivot: rows = gene_id, cols = contrast_id
+    if collapse_repeated_chemicals:
+        # Collapse repeated doses/durations per compound_id to prevent pseudo-replication & shared-control inflation
+        chem_map = {r.contrast_id: r.compound_id for r in records}
+        df_records["compound_id"] = df_records["contrast_id"].map(chem_map)
+        df_records = (
+            df_records.groupby(["gene_id", "compound_id"], as_index=False)["metric"]
+            .median()
+            .rename(columns={"compound_id": "contrast_id"})
+        )
+    # Pivot: rows = gene_id, cols = contrast_id (or independent compound_id)
     pivoted = df_records.pivot(index="gene_id", columns="contrast_id", values="metric").dropna()
     if pivoted.shape[1] < min_conditions:
         reason_drop = f"After dropping genes with missing values across contrasts, only {pivoted.shape[1]} contrast(s) remain."
@@ -292,29 +302,77 @@ def analyze_cross_condition_coresponse(
     else:
         corr_matrix = np.corrcoef(mat)
 
-    # 4. Pairwise t-test and FDR
+    # 4. Pairwise t-test and full-universe BH FDR across all finite pairs
     df_deg = n_contrasts - 2
-    raw_edges = []
-    p_vals = []
+    iu, ju = np.triu_indices(num_genes, k=1)
+    r_vec = corr_matrix[iu, ju]
+    finite_mask = np.isfinite(r_vec)
+    iu_fin = iu[finite_mask]
+    ju_fin = ju[finite_mask]
+    r_fin = r_vec[finite_mask]
+    m_tests = len(r_fin)
 
-    for i in range(num_genes):
-        for j in range(i + 1, num_genes):
-            r = corr_matrix[i, j]
-            if np.isnan(r):
-                continue
-            abs_r = abs(r)
-            if abs_r < min_abs_correlation:
-                continue
+    final_edges: list[GeneNetworkEdge] = []
+    distinct_compounds = tuple(sorted(list({r.compound_name for r in records})))
+    distinct_studies = tuple(sorted(list({r.study_id for r in records})))
 
-            clipped_r2 = min(0.999999, r * r)
-            t_stat = r * math.sqrt(df_deg / (1.0 - clipped_r2))
-            p_val = float(stats.t.sf(abs(t_stat), df=df_deg) * 2.0)
+    if m_tests > 0:
+        clipped_r2 = np.minimum(0.999999, r_fin * r_fin)
+        t_vec = r_fin * np.sqrt(df_deg / (1.0 - clipped_r2))
+        p_vec = stats.t.sf(np.abs(t_vec), df=df_deg) * 2.0
 
-            raw_edges.append((top_genes[i], top_genes[j], r, p_val))
-            p_vals.append(p_val)
+        order = np.argsort(p_vec)
+        ranks = np.arange(1, m_tests + 1, dtype=float)
+        adj_sorted = np.minimum(1.0, (p_vec[order] * m_tests) / ranks)
+        adj_sorted = np.minimum.accumulate(adj_sorted[::-1])[::-1]
+        fdr_vec = np.empty(m_tests, dtype=float)
+        fdr_vec[order] = adj_sorted
 
-    if not raw_edges:
-        reason_no_sig = f"No gene pairs satisfied minimum co-response correlation cutoff (|r| >= {min_abs_correlation})."
+        sig_indices = np.where((np.abs(r_fin) >= min_abs_correlation) & (fdr_vec <= max_fdr))[0]
+        for idx in sig_indices:
+            g1 = top_genes[int(iu_fin[idx])]
+            g2 = top_genes[int(ju_fin[idx])]
+            r = float(r_fin[idx])
+            p_val = float(p_vec[idx])
+            fdr = float(fdr_vec[idx])
+            sym1 = gene_symbol_map.get(g1)
+            sym2 = gene_symbol_map.get(g2)
+            edge_id = derive_edge_id(g1, g2, NetworkRelationshipType.CROSS_CONDITION_CO_RESPONSE, registry.registry_id)
+            edge = GeneNetworkEdge(
+                edge_id=edge_id,
+                gene_a_canonical_id=g1,
+                gene_b_canonical_id=g2,
+                gene_a_symbol=sym1,
+                gene_b_symbol=sym2,
+                relationship_type=NetworkRelationshipType.CROSS_CONDITION_CO_RESPONSE,
+                interaction_nature=InteractionNature.STATISTICAL_CO_RESPONSE,
+                evidence_source=registry.registry_id,
+                evidence_version="empirical_v1",
+                evidence_category=EvidenceCategory.EMPIRICAL_CORESPONSE,
+                confidence_score=float(abs(r)),
+                statistical_metric_name=f"{method.lower()}_coresponse",
+                statistical_estimate=float(r),
+                p_value=float(p_val),
+                adjusted_p_value=float(fdr),
+                condition_count=n_contrasts,
+                study_context=distinct_studies,
+                compound_context=distinct_compounds,
+                partition_assignment=partition_assignment,
+                qc_status=CoresponseQCStatus.VALID,
+                is_direct_binding=False,
+                is_chemical_specific=True,
+                causality_claim="COORDINATED_TRANSCRIPTIONAL_RESPONSE",
+                scientific_limitations=(
+                    f"Statistically significant cross-condition co-response ({method}, r={r:.3f}, full-universe BH FDR={fdr:.3e}, M={m_tests}) "
+                    f"across {n_contrasts} {'chemical-collapsed' if collapse_repeated_chemicals else 'contrast'} profiles. "
+                    "Does NOT imply direct physical binding or shared transcriptional regulation."
+                ),
+                provenance_notes=f"Registry: {registry.registry_id}; Profiles: {n_contrasts}; Chemicals: {n_chem}; M={m_tests}",
+            )
+            final_edges.append(edge)
+
+    if not final_edges:
+        reason_no_sig = f"No gene pairs satisfied |r| >= {min_abs_correlation} and full-universe BH FDR <= {max_fdr} (M={m_tests})."
         summary = CoresponseEvaluationSummary(
             status=CoresponseQCStatus.VALID,
             is_eligible=True,
@@ -337,51 +395,6 @@ def analyze_cross_condition_coresponse(
             scientific_limitations=reason_no_sig,
         )
         return empty_net, summary
-
-    fdr_vals = compute_benjamini_hochberg_fdr(p_vals)
-    final_edges: list[GeneNetworkEdge] = []
-    distinct_compounds = tuple(sorted(list({r.compound_name for r in records})))
-    distinct_studies = tuple(sorted(list({r.study_id for r in records})))
-
-    for (g1, g2, r, p_val), fdr in zip(raw_edges, fdr_vals):
-        if fdr > max_fdr:
-            continue
-
-        sym1 = gene_symbol_map.get(g1)
-        sym2 = gene_symbol_map.get(g2)
-        edge_id = derive_edge_id(g1, g2, NetworkRelationshipType.CROSS_CONDITION_CO_RESPONSE, registry.registry_id)
-
-        edge = GeneNetworkEdge(
-            edge_id=edge_id,
-            gene_a_canonical_id=g1,
-            gene_b_canonical_id=g2,
-            gene_a_symbol=sym1,
-            gene_b_symbol=sym2,
-            relationship_type=NetworkRelationshipType.CROSS_CONDITION_CO_RESPONSE,
-            interaction_nature=InteractionNature.STATISTICAL_CO_RESPONSE,
-            evidence_source=registry.registry_id,
-            evidence_version="empirical_v1",
-            evidence_category=EvidenceCategory.EMPIRICAL_CORESPONSE,
-            confidence_score=float(abs(r)),
-            statistical_metric_name=f"{method.lower()}_coresponse",
-            statistical_estimate=float(r),
-            p_value=float(p_val),
-            adjusted_p_value=float(fdr),
-            condition_count=n_contrasts,
-            study_context=distinct_studies,
-            compound_context=distinct_compounds,
-            partition_assignment=partition_assignment,
-            qc_status=CoresponseQCStatus.VALID,
-            is_direct_binding=False,
-            is_chemical_specific=True,  # Empirical co-response across chemical perturbation conditions
-            causality_claim="COORDINATED_TRANSCRIPTIONAL_RESPONSE",
-            scientific_limitations=(
-                f"Statistically significant cross-condition co-response ({method}, r={r:.3f}, FDR={fdr:.3e}) "
-                f"across {n_contrasts} perturbation conditions. Does NOT imply direct physical binding or shared transcriptional regulation."
-            ),
-            provenance_notes=f"Registry: {registry.registry_id}; Contrasts: {n_contrasts}; Chemicals: {n_chem}",
-        )
-        final_edges.append(edge)
 
     summary = CoresponseEvaluationSummary(
         status=CoresponseQCStatus.VALID,
@@ -412,6 +425,9 @@ def analyze_cross_condition_coresponse(
             "metric_column": metric_column,
             "min_abs_correlation": min_abs_correlation,
             "max_fdr": max_fdr,
+            "fdr_method": "benjamini_hochberg_full_universe",
+            "hypothesis_universe_pairs": m_tests,
+            "collapse_repeated_chemicals": collapse_repeated_chemicals,
             "condition_count": n_contrasts,
             "chemical_count": n_chem,
             "edge_count": len(final_edges),

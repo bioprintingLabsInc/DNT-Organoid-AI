@@ -540,7 +540,7 @@ def run_dataset_preflight(
             nm_val = nm.get("normalized_value", nm.get("original_value")) if isinstance(nm, dict) else nm
             if nm_val:
                 treated_chems.add(str(nm_val).strip().lower())
-    cross_condition_eligible = len(relationships) >= 8 and len(treated_chems) >= 4
+    cross_condition_eligible = len(relationships) >= 8 and len(treated_chems) >= 8
 
     if len(all_conds) > 1 and not within_study_eligible:
         findings.append(PreflightFinding(
@@ -556,7 +556,7 @@ def run_dataset_preflight(
             category=PreflightCategory.STAGE_ELIGIBILITY,
             severity=PreflightSeverity.INFO,
             check_name="stage_8b_cross_condition_eligible",
-            message=f"Stage 8B cross-condition co-response is ELIGIBLE ({len(relationships)} contrasts, {len(treated_chems)} chemicals >= 8 contrasts and >= 4 chemicals).",
+            message=f"Stage 8B cross-condition co-response is ELIGIBLE ({len(relationships)} contrasts, {len(treated_chems)} independent chemicals >= 8).",
             context={"relationships_count": len(relationships), "chemicals_count": len(treated_chems)},
         ))
     elif not within_study_eligible:
@@ -565,7 +565,7 @@ def run_dataset_preflight(
             category=PreflightCategory.STAGE_ELIGIBILITY,
             severity=PreflightSeverity.INFO,
             check_name="stage_8b_cross_condition_ineligible",
-            message=f"Stage 8B cross-condition co-response is ELIGIBILITY: BLOCKED ({len(relationships)} contrasts, {len(treated_chems)} chemicals; requires >= 8 contrasts and >= 4 chemicals).",
+            message=f"Stage 8B cross-condition co-response is ELIGIBILITY: BLOCKED ({len(relationships)} contrasts, {len(treated_chems)} independent chemicals; requires >= 8 contrasts and >= 8 independent chemicals).",
             context={"relationships_count": len(relationships), "chemicals_count": len(treated_chems)},
         ))
 

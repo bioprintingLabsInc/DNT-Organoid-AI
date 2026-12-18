@@ -189,6 +189,7 @@ def test_cross_condition_coresponse_inference_on_diverse_synthetic_cohort() -> N
         registry=reg,
         min_conditions=8,
         min_chemicals=4,
+        collapse_repeated_chemicals=False,
         method="spearman",
         min_abs_correlation=0.75,
         max_fdr=0.05,
@@ -208,3 +209,58 @@ def test_cross_condition_coresponse_inference_on_diverse_synthetic_cohort() -> N
     assert g2_partner.statistical_estimate > 0.85
     assert g2_partner.condition_count == 12
     assert len(g2_partner.compound_context) == 6
+
+
+def test_full_universe_bh_fdr_and_repeated_chemical_gating() -> None:
+    """Verify BH FDR uses all G*(G-1)/2 pairs and 5 repeated chemicals x 2 doses are rejected under default gating."""
+    import numpy as np
+    from scipy import stats
+    from src.features.coresponse.runner import apply_frozen_coresponse_network
+
+    # 5 chemicals x 2 doses = 10 contrasts, 5 < min_chemicals=8 -> MUST be rejected by default
+    recs_5 = []
+    for c_i in range(5):
+        for d_i in (1, 2):
+            for g_i in range(4):
+                recs_5.append(_make_dummy_response_record(
+                    f"ENSG000{g_i}", f"C{c_i}_D{d_i}", f"CID:{c_i}", f"Chem{c_i}", float(c_i * d_i + g_i)
+                ))
+    reg_5 = ConditionGeneResponseRegistry(records=tuple(recs_5), registry_id="reg_5_repeated")
+    net_5, sum_5 = analyze_cross_condition_coresponse(registry=reg_5)
+    assert sum_5.is_eligible is False
+    assert sum_5.status == CoresponseQCStatus.INSUFFICIENT_CHEMICALS
+    assert net_5.edge_count == 0
+
+    # 10 chemicals x 1 contrast, 4 genes: verify full-universe BH FDR matches scipy.stats.false_discovery_control
+    rng = np.random.default_rng(7)
+    recs_10 = []
+    x = np.linspace(-2.0, 2.0, 10)
+    g_vecs = {
+        "ENSG0001": x,
+        "ENSG0002": x + rng.normal(0, 0.05, 10),
+        "ENSG0003": rng.normal(0, 1.0, 10),
+        "ENSG0004": rng.normal(0, 1.0, 10),
+    }
+    for c_i in range(10):
+        for gid, vec in g_vecs.items():
+            recs_10.append(_make_dummy_response_record(gid, f"C{c_i}", f"CID:{c_i}", f"Chem{c_i}", float(vec[c_i])))
+    reg_10 = ConditionGeneResponseRegistry(records=tuple(recs_10), registry_id="reg_10_full_bh")
+    net_10, sum_10 = analyze_cross_condition_coresponse(registry=reg_10, min_abs_correlation=0.75, max_fdr=0.05)
+    assert sum_10.is_eligible is True
+    assert net_10.provenance["hypothesis_universe_pairs"] == 6  # 4*3/2 = 6 total pairs, NOT just 1 filtered pair!
+    assert net_10.edge_count == 1
+    edge = net_10.edges[0]
+    # Exact check against scipy.stats.false_discovery_control across all 6 pairs
+    mat = np.vstack([g_vecs["ENSG0001"], g_vecs["ENSG0002"], g_vecs["ENSG0003"], g_vecs["ENSG0004"]])
+    iu, ju = np.triu_indices(4, k=1)
+    r_all = np.corrcoef(np.apply_along_axis(stats.rankdata, 1, mat))[iu, ju]
+    t_all = r_all * np.sqrt(8.0 / (1.0 - np.minimum(0.999999, r_all ** 2)))
+    p_all = stats.t.sf(np.abs(t_all), df=8) * 2.0
+    fdr_expected = stats.false_discovery_control(p_all, method="bh")[0]
+    assert abs(edge.adjusted_p_value - fdr_expected) < 1e-10
+
+    # Frozen network projection must not relearn edges
+    frozen_out = apply_frozen_coresponse_network(net_10, responsive_genes=["ENSG0001", "ENSG0002", "ENSG0003"])
+    assert frozen_out["relearned"] is False
+    assert frozen_out["source_edge_count"] == 1
+    assert frozen_out["projected_subnetwork_edges"] == 1

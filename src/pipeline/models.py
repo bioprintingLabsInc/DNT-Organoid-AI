@@ -149,6 +149,7 @@ class AnalysisRunConfig:
     held_out_chemical_ids: tuple[str, ...] | None = None
     training_study_family_ids: tuple[str, ...] | None = None
     held_out_study_family_ids: tuple[str, ...] | None = None
+    frozen_coresponse_network: Any = None
 
     def to_dict(self) -> dict[str, Any]:
         d = {

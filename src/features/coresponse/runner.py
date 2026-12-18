@@ -116,3 +116,30 @@ def run_stage8b_pipeline(
             export_network_to_csv(cross_net, output_edges_csv)
 
     return outcomes
+
+
+def apply_frozen_coresponse_network(
+    frozen_network: BiologicalNetwork,
+    responsive_genes: Sequence[str],
+    output_topology_csv: str | Path | None = None,
+) -> dict[str, Any]:
+    """Project a new submission's responsive genes onto a frozen training-derived network.
+
+    Never relearns or mutates network edges from the submission.
+    """
+    if any(e.partition_assignment == PartitionAssignment.HELD_OUT_EVALUATION for e in frozen_network.edges):
+        raise ValueError("Frozen inference cannot use a HELD_OUT_EVALUATION network.")
+    sub_net = extract_chemical_responsive_subnetwork(frozen_network, responsive_genes)
+    topo = compute_gene_network_topology(sub_net) if sub_net.edge_count > 0 else []
+    modules = detect_network_modules(sub_net) if sub_net.edge_count > 0 else {}
+    if output_topology_csv and topo:
+        export_topology_metrics_to_csv(topo, output_topology_csv)
+    return {
+        "mode": "FROZEN_NETWORK_PROJECTION",
+        "relearned": False,
+        "source_network_id": frozen_network.network_id,
+        "source_edge_count": frozen_network.edge_count,
+        "projected_subnetwork_edges": sub_net.edge_count,
+        "projected_topology": topo,
+        "projected_modules": modules,
+    }

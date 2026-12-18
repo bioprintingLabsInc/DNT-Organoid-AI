@@ -257,31 +257,73 @@ def analyze_within_study_coexpression(
     else:
         corr_matrix = np.corrcoef(mat)
 
-    # 4. Pairwise t-test and FDR correction
+    # 4. Pairwise t-test and full-universe BH FDR correction across all finite pairs
     df_deg = n_bio - 2
-    raw_edges = []
-    p_vals = []
+    iu, ju = np.triu_indices(num_genes, k=1)
+    r_vec = corr_matrix[iu, ju]
+    finite_mask = np.isfinite(r_vec)
+    iu_fin = iu[finite_mask]
+    ju_fin = ju[finite_mask]
+    r_fin = r_vec[finite_mask]
+    m_tests = len(r_fin)
 
-    for i in range(num_genes):
-        for j in range(i + 1, num_genes):
-            r = corr_matrix[i, j]
-            if np.isnan(r):
-                continue
-            abs_r = abs(r)
-            if abs_r < min_abs_correlation:
-                continue
+    final_edges: list[GeneNetworkEdge] = []
+    if m_tests > 0:
+        clipped_r2 = np.minimum(0.999999, r_fin * r_fin)
+        t_vec = r_fin * np.sqrt(df_deg / (1.0 - clipped_r2))
+        p_vec = stats.t.sf(np.abs(t_vec), df=df_deg) * 2.0
 
-            # Student's t calculation
-            # Avoid division by zero if r is extremely close to 1.0
-            clipped_r2 = min(0.999999, r * r)
-            t_stat = r * math.sqrt(df_deg / (1.0 - clipped_r2))
-            p_val = float(stats.t.sf(abs(t_stat), df=df_deg) * 2.0)
+        order = np.argsort(p_vec)
+        ranks = np.arange(1, m_tests + 1, dtype=float)
+        adj_sorted = np.minimum(1.0, (p_vec[order] * m_tests) / ranks)
+        adj_sorted = np.minimum.accumulate(adj_sorted[::-1])[::-1]
+        fdr_vec = np.empty(m_tests, dtype=float)
+        fdr_vec[order] = adj_sorted
 
-            raw_edges.append((top_genes[i], top_genes[j], r, p_val))
-            p_vals.append(p_val)
+        sig_indices = np.where((np.abs(r_fin) >= min_abs_correlation) & (fdr_vec <= max_fdr))[0]
+        for idx in sig_indices:
+            g1 = top_genes[int(iu_fin[idx])]
+            g2 = top_genes[int(ju_fin[idx])]
+            r = float(r_fin[idx])
+            p_val = float(p_vec[idx])
+            fdr = float(fdr_vec[idx])
+            sym1 = symbols.get(g1)
+            sym2 = symbols.get(g2)
+            edge_id = derive_edge_id(g1, g2, NetworkRelationshipType.WITHIN_STUDY_CO_EXPRESSION, study_id)
 
-    if not raw_edges:
-        reason_no_sig = f"No gene pairs satisfied minimum correlation cutoff (|r| >= {min_abs_correlation})."
+            edge = GeneNetworkEdge(
+                edge_id=edge_id,
+                gene_a_canonical_id=g1,
+                gene_b_canonical_id=g2,
+                gene_a_symbol=sym1,
+                gene_b_symbol=sym2,
+                relationship_type=NetworkRelationshipType.WITHIN_STUDY_CO_EXPRESSION,
+                interaction_nature=InteractionNature.STATISTICAL_CO_EXPRESSION,
+                evidence_source=study_id,
+                evidence_version="empirical_v1",
+                evidence_category=EvidenceCategory.EMPIRICAL_COEXPRESSION,
+                confidence_score=float(abs(r)),
+                statistical_metric_name=f"{method.lower()}_correlation",
+                statistical_estimate=float(r),
+                p_value=float(p_val),
+                adjusted_p_value=float(fdr),
+                sample_size=n_bio,
+                study_context=(study_id,),
+                partition_assignment=PartitionAssignment.DESCRIPTIVE_EXPLORATION,
+                qc_status=CoresponseQCStatus.VALID,
+                is_direct_binding=False,
+                is_chemical_specific=False,
+                causality_claim="OBSERVED_CO_EXPRESSION",
+                scientific_limitations=(
+                    f"Statistically significant within-study expression co-variation ({method}, r={r:.3f}, full-universe BH FDR={fdr:.3e}, M={m_tests}). "
+                    "Does NOT establish physical protein interaction, shared transcriptional regulation, or chemical-specific co-response."
+                ),
+                provenance_notes=f"Study: {study_id}; Samples: N={n_bio}; Method: {method}; M={m_tests}",
+            )
+            final_edges.append(edge)
+
+    if not final_edges:
+        reason_no_sig = f"No gene pairs satisfied |r| >= {min_abs_correlation} and full-universe BH FDR <= {max_fdr} (M={m_tests})."
         summary = CoresponseEvaluationSummary(
             status=CoresponseQCStatus.VALID,
             is_eligible=True,
@@ -306,49 +348,6 @@ def analyze_within_study_coexpression(
             scientific_limitations=reason_no_sig,
         )
         return empty_net, summary
-
-    # Benjamini-Hochberg FDR
-    fdr_vals = compute_benjamini_hochberg_fdr(p_vals)
-
-    final_edges: list[GeneNetworkEdge] = []
-    for (g1, g2, r, p_val), fdr in zip(raw_edges, fdr_vals):
-        if fdr > max_fdr:
-            continue
-
-        sym1 = symbols.get(g1)
-        sym2 = symbols.get(g2)
-        edge_id = derive_edge_id(g1, g2, NetworkRelationshipType.WITHIN_STUDY_CO_EXPRESSION, study_id)
-
-        edge = GeneNetworkEdge(
-            edge_id=edge_id,
-            gene_a_canonical_id=g1,
-            gene_b_canonical_id=g2,
-            gene_a_symbol=sym1,
-            gene_b_symbol=sym2,
-            relationship_type=NetworkRelationshipType.WITHIN_STUDY_CO_EXPRESSION,
-            interaction_nature=InteractionNature.STATISTICAL_CO_EXPRESSION,
-            evidence_source=study_id,
-            evidence_version="empirical_v1",
-            evidence_category=EvidenceCategory.EMPIRICAL_COEXPRESSION,
-            confidence_score=float(abs(r)),
-            statistical_metric_name=f"{method.lower()}_correlation",
-            statistical_estimate=float(r),
-            p_value=float(p_val),
-            adjusted_p_value=float(fdr),
-            sample_size=n_bio,
-            study_context=(study_id,),
-            partition_assignment=PartitionAssignment.DESCRIPTIVE_EXPLORATION,
-            qc_status=CoresponseQCStatus.VALID,
-            is_direct_binding=False,
-            is_chemical_specific=False,
-            causality_claim="OBSERVED_CO_EXPRESSION",
-            scientific_limitations=(
-                f"Statistically significant within-study expression co-variation ({method}, r={r:.3f}, FDR={fdr:.3e}). "
-                "Does NOT establish physical protein interaction, shared transcriptional regulation, or chemical-specific co-response."
-            ),
-            provenance_notes=f"Study: {study_id}; Samples: N={n_bio}; Method: {method}",
-        )
-        final_edges.append(edge)
 
     summary = CoresponseEvaluationSummary(
         status=CoresponseQCStatus.VALID,
