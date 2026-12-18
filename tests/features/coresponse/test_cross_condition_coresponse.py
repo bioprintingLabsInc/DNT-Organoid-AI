@@ -264,3 +264,65 @@ def test_full_universe_bh_fdr_and_repeated_chemical_gating() -> None:
     assert frozen_out["relearned"] is False
     assert frozen_out["source_edge_count"] == 1
     assert frozen_out["projected_subnetwork_edges"] == 1
+
+
+def test_orchestrator_frozen_network_projection_never_relearns(tmp_path: Path) -> None:
+    """Verify run_governed_pipeline with frozen_coresponse_network projects without relearning."""
+    import pandas as pd
+    from src.features.coresponse.models import BiologicalNetwork, EvidenceCategory, GeneNetworkEdge, PartitionAssignment
+    from src.pipeline.models import AnalysisRunConfig, StageStatus
+    from src.pipeline.orchestrator import run_governed_pipeline
+    from tests.pipeline.test_stage8_universal_corrections import _two_contrast_meta, _mock_gsea_ok
+
+    frozen_edge = GeneNetworkEdge(
+        edge_id="edge_frozen_1",
+        gene_a_canonical_id="ENSG00000000003",
+        gene_b_canonical_id="ENSG00000000005",
+        relationship_type=NetworkRelationshipType.CROSS_CONDITION_CO_RESPONSE,
+        interaction_nature=InteractionNature.STATISTICAL_CO_RESPONSE,
+        evidence_source="train_cohort",
+        evidence_category=EvidenceCategory.EMPIRICAL_CORESPONSE,
+        statistical_estimate=0.92,
+        adjusted_p_value=0.001,
+        partition_assignment=PartitionAssignment.TRAINING_ONLY,
+    )
+    frozen_net = BiologicalNetwork(
+        network_id="frozen_train_net",
+        network_name="Frozen Training Net",
+        relationship_type=NetworkRelationshipType.CROSS_CONDITION_CO_RESPONSE,
+        edges=(frozen_edge,),
+    )
+    mat_path = tmp_path / "proc.tsv"
+    pd.DataFrame({
+        "Geneid": ["ENSG00000000003", "ENSG00000000005"],
+        "GSM_C1": [5.0, 5.1], "GSM_C2": [5.2, 5.3], "GSM_C3": [5.1, 5.2],
+        "GSM_T1": [8.0, 8.2], "GSM_T2": [8.1, 8.3], "GSM_T3": [8.2, 8.4],
+        "GSM_L1": [4.0, 4.1], "GSM_L2": [4.2, 4.3], "GSM_L3": [4.1, 4.2],
+    }).to_csv(mat_path, sep="\t", index=False)
+    meta = _two_contrast_meta("USER_SUB", mat_path, fmt="processed_expression_matrix")
+    meta["processing_provenance"] = {
+        "expression_unit": "TPM",
+        "transformation_scale": "log2",
+        "normalization_method": "tpm",
+        "software_pipeline": "RSEM v1.3.3",
+        "reference_annotation": "Ensembl Release 112",
+    }
+    res = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="USER_SUB",
+            input_path=mat_path,
+            canonical_metadata=meta,
+            output_base_dir=tmp_path / "runs",
+            force_route="PROCESSED_EXPRESSION_PIPELINE",
+            enable_processed_execution=True,
+            enable_stage8c=False,
+            enable_stage8d=False,
+            frozen_coresponse_network=frozen_net,
+        ),
+        mock_gsea_runner=_mock_gsea_ok,
+    )
+    s8b = res.stage_records["stage_8b_coresponse"]
+    assert s8b.status == StageStatus.PASSED
+    assert s8b.metrics["mode"] == "FROZEN_NETWORK_PROJECTION"
+    assert s8b.metrics["relearned"] is False
+    assert s8b.metrics["source_edge_count"] == 1
