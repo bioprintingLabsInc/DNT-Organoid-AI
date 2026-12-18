@@ -146,6 +146,28 @@ class DatasetPreflightTests(unittest.TestCase):
         warning_names = [f.check_name for f in report.findings if f.severity == PreflightSeverity.WARNING]
         assert "count_fractional_estimates" in warning_names
 
+    def test_preflight_blocks_technical_replicates_without_biological_independence(self):
+        """Multiple technical replicates sharing 1 biological_replicate_id must be blocked."""
+        tech_meta = dict(self.meta)
+        tech_meta["samples"] = []
+        for s in self.meta["samples"]:
+            s_copy = dict(s)
+            cid = s_copy["condition_id"]
+            s_copy["biological_replicate_id"] = {"original_value": f"single_bio_{cid}", "normalized_value": f"single_bio_{cid}"}
+            tech_meta["samples"].append(s_copy)
+
+        config = AnalysisRunConfig(
+            dataset_id="GSE_PREFLIGHT_TECH_ONLY",
+            input_path=self.matrix_path,
+            canonical_metadata=tech_meta,
+            output_base_dir=self.tmp_dir / "runs",
+        )
+        report = run_dataset_preflight(config, check_r_packages=False)
+        assert report.overall_status == PreflightStatus.BLOCKED
+        assert report.stage_eligibility["stage_7b_deseq2"] == StageStatus.BLOCKED
+        error_names = [f.check_name for f in report.findings if f.severity == PreflightSeverity.ERROR]
+        assert "inferential_replication_guard" in error_names
+
 
 if __name__ == "__main__":
     unittest.main()

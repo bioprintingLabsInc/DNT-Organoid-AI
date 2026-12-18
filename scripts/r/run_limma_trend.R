@@ -253,13 +253,15 @@ fit_result <- tryCatch({
   contrast_clean <- params$contrast
   contrast_mat <- limma::makeContrasts(contrasts = contrast_clean, levels = design_mat)
   fit_cont <- limma::contrasts.fit(fit, contrast_mat)
-  fit_eb <- limma::eBayes(fit_cont, trend = TRUE)
+  use_robust <- suppressWarnings(requireNamespace("statmod", quietly = TRUE))
+  fit_eb <- limma::eBayes(fit_cont, trend = TRUE, robust = use_robust)
   top_tab <- limma::topTable(fit_eb, number = Inf, adjust.method = "BH", sort.by = "none")
   
   list(
     fit = fit_eb,
     table = top_tab,
-    df_residual = fit_eb$df.residual[1]
+    df_residual = fit_eb$df.residual[1],
+    ebayes_robust = use_robust
   )
 }, error = function(e) {
   write_json(list(
@@ -305,6 +307,8 @@ output_payload <- list(
   contrast = params$contrast,
   design_matrix_rank = rank_val,
   residual_degrees_of_freedom = as.numeric(fit_result$df_residual),
+  ebayes_trend = TRUE,
+  ebayes_robust = isTRUE(fit_result$ebayes_robust),
   input_gene_count = nrow(expr_mat),
   input_sample_count = ncol(expr_mat),
   gene_results = gene_results

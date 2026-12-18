@@ -415,11 +415,15 @@ def run_dataset_preflight(
     else:
         # Map samples to condition
         samples_by_cond: dict[str, list[str]] = {}
+        bio_reps_by_cond: dict[str, set[str]] = {}
         for s in metadata.get("samples", []):
             cid = s.get("condition_id")
             sid = s.get("sample_id")
             if cid and sid:
                 samples_by_cond.setdefault(cid, []).append(sid)
+                rep_obj = s.get("biological_replicate_id")
+                rep_val = rep_obj.get("normalized_value", rep_obj.get("original_value")) if isinstance(rep_obj, dict) else rep_obj
+                bio_reps_by_cond.setdefault(cid, set()).add(str(rep_val or sid).strip())
 
         for rel in relationships:
             rid = rel.get("relationship_id", "unknown_rel")
@@ -437,17 +441,22 @@ def run_dataset_preflight(
                     context={"relationship_id": rid, "overlap": sorted(overlap)},
                 ))
 
-            # Count treated and control samples
+            # Count treated and control samples AND unique independent biological replicates
             n_trt = sum(len(samples_by_cond.get(c, [])) for c in trt_ids)
             n_ctrl = sum(len(samples_by_cond.get(c, [])) for c in ctrl_ids)
+            n_bio_trt = len({r for c in trt_ids for r in bio_reps_by_cond.get(c, set())})
+            n_bio_ctrl = len({r for c in ctrl_ids for r in bio_reps_by_cond.get(c, set())})
 
-            if n_trt < 2 or n_ctrl < 2:
+            if n_bio_trt < 2 or n_bio_ctrl < 2:
                 findings.append(PreflightFinding(
                     category=PreflightCategory.REPLICATE_COUNTS,
                     severity=PreflightSeverity.ERROR,
                     check_name="inferential_replication_guard",
-                    message=f"Relationship '{rid}' has insufficient biological replication for DESeq2 (treated={n_trt}, control={n_ctrl}; required n >= 2 per arm).",
-                    context={"relationship_id": rid, "treated_count": n_trt, "control_count": n_ctrl},
+                    message=(
+                        f"Relationship '{rid}' has insufficient independent biological replication "
+                        f"(unique_bio: treated={n_bio_trt}, control={n_bio_ctrl}; samples: treated={n_trt}, control={n_ctrl}; required >= 2 biological replicates per arm)."
+                    ),
+                    context={"relationship_id": rid, "treated_count": n_trt, "control_count": n_ctrl, "treated_bio_count": n_bio_trt, "control_bio_count": n_bio_ctrl},
                 ))
                 stage_eligibility["stage_7b_deseq2"] = StageStatus.BLOCKED
 
