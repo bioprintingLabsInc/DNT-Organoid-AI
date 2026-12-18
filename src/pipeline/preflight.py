@@ -521,16 +521,52 @@ def run_dataset_preflight(
     # =========================================================================
     # 7. STAGE SCIENTIFIC ELIGIBILITY
     # =========================================================================
-    # Stage 8B: check for heterogeneous conditions (multi-condition cohort)
+    # Stage 8B: evaluate within-study co-expression and cross-condition co-response independently
     all_conds = list(conditions_by_id.keys())
-    if len(all_conds) > 1:
-        stage_eligibility["stage_8b_coresponse"] = StageStatus.BLOCKED
+    cond_bio_reps: dict[str, set[str]] = {}
+    for s in sample_records:
+        cid = s.get("condition_id")
+        if cid:
+            rep_val = s.get("biological_replicate_id")
+            rep_str = str(rep_val.get("normalized_value", rep_val.get("original_value", s.get("sample_id")))) if isinstance(rep_val, dict) else str(rep_val or s.get("sample_id"))
+            cond_bio_reps.setdefault(cid, set()).add(rep_str)
+    within_study_eligible = any(len(reps) >= 10 for reps in cond_bio_reps.values())
+
+    treated_chems: set[str] = set()
+    for exp in metadata.get("exposures", []):
+        cid = exp.get("condition_id")
+        if cid in conditions_by_id:
+            nm = exp.get("agent_name")
+            nm_val = nm.get("normalized_value", nm.get("original_value")) if isinstance(nm, dict) else nm
+            if nm_val:
+                treated_chems.add(str(nm_val).strip().lower())
+    cross_condition_eligible = len(relationships) >= 8 and len(treated_chems) >= 4
+
+    if len(all_conds) > 1 and not within_study_eligible:
         findings.append(PreflightFinding(
             category=PreflightCategory.STAGE_ELIGIBILITY,
             severity=PreflightSeverity.INFO,
             check_name="stage_8b_heterogeneous_gating",
-            message=f"Stage 8B within-study co-expression is ELIGIBILITY: BLOCKED ({len(all_conds)} heterogeneous experimental conditions detected). Prevents Simpson's paradox and bimodal mean-shift false positives.",
+            message=f"Stage 8B within-study co-expression is ELIGIBILITY: BLOCKED ({len(all_conds)} heterogeneous experimental conditions; max homogeneous N_bio < 10). Prevents Simpson's paradox and bimodal mean-shift false positives.",
             context={"conditions_count": len(all_conds)},
+        ))
+
+    if cross_condition_eligible:
+        findings.append(PreflightFinding(
+            category=PreflightCategory.STAGE_ELIGIBILITY,
+            severity=PreflightSeverity.INFO,
+            check_name="stage_8b_cross_condition_eligible",
+            message=f"Stage 8B cross-condition co-response is ELIGIBLE ({len(relationships)} contrasts, {len(treated_chems)} chemicals >= 8 contrasts and >= 4 chemicals).",
+            context={"relationships_count": len(relationships), "chemicals_count": len(treated_chems)},
+        ))
+    elif not within_study_eligible:
+        stage_eligibility["stage_8b_coresponse"] = StageStatus.BLOCKED
+        findings.append(PreflightFinding(
+            category=PreflightCategory.STAGE_ELIGIBILITY,
+            severity=PreflightSeverity.INFO,
+            check_name="stage_8b_cross_condition_ineligible",
+            message=f"Stage 8B cross-condition co-response is ELIGIBILITY: BLOCKED ({len(relationships)} contrasts, {len(treated_chems)} chemicals; requires >= 8 contrasts and >= 4 chemicals).",
+            context={"relationships_count": len(relationships), "chemicals_count": len(treated_chems)},
         ))
 
     # =========================================================================

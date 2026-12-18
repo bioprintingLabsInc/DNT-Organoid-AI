@@ -1966,6 +1966,12 @@ def run_governed_pipeline(
                             ]
                             expr_df = expr_df[keep_sids]
 
+                # Independently evaluate within-study co-expression and cross-condition co-response
+                from src.features.coresponse.cross_condition import analyze_cross_condition_coresponse
+                from src.features.coresponse.qc import audit_biological_network_qc
+                from src.features.coresponse.serialization import export_network_to_csv, export_topology_metrics_to_csv
+                from src.features.coresponse.topology import compute_gene_network_topology
+
                 net, coresp_summary = analyze_within_study_coexpression(
                     expression_matrix=expr_df,
                     study_id=config.dataset_id,
@@ -1980,11 +1986,69 @@ def run_governed_pipeline(
                     )
                     if not is_iso:
                         raise RuntimeError(f"Stage 8B partition isolation violation: {iso_violations}")
-                network_summary = coresp_summary
+
+                cross_net = None
+                cross_summary = None
+                st8b_output_files: list[str] = []
+                if registry is not None:
+                    train_chem_filter: set[str] | None = None
+                    if config.training_chemical_ids is not None or config.held_out_chemical_ids is not None:
+                        held_l = {c.strip().lower() for c in (config.held_out_chemical_ids or ()) if c.strip()}
+                        train_l = {c.strip().lower() for c in (config.training_chemical_ids or ()) if c.strip()}
+                        train_chem_filter = {
+                            r.compound_id
+                            for r in registry.records
+                            if r.compound_id.strip().lower() not in held_l
+                            and r.compound_name.strip().lower() not in held_l
+                            and (not train_l or r.compound_id.strip().lower() in train_l or r.compound_name.strip().lower() in train_l)
+                        }
+                    part_mode = (
+                        PartitionAssignment.TRAINING_ONLY
+                        if (config.training_chemical_ids is not None or config.held_out_chemical_ids is not None)
+                        else PartitionAssignment.DESCRIPTIVE_EXPLORATION
+                    )
+                    cross_net, cross_summary = analyze_cross_condition_coresponse(
+                        registry=registry,
+                        network_id=f"coresponse_{config.dataset_id}",
+                        network_name=f"Cross-Condition Co-Response Network ({config.dataset_id})",
+                        training_chemicals=train_chem_filter,
+                        partition_assignment=part_mode,
+                    )
+                    if config.held_out_chemical_ids or config.held_out_study_family_ids:
+                        c_iso, c_viol = verify_partition_isolation(
+                            cross_net,
+                            set(config.held_out_chemical_ids or ()),
+                            held_out_study_families=set(config.held_out_study_family_ids or ()),
+                        )
+                        if not c_iso:
+                            raise RuntimeError(f"Stage 8B cross-condition partition isolation violation: {c_viol}")
+                    if cross_summary.is_eligible:
+                        cross_qc = audit_biological_network_qc(
+                            cross_net,
+                            held_out_chemicals=set(config.held_out_chemical_ids or ()),
+                        )
+                        if not cross_qc.is_valid:
+                            raise RuntimeError(f"Stage 8B cross-condition QC failed: {cross_qc.findings}")
+                        if cross_net.edge_count > 0:
+                            edges_p = run_dir / "stage8b_cross_condition_edges.csv"
+                            export_network_to_csv(cross_net, edges_p)
+                            created_artifacts["stage8b_cross_condition_edges.csv"] = edges_p
+                            st8b_output_files.append("stage8b_cross_condition_edges.csv")
+                        topo_metrics = compute_gene_network_topology(cross_net)
+                        if topo_metrics:
+                            topo_p = run_dir / "stage8b_cross_condition_topology.csv"
+                            export_topology_metrics_to_csv(topo_metrics, topo_p)
+                            created_artifacts["stage8b_cross_condition_topology.csv"] = topo_p
+                            st8b_output_files.append("stage8b_cross_condition_topology.csv")
+
+                network_summary = cross_summary if (cross_summary is not None and cross_summary.is_eligible and not coresp_summary.is_eligible) else coresp_summary
                 st8b_dur = time.perf_counter() - t0
                 st8b_end = datetime.now(timezone.utc).isoformat()
 
-                if not coresp_summary.is_eligible:
+                within_ok = bool(coresp_summary.is_eligible)
+                cross_ok = bool(cross_summary is not None and cross_summary.is_eligible)
+
+                if not within_ok and not cross_ok:
                     if expr_scale_note == "no_sample_level_expression_matrix":
                         elig_code = "BLOCKED_NO_SAMPLE_EXPRESSION_MATRIX"
                     elif "Heterogeneous" in str(coresp_summary.scientific_limitations):
@@ -2003,6 +2067,9 @@ def run_governed_pipeline(
                             "expression_scale": expr_scale_note,
                             "reason": coresp_summary.scientific_limitations,
                             "inferred_edges": 0,
+                            "within_study_status": str(coresp_summary.status),
+                            "cross_condition_status": str(cross_summary.status) if cross_summary else "NOT_RUN",
+                            "cross_condition_reason": cross_summary.scientific_limitations if cross_summary else "No Stage 8A registry",
                         },
                         warnings=(coresp_summary.scientific_limitations,),
                     )
@@ -2015,12 +2082,19 @@ def run_governed_pipeline(
                         start_time_utc=st8b_start,
                         end_time_utc=st8b_end,
                         duration_seconds=st8b_dur,
+                        output_files=tuple(st8b_output_files),
                         metrics={
                             "expression_scale": expr_scale_note,
-                            "partition_mode": "TRAINING_ONLY" if config.training_chemical_ids is not None else "DESCRIPTIVE_EXPLORATION",
-                            "evaluated_genes": coresp_summary.evaluated_genes_count,
+                            "partition_mode": "TRAINING_ONLY" if (config.training_chemical_ids is not None or config.held_out_chemical_ids is not None) else "DESCRIPTIVE_EXPLORATION",
+                            "within_study_eligible": within_ok,
+                            "within_study_status": str(coresp_summary.status),
+                            "cross_condition_eligible": cross_ok,
+                            "cross_condition_status": str(cross_summary.status) if cross_summary else "NOT_RUN",
+                            "evaluated_genes": cross_summary.evaluated_genes_count if (cross_ok and not within_ok and cross_summary is not None) else coresp_summary.evaluated_genes_count,
                             "evaluated_samples": coresp_summary.evaluated_samples_count,
-                            "inferred_edges": coresp_summary.inferred_edges_count,
+                            "evaluated_conditions": cross_summary.evaluated_conditions_count if cross_summary else 0,
+                            "evaluated_chemicals": cross_summary.evaluated_chemicals_count if cross_summary else 0,
+                            "inferred_edges": (coresp_summary.inferred_edges_count if within_ok else 0) + (cross_summary.inferred_edges_count if (cross_ok and cross_summary is not None) else 0),
                         },
                     )
             except Exception as exc:
