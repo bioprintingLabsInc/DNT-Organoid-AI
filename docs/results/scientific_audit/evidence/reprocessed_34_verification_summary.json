@@ -1,0 +1,512 @@
+{
+  "runs": {
+    "GSE324518": {
+      "old_run_id": "RUN_20261201_165827_GSE324518_5f08fb57",
+      "new_run_id": "RUN_20261218_191216_GSE324518_3c91f3ad",
+      "software_versions": {
+        "bioconductor_version": "unknown",
+        "deseq2_version": "unknown",
+        "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python_version": "3.14.6",
+        "r_version": "unknown"
+      },
+      "de_method": "limma_voom_mor_v1",
+      "test_statistic_type": "moderated_t",
+      "checksums": {
+        "run_manifest.json": {
+          "sha256": "0c2b86d7329eb4b5e1e600ea3b78b67da2b42198d5bf9fd4c030cc6e94075060",
+          "bytes": 13695
+        },
+        "statistical_design_evidence.json": {
+          "sha256": "44e25c9d9e51a11ec9cdbfc9f6042d511323fa99a9e39f7194d8c8c3ea69c1a9",
+          "bytes": 10082
+        },
+        "deseq2_results.csv": {
+          "sha256": "0e40412dbfe5cb0edf3387e1e08ebdb3b191a7e3dfbf28dfe41d398fea282d7e",
+          "bytes": 12442038
+        },
+        "condition_gene_response_registry.csv": {
+          "sha256": "43581c95011003710fc70e07d140873503bbdf092da3ca84dbdda0ca3072549a",
+          "bytes": 30344159
+        },
+        "gsea_go_bp_results.csv": {
+          "sha256": "4ffadca145507a8b83f35c5af9532db2274f949e152afad13cecf109bd7783a2",
+          "bytes": 6856273
+        },
+        "gsea_kegg_results.csv": {
+          "sha256": "75e5f798b8c6ef9a0caf57eb96d15ef00779f6229c27f2cee3cb01b76bb511aa",
+          "bytes": 506399
+        },
+        "chemical_gene_pathway_evidence.csv": {
+          "sha256": "5e0f09219b44f5aaa457efdd31d7fc4a99fab4812ad3bf3cf6cb72835188dc9b",
+          "bytes": 266023947
+        }
+      }
+    },
+    "GSE335920": {
+      "old_run_id": "RUN_20261130_073716_GSE335920_21ee6bf8",
+      "new_run_id": "RUN_20261218_171406_GSE335920_fdb19ea1",
+      "software_versions": {
+        "bioconductor_version": "unknown",
+        "deseq2_version": "unknown",
+        "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python_version": "3.14.6",
+        "r_version": "unknown"
+      },
+      "de_method": "limma_voom_mor_v1",
+      "test_statistic_type": "moderated_t",
+      "checksums": {
+        "run_manifest.json": {
+          "sha256": "c6cd87f8ab1768d1f6328ea6f31e0aa6040751a2fde4aab6aeccde57695f988a",
+          "bytes": 24678
+        },
+        "statistical_design_evidence.json": {
+          "sha256": "e56dd96d5051a6426a2d1b190cb495adc5d3f90e1530ea7f3b1b8a7823a8a314",
+          "bytes": 46197
+        },
+        "deseq2_results.csv": {
+          "sha256": "cd9b2b1e1b7a4d5e646ba01b6946c90cb668fe7bab8d47fa85245c88bf9e7091",
+          "bytes": 100164992
+        },
+        "condition_gene_response_registry.csv": {
+          "sha256": "6e6dee3163fc03d3796b2cd4e6c9db8b723e835f6c2d93be33227ea4f71fa497",
+          "bytes": 242494465
+        },
+        "gsea_go_bp_results.csv": {
+          "sha256": "c719058ab320d2921d494889a650f3208b2a7ae6d7084a73ee31025d9b353275",
+          "bytes": 44348783
+        },
+        "gsea_kegg_results.csv": {
+          "sha256": "2a38cf23d475eb5fa52b796df47191a9e28c7a2de9a1a7711c6a87b7c03d8293",
+          "bytes": 3384620
+        },
+        "chemical_gene_pathway_evidence.csv": {
+          "sha256": "00af92d3cd17058583e9dae3e680f0f4b3aeb48d34636594b4bd83bc83739871",
+          "bytes": 1766372108
+        }
+      }
+    },
+    "GSE171566": {
+      "old_run_id": "RUN_20261201_203912_GSE171566_de1bd9b3",
+      "new_run_id": "RUN_20261219_043530_GSE171566_1ff32111",
+      "software_versions": {
+        "bioconductor_version": "unknown",
+        "deseq2_version": "unknown",
+        "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python_version": "3.14.6",
+        "r_version": "unknown"
+      },
+      "de_method": "edger_tmm_qlf",
+      "test_statistic_type": "signed_sqrt_quasi_likelihood_f",
+      "checksums": {
+        "run_manifest.json": {
+          "sha256": "aacccfab1ea8ab813ece5145eccb189c603dd2b20f66392448c4bcaa777d751a",
+          "bytes": 40747
+        },
+        "statistical_design_evidence.json": {
+          "sha256": "fd1311e325972bd59efbd3e59cb067e869e900321121e1b8449faea4557304e0",
+          "bytes": 147217
+        },
+        "deseq2_results.csv": {
+          "sha256": "975ee74f57ec8593eaf78d1392068d0125aa305a8ba748738e2768b135992b3f",
+          "bytes": 192542577
+        },
+        "condition_gene_response_registry.csv": {
+          "sha256": "3758fb9441698e978cd290cf8d4d177d880645436117a17d50de1ad73b764ecd",
+          "bytes": 420551716
+        },
+        "gsea_go_bp_results.csv": {
+          "sha256": "12ebbab2c1b127b44eb6dfffa3ed80c9c473c5e16d7c08c3406b115b681f8608",
+          "bytes": 84731252
+        },
+        "gsea_kegg_results.csv": {
+          "sha256": "bd5f43d254ed352b8ca48ebe68b9cc3be84b69e2bcadb484ed353194a258770d",
+          "bytes": 6572607
+        },
+        "chemical_gene_pathway_evidence.csv": {
+          "sha256": "31d2515ae66232ba794964672a8b80c311be257aea1039fbcb66d335a78ac826",
+          "bytes": 3862259505
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "dataset_id": "GSE324518",
+      "contrast_id": "contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_cholesterol_10_0ug_mL_vs_cond_exp_GSE324518_01_control",
+      "common_genes": 13813,
+      "pearson_r_lfc": 0.9668,
+      "dir_concordance": 0.9668,
+      "sig_new": 1,
+      "sig_old": 286,
+      "sig_overlap": 1,
+      "sig_jaccard": 0.0035
+    },
+    {
+      "dataset_id": "GSE324518",
+      "contrast_id": "contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_semaglutide_0_1uM_vs_cond_exp_GSE324518_01_control",
+      "common_genes": 13767,
+      "pearson_r_lfc": 0.8989,
+      "dir_concordance": 0.9486,
+      "sig_new": 0,
+      "sig_old": 1,
+      "sig_overlap": 0,
+      "sig_jaccard": 0.0
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_ag28049__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28049__b",
+      "common_genes": 18195,
+      "pearson_r_lfc": 0.9591,
+      "dir_concordance": 0.9803,
+      "sig_new": 2968,
+      "sig_old": 1092,
+      "sig_overlap": 1088,
+      "sig_jaccard": 0.3661
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_ag28057__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28057__b",
+      "common_genes": 18254,
+      "pearson_r_lfc": 0.9584,
+      "dir_concordance": 0.9818,
+      "sig_new": 1292,
+      "sig_old": 807,
+      "sig_overlap": 778,
+      "sig_jaccard": 0.5889
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_gm23476__c_vs_cond_exp_GSE335920_01_control_vehicle_day_45_gm23476__c",
+      "common_genes": 17742,
+      "pearson_r_lfc": 0.9657,
+      "dir_concordance": 0.9835,
+      "sig_new": 2022,
+      "sig_old": 1017,
+      "sig_overlap": 1006,
+      "sig_jaccard": 0.4948
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_td55_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td55",
+      "common_genes": 18222,
+      "pearson_r_lfc": 0.9625,
+      "dir_concordance": 0.9836,
+      "sig_new": 2092,
+      "sig_old": 686,
+      "sig_overlap": 682,
+      "sig_jaccard": 0.3254
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_td63_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td63",
+      "common_genes": 18680,
+      "pearson_r_lfc": 0.8621,
+      "dir_concordance": 0.9526,
+      "sig_new": 0,
+      "sig_old": 70,
+      "sig_overlap": 0,
+      "sig_jaccard": 0.0
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_wt83_c6_vs_cond_exp_GSE335920_01_control_vehicle_day_45_wt83_c6",
+      "common_genes": 17859,
+      "pearson_r_lfc": 0.9673,
+      "dir_concordance": 0.9779,
+      "sig_new": 2123,
+      "sig_old": 652,
+      "sig_overlap": 647,
+      "sig_jaccard": 0.304
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_ag28049__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28049__b",
+      "common_genes": 18263,
+      "pearson_r_lfc": 0.9655,
+      "dir_concordance": 0.963,
+      "sig_new": 2600,
+      "sig_old": 1012,
+      "sig_overlap": 1010,
+      "sig_jaccard": 0.3882
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_ag28057__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28057__b",
+      "common_genes": 18296,
+      "pearson_r_lfc": 0.969,
+      "dir_concordance": 0.9825,
+      "sig_new": 6149,
+      "sig_old": 2993,
+      "sig_overlap": 2985,
+      "sig_jaccard": 0.4848
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_gm23476__c_vs_cond_exp_GSE335920_01_control_vehicle_day_45_gm23476__c",
+      "common_genes": 17645,
+      "pearson_r_lfc": 0.9751,
+      "dir_concordance": 0.9865,
+      "sig_new": 4870,
+      "sig_old": 2585,
+      "sig_overlap": 2574,
+      "sig_jaccard": 0.5274
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_td55_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td55",
+      "common_genes": 17898,
+      "pearson_r_lfc": 0.943,
+      "dir_concordance": 0.9754,
+      "sig_new": 50,
+      "sig_old": 268,
+      "sig_overlap": 49,
+      "sig_jaccard": 0.1822
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_td63_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td63",
+      "common_genes": 19028,
+      "pearson_r_lfc": 0.9416,
+      "dir_concordance": 0.9591,
+      "sig_new": 2722,
+      "sig_old": 772,
+      "sig_overlap": 771,
+      "sig_jaccard": 0.2831
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_wt83_c6_vs_cond_exp_GSE335920_01_control_vehicle_day_45_wt83_c6",
+      "common_genes": 18271,
+      "pearson_r_lfc": 0.9817,
+      "dir_concordance": 0.983,
+      "sig_new": 6710,
+      "sig_old": 3260,
+      "sig_overlap": 3253,
+      "sig_jaccard": 0.4843
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_ag28049__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28049__b",
+      "common_genes": 17652,
+      "pearson_r_lfc": 0.9582,
+      "dir_concordance": 0.9804,
+      "sig_new": 7663,
+      "sig_old": 4744,
+      "sig_overlap": 4731,
+      "sig_jaccard": 0.6163
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_ag28057__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28057__b",
+      "common_genes": 18363,
+      "pearson_r_lfc": 0.9809,
+      "dir_concordance": 0.9873,
+      "sig_new": 5822,
+      "sig_old": 3328,
+      "sig_overlap": 3324,
+      "sig_jaccard": 0.5705
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_gm23476__c_vs_cond_exp_GSE335920_01_control_vehicle_day_45_gm23476__c",
+      "common_genes": 17743,
+      "pearson_r_lfc": 0.9735,
+      "dir_concordance": 0.9801,
+      "sig_new": 947,
+      "sig_old": 692,
+      "sig_overlap": 630,
+      "sig_jaccard": 0.6244
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_td55_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td55",
+      "common_genes": 18160,
+      "pearson_r_lfc": 0.963,
+      "dir_concordance": 0.9773,
+      "sig_new": 2781,
+      "sig_old": 1448,
+      "sig_overlap": 1445,
+      "sig_jaccard": 0.519
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_td63_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td63",
+      "common_genes": 19084,
+      "pearson_r_lfc": 0.9405,
+      "dir_concordance": 0.9252,
+      "sig_new": 1490,
+      "sig_old": 411,
+      "sig_overlap": 410,
+      "sig_jaccard": 0.275
+    },
+    {
+      "dataset_id": "GSE335920",
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_wt83_c6_vs_cond_exp_GSE335920_01_control_vehicle_day_45_wt83_c6",
+      "common_genes": 17956,
+      "pearson_r_lfc": 0.9785,
+      "dir_concordance": 0.9831,
+      "sig_new": 6014,
+      "sig_old": 2955,
+      "sig_overlap": 2948,
+      "sig_jaccard": 0.4896
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+      "common_genes": 16137,
+      "pearson_r_lfc": 0.9971,
+      "dir_concordance": 0.9828,
+      "sig_new": 199,
+      "sig_old": 1199,
+      "sig_overlap": 199,
+      "sig_jaccard": 0.166
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+      "common_genes": 14236,
+      "pearson_r_lfc": 0.9984,
+      "dir_concordance": 0.9785,
+      "sig_new": 139,
+      "sig_old": 594,
+      "sig_overlap": 139,
+      "sig_jaccard": 0.234
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+      "common_genes": 13904,
+      "pearson_r_lfc": 0.9781,
+      "dir_concordance": 0.9784,
+      "sig_new": 0,
+      "sig_old": 1,
+      "sig_overlap": 0,
+      "sig_jaccard": 0.0
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+      "common_genes": 14224,
+      "pearson_r_lfc": 0.9848,
+      "dir_concordance": 0.9866,
+      "sig_new": 2743,
+      "sig_old": 4038,
+      "sig_overlap": 2739,
+      "sig_jaccard": 0.6776
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+      "common_genes": 13950,
+      "pearson_r_lfc": 0.9665,
+      "dir_concordance": 0.9717,
+      "sig_new": 0,
+      "sig_old": 0,
+      "sig_overlap": 0,
+      "sig_jaccard": 1.0
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+      "common_genes": 14242,
+      "pearson_r_lfc": 0.995,
+      "dir_concordance": 0.9868,
+      "sig_new": 0,
+      "sig_old": 1325,
+      "sig_overlap": 0,
+      "sig_jaccard": 0.0
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+      "common_genes": 16316,
+      "pearson_r_lfc": 0.9996,
+      "dir_concordance": 0.9739,
+      "sig_new": 283,
+      "sig_old": 994,
+      "sig_overlap": 283,
+      "sig_jaccard": 0.2847
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+      "common_genes": 14288,
+      "pearson_r_lfc": 0.9991,
+      "dir_concordance": 0.9782,
+      "sig_new": 1063,
+      "sig_old": 1449,
+      "sig_overlap": 1052,
+      "sig_jaccard": 0.7205
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+      "common_genes": 13824,
+      "pearson_r_lfc": 0.9738,
+      "dir_concordance": 0.9735,
+      "sig_new": 2,
+      "sig_old": 14,
+      "sig_overlap": 2,
+      "sig_jaccard": 0.1429
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+      "common_genes": 14657,
+      "pearson_r_lfc": 0.9555,
+      "dir_concordance": 0.9765,
+      "sig_new": 0,
+      "sig_old": 2,
+      "sig_overlap": 0,
+      "sig_jaccard": 0.0
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b",
+      "common_genes": 16196,
+      "pearson_r_lfc": 0.9996,
+      "dir_concordance": 0.9778,
+      "sig_new": 6512,
+      "sig_old": 6928,
+      "sig_overlap": 6317,
+      "sig_jaccard": 0.8868
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1",
+      "common_genes": 14160,
+      "pearson_r_lfc": 0.9986,
+      "dir_concordance": 0.9738,
+      "sig_new": 263,
+      "sig_old": 492,
+      "sig_overlap": 262,
+      "sig_jaccard": 0.5314
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1",
+      "common_genes": 13969,
+      "pearson_r_lfc": 0.974,
+      "dir_concordance": 0.9748,
+      "sig_new": 14,
+      "sig_old": 54,
+      "sig_overlap": 14,
+      "sig_jaccard": 0.2593
+    },
+    {
+      "dataset_id": "GSE171566",
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+      "common_genes": 14620,
+      "pearson_r_lfc": 0.988,
+      "dir_concordance": 0.9842,
+      "sig_new": 2,
+      "sig_old": 78,
+      "sig_overlap": 2,
+      "sig_jaccard": 0.0256
+    }
+  ]
+}
