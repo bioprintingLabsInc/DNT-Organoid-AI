@@ -35,3 +35,19 @@
   3. Approve `GSE222509` `RUN_20261210_203516_GSE222509_TXIMPORT_09dc293d` as `ACCEPT_WITH_LIMITATIONS`.
   4. Approve Stage 8B cross-condition network eligibility for the `150` comparisons (`GSE63935` + `GSE213302`) strictly within training partitions.
   5. Approve final Milestone 1 training-cohort freeze (`Stages 9–12` remain on hold until sign-off).
+
+---
+
+## 3. Executed Targeted Reprocessing & Exclusion Enforcement (2026-12-18 / 2026-12-19)
+
+- **Targeted 34-Comparison Reprocessing (`Stages 1–8D`, historical runs preserved):**
+  - `GSE324518` (`2` active + `1` excluded mixture): `RUN_20261218_191216_GSE324518_3c91f3ad` (`limma_voom_mor_v1`, `moderated_t` on unrounded `read_count_*`; `DE=41,380`, `GO=13,082`, `KEGG=985`, `8D=328,005`).
+  - `GSE335920` (`18` active): `RUN_20261218_171406_GSE335920_fdb19ea1` (`limma_voom_mor_v1`, `moderated_t` on unrounded RSEM counts; `DE=327,943`, `58,315` sig DEGs, `GO=80,599`, `KEGG=5,921`, `8D=2,091,602`).
+  - `GSE171566` (`14` active + `16` excluded mixtures): `RUN_20261219_043530_GSE171566_1ff32111` (`edger_tmm_qlf` with `signed_sqrt_quasi_likelihood_f` and `original_test_statistic` preserved; `DE=435,928`, `13,904` sig DEGs, `GO=129,966`, `KEGG=9,770`, `8D=3,818,459`).
+- **Exploratory & Mixture Exclusion Enforcement:**
+  - `GSE166297` (`10` comparisons) reclassified to `EXPLORATORY_ONLY` (`EXPLORATORY_ONLY_TECHNICAL_REPLICATES`) in `FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv`.
+  - All `19` `EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING`, `10` `EXPLORATORY_ONLY`, and `2` `NEEDS_REVIEW` comparisons enforced as excluded in Stage 8B (`src/features/coresponse/cross_condition.py`), the governed training loader (`load_governed_training_contrasts` in `src/chemical_characterization/governance.py`), and `src/reporting/team_review_export.py`.
+- **Final Reconciled Cohort (Pending Research-Team Approval for `Stages 9–12`):**
+  - **240** eligible single-chemical comparisons (`46` `ACCEPT` + `194` `ACCEPT_WITH_LIMITATIONS`) across **111** unique chemicals and **25** datasets.
+  - **32** excluded/pending comparisons in `DNT_Excluded_and_Pending_Datasets.xlsx` (`19` `EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING`, `10` `EXPLORATORY_ONLY`, `2` `NEEDS_REVIEW`, `1` `GSE210682` `PENDING`).
+  - **170** updated readable CSVs published to Google Drive `Scientific_Review` and [DNT_Active_Scientific_Review.xlsx](https://docs.google.com/spreadsheets/d/1LK1YdnZJ8KVRleSxbw2iauutszRvDu29/edit) updated in-place.

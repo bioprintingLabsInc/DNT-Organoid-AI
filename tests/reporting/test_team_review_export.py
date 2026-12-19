@@ -72,8 +72,10 @@ def test_split_active_vs_excluded_workbooks_reconciliation(tmp_path: Path) -> No
         excluded_output_path=tmp_path / "DNT_Excluded_and_Pending_Datasets.xlsx",
     )
     assert p_act.exists() and p_exc.exists()
-    assert recon["active"]["comparisons"] == 250
-    assert recon["excluded_and_pending"]["comparisons"] == 22
+    assert recon["active"]["comparisons"] == 240
+    assert recon["active"]["unique_chemicals"] == 111
+    assert recon["active"]["datasets"] == 25
+    assert recon["excluded_and_pending"]["comparisons"] == 32
     assert recon["union_checks"]["total_comparisons_union"] == 272
     assert recon["union_checks"]["gsms_lost"] == 0
     assert recon["union_checks"]["total_unique_gsms_union"] == 2544
@@ -107,12 +109,12 @@ def test_split_active_vs_excluded_workbooks_reconciliation(tmp_path: Path) -> No
     assert gse213_rows[0][11].hyperlink.target in sr_gse213_kegg
     assert gse213_rows[0][12].hyperlink.target in sr_gse213_ev
 
-    # Verify all 44 fractional-count comparisons are flagged Pending Statistical Approval
+    # Verify the 34 active fractional-count comparisons (10 GSE166297 moved to Exploratory Only) remain flagged Pending Statistical Approval
     frac_pending = sum(
         1 for row in ws_act_res.iter_rows(min_row=2, values_only=True)
         if row[14] == "Pending Statistical Approval (Fractional Method)"
     )
-    assert frac_pending == 44
+    assert frac_pending == 34
 
     # Verify prior workbooks were NOT modified
     assert hashlib.sha256(master_p.read_bytes()).hexdigest() == master_sha

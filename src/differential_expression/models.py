@@ -26,6 +26,8 @@ class GeneDifferentialExpressionResult:
     adjusted_p_value_bh: float | None
     result_status: str = "OK"  # "OK", "OUTLIER", "ZERO_COUNTS", "FIT_ERROR"
     result_notes: str | None = None
+    original_test_statistic: float | None = None
+    test_statistic_type: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -39,6 +41,8 @@ class GeneDifferentialExpressionResult:
             "adjusted_p_value_bh": self.adjusted_p_value_bh,
             "result_status": self.result_status,
             "result_notes": self.result_notes,
+            "original_test_statistic": self.original_test_statistic,
+            "test_statistic_type": self.test_statistic_type,
         }
 
 

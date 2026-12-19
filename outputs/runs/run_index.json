@@ -419,6 +419,76 @@
       "overall_status": "PASSED",
       "route_name": "PROCESSED_EXPRESSION_PIPELINE",
       "start_time_utc": "2026-12-04T21:46:50.893451+00:00"
+    },
+    "RUN_20261218_171207_GSE324518_e7940275": {
+      "artifact_count": 22,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261218_171207_GSE324518_e7940275",
+      "dataset_id": "GSE324518",
+      "end_time_utc": "2026-12-18T17:13:01.138298+00:00",
+      "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+      "overall_status": "PASSED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-18T17:12:07.068634+00:00"
+    },
+    "RUN_20261218_171317_GSE335920_4f109dc6": {
+      "artifact_count": 2,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261218_171317_GSE335920_4f109dc6",
+      "dataset_id": "GSE335920",
+      "end_time_utc": "2026-12-18T17:13:31.425753+00:00",
+      "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+      "overall_status": "FAILED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-18T17:13:17.542347+00:00"
+    },
+    "RUN_20261218_171406_GSE335920_fdb19ea1": {
+      "artifact_count": 67,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261218_171406_GSE335920_fdb19ea1",
+      "dataset_id": "GSE335920",
+      "end_time_utc": "2026-12-18T18:53:28.708704+00:00",
+      "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+      "overall_status": "PASSED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-18T17:14:06.941477+00:00"
+    },
+    "RUN_20261218_185418_GSE171566_9756b3e4": {
+      "artifact_count": 2,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261218_185418_GSE171566_9756b3e4",
+      "dataset_id": "GSE171566",
+      "end_time_utc": "2026-12-18T18:55:46.350599+00:00",
+      "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+      "overall_status": "BLOCKED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-18T18:54:18.613399+00:00"
+    },
+    "RUN_20261218_185706_GSE171566_0cd124d7": {
+      "artifact_count": 103,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261218_185706_GSE171566_0cd124d7",
+      "dataset_id": "GSE171566",
+      "end_time_utc": "2026-12-18T19:09:15.409956+00:00",
+      "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+      "overall_status": "PASSED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-18T18:57:06.703445+00:00"
+    },
+    "RUN_20261218_191216_GSE324518_3c91f3ad": {
+      "artifact_count": 22,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261218_191216_GSE324518_3c91f3ad",
+      "dataset_id": "GSE324518",
+      "end_time_utc": "2026-12-18T19:25:55.950938+00:00",
+      "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+      "overall_status": "PASSED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-18T19:12:16.599365+00:00"
+    },
+    "RUN_20261219_043530_GSE171566_1ff32111": {
+      "artifact_count": 103,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261219_043530_GSE171566_1ff32111",
+      "dataset_id": "GSE171566",
+      "end_time_utc": "2026-12-19T06:24:19.812340+00:00",
+      "git_commit_sha": "90a4de21f6bf0d56fb58c7e0fec75a71e7b9d010",
+      "overall_status": "PASSED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-19T04:35:30.318635+00:00"
     }
   },
   "version": "1.0"

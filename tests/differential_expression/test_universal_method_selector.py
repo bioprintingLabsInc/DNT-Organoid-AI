@@ -154,6 +154,7 @@ def test_e2e_orchestrator_executes_edger_tmm_limma_voom_and_blocks_conflicts(tmp
         "software_pipeline": "Salmon 1.10",
         "reference_annotation": "Ensembl 112",
     }
+    from types import SimpleNamespace
     res_edger = run_governed_pipeline(
         AnalysisRunConfig(
             dataset_id="E2E_SALMON",
@@ -161,16 +162,39 @@ def test_e2e_orchestrator_executes_edger_tmm_limma_voom_and_blocks_conflicts(tmp
             canonical_metadata=meta_salmon,
             output_base_dir=tmp_path / "runs_edger",
             force_route="BULK_RAW_COUNT_PIPELINE",
-            enable_stage8a=False,
+            enable_stage8a=True,
             enable_stage8b=False,
-            enable_stage8c=False,
-            enable_stage8d=False,
-        )
+            enable_stage8c=True,
+            enable_stage8d=True,
+        ),
+        mock_gsea_runner=lambda *args, **kwargs: SimpleNamespace(
+            go_results=[],
+            kegg_results=[],
+            statistically_eligible_universe=[],
+            retained_non_entrez_genes=[],
+            provenance=SimpleNamespace(
+                gsea_parameters={"go_status": "EMPTY_NO_ENRICHMENT", "kegg_status": "EMPTY_NO_ENRICHMENT"},
+                gene_reference_version="ensembl_v112",
+            ),
+        ),
     )
     assert res_edger.stage_records["stage_7b_deseq2"].status == StageStatus.PASSED
+    assert res_edger.stage_records["stage_8a_cross_study"].status == StageStatus.PASSED
+    assert res_edger.stage_records["stage_8c_pathway"].status == StageStatus.PASSED
+    assert res_edger.stage_records["stage_8d_evidence"].status == StageStatus.PASSED
     ev_edger = json.loads(res_edger.artifacts["statistical_design_evidence.json"].read_text(encoding="utf-8"))
     assert ev_edger["contrasts"][0]["analysis_method"] == "edger_tmm_qlf"
-    assert ev_edger["contrasts"][0]["test_statistic_type"] == "quasi_likelihood_f"
+    assert ev_edger["contrasts"][0]["test_statistic_type"] == "signed_sqrt_quasi_likelihood_f"
+    assert ev_edger["contrasts"][0]["original_test_statistic_type"] == "quasi_likelihood_f"
+    de_df = pd.read_csv(res_edger.artifacts["deseq2_results.csv"])
+    assert (de_df["analysis_method"] == "edger_tmm_qlf").all()
+    assert (de_df["test_statistic_type"] == "signed_sqrt_quasi_likelihood_f").all()
+    assert (de_df["original_test_statistic"] >= 0).all()
+    expected_signed = np.sign(de_df["log2_fold_change"]) * np.sqrt(de_df["original_test_statistic"])
+    assert np.allclose(de_df["wald_statistic"], expected_signed, atol=1e-6)
+    s8a_df = pd.read_csv(res_edger.artifacts["condition_gene_response_registry.csv"])
+    assert (s8a_df["analysis_method"] == "edger_tmm_qlf").all()
+    assert (s8a_df["test_statistic_type"] == "signed_sqrt_quasi_likelihood_f").all()
 
     # 2. featureCounts fractional counts (GSE324518 pattern) -> executes real limma-voom in R 4.4.3
     meta_fc = _two_contrast_meta("E2E_FC", salmon_path)
@@ -225,3 +249,20 @@ def test_e2e_orchestrator_executes_edger_tmm_limma_voom_and_blocks_conflicts(tmp
     )
     assert res_blk.stage_records["stage_7b_deseq2"].status == StageStatus.BLOCKED
     assert "already library-size-normalized" in res_blk.stage_records["stage_7b_deseq2"].warnings[0]
+
+    # 4. Missing processing_provenance -> BLOCKED requesting clarification (never guesses from numbers alone)
+    meta_missing_prov = _two_contrast_meta("E2E_MISSING_PROV", salmon_path)
+    res_missing = run_governed_pipeline(
+        AnalysisRunConfig(
+            dataset_id="E2E_MISSING_PROV",
+            input_path=salmon_path,
+            canonical_metadata=meta_missing_prov,
+            output_base_dir=tmp_path / "runs_missing",
+            force_route="BULK_RAW_COUNT_PIPELINE",
+            enable_stage8a=False,
+            enable_stage8b=False,
+            enable_stage8c=False,
+            enable_stage8d=False,
+        )
+    )
+    assert res_missing.stage_records["stage_7b_deseq2"].status == StageStatus.BLOCKED

@@ -150,7 +150,22 @@ def _list_folder_files(folder_id: str) -> dict[str, dict[str, Any]]:
     }
 
 
-def _find_source_file(ds: str, rel_stem: str) -> tuple[Path, bool]:
+def _load_active_run_ids() -> dict[str, str]:
+    ds_to_run: dict[str, str] = {}
+    with open(REGISTER_PATH, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["acceptance_decision"] in ("ACCEPT", "ACCEPT_WITH_LIMITATIONS"):
+                ds_to_run[row["dataset_id"]] = row["run_id"]
+    return ds_to_run
+
+
+def _find_source_file(ds: str, rel_stem: str, active_run_id: str | None = None) -> tuple[Path, bool]:
+    basename = Path(rel_stem).name
+    if active_run_id:
+        for ext, is_gz in [(".csv", False), (".csv.gz", True)]:
+            p = REPO_ROOT / "outputs" / "runs" / active_run_id / (basename + ext)
+            if p.exists():
+                return p, is_gz
     for ext, is_gz in [(".csv.gz", True), (".csv", False)]:
         p = GDRIVE_ACTIVE / ds / (rel_stem + ext)
         if p.exists():
@@ -336,6 +351,7 @@ def publish_datasets(
     verify_permissions: bool = True,
 ) -> dict[str, Any]:
     ds_to_cids = _load_active_register()
+    ds_to_run = _load_active_run_ids()
     inv = _load_inventory(inventory_path)
 
     if not inv.get("root_folder_id"):
@@ -356,7 +372,7 @@ def publish_datasets(
 
         print(f"[{ds}] Publishing {len(active_cids)} active comparisons (folder {ds_folder_id})...", flush=True)
         for stage_key, rel_stem, stage_suffix in STAGES:
-            src_path, is_gz = _find_source_file(ds, rel_stem)
+            src_path, is_gz = _find_source_file(ds, rel_stem, ds_to_run.get(ds))
             with tempfile.TemporaryDirectory(prefix=f"dnt_sr_{ds}_{stage_key}_") as tmp_str:
                 tmp_dir = Path(tmp_str)
                 part_meta = _partition_stage_to_temp(src_path, is_gz, active_cids, stage_suffix, tmp_dir)
@@ -376,6 +392,18 @@ def publish_datasets(
 
                     if fname in existing_remote and str(existing_remote[fname].get("size", "")) == str(meta["size_bytes"]):
                         file_id = str(existing_remote[fname]["id"])
+                    elif fname in existing_remote:
+                        file_id = str(existing_remote[fname]["id"])
+                        _run_gdrive(
+                            [
+                                "mutate",
+                                "update",
+                                file_id,
+                                str(meta["local_path"]),
+                                "--json",
+                            ]
+                        )
+                        time.sleep(0.5)
                     else:
                         uploaded = _run_gdrive(
                             [

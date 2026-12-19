@@ -173,8 +173,16 @@ def build_condition_gene_response_record(
             pub_stat if pub_stat and pub_stat != "unspecified" else "published_unspecified"
         )
     else:
-        eff_method = cmeta.get("analysis_method") or ("limma_trend" if is_limma else "deseq2_wald")
-        eff_stat = cmeta.get("test_statistic_type") or ("moderated_t" if is_limma else "wald")
+        de_ver = str(getattr(contrast, "de_version", "") or "")
+        if de_ver == "edger_tmm_qlf":
+            eff_method = cmeta.get("analysis_method") or "edger_tmm_qlf"
+            eff_stat = cmeta.get("test_statistic_type") or "signed_sqrt_quasi_likelihood_f"
+        elif de_ver == "limma_voom_mor_v1":
+            eff_method = cmeta.get("analysis_method") or "limma_voom_mor_v1"
+            eff_stat = cmeta.get("test_statistic_type") or "moderated_t"
+        else:
+            eff_method = cmeta.get("analysis_method") or ("limma_trend" if is_limma else "deseq2_wald")
+            eff_stat = cmeta.get("test_statistic_type") or ("moderated_t" if is_limma else "wald")
 
     return ConditionGeneResponseRecord(
         canonical_ensembl_gene_id=gene_result.canonical_gene_id,

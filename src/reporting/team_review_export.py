@@ -624,6 +624,8 @@ def build_split_team_review_workbooks(
         dec = str(r["acceptance_decision"])
         if dec == "EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING":
             excl_reasons.append("Excluded: Mixture, biologic, or non-single-chemical exposure")
+        elif dec == "EXPLORATORY_ONLY":
+            excl_reasons.append("Exploratory Only: Technical replicates only (N_bio = 1); excluded from supervised training")
         elif dec == "NEEDS_REVIEW":
             excl_reasons.append("Excluded from automated inference: Batch-confounded Day 16 comparison (NEEDS_REVIEW)")
         elif dec == "CORRECTION_REQUIRED":

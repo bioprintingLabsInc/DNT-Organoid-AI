@@ -1597,7 +1597,20 @@ def run_governed_pipeline(
             mat_df = pd.DataFrame(dict(zip(hmat.sample_ids, hmat.columns)), index=hmat.gene_ids) if hmat is not None else pd.DataFrame()
             pprov = sanitized_metadata.get("processing_provenance", {}) or {}
             quant_tool = str(pprov.get("software_pipeline") or pprov.get("quantification_method") or "")
-            declared_scale = InputScale.FRACTIONAL_ESTIMATED_COUNTS if has_frac_counts else InputScale.RAW_INTEGER_COUNTS
+            _pprov_scale = str(pprov.get("expression_scale") or pprov.get("matrix_value_type") or "").strip().lower()
+            _norm_status = str(pprov.get("normalization_status") or "").strip().lower()
+            if pprov.get("is_log_transformed") is True or "log" in _pprov_scale or any(k in _pprov_scale for k in ("tpm", "fpkm", "rpkm")):
+                declared_scale = InputScale.NORMALIZED_CONTINUOUS
+            elif _norm_status and "unnormalized" not in _norm_status and any(k in _norm_status for k in ("deseq2", "tmm", "normalized", "vst", "rlog")):
+                declared_scale = InputScale.NORMALIZED_CONTINUOUS
+            elif "normalized" in _pprov_scale and "unnormalized" not in _pprov_scale:
+                declared_scale = InputScale.NORMALIZED_CONTINUOUS
+            elif any(k in _pprov_scale for k in ("fractional", "estimated")) or any(t in quant_tool.lower() for t in ("salmon", "rsem", "kallisto")):
+                declared_scale = InputScale.FRACTIONAL_ESTIMATED_COUNTS
+            elif any(k in _pprov_scale for k in ("raw", "integer", "unnormalized")) or "unnormalized" in _norm_status or any(t in quant_tool.lower() for t in ("featurecounts", "htseq", "star")):
+                declared_scale = InputScale.RAW_INTEGER_COUNTS
+            else:
+                declared_scale = InputScale.UNKNOWN
             prov_audit = verify_matrix_numeric_provenance(
                 mat_df,
                 declared_scale=declared_scale,
@@ -1696,9 +1709,15 @@ def run_governed_pipeline(
             trt_sids = cr.treatment_sample_ids if hasattr(cr, "treatment_sample_ids") else getattr(cr.contrast, "treatment_sample_ids", ())
             ctrl_sids = cr.control_sample_ids if hasattr(cr, "control_sample_ids") else getattr(cr.contrast, "control_sample_ids", ())
 
-            _is_voom = getattr(cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts
-            _cr_method = getattr(cr, "analysis_method", None) or ("limma_voom_median_of_ratios" if _is_voom else "deseq2_wald")
-            _cr_stat_type = getattr(cr, "test_statistic_type", None) or ("moderated_t" if _is_voom else "wald")
+            _de_ver = getattr(cr, "de_version", "")
+            _is_edger = _de_ver == "edger_tmm_qlf"
+            _is_voom = _de_ver == "limma_voom_mor_v1" or (has_frac_counts and not _is_edger)
+            _cr_method = getattr(cr, "analysis_method", None) or (
+                "edger_tmm_qlf" if _is_edger else ("limma_voom_median_of_ratios" if _is_voom else "deseq2_wald")
+            )
+            _cr_stat_type = getattr(cr, "test_statistic_type", None) or (
+                "signed_sqrt_quasi_likelihood_f" if _is_edger else ("moderated_t" if _is_voom else "wald")
+            )
             for g_res in gene_res_list:
                 de_rows.append({
                     "contrast_id": cr.contrast_id,
@@ -1709,10 +1728,11 @@ def run_governed_pipeline(
                     "log2_fold_change": g_res.log2_fold_change,
                     "lfc_standard_error": g_res.lfc_standard_error,
                     "wald_statistic": g_res.wald_statistic,
+                    "original_test_statistic": getattr(g_res, "original_test_statistic", None),
                     "p_value": g_res.p_value,
                     "adjusted_p_value_bh": g_res.adjusted_p_value_bh,
                     "analysis_method": _cr_method,
-                    "test_statistic_type": _cr_stat_type,
+                    "test_statistic_type": getattr(g_res, "test_statistic_type", None) or _cr_stat_type,
                     "treatment_gsm_ids": ";".join(trt_sids),
                     "control_gsm_ids": ";".join(ctrl_sids),
                 })
@@ -1805,7 +1825,8 @@ def run_governed_pipeline(
                 "relationship_id": getattr(_cr, "relationship_id", None),
                 "status": str(getattr(_cr, "status", "ELIGIBLE")),
                 "analysis_method": getattr(_cr, "analysis_method", None) or ("limma_trend" if effective_route == "PROCESSED_EXPRESSION_PIPELINE" else (getattr(_cr, "de_version", "") if getattr(_cr, "de_version", "") in ("edger_tmm_qlf", "limma_voom_mor_v1") else ("limma_voom_median_of_ratios" if has_frac_counts else "deseq2_wald"))),
-                "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("quasi_likelihood_f" if getattr(_cr, "de_version", "") == "edger_tmm_qlf" else ("moderated_t" if (effective_route == "PROCESSED_EXPRESSION_PIPELINE" or getattr(_cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts) else "wald")),
+                "test_statistic_type": getattr(_cr, "test_statistic_type", None) or ("signed_sqrt_quasi_likelihood_f" if getattr(_cr, "de_version", "") == "edger_tmm_qlf" else ("moderated_t" if (effective_route == "PROCESSED_EXPRESSION_PIPELINE" or getattr(_cr, "de_version", "") == "limma_voom_mor_v1" or has_frac_counts) else "wald")),
+                "original_test_statistic_type": "quasi_likelihood_f" if getattr(_cr, "de_version", "") == "edger_tmm_qlf" else None,
                 "design_formula": _formula,
                 "design_rationale": getattr(_cr, "design_rationale", ""),
                 "covariates_included": _covs,

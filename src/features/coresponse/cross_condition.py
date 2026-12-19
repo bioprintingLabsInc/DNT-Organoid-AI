@@ -15,6 +15,7 @@ contrasts while strictly enforcing:
 from collections.abc import Iterable, Sequence
 from datetime import datetime, timezone
 import math
+from pathlib import Path
 from typing import Any
 import numpy as np
 import pandas as pd
@@ -40,11 +41,33 @@ from src.features.cross_study.models import (
 )
 
 
+DEFAULT_ACCEPTANCE_REGISTER_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "docs"
+    / "results"
+    / "scientific_audit"
+    / "FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv"
+)
+_ACTIVE_ACCEPTANCE_DECISIONS = frozenset({"ACCEPT", "ACCEPT_WITH_LIMITATIONS"})
+
+
+def _load_excluded_contrast_ids_from_register(register_path: Path | None = None) -> set[str]:
+    """Return contrast_ids marked excluded/exploratory/pending in the governed acceptance register."""
+    reg_path = register_path or DEFAULT_ACCEPTANCE_REGISTER_PATH
+    if not reg_path.is_file():
+        return set()
+    df = pd.read_csv(reg_path, usecols=["contrast_id", "acceptance_decision"])
+    mask = ~df["acceptance_decision"].astype(str).isin(_ACTIVE_ACCEPTANCE_DECISIONS)
+    return set(df.loc[mask, "contrast_id"].astype(str).tolist())
+
+
 def validate_cross_condition_eligibility(
     registry: ConditionGeneResponseRegistry,
     min_conditions: int = 8,
     min_chemicals: int = 8,
     training_chemicals: set[str] | None = None,
+    excluded_contrast_ids: set[str] | None = None,
+    acceptance_register_path: Path | None = None,
 ) -> tuple[bool, int, int, str]:
     """Validate whether an experimental registry contains sufficient independent chemical conditions.
 
@@ -53,11 +76,14 @@ def validate_cross_condition_eligibility(
         min_conditions: Minimum distinct perturbation contrasts required (default 8).
         min_chemicals: Minimum distinct chemical compounds required (default 4).
         training_chemicals: Optional partition filter to restrict eligibility check to training split.
+        excluded_contrast_ids: Optional explicit set of contrast IDs to exclude.
+        acceptance_register_path: Optional override path to FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv.
 
     Returns:
         tuple of (is_eligible: bool, condition_count: int, chemical_count: int, reason: str)
     """
-    records = registry.records
+    excluded = set(excluded_contrast_ids or ()) | _load_excluded_contrast_ids_from_register(acceptance_register_path)
+    records = tuple(r for r in registry.records if r.contrast_id not in excluded) if excluded else registry.records
     if training_chemicals is not None:
         records = tuple(r for r in records if r.compound_id in training_chemicals or r.compound_name in training_chemicals)
 
@@ -107,6 +133,8 @@ def analyze_cross_condition_coresponse(
     max_evaluated_genes: int | None = 2000,
     training_chemicals: set[str] | None = None,
     partition_assignment: PartitionAssignment = PartitionAssignment.DESCRIPTIVE_EXPLORATION,
+    excluded_contrast_ids: set[str] | None = None,
+    acceptance_register_path: Path | None = None,
 ) -> tuple[BiologicalNetwork, CoresponseEvaluationSummary]:
     """Execute cross-condition gene co-response analysis with strict independence gating.
 
@@ -137,6 +165,8 @@ def analyze_cross_condition_coresponse(
         min_conditions=min_conditions,
         min_chemicals=min_chemicals,
         training_chemicals=training_chemicals,
+        excluded_contrast_ids=excluded_contrast_ids,
+        acceptance_register_path=acceptance_register_path,
     )
 
     all_genes = registry.unique_canonical_genes
@@ -177,7 +207,8 @@ def analyze_cross_condition_coresponse(
         return empty_net, summary
 
     # 2. Build genes x contrasts matrix
-    records = registry.records
+    excluded = set(excluded_contrast_ids or ()) | _load_excluded_contrast_ids_from_register(acceptance_register_path)
+    records = tuple(r for r in registry.records if r.contrast_id not in excluded) if excluded else registry.records
     if training_chemicals is not None:
         records = tuple(r for r in records if r.compound_id in training_chemicals or r.compound_name in training_chemicals)
 

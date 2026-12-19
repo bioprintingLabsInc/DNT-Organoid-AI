@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 from pathlib import Path
 import subprocess
 import tempfile
@@ -51,10 +52,27 @@ def _run_r_count_de_pipeline(
         for hg in getattr(harmonized_dataset, "genes", ())
         if getattr(hg, "canonical_gene_id", None)
     }
+    colliding_indices: set[int] = set()
+    for col in getattr(harmonized_dataset, "collisions", ()):
+        colliding_indices.update(getattr(col, "source_indices", ()))
+    h_genes = list(getattr(harmonized_dataset, "genes", ()))
     gene_rows: list[tuple[str, str | None, tuple[float, ...]]] = []
     for g_idx, gid in enumerate(hmat.gene_ids):
+        if h_genes and g_idx < len(h_genes):
+            hg = h_genes[g_idx]
+            if (
+                g_idx in colliding_indices
+                or not getattr(hg, "canonical_gene_id", None)
+                or "UNIQUELY_MAPPED" not in str(getattr(hg, "mapping_status", ""))
+            ):
+                continue
+            canon_gid = hg.canonical_gene_id
+            sym = getattr(hg, "approved_symbol", None)
+        else:
+            canon_gid = gid
+            sym = gene_symbol_map.get(gid)
         vals = tuple(float(hmat.columns[s_idx][g_idx]) for s_idx in range(len(sample_ids)))
-        gene_rows.append((gid, gene_symbol_map.get(gid), vals))
+        gene_rows.append((canon_gid, sym, vals))
     sample_meta_by_id = {s["sample_id"]: s for s in sample_metadata if isinstance(s, dict) and s.get("sample_id")}
 
     design_resolver = DesignResolver()
@@ -128,19 +146,38 @@ def _run_r_count_de_pipeline(
                 raise RuntimeError(f"{de_version} failed for {c.contrast_id}: {proc.stderr or proc.stdout}")
             out_data = json.loads(o_json.read_text(encoding="utf-8"))
 
-        gene_res = tuple(
-            GeneDifferentialExpressionResult(
+        def _build_gene_res(r: dict[str, Any]) -> GeneDifferentialExpressionResult:
+            lfc_val = float(r["logFC"])
+            raw_stat = float(r[stat_col])
+            if de_version == "edger_tmm_qlf":
+                signed_stat = math.copysign(math.sqrt(max(0.0, raw_stat)), lfc_val) if lfc_val != 0.0 else 0.0
+                return GeneDifferentialExpressionResult(
+                    canonical_gene_id=str(r["gene_id"]),
+                    approved_symbol=gene_symbol_map.get(str(r["gene_id"])),
+                    base_mean=float(r["base_mean"]),
+                    log2_fold_change=lfc_val,
+                    lfc_standard_error=None,
+                    wald_statistic=signed_stat,
+                    p_value=float(r[p_col]),
+                    adjusted_p_value_bh=float(r[fdr_col]),
+                    result_notes=f"edgeR_F={raw_stat:.6g}; signed_ranking=sign(log2FC)*sqrt(F)",
+                    original_test_statistic=raw_stat,
+                    test_statistic_type="signed_sqrt_quasi_likelihood_f",
+                )
+            return GeneDifferentialExpressionResult(
                 canonical_gene_id=str(r["gene_id"]),
                 approved_symbol=gene_symbol_map.get(str(r["gene_id"])),
                 base_mean=float(r["base_mean"]),
-                log2_fold_change=float(r["logFC"]),
+                log2_fold_change=lfc_val,
                 lfc_standard_error=None,
-                wald_statistic=float(r[stat_col]),
+                wald_statistic=raw_stat,
                 p_value=float(r[p_col]),
                 adjusted_p_value_bh=float(r[fdr_col]),
+                original_test_statistic=raw_stat,
+                test_statistic_type="moderated_t",
             )
-            for r in out_data.get("results", [])
-        )
+
+        gene_res = tuple(_build_gene_res(r) for r in out_data.get("results", []))
         results_list.append(
             DifferentialExpressionContrastResult(
                 contrast_id=c.contrast_id,

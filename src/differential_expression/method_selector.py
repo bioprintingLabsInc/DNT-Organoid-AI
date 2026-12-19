@@ -153,16 +153,16 @@ def verify_matrix_numeric_provenance(
             "it appears to be already library-size-normalized."
         )
 
-    if has_neg and is_log_transformed:
+    if declared_scale == InputScale.UNKNOWN:
+        obs_scale = InputScale.UNKNOWN
+    elif has_neg and is_log_transformed:
         obs_scale = InputScale.NORMALIZED_CONTINUOUS
     elif already_norm or declared_scale == InputScale.NORMALIZED_CONTINUOUS:
         obs_scale = InputScale.NORMALIZED_CONTINUOUS
     elif frac_cells > 0:
         obs_scale = InputScale.FRACTIONAL_ESTIMATED_COUNTS
-    elif declared_scale != InputScale.UNKNOWN:
-        obs_scale = declared_scale
     else:
-        obs_scale = InputScale.RAW_INTEGER_COUNTS
+        obs_scale = declared_scale
 
     return MatrixProvenanceAudit(
         observed_scale=obs_scale,

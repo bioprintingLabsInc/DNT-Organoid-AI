@@ -155,3 +155,32 @@ def convert_concentration_to_um(
         um = (g_per_l / float(mw_tested_form)) * 1e6
         return um, "converted_via_verified_tested_form_mw"
     return None, f"unsupported_unit:{unit}"
+
+
+ACTIVE_TRAINING_ACCEPTANCE_DECISIONS: frozenset[str] = frozenset({"ACCEPT", "ACCEPT_WITH_LIMITATIONS"})
+
+
+def load_governed_training_contrasts(
+    acceptance_register_path: str | "Path" | None = None,
+) -> "pd.DataFrame":
+    """Load only scientifically eligible single-chemical contrasts for downstream training.
+
+    Strictly excludes EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING (mixtures/biologics),
+    EXPLORATORY_ONLY (technical replicates N_bio=1), NEEDS_REVIEW, CORRECTION_REQUIRED,
+    and PENDING comparisons.
+    """
+    from pathlib import Path
+    import pandas as pd
+
+    reg_path = (
+        Path(acceptance_register_path)
+        if acceptance_register_path is not None
+        else Path(__file__).resolve().parents[2]
+        / "docs"
+        / "results"
+        / "scientific_audit"
+        / "FINAL_271_COMPARISON_ACCEPTANCE_REGISTER.csv"
+    )
+    df = pd.read_csv(reg_path)
+    return df[df["acceptance_decision"].astype(str).isin(ACTIVE_TRAINING_ACCEPTANCE_DECISIONS)].reset_index(drop=True)
+
