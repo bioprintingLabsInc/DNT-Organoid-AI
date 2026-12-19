@@ -275,6 +275,17 @@ def build_team_review_workbook_data(
         new_disp = "View Reference" if new_url.startswith("http") else new_url
         if new_url.startswith("http"):
             hyperlinks[("Chemical & DNT Labels", r_i, 9)] = (new_disp, new_url)
+        prop_lbl = _clean_text(ra.get("proposed_dnt_label"), "Pending Audit")
+        if "POSITIVE" in prop_lbl:
+            rev_lbl = "Positive"
+        elif "NEGATIVE" in prop_lbl:
+            rev_lbl = "Negative"
+        elif "AMBIGUOUS" in prop_lbl:
+            rev_lbl = "Ambiguous"
+        elif "UNLABELED" in prop_lbl:
+            rev_lbl = "Unlabeled"
+        else:
+            rev_lbl = lbl.title() if lbl in ("POSITIVE", "NEGATIVE", "AMBIGUOUS", "UNLABELED") else lbl
         chem_rows.append({
             "Chemical Name": cname,
             "Candidate Status": "Candidate Chemical (119)" if is_cand else "Excluded (Mixture / Biologic / Vehicle)",
@@ -287,13 +298,14 @@ def build_team_review_workbook_data(
             "WoE Category": _clean_text(ra.get("woe_category"), "Not Audited"),
             "New Direct Reference": new_disp,
             "Evidence Strength": _clean_text(ra.get("evidence_strength"), "Not Audited"),
-            "Proposed Classification": _clean_text(ra.get("proposed_dnt_label"), "Pending Audit"),
+            "Proposed Classification": prop_lbl,
             "Investigation Round": _clean_text(ra.get("investigation_round"), "Not Audited"),
             "Circular Overlap Check": (
                 f"EXCLUDED_OVERLAP ({_clean_text(ra.get('circularity_check_notes'), '')})"
                 if str(ra.get("circular_overlap_with_rnaseq_dataset", "")).lower() == "true"
                 else _clean_text(ra.get("circularity_check_notes"), "Independent (No GEO Overlap)")
             ),
+            "Revised DNT Classification": rev_lbl,
             "Dr. Lee Correction / Approval": "Pending Review",
             "Dr. Pranav Correction / Approval": "Pending Review",
             "Reviewer Comments": "",
@@ -677,18 +689,27 @@ def build_split_team_review_workbooks(
     excl_chem, excl_chem_hl = _filter_df_with_hyperlinks(full_chem, is_excl_chem, "Chemical & DNT Labels", full_hl)
 
     # Recompute Overview for Active workbook purely from filtered active records
-    act_lbl = active_chem["DNT Classification"].value_counts().to_dict()
+    act_lbl_orig = active_chem["DNT Classification"].value_counts().to_dict()
+    act_lbl = active_chem["Revised DNT Classification"].value_counts().to_dict()
+    binary_chem_names = set(
+        active_chem.loc[active_chem["Revised DNT Classification"].isin(["Positive", "Negative"]), "Chemical Name"]
+        .astype(str)
+        .str.strip()
+        .str.lower()
+    )
+    binary_comp_count = int(active_res["Chemical Name"].astype(str).str.strip().str.lower().isin(binary_chem_names).sum())
     act_n_acc = int((m_comp.loc[is_active_comp, "acceptance_decision"] == "ACCEPT").sum())
     act_n_lim = int((m_comp.loc[is_active_comp, "acceptance_decision"] == "ACCEPT_WITH_LIMITATIONS").sum())
     active_overview = pd.DataFrame([
         {"Section": "Active Datasets", "Summary Metric": "Datasets with Accepted Comparisons", "Value": int(active_res["GEO Accession"].nunique()), "Scientific Context & Limitations": "Includes datasets with at least one scientifically accepted comparison (subject to final team review before training)."},
         {"Section": "Active Samples", "Summary Metric": "Unique GSM Accessions (Treatment + Shared Controls)", "Value": int(active_gsm["GSM Accession"].nunique()), "Scientific Context & Limitations": f"{len(active_gsm)} sample-comparison rows (shared controls preserved across comparisons)."},
-        {"Section": "Active Chemicals", "Summary Metric": "Unique Candidate Chemicals", "Value": int(len(active_chem)), "Scientific Context & Limitations": "Provisional DNT labels retained for independent team review; not yet formally approved for training."},
-        {"Section": "Active Chemicals", "Summary Metric": "Positive DNT Candidates", "Value": int(act_lbl.get("Positive", 0)), "Scientific Context & Limitations": "Provisional positive reference classifications."},
-        {"Section": "Active Chemicals", "Summary Metric": "Negative DNT Candidates", "Value": int(act_lbl.get("Negative", 0)), "Scientific Context & Limitations": "Provisional negative reference classifications."},
-        {"Section": "Active Chemicals", "Summary Metric": "Ambiguous Candidates", "Value": int(act_lbl.get("Ambiguous", 0)), "Scientific Context & Limitations": "Provisional ambiguous classifications requiring reviewer confirmation."},
-        {"Section": "Active Chemicals", "Summary Metric": "Unlabeled Candidates", "Value": int(act_lbl.get("Unlabeled", 0)), "Scientific Context & Limitations": "No DNT label assigned; retained for transcriptomic coverage."},
-        {"Section": "Active Comparisons", "Summary Metric": "Accepted Treatment-Control Comparisons", "Value": int(len(active_res)), "Scientific Context & Limitations": f"{act_n_acc} fully accepted + {act_n_lim} accepted with documented limitations (e.g., n=2 replication or single-contrast network inapplicability)."},
+        {"Section": "Active Chemicals", "Summary Metric": "Unique Candidate Chemicals", "Value": int(len(active_chem)), "Scientific Context & Limitations": "All 115 master chemicals preserved in master inventory; 4 GSE166297 exploratory-only chemicals excluded from active cohort."},
+        {"Section": "Active Chemicals (Revised Round 3)", "Summary Metric": "Positive DNT Candidates", "Value": int(act_lbl.get("Positive", 0)), "Scientific Context & Limitations": f"Revised Round 3 classification (original baseline: {int(act_lbl_orig.get('Positive', 0))}); pending team approval."},
+        {"Section": "Active Chemicals (Revised Round 3)", "Summary Metric": "Negative DNT Candidates", "Value": int(act_lbl.get("Negative", 0)), "Scientific Context & Limitations": f"Revised Round 3 classification (original baseline: {int(act_lbl_orig.get('Negative', 0))}); pending team approval."},
+        {"Section": "Active Chemicals (Revised Round 3)", "Summary Metric": "Ambiguous Candidates", "Value": int(act_lbl.get("Ambiguous", 0)), "Scientific Context & Limitations": f"Revised Round 3 classification (original baseline: {int(act_lbl_orig.get('Ambiguous', 0))}); requiring reviewer confirmation."},
+        {"Section": "Active Chemicals (Revised Round 3)", "Summary Metric": "Unlabeled Candidates", "Value": int(act_lbl.get("Unlabeled", 0)), "Scientific Context & Limitations": f"Revised Round 3 classification (original baseline: {int(act_lbl_orig.get('Unlabeled', 0))}); retained for transcriptomic coverage."},
+        {"Section": "Active Chemicals (Revised Round 3)", "Summary Metric": "Binary-Labeled Candidate Chemicals (Positive + Negative)", "Value": int(len(binary_chem_names)), "Scientific Context & Limitations": f"Covers {binary_comp_count} accepted comparisons; pending formal team approval before training."},
+        {"Section": "Active Comparisons", "Summary Metric": "Accepted Treatment-Control Comparisons", "Value": int(len(active_res)), "Scientific Context & Limitations": f"{act_n_acc} fully accepted + {act_n_lim} accepted with documented limitations; {binary_comp_count} binary-labeled comparisons."},
     ])
 
     # Recompute Overview for Excluded & Pending workbook
@@ -715,6 +736,8 @@ def build_split_team_review_workbooks(
             "unique_gsms": int(len(act_unique_gsms)),
             "sample_rows": int(len(active_gsm)),
             "comparisons": int(len(active_res)),
+            "binary_chemicals": int(len(binary_chem_names)),
+            "binary_comparisons": binary_comp_count,
             "chemical_labels": act_lbl,
         },
         "excluded_and_pending": {
