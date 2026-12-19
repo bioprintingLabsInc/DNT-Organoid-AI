@@ -508,5 +508,30 @@
       "sig_overlap": 2,
       "sig_jaccard": 0.0256
     }
-  ]
+  ],
+  "verified_r_runtime": "R=R version 4.4.3 (2025-02-28 ucrt);Bioc=3.20;DESeq2=1.46.0;edgeR=4.4.2;limma=3.62.2;statmod=1.5.1;clusterProfiler=4.14.6;fgsea=1.32.4;org.Hs.eg.db=3.20.0",
+  "same_method_independent_checks": {
+    "GSE324518": {
+      "contrast_id": "contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_cholesterol_10_0ug_mL_vs_cond_exp_GSE324518_01_control",
+      "method": "limma_voom_mor_v1",
+      "genes_checked": 13813,
+      "max_abs_lfc_diff": 0.0,
+      "exact_match": true
+    },
+    "GSE335920": {
+      "contrast_id": "contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_td63_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td63",
+      "method": "limma_voom_mor_v1",
+      "genes_checked": 18716,
+      "max_abs_lfc_diff": 0.0,
+      "exact_match": true
+    },
+    "GSE171566": {
+      "contrast_id": "contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1",
+      "method": "edger_tmm_qlf",
+      "genes_checked": 13150,
+      "max_abs_lfc_diff": 0.025500000000000078,
+      "exact_match": false,
+      "max_signed_sqrt_f_diff": 1.7763568394002505e-15
+    }
+  }
 }
