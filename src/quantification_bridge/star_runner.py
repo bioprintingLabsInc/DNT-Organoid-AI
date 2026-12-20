@@ -375,6 +375,59 @@ def parse_star_final_log(log_path: str | Path) -> dict[str, Any]:
     return metrics
 
 
+def sort_bam_externally(
+    unsorted_bam: str | Path,
+    sorted_bam: str | Path,
+    threads: int = 4,
+    samtools_sort_mem: str = "2G",
+    tmp_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    """Coordinate-sort an unsorted BAM with explicit writable temp prefix and quickcheck validation."""
+    unsorted_p = Path(unsorted_bam).resolve()
+    sorted_p = Path(sorted_bam).resolve()
+    if not unsorted_p.is_file() or unsorted_p.stat().st_size == 0:
+        raise FileNotFoundError(f"Expected STAR unsorted BAM not found or empty: {unsorted_p}")
+
+    qc_in = run_wsl(f"samtools quickcheck {to_wsl_path(unsorted_p)}")
+    if qc_in.returncode != 0:
+        raise RuntimeError(f"Unsorted BAM failed samtools quickcheck before sort: {qc_in.stderr}")
+
+    tmp_base = Path(tmp_dir).resolve() if tmp_dir is not None else sorted_p.parent / "samtools_tmp"
+    tmp_base.mkdir(parents=True, exist_ok=True)
+    tmp_prefix = tmp_base / f"{sorted_p.stem}.sorttmp"
+
+    ver_res = run_wsl("samtools --version | head -n 1")
+    samtools_ver = ver_res.stdout.strip() if ver_res.returncode == 0 else "unknown"
+
+    sort_cmd = (
+        f"samtools sort -@ {max(1, int(threads))} -m {samtools_sort_mem} "
+        f"-T {to_wsl_path(tmp_prefix)} -o {to_wsl_path(sorted_p)} {to_wsl_path(unsorted_p)}"
+    )
+    s_res = run_wsl(sort_cmd)
+    if s_res.returncode != 0:
+        raise RuntimeError(
+            f"External samtools sort failed (code {s_res.returncode}, {samtools_ver}):\n"
+            f"CMD: {sort_cmd}\nSTDOUT: {s_res.stdout}\nSTDERR: {s_res.stderr}"
+        )
+
+    qc_out = run_wsl(f"samtools quickcheck {to_wsl_path(sorted_p)}")
+    if qc_out.returncode != 0 or not sorted_p.is_file() or sorted_p.stat().st_size == 0:
+        raise RuntimeError(
+            f"Sorted BAM failed samtools quickcheck ({sorted_p}): {qc_out.stderr}"
+        )
+
+    return {
+        "status": "SORT_SUCCESS",
+        "samtools_version": samtools_ver,
+        "command": sort_cmd,
+        "returncode": s_res.returncode,
+        "stdout": s_res.stdout,
+        "stderr": s_res.stderr,
+        "tmp_prefix": str(tmp_prefix),
+        "sorted_bam_path": str(sorted_p),
+    }
+
+
 def align_reads_star(
     trimmed_r1: str | Path,
     trimmed_r2: str | Path | None = None,
@@ -385,6 +438,8 @@ def align_reads_star(
     limit_bam_sort_ram: int = 0,
     external_sort: bool = False,
     samtools_sort_mem: str = "1G",
+    skip_external_sort: bool = False,
+    samtools_tmp_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     """Execute governed STAR alignment (paired-end or single-end) with configurable sorting."""
     r1_p = Path(trimmed_r1).resolve()
@@ -445,19 +500,35 @@ def align_reads_star(
     final_bam_path = Path(f"{out_prefix_p}Aligned.sortedByCoord.out.bam")
     log_final = Path(f"{out_prefix_p}Log.final.out")
 
+    if external_sort and skip_external_sort:
+        unsorted_bam = Path(f"{out_prefix_p}Aligned.out.bam")
+        if not unsorted_bam.exists():
+            raise FileNotFoundError(f"Expected STAR unsorted BAM not found: {unsorted_bam}")
+        metrics = parse_star_final_log(log_final) if log_final.exists() else {}
+        return {
+            "status": "ALIGNMENT_UNSORTED_SUCCESS",
+            "bam_path": str(unsorted_bam),
+            "unsorted_bam_path": str(unsorted_bam),
+            "log_final_path": str(log_final),
+            "metrics": metrics,
+            "external_sort_applied": False,
+        }
+
     if external_sort:
         unsorted_bam = Path(f"{out_prefix_p}Aligned.out.bam")
         if not unsorted_bam.exists():
             raise FileNotFoundError(f"Expected STAR unsorted BAM not found: {unsorted_bam}")
 
-        wsl_unsorted = to_wsl_path(unsorted_bam)
-        wsl_sorted = to_wsl_path(final_bam_path)
         sort_threads = min(threads, 4)
         print(f"Running external samtools coordinate sort: {unsorted_bam} -> {final_bam_path}...")
-        sort_cmd = f"samtools sort -@ {sort_threads} -m {samtools_sort_mem} -o {wsl_sorted} {wsl_unsorted} && rm -f {wsl_unsorted}"
-        s_res = run_wsl(sort_cmd)
-        if s_res.returncode != 0:
-            raise RuntimeError(f"External samtools sort failed (code {s_res.returncode}):\n{s_res.stderr}")
+        sort_bam_externally(
+            unsorted_bam=unsorted_bam,
+            sorted_bam=final_bam_path,
+            threads=sort_threads,
+            samtools_sort_mem=samtools_sort_mem,
+            tmp_dir=samtools_tmp_dir,
+        )
+        unsorted_bam.unlink(missing_ok=True)
 
     if not final_bam_path.exists():
         raise FileNotFoundError(f"Expected STAR sorted BAM not found: {final_bam_path}")

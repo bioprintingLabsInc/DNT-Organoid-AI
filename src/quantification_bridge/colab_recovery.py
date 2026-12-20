@@ -728,3 +728,247 @@ def extract_tar_with_progress(
         "extracted_files": extracted_files,
         "extracted_bytes": extracted_bytes,
     }
+
+
+
+def test_samtools_sort_environment(
+    work_dir: str | Path,
+    samtools_bin: str = "samtools",
+    threads: int = 2,
+    mem: str = "256M",
+) -> Dict[str, Any]:
+    """Verify samtools sort + quickcheck end-to-end on a minimal synthetic BAM using explicit tmpdir."""
+    wdir = Path(work_dir)
+    wdir.mkdir(parents=True, exist_ok=True)
+    tmp_dir = wdir / "samtools_sort_preflight_tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    probe_file = tmp_dir / ".write_probe"
+    probe_file.write_text("ok", encoding="utf-8")
+    probe_file.unlink(missing_ok=True)
+
+    ver_proc = subprocess.run([samtools_bin, "--version"], capture_output=True, text=True)
+    if ver_proc.returncode != 0:
+        raise RuntimeError(f"samtools --version failed: {ver_proc.stderr}")
+    samtools_ver = ver_proc.stdout.splitlines()[0].strip() if ver_proc.stdout else "unknown"
+
+    sam_path = wdir / "preflight_test.sam"
+    unsorted_bam = wdir / "preflight_test_unsorted.bam"
+    sorted_bam = wdir / "preflight_test_sorted.bam"
+    sam_path.write_text(
+        "@HD\tVN:1.6\tSO:unsorted\n"
+        "@SQ\tSN:chr1\tLN:1000\n"
+        "r2\t0\tchr1\t200\t60\t10M\t*\t0\t0\tACGTACGTAC\tIIIIIIIIII\n"
+        "r1\t0\tchr1\t50\t60\t10M\t*\t0\t0\tACGTACGTAC\tIIIIIIIIII\n",
+        encoding="utf-8",
+    )
+    try:
+        view_proc = subprocess.run(
+            [samtools_bin, "view", "-bS", "-o", str(unsorted_bam), str(sam_path)],
+            capture_output=True,
+            text=True,
+        )
+        if view_proc.returncode != 0:
+            raise RuntimeError(f"samtools view failed: {view_proc.stderr}")
+
+        tmp_prefix = tmp_dir / "preflight_chunk"
+        sort_cmd = [
+            samtools_bin, "sort", "-@", str(max(1, int(threads))),
+            "-m", str(mem), "-T", str(tmp_prefix),
+            "-o", str(sorted_bam), str(unsorted_bam),
+        ]
+        sort_proc = subprocess.run(sort_cmd, capture_output=True, text=True)
+        if sort_proc.returncode != 0:
+            raise RuntimeError(
+                f"samtools sort preflight failed (code={sort_proc.returncode}, {samtools_ver}):\n"
+                f"STDOUT: {sort_proc.stdout}\nSTDERR: {sort_proc.stderr}"
+            )
+        qc_proc = subprocess.run([samtools_bin, "quickcheck", str(sorted_bam)], capture_output=True, text=True)
+        if qc_proc.returncode != 0:
+            raise RuntimeError(f"samtools quickcheck failed on preflight sorted BAM: {qc_proc.stderr}")
+        return {
+            "ok": True,
+            "samtools_version": samtools_ver,
+            "returncode": sort_proc.returncode,
+            "tmp_prefix": str(tmp_prefix),
+            "stdout": sort_proc.stdout,
+            "stderr": sort_proc.stderr,
+        }
+    finally:
+        for p in (sam_path, unsorted_bam, sorted_bam):
+            p.unlink(missing_ok=True)
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def preserve_unsorted_bam_to_drive(
+    local_unsorted_bam: str | Path,
+    local_log_final: str | Path,
+    drive_unsorted_bam: str | Path,
+    drive_log_final: str | Path,
+    ckpt: Dict[str, Any],
+    ckpt_path: str | Path,
+    drive_root: Optional[str | Path] = None,
+    bam_check_fn: Optional[Callable[[Path], bool]] = None,
+) -> Dict[str, Any]:
+    """Validate local unsorted BAM and atomically preserve it + STAR Log.final.out to Drive."""
+    l_bam = Path(local_unsorted_bam)
+    l_log = Path(local_log_final)
+    checker = bam_check_fn or _default_bam_check
+    if not l_bam.is_file() or l_bam.stat().st_size == 0:
+        raise FileNotFoundError(f"Local unsorted BAM missing or empty: {l_bam}")
+    if not checker(l_bam):
+        raise RuntimeError(f"Local unsorted BAM failed quickcheck before Drive backup: {l_bam}")
+    if not l_log.is_file() or l_log.stat().st_size == 0:
+        raise FileNotFoundError(f"STAR Log.final.out missing or empty: {l_log}")
+
+    d_bam = Path(drive_unsorted_bam)
+    d_log = Path(drive_log_final)
+    bam_meta = atomic_copy_to_drive(l_bam, d_bam, compute_sha256=True)
+    log_meta = atomic_copy_to_drive(l_log, d_log, compute_sha256=True)
+    d_root = Path(drive_root) if drive_root is not None else None
+    bam_key = os.path.relpath(d_bam, d_root) if d_root is not None else str(d_bam)
+    log_key = os.path.relpath(d_log, d_root) if d_root is not None else str(d_log)
+
+    ckpt.setdefault("ops", {})["star_align_unsorted"] = {
+        "status": "done",
+        "completed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "files": {
+            bam_key: {"size_bytes": bam_meta["size_bytes"], "sha256": bam_meta["sha256"]},
+            log_key: {"size_bytes": log_meta["size_bytes"], "sha256": log_meta["sha256"]},
+        },
+    }
+    save_sample_checkpoint(ckpt_path, ckpt)
+    return {"bam": bam_meta, "log": log_meta}
+
+
+def recover_unsorted_bam_from_drive(
+    ckpt: Dict[str, Any],
+    drive_unsorted_bam: str | Path,
+    drive_log_final: str | Path,
+    local_unsorted_bam: str | Path,
+    local_log_final: str | Path,
+    drive_root: Optional[str | Path] = None,
+    verify_hash: bool = True,
+    bam_check_fn: Optional[Callable[[Path], bool]] = None,
+) -> bool:
+    """Recover verified unsorted BAM + Log.final.out from Drive to local scratch."""
+    d_bam = Path(drive_unsorted_bam)
+    d_log = Path(drive_log_final)
+    if not verify_drive_op(
+        ckpt,
+        "star_align_unsorted",
+        [d_bam, d_log],
+        drive_root=drive_root,
+        verify_hash=verify_hash,
+        check_bam=True,
+        bam_check_fn=bam_check_fn,
+    ):
+        return False
+
+    l_bam = Path(local_unsorted_bam)
+    l_log = Path(local_log_final)
+    l_bam.parent.mkdir(parents=True, exist_ok=True)
+    l_log.parent.mkdir(parents=True, exist_ok=True)
+
+    rec = ckpt.get("ops", {}).get("star_align_unsorted", {})
+    files_meta = rec.get("files", {})
+    d_root = Path(drive_root) if drive_root is not None else None
+    bam_key = os.path.relpath(d_bam, d_root) if d_root is not None else str(d_bam)
+    expected_sha = (files_meta.get(bam_key) or files_meta.get(str(d_bam)) or {}).get("sha256")
+
+    shutil.copy2(d_bam, l_bam)
+    shutil.copy2(d_log, l_log)
+    if verify_hash and expected_sha and sha256_file(l_bam) != expected_sha:
+        l_bam.unlink(missing_ok=True)
+        return False
+    checker = bam_check_fn or _default_bam_check
+    if not checker(l_bam):
+        l_bam.unlink(missing_ok=True)
+        return False
+    return True
+
+
+def sort_bam_with_checkpoint(
+    local_unsorted_bam: str | Path,
+    local_sorted_bam: str | Path,
+    local_log_final: str | Path,
+    tmp_sort_dir: str | Path,
+    threads: int,
+    mem: str,
+    ckpt: Dict[str, Any],
+    ckpt_path: str | Path,
+    drive_sorted_bam: str | Path,
+    drive_log_final: str | Path,
+    drive_root: Optional[str | Path] = None,
+    samtools_bin: str = "samtools",
+    runner: Optional[Callable[..., Any]] = None,
+    bam_check_fn: Optional[Callable[[Path], bool]] = None,
+) -> Dict[str, Any]:
+    """Coordinate-sort local unsorted BAM with explicit tmpdir, log capture, quickcheck, and Drive checkpoint."""
+    l_unsorted = Path(local_unsorted_bam)
+    l_sorted = Path(local_sorted_bam)
+    l_log = Path(local_log_final)
+    t_dir = Path(tmp_sort_dir)
+    t_dir.mkdir(parents=True, exist_ok=True)
+    tmp_prefix = t_dir / f"{l_sorted.stem}.sorttmp"
+    checker = bam_check_fn or _default_bam_check
+
+    if not l_unsorted.is_file() or not checker(l_unsorted):
+        raise RuntimeError(f"Unsorted BAM missing or failed quickcheck before sort: {l_unsorted}")
+
+    exec_fn = runner or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True))
+    ver_res = exec_fn([samtools_bin, "--version"])
+    samtools_ver = ver_res.stdout.splitlines()[0].strip() if getattr(ver_res, "returncode", 1) == 0 and getattr(ver_res, "stdout", "") else "unknown"
+
+    sort_cmd = [
+        samtools_bin, "sort", "-@", str(max(1, int(threads))),
+        "-m", str(mem), "-T", str(tmp_prefix),
+        "-o", str(l_sorted), str(l_unsorted),
+    ]
+    s_res = exec_fn(sort_cmd)
+    sort_log = {
+        "samtools_version": samtools_ver,
+        "command": " ".join(sort_cmd),
+        "returncode": getattr(s_res, "returncode", -1),
+        "stdout": (getattr(s_res, "stdout", "") or "")[-4000:],
+        "stderr": (getattr(s_res, "stderr", "") or "")[-4000:],
+        "tmp_prefix": str(tmp_prefix),
+    }
+    if sort_proc_rc := sort_log["returncode"]:
+        ckpt.setdefault("ops", {})["bam_sort"] = {
+            "status": "failed",
+            "failed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            **sort_log,
+        }
+        save_sample_checkpoint(ckpt_path, ckpt)
+        raise RuntimeError(f"samtools sort failed (code={sort_proc_rc}, {samtools_ver}): {sort_log['stderr']}")
+
+    if not l_sorted.is_file() or l_sorted.stat().st_size == 0 or not checker(l_sorted):
+        raise RuntimeError(f"Sorted BAM failed quickcheck: {l_sorted}")
+
+    d_sorted = Path(drive_sorted_bam)
+    d_log = Path(drive_log_final)
+    bam_meta = atomic_copy_to_drive(l_sorted, d_sorted, compute_sha256=True)
+    log_meta = atomic_copy_to_drive(l_log, d_log, compute_sha256=True)
+    d_root = Path(drive_root) if drive_root is not None else None
+    bam_key = os.path.relpath(d_sorted, d_root) if d_root is not None else str(d_sorted)
+    log_key = os.path.relpath(d_log, d_root) if d_root is not None else str(d_log)
+
+    now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    files_payload = {
+        bam_key: {"size_bytes": bam_meta["size_bytes"], "sha256": bam_meta["sha256"]},
+        log_key: {"size_bytes": log_meta["size_bytes"], "sha256": log_meta["sha256"]},
+    }
+    ckpt.setdefault("ops", {})["bam_sort"] = {
+        "status": "done",
+        "completed_at": now_iso,
+        "files": files_payload,
+        **sort_log,
+    }
+    ckpt["ops"]["star_align"] = {
+        "status": "done",
+        "completed_at": now_iso,
+        "files": files_payload,
+    }
+    save_sample_checkpoint(ckpt_path, ckpt)
+    shutil.rmtree(t_dir, ignore_errors=True)
+    return {"bam": bam_meta, "log": log_meta, "sort_log": sort_log}
