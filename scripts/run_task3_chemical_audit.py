@@ -587,50 +587,35 @@ def main() -> None:
     ws1.freeze_panes = "A2"
     wb.save(OUT_XLSX)
 
-    # Concise Word Document for Dr. Lee: THREE COLUMNS ONLY (Chemical name | Evidence category | Reference)
+    # Concise Word Document for Dr. Lee: FOUR SECTIONS, TWO COLUMNS ONLY (Chemical Name | Scientific Evidence with References)
     doc = Document()
     doc.add_heading("DNT Chemical Classification Lists (112 Active Chemicals)", level=1)
-    p = doc.add_paragraph()
-    p.add_run(
-        f"Summary Totals (112 Chemicals): "
-        f"Regulatory-Confirmed = {totals['evidence_category_totals']['REGULATORY_CONFIRMED']}; "
-        f"Authoritative Benchmark-Supported = {totals['evidence_category_totals']['AUTHORITATIVE_BENCHMARK_SUPPORTED']}; "
-        f"Weak/Provisional Literature-Supported = {totals['evidence_category_totals']['WEAK_PROVISIONAL_LITERATURE']}; "
-        f"Insufficient / No Established DNT Classification (Unlabeled) = {totals['evidence_category_totals']['INSUFFICIENT_NO_DNT_EVIDENCE']}."
-    )
 
     for cls_name, title in [
-        ("POSITIVE", "Positive"),
-        ("NEGATIVE", "Negative"),
-        ("AMBIGUOUS", "Ambiguous"),
-        ("UNLABELED", "Unlabeled"),
+        ("POSITIVE", f"1. DNT-positive chemicals ({totals['task3_chemical_counts']['POSITIVE']})"),
+        ("NEGATIVE", f"2. DNT-negative chemicals ({totals['task3_chemical_counts']['NEGATIVE']})"),
+        ("AMBIGUOUS", f"3. Ambiguous chemicals ({totals['task3_chemical_counts']['AMBIGUOUS']})"),
+        ("UNLABELED", f"4. Unlabeled chemicals ({totals['task3_chemical_counts']['UNLABELED']})"),
     ]:
-        b = ev_by_cls[cls_name]
-        doc.add_heading(f"{title} ({totals['task3_chemical_counts'][cls_name]})", level=2)
-        if cls_name != "UNLABELED":
-            doc.add_paragraph(
-                f"Regulatory-Confirmed: {b['REGULATORY_CONFIRMED']} | "
-                f"Authoritative Benchmark-Supported: {b['AUTHORITATIVE_BENCHMARK_SUPPORTED']} | "
-                f"Weak/Provisional Literature-Supported: {b['WEAK_PROVISIONAL_LITERATURE']}"
-            )
-        else:
-            doc.add_paragraph(f"Insufficient / No Established DNT Classification: {b['INSUFFICIENT_NO_DNT_EVIDENCE']}")
-
-        sub = df[df["task3_classification"] == cls_name].sort_values(["evidence_category", "chemical_name"])
-        tbl = doc.add_table(rows=1, cols=3)
+        doc.add_heading(title, level=2)
+        sub = df[df["task3_classification"] == cls_name].sort_values("chemical_name")
+        tbl = doc.add_table(rows=1, cols=2)
         tbl.style = "Table Grid"
         hdr = tbl.rows[0].cells
-        hdr[0].text = "Chemical name"
-        hdr[1].text = "Evidence category"
-        hdr[2].text = "Reference"
+        hdr[0].text = "Chemical Name"
+        hdr[1].text = "Scientific Evidence with References"
         for _, r in sub.iterrows():
             row_cells = tbl.add_row().cells
             row_cells[0].text = str(r["chemical_name"])
-            row_cells[1].text = str(r["evidence_category_label"])
-            ref_txt = f"{r['verified_references']} — Conclusion: {r['supporting_conclusion']}"
+            if cls_name == "UNLABELED":
+                ev_txt = f"Insufficient DNT evidence: {r['supporting_conclusion']} ({r['verified_references']})"
+            elif cls_name == "AMBIGUOUS":
+                ev_txt = f"Inconclusive/conflicting evidence: {r['supporting_conclusion']} ({r['verified_references']})"
+            else:
+                ev_txt = f"{r['supporting_conclusion']} ({r['verified_references']})"
             if str(r["verified_url"]).strip():
-                ref_txt += f" ({r['verified_url']})"
-            row_cells[2].text = ref_txt
+                ev_txt += f" [{r['verified_url']}]"
+            row_cells[1].text = ev_txt
     doc.save(OUT_DOCX)
     print("Regenerated all 5 Task 3 deliverables with evidence categories & actual conclusions.")
     print("Evidence category totals:", json.dumps(totals["evidence_category_totals"], indent=2))

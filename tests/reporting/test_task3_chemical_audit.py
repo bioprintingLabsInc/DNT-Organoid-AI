@@ -44,10 +44,10 @@ def test_task3_deliverables_exist_and_reconcile():
     assert (df["supporting_conclusion"].astype(str).str.len() > 10).all()
     assert sum(totals["evidence_category_totals"].values()) == 112
 
-    # Verify Dr. Lee Word document has 4 tables with 3 columns each
+    # Verify Dr. Lee Word document has 4 tables with 2 columns each
     from docx import Document
     doc = Document(docx_path)
     assert len(doc.tables) == 4
     for tbl in doc.tables:
-        assert len(tbl.columns) == 3
-        assert [c.text for c in tbl.rows[0].cells] == ["Chemical name", "Evidence category", "Reference"]
+        assert len(tbl.columns) == 2
+        assert [c.text for c in tbl.rows[0].cells] == ["Chemical Name", "Scientific Evidence with References"]
