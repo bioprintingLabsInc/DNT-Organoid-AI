@@ -75,3 +75,20 @@
   - Recurrent genes across `>= 10` distinct DNT-positive chemicals drop from `1,150` (`0.05`) to `23` (`0.01`); at `>= 15` chemicals, `349 -> 0`.
   - Pathway hits (full ranked GSEA preserved): GO BP `95,402 -> 50,289` (`52.71%`; brain-dev `8,665 -> 4,724`); KEGG `11,583 -> 6,595` (`56.94%`; brain-dev `546 -> 335`).
 - **Recommendation:** **Use both thresholds for different purposes** — retain `FDR < 0.05` for primary discovery and ML feature engineering, and apply `FDR < 0.01` as a Tier-1 high-stringency biomarker prioritization filter.
+
+---
+
+## 6. Task 3 — Final DNT Chemical Classification & Independent Evidence Validation (2026-12-23)
+
+- **Scope:** All `112` unique active chemicals (`26` datasets, `242` accepted comparisons, including `Methadone` from `GSE210682`; `4` `GSE166297` `EXPLORATORY_ONLY` chemicals remain excluded).
+- **Verification & Key Corrections (`scripts/run_task3_chemical_audit.py`):**
+  - Cross-checked against OECD No. 377 (2023), Aschner et al. (2017, `PMC5250586` Tables 4–5), Martin et al. (2022, `10.1016/j.ntt.2022.107117`), FDA/EPA/EFSA/ATSDR/NTP assessments, and `105` NCBI PubMed records (`verified_pubmed_metadata.json`).
+  - Verified primary DNT/teratology citations for `Propylthiouracil` (`PMID:18573268`), `Diazinon` (`PMID:18335101` / `PMC2265026`), `Isotretinoin` (`PMID:3162101`), `Cyclopamine` (`PMID:9716521`), `GDC-0449`/Vismodegib (`PMID:24692404` & FDA Erivedge Boxed Warning), `LDE225`/Sonidegib (FDA Odomzo Boxed Warning), `Dioxin`/TCDD (`PMID:18227101`), `2-Imidazolidinethione`/ETU (`PMID:3603406`, `PMID:2189164`), `Bisindolylmaleimide I` (`PMID:27903287`), and `Methadone` (OECD 377 `POSITIVE` + `PMID:31930416`).
+  - Removed erroneous `PMID:35293284` from `β-Estradiol` and non-DNT `PMID:28302010` from `GDC-0449`; reclassified `8` author-only or unverified-analogy chemicals (`Amprolium`, `4-hydroxy-tamoxifen`, `Arabinose`, `Carbenicillin`, `Ficoll 400`, `Maltose`, `PEG 3350`, `PVP`) to `UNLABELED`.
+- **Updated Task 3 Totals (Pending Independent Team Approval):**
+  - **Positive:** `43` chemicals (`96` comparisons)
+  - **Negative:** `17` chemicals (`54` comparisons)
+  - **Ambiguous:** `20` chemicals (`29` comparisons)
+  - **Unlabeled:** `32` chemicals (`63` comparisons)
+  - **Binary-Labeled Cohort (Positive + Negative):** `60` chemicals covering `150` comparisons (`PENDING` Dr. Lee & Dr. Pranav approval).
+- **Deliverables:** `outputs/Task_3_112_Chemical_DNT_Evidence_Audit.xlsx`, `outputs/Task_3_Dr_Lee_Chemical_Classification_Lists.docx`, and `docs/results/scientific_audit/task3_chemical_classification/` (archived in Google Drive `Scientific_Review/Task_3_Chemical_Classification_Validation`).

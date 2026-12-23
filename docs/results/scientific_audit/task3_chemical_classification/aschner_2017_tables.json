@@ -1,0 +1,417 @@
+[
+  {
+    "id": "T1",
+    "caption": "Examples of events relevant for adverse outcome pathway (AOP) linking exposure to DNT chemicals to human toxicityAn AOP represents a series of measurable key events (KE) with biologically plausible connections. They connect a molecular initiating event (MIE) to an adverse outcome (AO) in an individual. The AOP is a concept that provides a framework for organizing knowledge about the progression of toxicity events across scales of biological organization. Here examples are given for MIE, for KE (on the cellular and organ level), and for AO, i.e. the manifestation relevant for man, that may be triggered by DNT chemicals. The cellular KE correspond to fundamental neurodevelopmental processes as detailed in Fig. 2",
+    "n_rows": 2,
+    "rows": [
+      [
+        "Molecular initiating events (MIE)",
+        "Key events (KE) \u2013 cellular responses",
+        "Key events (KE) \u2013 organ responses",
+        "Adverse outcomes (AO)"
+      ],
+      [
+        "Modulation of the function of ion channels;inhibition of assembly or disassembly of cytoskeletal elements;inhibition of key enzymes (e.g. acetylcholine esterase or receptor tyrosine kinases);inhibition of the mitochondrial respiratory chain;inhibition of transporters on the cell membrane or organellar membranes;inhibition or stimulation of nuclear receptors;inhibition of cell-cell or cell-matrix contacts;inhibition of DNA synthesis;modulation of epigenetic processes (e.g. histone modifications or DNA methylation);etc.",
+        "Neural precursor proliferation;migration;gliogenesis;neuronal differentiation;neurite growth (axons, dendrites);synaptogenesis;oligodendrogenesis;myelination;programmed cell death;neuroinflammation;etc.",
+        "S. nigra dopaminergic neuron degeneration;Hippocampal dentate gyrus neuronal dysarray;Hypomyelination in periventricular white matter;lissencephaly;microcephaly;holoprosencephaly;altered EEG pattern;attenuated prepulse inhibition;altered contents of serotonin in a brain region;altered threshold to seizure-inducing treatment;etc.",
+        "Reduced learning ability;shortened attention span;autism spectrum disorders;reduced memory and executive functions;anxiety;reduced mood control and stress resilience;etc."
+      ]
+    ]
+  },
+  {
+    "id": "T2",
+    "caption": "Apical in vivo endpoints of DNT translated to DNT endpoints in vitroIn vivo studies use various methods to evaluate DNT. These can be roughly classified as anatomical measures (e.g. morphology, histopathology) or as functional measures (e.g. motor, sensory and cognitive function). These methods assess various outcomes (e.g. malformations detected by anatomical measures) or changes (increase/decrease) in functional parameters. Each of these outcomes derives from changes in cellular biology (e.g. altered apoptosis, cell migration or cell proliferation may lead to size differences of brain regions). The cell biological changes may be modeled by in vitro or alternative test methods.",
+    "n_rows": 5,
+    "rows": [
+      [
+        "Methods in vivo",
+        "Outcome",
+        "Cell Biological Causes"
+      ],
+      [
+        "Gross morphology",
+        "Brain measures\u2191\u2193Brain parts missingMalformation",
+        "\u2192  Proliferation,  apoptosis\u2192  Proliferation,  differentiation\u2192  Proliferation,  migration,  differentiation"
+      ],
+      [
+        "Histopathology",
+        "NecrosisPyknosisNeuronal degenerationAstrocytosisLayer thickness \u2191\u2193",
+        "\u2192  Cytotoxicity\u2192  Apoptosis,\u00a0necrosis\u2192  Neurotoxicity\u2192  Glia\u00a0proliferation, GFAP content\u2192  Proliferation,  migration,  myelination,  cell\u00a0death"
+      ],
+      [
+        "Morphometry",
+        "Layer thickness \u2191\u2193Morphology",
+        "\u2192  Proliferation,  migration,  myelination\u2192  Proliferation,  migration,  differentiation"
+      ],
+      [
+        "Learning/Memory/Motor Activity",
+        "\u2191\u2193",
+        "\u2192  Synaptogenesis\u2192  Network\u00a0formation\u2192  Specific\u00a0death\u00a0of\u00a0neuronal\u00a0subpopulations\u2192  Myelination"
+      ]
+    ]
+  },
+  {
+    "id": "T3",
+    "caption": "Tool compounds/endpoint-specific controls for DNT test systemsAssays were classified according to the basic biological process they are modeling (left column). The literature was then screened for compounds that elicited robust positive responses in respective in vitro test systems. These compounds were classified according to their inhibiting or activating effect on the baseline or control readout. For compounds that interfere with cellular differentiation, this one-dimensional classification was not attempted. For practical purposes (choice of positive controls useful during assay setup), the table contains not only classical endpoint-specific controls but also chemicals/toxicants with unclear mode of action, but with a robust effect on the targeted endpoint. They were considered useful to evaluate the technical performance of the test system with respect to the endpoints measured. For each compound, the original literature documenting its effect on the targeted endpoint is indicated.",
+    "n_rows": 8,
+    "rows": [
+      [
+        "",
+        "Inhibitory",
+        "Stimulatory"
+      ],
+      [
+        "Migration",
+        "methylmercury7,8, PP27,8, AG14788, PD980598, SU66568, SP6001257, pertussis toxin7, lead acetate7, triadimenol7, thimerosal7, semaphorin3A7, valproic acid7, CK-6667, cytochalasin D7, 3-methylcholanthrene9, 7NI10, ODQ10",
+        "albumax7, phorbol myristate acetate (PMA)8"
+      ],
+      [
+        "Proliferation",
+        "aphidicolin11,12,13, cadmium11,12,13, cytosine arabinoside11,12,13, 5-fluoroacil11,12,13, methylmercury13",
+        "epidermal growth factor4"
+      ],
+      [
+        "Synaptogenesis",
+        "mevastatin15, potassium chloride15",
+        ""
+      ],
+      [
+        "Network activity",
+        "bisindolylmaleimide16",
+        "domoic acid17"
+      ],
+      [
+        "Neurite outgrowth",
+        "methylmercury14,18,19,20,21, U012614,18,19,20, bisindolylmaleimide I14,15,18, lithium14,15,20, sodium orthovanadate20,22,23, retinoic acid14,18, brefeldin A20, flavopiridol20, cycloheximide2, paraquat2, diquat2, rotenone2, nocodazole2, colchicine2, vincristine2, narciclassine2",
+        "Y-2763220, HA-10772, blebbistatin2"
+      ],
+      [
+        "Oligodendrocyte differentiation",
+        "PBDE-9924, PBDE-4724",
+        "thyroxin25, PCB 11825"
+      ],
+      [
+        "Differentiation (compounds known to alter this process (adversely) in one of many possible ways)",
+        "methylmercury1,2,3,4, mercury chloride5, valproic acid2,3, trichostatin A3, retinoic acid6, lead acetate6, cyclopamine6, bone morphogenetic protein (BMP)43"
+      ]
+    ]
+  },
+  {
+    "id": "T4",
+    "caption": "Suggestions for negative tool compoundsA set of potential negative controls has been assembled, and experience from multiple assays will be needed to further refine this list. Although absence of activity cannot be proven, compounds with a very high likelihood to not affect DNT assays are found amongst sugar derivatives, solvents and polymeric compounds that do not enter cells. These types of relatively trivial negative controls mainly provide an indication of assay robustness and background noise levels, but do not provide much information regarding assay specificity. Another group of potentially negative control compounds are those with defined pharmacologic effects or other measurable bioactivity that are unlikely to trigger DNT or to affect fundamental neurodevelopmental processes. However, compounds for which this information is known are not available for every test system. Notably, any compound has the potential to affect biological systems at high enough concentrations. Therefore, specific compounds are useful as negative controls only if used at appropriate concentrations. This may be the concentration known to be bioactive in other systems (e.g. clinically-observed plasma levels for drugs), the highest non-cytotoxic concentration or the highest concentration used for any positive control (e.g. 100 \u03bcM \u2013 1 mM), as higher chemical concentrations are unlikely to occur in any in vivo situation. Note that compounds like nicotine may be good negative controls for some assays, e.g. cell migration, but endpoint-selective positive controls for other assays, e.g., neural network assays. Importantly, the absence of a drug\u2019s specific target in a test system (e.g. warfarin), does not mean that there is not another, less characterized (or unspecific) target, that still leads to effects on test endpoints.",
+    "n_rows": 20,
+    "rows": [
+      [
+        "Compound",
+        "Comments",
+        "Literature"
+      ],
+      [
+        "Anthracen",
+        "Polycyclic aromatic hydrocarbon; may act via Ah receptor, but has no target in many human DNT/NT test systems",
+        "1"
+      ],
+      [
+        "3-Imino-propionitrile",
+        "Neurotoxicant, requiring metabolic activation. Low toxicity if test system lacks activating enzymes",
+        "2"
+      ],
+      [
+        "Metoclopramid, amitryptilin, ibuprofen, metoprolol, sumatriptan, amoxicillin, diphenhydramine",
+        "Drugs that are acceptable during pregnancy",
+        "10"
+      ],
+      [
+        "Pomalidomide",
+        "Thalidomide analog, no DNT up to 200 \u03bcM",
+        "3"
+      ],
+      [
+        "Omeprazole/warfarin",
+        "Drugs with primary target only in stomach/liver; low likelihood to have DNT effects",
+        "4, 5"
+      ],
+      [
+        "Captopril, dabigatran",
+        "Drugs with extracellular targets",
+        "\u2013"
+      ],
+      [
+        "Solvents: dimethylformamide, DMSO, glycerol",
+        "Generally low toxicity up to mM range",
+        "\u2013"
+      ],
+      [
+        "Sugar (derivatives): sorbitol, lactose, mannitol, glucosamine, diethylene glycol",
+        "No pronounced bioactivity, sometimes not entering cells, tolerated to mM level;",
+        ""
+      ],
+      [
+        "Belongs to \u201ctrivial\u201d controls (low usefulness for specificity calculations) with solvents",
+        "\u2013",
+        ""
+      ],
+      [
+        "Glyfosate",
+        "Pesticide tested negative for DNT; low cytotoxicity",
+        "\u2013"
+      ],
+      [
+        "Dinotefuran",
+        "Neonicotinoid pesticide without DNT effects in many systems (may however effect neuronal network assays)",
+        "6"
+      ],
+      [
+        "Fipronil",
+        "Pesticide tested clearly negative for DNT; may be cytotoxic at > 10 \u03bcM; may have indirect effects through cramp induction (zebrafish)",
+        "7"
+      ],
+      [
+        "Deprenyl",
+        "Antidepressant/parkinsonian drug, inhibitor of monoamine oxidase-B (1 mM range)",
+        "\u2013"
+      ],
+      [
+        "Acetaminophen/paracetamol",
+        "Negative in most systems up to mM levels, but has been discussed as in vivo DNT toxicant",
+        "8, 9"
+      ],
+      [
+        "Saccharin",
+        "Artificial sweetener, very low toxicity",
+        "\u2013"
+      ],
+      [
+        "Trolox, zVAD-fmk",
+        "Water-soluble vitamin E analog; caspase inhibitor (usable at 100 \u03bcM)",
+        "\u2013"
+      ],
+      [
+        "Deferoxamine mesylate",
+        "Iron chelator, tolerated at mM levels",
+        "\u2013"
+      ],
+      [
+        "Furosemide, verapamil, levetiracetam, statins, seroquel, naloxon, atropine. ursodeoxycholic acid, tiotropium",
+        "Drugs with low likelihood to affect DNT test systems, due to their well characterized side effects and mode of action (may have direct effects on neural networks, though)",
+        ""
+      ],
+      [
+        "RU38486, propylthiourcil, testosterone\u2026",
+        "Hormone modifiers little relevant to in vitro DNT test system targets",
+        "\u2013"
+      ]
+    ]
+  },
+  {
+    "id": "T5",
+    "caption": "Compounds triggering DNT in vivoAn initial list of compounds was collected from the literature by way of subject expert suggestions. This list was intended to be exemplary and not exhaustive or even complete. In a second step, each compound was scrutinized for published literature supporting its DNT activity. The criteria described in Box 2 were applied to evaluate supporting literature (supplementary excel file). As an additional criterion, we used \u2018strong evidence for DNT effects in humans\u2019 as documented by well-recognized meta-analysis or well powered studies (column \u2018Hu\u2019, for human evidence). Compounds were retained in the list when at least two publications from two different laboratories in support of their DNT activity were identified. Published studies were categorized into one of four certainty groups: a) animal study that meets all criteria as described in Box 2 (score 3); b) study describes human data with statistically representative populations or study represents meta-analysis of human findings (score: 3), c) animal study in which one criterion is not met (score: 2); d) animal study in which 2\u20134 criteria were not met (score 1). For the classification of papers, criteria 5 and 8 as described in Box 2 were not included, but they are indicated for transparency. For the assessment of the certainty of the developmental neurotoxic effects of the selected compound, the scores were averaged. Compounds with a score of 2.5 or higher are presented in green, compounds with a score of 1.5\u20132.5 are presented in light green. Compounds with lower scores were eliminated. The superscript numbers (explained in Box 2) for each publication indicate the selection criteria not met. The comment field gives an indication on the endpoints used in the studies. If different types of endpoints were used they are indicated in the sequence of the listed publications, separated by semicolon.",
+    "n_rows": 34,
+    "rows": [
+      [
+        "Compound",
+        "Reference",
+        "Additional comments",
+        "Hu"
+      ],
+      [
+        "Arsenic",
+        "5; 6e,f; 7f,h",
+        "Behavior",
+        "2"
+      ],
+      [
+        "Cadmium",
+        "8e,i; 9",
+        "Behavior",
+        ""
+      ],
+      [
+        "Chlorpromazine",
+        "10e; 11f,h,i",
+        "Behavior; seizure threshold",
+        ""
+      ],
+      [
+        "Chlorpyrifos",
+        "12; 13",
+        "Brain cholinesterase inhibition; brain weight and morphometry",
+        "3"
+      ],
+      [
+        "Cocaine",
+        "14; 15h,j; 16h,j",
+        "Human; behavior + morphology",
+        ""
+      ],
+      [
+        "Dexamethasone",
+        "17e,f,i; 18e,f",
+        "Behavior; behavior, brain chemistry; human: cortisol values, stress response",
+        "19"
+      ],
+      [
+        "Diphenylhydantoin (Phenytoin)",
+        "20i;21i",
+        "Behavior; behavior, eye opening",
+        ""
+      ],
+      [
+        "Domoic acid",
+        "22e; 23; 24e,f,h,i",
+        "Conditioned place preference, activity; memory, behavior; neurochemistry",
+        ""
+      ],
+      [
+        "Ethanol",
+        "25; 26i,j; 27",
+        "Human: behavior; behavior, learning; attention; human: morphology",
+        "4, 28"
+      ],
+      [
+        "Haloperidol",
+        "29e,f,h; 30h; 31h",
+        "Behavior/cognitive",
+        ""
+      ],
+      [
+        "Heroin",
+        "32e,h,i; 33e,h,i; 34h,i",
+        "Human: behavior",
+        "4"
+      ],
+      [
+        "Hexachlorophene",
+        "36e,h,j; 37",
+        "Human: neuropathology; vacuolation of brain white matter",
+        "35"
+      ],
+      [
+        "Ketamine",
+        "38e,j; 39; 40h",
+        "Motor activity, learning, memory; increased apoptosis; behavior, spatial learning",
+        ""
+      ],
+      [
+        "Lead",
+        "41f,i; 42e,i; 43f,I,j",
+        "Human; behavior; mRNA expression, brain enzymatic activity; brain chemistry",
+        "1"
+      ],
+      [
+        "Lindane",
+        "44f,I,j; 45e,h",
+        "Behavior",
+        ""
+      ],
+      [
+        "MAM",
+        "49h,j, 50f, 51h,i,j",
+        "regional brain weight; increased innervation, neurochemistry; brain morphometry",
+        ""
+      ],
+      [
+        "Maneb",
+        "52e,i, 53h",
+        "Behavior; behavior, morphology (in vivo cell count)",
+        ""
+      ],
+      [
+        "Manganese",
+        "46e,f,h,i, 47e,h, 48f,j",
+        "Behavior, brain chemistry",
+        "3"
+      ],
+      [
+        "MDMA",
+        "54, 55h,i",
+        "Behavior; neuropathology; human: cognition; human: mental/motor development",
+        "56, 57"
+      ],
+      [
+        "Methanol",
+        "58h,I,j, 59h, 60e,h,i",
+        "Behavior",
+        ""
+      ],
+      [
+        "Methyl mercury",
+        "61, 62e,f,h, 63i",
+        "Human; behavior; behavior; neurobiochemistry, transcriptomics",
+        "1"
+      ],
+      [
+        "MPTP",
+        "64e,h, 65e",
+        "Behavior, brain neurochemistry; behavior",
+        ""
+      ],
+      [
+        "Nicotine",
+        "66e,h, 67h",
+        "Behavior",
+        ""
+      ],
+      [
+        "Paraquat",
+        "68e,f, 69h",
+        "Behavior; brain neurochemistry",
+        ""
+      ],
+      [
+        "PBDE",
+        "70e, 71h, 72e,h",
+        "Behavior; behavior, pharmacologic challenge; electrophysiology",
+        "3"
+      ],
+      [
+        "PCB",
+        "73, 74",
+        "Human: Behavior, brain morphometry; behavior",
+        "1"
+      ],
+      [
+        "Perfluorate \u2013 PFOA",
+        "75e,f, 76e,h",
+        "Behavior",
+        ""
+      ],
+      [
+        "Perfluorate \u2013 PFOS",
+        "77e,i,j, 78e,i, 79e,j",
+        "Hippocampus structure; behavior, motor activity, learning, memory,",
+        ""
+      ],
+      [
+        "Terbutaline",
+        "83h, 84e",
+        "Behavior; behavior, neuroinflammation",
+        ""
+      ],
+      [
+        "Toluene",
+        "85e, 86e",
+        "Behavior; brain weight",
+        "1"
+      ],
+      [
+        "Trans retinoic acid",
+        "80i, 81i,j, 82h",
+        "Behavior; behavior; motor coordination, learning, brain morphology",
+        ""
+      ],
+      [
+        "Triethyl-tin",
+        "87j, 88j",
+        "Behavior, brain cell count; brain weight, myelin basic protein",
+        ""
+      ],
+      [
+        "VPA valproic acid",
+        "89, 90e",
+        "Behavior",
+        ""
+      ]
+    ]
+  }
+]

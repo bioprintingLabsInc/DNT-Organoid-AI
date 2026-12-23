@@ -1,0 +1,40 @@
+import json
+from pathlib import Path
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[2]
+OUT_DIR = REPO / "docs/results/scientific_audit/task3_chemical_classification"
+
+
+def test_task3_deliverables_exist_and_reconcile():
+    csv_path = OUT_DIR / "1_corrected_112_chemical_classification_register.csv"
+    json_path = OUT_DIR / "3_updated_chemical_and_comparison_totals.json"
+    md_path = OUT_DIR / "2_reference_verification_report.md"
+    xlsx_path = REPO / "outputs/Task_3_112_Chemical_DNT_Evidence_Audit.xlsx"
+    docx_path = REPO / "outputs/Task_3_Dr_Lee_Chemical_Classification_Lists.docx"
+
+    for p in [csv_path, json_path, md_path, xlsx_path, docx_path]:
+        assert p.exists() and p.stat().st_size > 0, f"Missing or empty: {p}"
+
+    df = pd.read_csv(csv_path)
+    totals = json.loads(json_path.read_text(encoding="utf-8"))
+
+    assert len(df) == 112
+    assert int(df["active_comparisons"].sum()) == 242
+    assert totals["active_datasets"] == 26
+    assert totals["active_comparisons"] == 242
+    assert totals["active_unique_chemicals"] == 112
+    assert sum(totals["task3_chemical_counts"].values()) == 112
+    assert sum(totals["task3_comparison_counts"].values()) == 242
+    assert totals["pending_team_approval"] is True
+
+    # Verify author-only / unverified-analogy chemicals were reclassified to UNLABELED
+    unlabeled_keys = set(df[df["task3_classification"] == "UNLABELED"]["canon_key"])
+    for k in ["amprolium", "4-hydroxy-tamoxifen", "arabinose", "carbenicillin", "ficoll 400", "maltose", "peg 3350", "pvp (polyvinylpyrrolidone)"]:
+        assert k in unlabeled_keys, f"Expected {k} to be UNLABELED"
+
+    # Verify Methadone is included as POSITIVE
+    meth = df[df["canon_key"] == "methadone"]
+    assert len(meth) == 1
+    assert meth.iloc[0]["task3_classification"] == "POSITIVE"
+    assert int(meth.iloc[0]["active_comparisons"]) == 2

@@ -1,0 +1,28 @@
+{
+  "active_datasets": 26,
+  "active_comparisons": 242,
+  "active_unique_chemicals": 112,
+  "task3_chemical_counts": {
+    "POSITIVE": 43,
+    "NEGATIVE": 17,
+    "AMBIGUOUS": 20,
+    "UNLABELED": 32
+  },
+  "task3_comparison_counts": {
+    "POSITIVE": 96,
+    "NEGATIVE": 54,
+    "AMBIGUOUS": 29,
+    "UNLABELED": 63
+  },
+  "binary_labeled_chemicals": 60,
+  "binary_labeled_comparisons": 150,
+  "changed_from_v21_count": 30,
+  "changed_from_round3_count": 8,
+  "pending_team_approval": true,
+  "exploratory_only_excluded_chemicals": [
+    "Acrylamide",
+    "Chlorpyrifos",
+    "Fluoxetine",
+    "Methylmercury"
+  ]
+}
