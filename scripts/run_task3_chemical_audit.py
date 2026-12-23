@@ -234,17 +234,80 @@ def map_round3_label(val: str, orig: str) -> str:
     return str(orig).upper()
 
 
-def determine_evidence_category(t3_lbl: str, oecd_cls: str, asch_match: str, src_blob: str) -> str:
-    b = src_blob.lower()
+# Explicit, non-keyword evidence category assignment per canon_key:
+# - REGULATORY_CONFIRMED: Identifiable regulatory agency document (US EPA, EFSA, US FDA Boxed Warning/Review, ATSDR, NTP-CERHR, ECHA) explicitly supports the DNT classification.
+# - AUTHORITATIVE_BENCHMARK_SUPPORTED: OECD No. 377 (2023) proposed reference chemicals, OECD DNT IATA, Aschner et al. (2017, PMC5250586), Martin et al. (2022), or NTP/NIEHS DNT reference library.
+# - WEAK_PROVISIONAL_LITERATURE: Publication-only evidence without regulatory-agency confirmation or authoritative benchmark consensus.
+# - INSUFFICIENT_NO_DNT_EVIDENCE: Unlabeled chemicals lacking sufficient DNT classification evidence.
+REGULATORY_CONFIRMED_KEYS = {
+    # POSITIVE (7): identifiable regulatory agency documents
+    "dioxin",            # US EPA / ATSDR / EFSA TCDD assessments
+    "gdc-0449",          # US FDA Erivedge Boxed Warning (Embryo-Fetal Toxicity)
+    "isotretinoin",      # US FDA Accutane Boxed Warning (CNS malformations)
+    "lde225",            # US FDA Odomzo Boxed Warning (Embryo-Fetal Toxicity)
+    "manganese",         # ATSDR ToxProfile / US EPA IRIS / EFSA UL
+    "methamphetamine",   # NTP-CERHR Monograph (PMID:16167346)
+    "methotrexate",      # US FDA Prescribing Information (CNS/neural-tube teratogenicity)
+    # NEGATIVE (1): identifiable regulatory agency reviews
+    "acetaminophen",     # US FDA Drug Safety Communication & EMA PRAC reviews
+    # AMBIGUOUS (10): identifiable regulatory agency assessments with unresolved/conflicting DNT evidence
+    "acetamiprid (ace)", # EFSA PPR 2013 & EFSA 2022/2025
+    "bioallethrin",      # US EPA / EFSA pyrethroid DNT evaluations
+    "butylated hydroxytoluene (bht)",  # EFSA ANS 2012
+    "diethyl phthalate (dep)",         # US EPA Inert Assessment
+    "dipentyl phthalate (dpp)",        # ECHA SVHC (Repr. 1B)
+    "glyphosate",        # US EPA & EFSA renewal assessments vs academic debate
+    "imidacloprid (imi)",# EFSA PPR 2013
+    "montelukast",       # US FDA Boxed Warning (neuropsychiatric)
+    "propofol",          # US FDA 2016 Drug Safety Communication
+    "tris(2-chloroethyl) phosphate (tcep)",  # US EPA TSCA Risk Evaluation
+}
+
+BENCHMARK_SUPPORTED_KEYS = {
+    # POSITIVE (20): OECD No. 377 proposed reference chemicals, Aschner 2017 Table 5, NTP DNT library
+    "5-fluorouracil",    # NTP/NIEHS DNT chemical library
+    "arsenic",           # Aschner et al. 2017 Table 5
+    "benzene",           # OECD No. 377 (2023) proposed reference
+    "bisphenol a",       # NTP DNT library
+    "butylated hydroxyanisole (bha)",  # OECD No. 377 (2023) proposed reference
+    "cadmium",           # Aschner et al. 2017 Table 5
+    "carbamazepine",     # OECD No. 377 (2023) proposed reference
+    "cocaine",           # Aschner et al. 2017 Table 5
+    "dexamethasone",     # Aschner et al. 2017 Table 5
+    "hydroxyurea",       # NTP/NIEHS DNT chemical library
+    "lead acetate",      # Aschner et al. 2017 Table 5
+    "maneb",             # Aschner et al. 2017 Table 5
+    "methadone",         # OECD No. 377 (2023) proposed reference
+    "monosodium glutamate",  # OECD No. 377 (2023) proposed reference
+    "permethrin",        # NTP/NIEHS DNT chemical library
+    "propylthiouracil",  # NTP DNT library + Aschner 2017 Table 4 note
+    "retinoic acid (all-trans)",  # OECD No. 377 (2023) + Aschner 2017 Table 5
+    "rotenone",          # NTP/NIEHS DNT chemical library
+    "thalidomide",       # NTP/NIEHS DNT chemical library + Aschner 2017
+    "valproic acid",     # Aschner et al. 2017 Table 5
+    # NEGATIVE (8): Aschner 2017 Table 4, Martin et al. 2022, NTP DNT library
+    "aspirin",           # Aschner et al. 2017 Table 4 / Martin 2022
+    "chlorpheniramine",  # NTP DNT library / Martin 2022
+    "d-mannitol",        # Aschner et al. 2017 Table 4
+    "ibuprofen",         # Aschner et al. 2017 Table 4
+    "l-ascorbic acid (vitamin c)",  # NTP DNT library
+    "lactose",           # Aschner et al. 2017 Table 4
+    "saccharin",         # Aschner et al. 2017 Table 4 / Martin 2022 Favorable
+    "sorbitol",          # Aschner et al. 2017 Table 4
+    # AMBIGUOUS (3): Aschner 2017 / OECD DNT IATA benchmark frameworks
+    "amoxicillin",       # Aschner et al. 2017 Table 4 vs Martin 2022 / gut-brain conflict
+    "triphenyl phosphate (tphp)",  # OECD DNT IATA / NTP
+    "tris(1,3-dichloro-2-propyl) phosphate (tdcipp)",  # OECD DNT IATA
+}
+
+
+def determine_evidence_category(t3_lbl: str, canon_key: str) -> str:
     if t3_lbl == "UNLABELED":
         return "INSUFFICIENT_NO_DNT_EVIDENCE"
-    if oecd_cls in ("POSITIVE", "NEGATIVE") or any(k in b for k in [
-        "oecd 377", "oecd no. 377", "fda", "us epa", "epa ", "efsa", "atsdr", "ntp-cerhr"
-    ]):
+    ck = canon_key.lower().strip()
+    if ck in REGULATORY_CONFIRMED_KEYS:
         return "REGULATORY_CONFIRMED"
-    if asch_match in ("YES_T4", "YES_T5") or any(k in b for k in [
-        "aschner", "pmc5250586", "martin", "10.1016/j.ntt.2022.107117", "ntp dnt", "ntp/niehs"
-    ]):
+    if ck in BENCHMARK_SUPPORTED_KEYS:
         return "AUTHORITATIVE_BENCHMARK_SUPPORTED"
     return "WEAK_PROVISIONAL_LITERATURE"
 
@@ -349,8 +412,8 @@ def main() -> None:
                 "original_v21_label": "POSITIVE",
                 "round3_proposed_label": "POSITIVE",
                 "task3_classification": "POSITIVE",
-                "evidence_category": "REGULATORY_CONFIRMED",
-                "evidence_category_label": EVIDENCE_DISPLAY["REGULATORY_CONFIRMED"],
+                "evidence_category": "AUTHORITATIVE_BENCHMARK_SUPPORTED",
+                "evidence_category_label": EVIDENCE_DISPLAY["AUTHORITATIVE_BENCHMARK_SUPPORTED"],
                 "label_changed_from_v21": False,
                 "label_changed_from_round3": False,
                 "requires_team_approval": True,
@@ -409,7 +472,7 @@ def main() -> None:
             if rationale in ("", "nan"):
                 rationale = concl[:180]
 
-        ev_cat = determine_evidence_category(t3_lbl, oecd_cls, asch_match, f"{r.get('dnt_evidence_sources', '')} | {r.get('newly_discovered_sources', '')} | {vref}")
+        ev_cat = determine_evidence_category(t3_lbl, str(r["canon_key"]))
         circ = str(r.get("circular_overlap_with_rnaseq_dataset", "False")).lower() == "true"
 
         records.append({
