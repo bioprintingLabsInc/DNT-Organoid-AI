@@ -1,0 +1,107 @@
+{
+  "inventory_verified": {
+    "accepted_datasets": 26,
+    "accepted_comparisons": 242,
+    "unique_chemicals": 112,
+    "unique_active_gsms": 756,
+    "chemical_label_counts": {
+      "Positive": 44,
+      "Unlabeled": 24,
+      "Negative": 24,
+      "Ambiguous": 20
+    },
+    "excluded_comparisons_kept_excluded": 31
+  },
+  "overall_de": {
+    "total_sig_005": 300286,
+    "total_sig_001": 180818,
+    "overall_retained_pct": 60.22,
+    "median_per_comp_005": 140.5,
+    "median_per_comp_001": 17.0,
+    "zero_at_005_count": 7,
+    "zero_at_001_count": 15,
+    "lost_all_sig_at_001_count": 8
+  },
+  "overall_pathways": {
+    "go_sig_005": 95402,
+    "go_sig_001": 50289,
+    "go_retained_pct": 52.71,
+    "go_brain_dev_005": 8665,
+    "go_brain_dev_001": 4724,
+    "kegg_sig_005": 11583,
+    "kegg_sig_001": 6595,
+    "kegg_retained_pct": 56.94,
+    "kegg_brain_dev_005": 546,
+    "kegg_brain_dev_001": 335
+  },
+  "by_dnt_label": [
+    {
+      "dnt_label": "Ambiguous",
+      "chemicals": 20,
+      "comparisons": 29,
+      "total_sig_005": 16101,
+      "total_sig_001": 8921,
+      "median_sig_005": 59.0,
+      "median_sig_001": 16.0,
+      "zero_at_005": 0,
+      "zero_at_001": 0,
+      "lost_all_sig_at_001": 0,
+      "retained_pct": 55.41
+    },
+    {
+      "dnt_label": "Negative",
+      "chemicals": 24,
+      "comparisons": 68,
+      "total_sig_005": 66297,
+      "total_sig_001": 34981,
+      "median_sig_005": 74.0,
+      "median_sig_001": 16.0,
+      "zero_at_005": 2,
+      "zero_at_001": 3,
+      "lost_all_sig_at_001": 1,
+      "retained_pct": 52.76
+    },
+    {
+      "dnt_label": "Positive",
+      "chemicals": 44,
+      "comparisons": 98,
+      "total_sig_005": 130924,
+      "total_sig_001": 72852,
+      "median_sig_005": 184.5,
+      "median_sig_001": 16.0,
+      "zero_at_005": 4,
+      "zero_at_001": 8,
+      "lost_all_sig_at_001": 4,
+      "retained_pct": 55.64
+    },
+    {
+      "dnt_label": "Unlabeled",
+      "chemicals": 24,
+      "comparisons": 47,
+      "total_sig_005": 86964,
+      "total_sig_001": 64064,
+      "median_sig_005": 143.0,
+      "median_sig_001": 37.0,
+      "zero_at_005": 1,
+      "zero_at_001": 4,
+      "lost_all_sig_at_001": 3,
+      "retained_pct": 73.67
+    }
+  ],
+  "recurrent_pos_genes_ge10_chems": {
+    "at_005": 1150,
+    "at_001": 23,
+    "at_005_ge15": 349,
+    "at_001_ge15": 0
+  },
+  "gse210682_verified": {
+    "ipsc_line_a": {
+      "sig_005": 10145,
+      "sig_001": 8061
+    },
+    "ipsc_line_b": {
+      "sig_005": 6373,
+      "sig_001": 4227
+    }
+  }
+}

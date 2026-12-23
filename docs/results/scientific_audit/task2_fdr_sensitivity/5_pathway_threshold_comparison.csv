@@ -1,0 +1,243 @@
+dataset_id,contrast_id,compound_name,dnt_label,go_evaluated,go_sig_005,go_sig_001,go_retained_pct,go_brain_dev_005,go_brain_dev_001,kegg_evaluated,kegg_sig_005,kegg_sig_001,kegg_retained_pct,kegg_brain_dev_005,kegg_brain_dev_001
+GSE129241,rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_1_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_1,Valproic Acid,Positive,5108,487,291,59.75,6,2,348,53,35,66.04,2,0
+GSE129241,rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_21_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_21,Valproic Acid,Positive,5108,205,71,34.63,5,2,348,26,15,57.69,0,0
+GSE129241,rel_cond_exp_GSE129241_01_valproic_acid_1000.0uM_day_50_56_vs_cond_exp_GSE129241_01_control_vehicle_h2o_day_50_56,Valproic Acid,Positive,5108,129,70,54.26,27,13,348,31,22,70.97,2,0
+GSE157676,contrast_GSE157676_exp_GSE157676_01_cond_exp_GSE157676_01_valproic_acid_1000_0uM_vs_cond_exp_GSE157676_01_control,Valproic Acid,Positive,4905,840,454,54.05,58,24,346,82,48,58.54,6,4
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1,Bisphenol A,Positive,4311,933,512,54.88,168,106,326,104,50,48.08,5,4
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1,Bisphenol A,Positive,4315,954,592,62.05,165,120,326,88,57,64.77,4,4
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1,L-ascorbic acid (Vitamin C),Negative,4364,1222,731,59.82,190,126,327,165,103,62.42,8,6
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_48_0h_fnp_acute_48h_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3381_1,Triiodothyronine (T3),Unlabeled,4355,867,494,56.98,156,96,327,87,57,65.52,4,4
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1,Bisphenol A,Positive,4286,476,201,42.23,47,22,326,66,36,54.55,2,1
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1,L-ascorbic acid (Vitamin C),Negative,4294,1209,639,52.85,58,29,326,90,53,58.89,2,1
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_360_0h_fnp_chronic_15d_e3381_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_chronic_15d_360_0h_e3381_1,Triiodothyronine (T3),Unlabeled,4276,691,286,41.39,13,1,326,44,24,54.55,1,0
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b,Bisphenol A,Positive,4579,771,476,61.74,84,54,331,116,62,53.45,9,8
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b,L-ascorbic acid (Vitamin C),Negative,4571,556,205,36.87,33,13,331,38,27,71.05,1,1
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_1200_0h_org_chronic_50d_3391b_cortical_brain_organoid_vs_cond_exp_GSE171566_01_control_vehicle_org_chronic_50d_1200_0h_3391b,Triiodothyronine (T3),Unlabeled,4555,466,217,46.57,17,6,332,39,23,58.97,2,0
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_0_04X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1,Bisphenol A,Positive,4223,117,61,52.14,2,2,322,45,25,55.56,0,0
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_bisphenol_a_1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1,Bisphenol A,Positive,4228,212,88,41.51,39,15,322,32,17,53.12,1,0
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_l_ascorbic_acid__vitamin_c__1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1,L-ascorbic acid (Vitamin C),Negative,4214,361,203,56.23,38,15,322,56,38,67.86,1,0
+GSE171566,contrast_GSE171566_exp_GSE171566_01_cond_exp_GSE171566_01_triiodothyronine__t3__1_0X_48_0h_fnp_acute_48h_e3361_1_fetal_neural_progenitors_vs_cond_exp_GSE171566_01_control_vehicle_fnp_acute_48h_48_0h_e3361_1,Triiodothyronine (T3),Unlabeled,4228,393,222,56.49,49,19,322,39,26,66.67,0,0
+GSE186814,contrast_pseudobulk_study_exp_sc_pseudobulk_cond_exp_GSE186814_01_vpa_1mM_vs_cond_exp_GSE186814_01_control,Valproic Acid,Positive,4986,567,260,45.86,16,5,348,81,33,40.74,4,1
+GSE187006,rel_GSE187006_U1M_VPA_vs_NC,Valproic Acid,Positive,4415,262,126,48.09,33,18,326,77,44,57.14,7,6
+GSE187006,rel_GSE187006_U2F_VPA_vs_NC,Valproic Acid,Positive,4418,714,362,50.7,77,40,326,68,40,58.82,7,7
+GSE210682,contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a,Methadone,Positive,4963,1050,608,57.9,129,72,344,88,43,48.86,7,7
+GSE210682,contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b,Methadone,Positive,4973,1503,789,52.5,126,64,347,136,67,49.26,8,5
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_ace_1um_8d_vs_cond_exp_GSE213302_01_control,Acetamiprid (ACE),Ambiguous,4910,976,514,52.66,73,42,347,111,67,60.36,3,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_ao168_100nm_8d_vs_cond_exp_GSE213302_01_control,Antioxidant 168 (AO168),Unlabeled,4921,292,82,28.08,26,12,347,52,28,53.85,3,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_ao2246_100nm_8d_vs_cond_exp_GSE213302_01_control,Antioxidant 2246 (AO2246),Positive,4902,401,99,24.69,13,6,347,50,23,46.0,1,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_bha_100nm_8d_vs_cond_exp_GSE213302_01_control,Butylated hydroxyanisole (BHA),Positive,4909,356,146,41.01,47,19,347,52,34,65.38,2,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_bht_100nm_8d_vs_cond_exp_GSE213302_01_control,Butylated hydroxytoluene (BHT),Ambiguous,4903,445,171,38.43,31,14,347,67,37,55.22,2,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_bhtcho_100nm_8d_vs_cond_exp_GSE213302_01_control,BHT-CHO,Unlabeled,4906,619,235,37.96,66,31,347,63,39,61.9,4,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_bhtcooh_100nm_8d_vs_cond_exp_GSE213302_01_control,BHT-COOH,Unlabeled,4914,591,279,47.21,43,19,347,58,36,62.07,3,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_bhtq_100nm_8d_vs_cond_exp_GSE213302_01_control,BHT-quinone (BHT-Q),Unlabeled,4909,417,180,43.17,33,19,346,55,30,54.55,2,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_bhtquinol_100nm_8d_vs_cond_exp_GSE213302_01_control,BHT-quinol,Unlabeled,4901,955,485,50.79,57,22,347,84,56,66.67,2,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_cyc_1um_8d_vs_cond_exp_GSE213302_01_control,Cycloxaprid (CYC),Ambiguous,4936,793,365,46.03,57,27,347,95,58,61.05,3,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_dg_100nm_8d_vs_cond_exp_GSE213302_01_control,DG,Unlabeled,4902,192,52,27.08,7,1,346,43,24,55.81,1,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_dtbp_100nm_8d_vs_cond_exp_GSE213302_01_control,"2,6-Di-tert-butylphenol (DTBP)",Unlabeled,4908,905,427,47.18,122,74,347,77,57,74.03,4,3
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_imi_1um_8d_vs_cond_exp_GSE213302_01_control,Imidacloprid (IMI),Ambiguous,4921,861,413,47.97,70,38,347,97,57,58.76,3,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_imz_1um_8d_vs_cond_exp_GSE213302_01_control,Imidaclothiz (IMZ),Ambiguous,4920,1084,544,50.18,78,42,348,120,82,68.33,3,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_tbhq_100nm_8d_vs_cond_exp_GSE213302_01_control,tert-Butylhydroquinone (TBHQ),Unlabeled,4911,372,131,35.22,35,13,347,71,42,59.15,1,1
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_tcep_1um_8d_vs_cond_exp_GSE213302_01_control,Tris(2-chloroethyl) phosphate (TCEP),Ambiguous,4918,885,463,52.32,74,48,348,96,72,75.0,4,3
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_tdcipp_1um_8d_vs_cond_exp_GSE213302_01_control,"Tris(1,3-dichloro-2-propyl) phosphate (TDCIPP)",Ambiguous,4899,1044,545,52.2,86,49,347,100,69,69.0,4,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_tep_1um_8d_vs_cond_exp_GSE213302_01_control,Triethyl phosphate (TEP),Unlabeled,4914,685,340,49.64,74,36,347,75,50,66.67,2,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_tnbp_1um_8d_vs_cond_exp_GSE213302_01_control,Tri-n-butyl phosphate (TnBP),Unlabeled,4934,681,308,45.23,73,35,347,96,72,75.0,2,2
+GSE213302,contrast_GSE213302_exp_GSE213302_01_cond_exp_GSE213302_01_gse213302_nsc_tphp_1um_8d_vs_cond_exp_GSE213302_01_control,Triphenyl phosphate (TPHP),Ambiguous,4914,478,154,32.22,16,5,347,51,30,58.82,2,1
+GSE222509,contrast_GSE222509_exp_GSE222509_01_cond_exp_GSE222509_01_valproic_acid_200_0ug_mL_vs_cond_exp_GSE222509_01_control,Valproic Acid,Positive,4715,317,150,47.32,20,9,343,44,12,27.27,5,0
+GSE232218,contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_chir99021_10_0uM_vs_cond_exp_GSE232218_01_control,CHIR99021,Unlabeled,4877,361,166,45.98,23,14,347,58,36,62.07,2,2
+GSE232218,contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_200_0uM_vs_cond_exp_GSE232218_01_control,Valproic Acid,Positive,4893,1144,642,56.12,92,40,348,132,98,74.24,9,8
+GSE232218,contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_400_0uM_vs_cond_exp_GSE232218_01_control,Valproic Acid,Positive,4888,1316,801,60.87,87,39,348,146,108,73.97,10,8
+GSE232669,contrast_GSE232669_exp_GSE232669_01_cond_exp_GSE232669_01_deab__n_n_diethylaminobenzaldehyde__10_0uM_vs_cond_exp_GSE232669_01_control,"DEAB (N,N-diethylaminobenzaldehyde)",Positive,4905,889,501,56.36,117,80,347,85,59,69.41,7,6
+GSE232669,contrast_GSE232669_exp_GSE232669_01_cond_exp_GSE232669_01_montelukast_18_5uM_vs_cond_exp_GSE232669_01_control,Montelukast,Ambiguous,4911,1397,823,58.91,108,69,344,149,96,64.43,8,8
+GSE234766,contrast_GSE234766_exp_GSE234766_01_cond_exp_GSE234766_01_dopamine_1_0uM_day_83_h1_h1_vs_cond_exp_GSE234766_01_control_vehicle_day_83_h1_h1,Dopamine,Unlabeled,4825,841,474,56.36,117,69,343,90,51,56.67,6,5
+GSE234766,contrast_GSE234766_exp_GSE234766_01_cond_exp_GSE234766_01_dopamine_1_0uM_day_83_h9_h9_vs_cond_exp_GSE234766_01_control_vehicle_day_83_h9_h9,Dopamine,Unlabeled,4948,1697,1183,69.71,168,112,347,103,75,72.82,8,7
+GSE234767,contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_cocaine_1_0uM_day_83_no_ros_vs_cond_exp_GSE234767_01_control_vehicle_day_83_no_ros,Cocaine,Positive,4951,1408,891,63.28,199,149,347,135,89,65.93,7,7
+GSE234767,contrast_GSE234767_exp_GSE234767_01_cond_exp_GSE234767_01_dopamine_1_0uM_day_83_no_ros_vs_cond_exp_GSE234767_01_control_vehicle_day_83_no_ros,Dopamine,Unlabeled,4966,851,490,57.58,152,104,348,102,71,69.61,8,8
+GSE241071,contrast_GSE241071_exp_sc_pseudobulk_cond_exp_GSE241071_01_deab_vs_cond_exp_GSE241071_01_control,"DEAB (N,N-diethylaminobenzaldehyde)",Positive,4368,254,134,52.76,48,26,327,43,17,39.53,2,2
+GSE241071,contrast_GSE241071_exp_sc_pseudobulk_cond_exp_GSE241071_01_mtk_vs_cond_exp_GSE241071_01_control,Montelukast,Ambiguous,4368,711,387,54.43,106,65,327,78,30,38.46,7,2
+GSE252522,contrast_GSE252522_exp_sc_pseudobulk_cond_exp_GSE252522_01_dexamethasone_0_1uM_409b2_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2,Dexamethasone,Positive,4925,2138,1504,70.35,177,133,347,151,106,70.2,8,7
+GSE252522,contrast_GSE252522_exp_sc_pseudobulk_cond_exp_GSE252522_01_dexamethasone_0_1uM_fok4_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4,Dexamethasone,Positive,5000,1660,1076,64.82,106,50,347,150,105,70.0,3,2
+GSE262517,contrast_GSE262517_exp_GSE262517_01_cond_exp_GSE262517_01_methotrexate_0_5uM_day_45_vs_cond_exp_GSE262517_01_control_vehicle_day_45,Methotrexate,Positive,4953,984,589,59.86,93,55,347,98,53,54.08,3,1
+GSE262517,contrast_GSE262517_exp_GSE262517_01_cond_exp_GSE262517_01_methotrexate_0_5uM_day_25_vs_cond_exp_GSE262517_01_control_vehicle_day_25,Methotrexate,Positive,4914,974,531,54.52,74,45,346,97,51,52.58,7,3
+GSE274212,contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_diethyl_phthalate__dep__100_0uM_vs_cond_exp_GSE274212_01_control,Diethyl phthalate (DEP),Ambiguous,4710,1411,735,52.09,190,108,341,90,65,72.22,8,5
+GSE274212,contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_dipentyl_phthalate__dpp__100_0uM_vs_cond_exp_GSE274212_01_control,Dipentyl phthalate (DPP),Ambiguous,4731,580,246,42.41,117,62,341,78,26,33.33,6,1
+GSE274212,contrast_GSE274212_exp_GSE274212_01_cond_exp_GSE274212_01_dipropyl_phthalate__dprp__100_0uM_vs_cond_exp_GSE274212_01_control,Dipropyl phthalate (DPrP),Unlabeled,4742,869,425,48.91,133,77,341,63,33,52.38,4,1
+GSE275931,contrast_GSE275931_exp_GSE275931_01_cond_exp_GSE275931_01_dolutegravir_10_0uM_vs_cond_exp_GSE275931_01_control,Dolutegravir,Ambiguous,4701,807,399,49.44,32,15,337,79,34,43.04,3,1
+GSE286054,contrast_pseudobulk_study_exp_sc_pseudobulk_cond_exp_GSE286054_01_meth_5uM_vs_cond_exp_GSE286054_01_control,Methamphetamine,Positive,5006,1493,943,63.16,72,31,347,142,105,73.94,2,1
+GSE294524,contrast_GSE294524_exp_GSE294524_01_cond_exp_GSE294524_01_propofol_50_0uM_day_47_vs_cond_exp_GSE294524_01_control_vehicle_dmso_day_47,Propofol,Ambiguous,4997,515,335,65.05,159,124,348,60,30,50.0,7,6
+GSE294524,contrast_GSE294524_exp_GSE294524_01_cond_exp_GSE294524_01_propofol_50_0uM_day_77_vs_cond_exp_GSE294524_01_control_vehicle_dmso_day_77,Propofol,Ambiguous,5007,805,459,57.02,183,123,348,68,35,51.47,8,7
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__10000_0uM_168_0h_2bpa_1w_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_1w_168_0h,2-Butoxypropanoic acid (2BPA),Unlabeled,4838,730,332,45.48,95,54,346,71,37,52.11,4,4
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__20000_0uM_168_0h_2bpa_1w_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_1w_168_0h,2-Butoxypropanoic acid (2BPA),Unlabeled,4839,751,325,43.28,77,40,344,77,38,49.35,4,2
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__5000_0uM_168_0h_2bpa_1w_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_1w_168_0h,2-Butoxypropanoic acid (2BPA),Unlabeled,4832,830,438,52.77,117,74,344,87,46,52.87,6,4
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__10000_0uM_24_0h_2bpa_24h_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_24h_24_0h,2-Butoxypropanoic acid (2BPA),Unlabeled,4817,1133,599,52.87,103,54,346,155,101,65.16,10,5
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__20000_0uM_24_0h_2bpa_24h_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_24h_24_0h,2-Butoxypropanoic acid (2BPA),Unlabeled,4816,1072,568,52.99,91,47,344,138,66,47.83,6,1
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_2_butoxypropanoic_acid__2bpa__5000_0uM_24_0h_2bpa_24h_vs_cond_exp_GSE304103_01_control_vehicle_2bpa_24h_24_0h,2-Butoxypropanoic acid (2BPA),Unlabeled,4787,129,24,18.6,3,0,344,1,0,0.0,0,0
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_propylene_glycol_butyl_ether__pgbe__10000_0uM_24_0h_pgbe_24h_vs_cond_exp_GSE304103_01_control_vehicle_pgbe_24h_24_0h,Propylene glycol butyl ether (PGBE),Unlabeled,4656,154,34,22.08,15,5,336,29,18,62.07,2,0
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_propylene_glycol_butyl_ether__pgbe__20000_0uM_24_0h_pgbe_24h_vs_cond_exp_GSE304103_01_control_vehicle_pgbe_24h_24_0h,Propylene glycol butyl ether (PGBE),Unlabeled,4640,410,117,28.54,26,4,335,76,34,44.74,2,0
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_propylene_glycol_butyl_ether__pgbe__5000_0uM_24_0h_pgbe_24h_vs_cond_exp_GSE304103_01_control_vehicle_pgbe_24h_24_0h,Propylene glycol butyl ether (PGBE),Unlabeled,4653,132,37,28.03,9,4,337,15,1,6.67,3,0
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_propylene_glycol_butyl_ether__pgbe__10000_0uM_168_0h_pgbe_1w_vs_cond_exp_GSE304103_01_control_vehicle_pgbe_1w_168_0h,Propylene glycol butyl ether (PGBE),Unlabeled,4654,471,259,54.99,18,6,337,61,43,70.49,3,3
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_propylene_glycol_butyl_ether__pgbe__20000_0uM_168_0h_pgbe_1w_vs_cond_exp_GSE304103_01_control_vehicle_pgbe_1w_168_0h,Propylene glycol butyl ether (PGBE),Unlabeled,4624,538,330,61.34,35,13,338,77,43,55.84,1,0
+GSE304103,contrast_GSE304103_exp_GSE304103_01_cond_exp_GSE304103_01_propylene_glycol_butyl_ether__pgbe__5000_0uM_168_0h_pgbe_1w_vs_cond_exp_GSE304103_01_control_vehicle_pgbe_1w_168_0h,Propylene glycol butyl ether (PGBE),Unlabeled,4635,40,6,15.0,5,3,336,24,2,8.33,2,0
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13,Exenatide,Unlabeled,5007,982,500,50.92,125,82,348,104,51,49.04,8,7
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13,Fentanyl,Positive,5003,992,505,50.91,88,43,348,81,40,49.38,7,4
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcf13_hcf13_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcf13_hcf13,Liraglutide,Unlabeled,5003,1088,596,54.78,107,72,348,100,49,49.0,7,5
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7,Exenatide,Unlabeled,5001,462,227,49.13,51,26,347,93,39,41.94,5,4
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7,Fentanyl,Positive,5002,999,533,53.35,75,39,347,126,72,57.14,7,4
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcm7_hcm7_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm7_hcm7,Liraglutide,Unlabeled,4999,569,161,28.3,89,39,348,79,42,53.16,8,5
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_exenatide_0_00015uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3,Exenatide,Unlabeled,4979,342,167,48.83,20,6,347,55,35,63.64,1,1
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_fentanyl_0_003uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3,Fentanyl,Positive,4974,847,378,44.63,59,30,347,128,79,61.72,5,1
+GSE315127,contrast_GSE315127_exp_GSE315127_01_cond_exp_GSE315127_01_liraglutide_0_05uM_day_90_hcm3_hcm3_vs_cond_exp_GSE315127_01_control_vehicle_day_90_hcm3_hcm3,Liraglutide,Unlabeled,4982,754,328,43.5,62,24,346,67,26,38.81,3,0
+GSE316010,contrast_pseudobulk_study_exp_sc_pseudobulk_cond_exp_GSE316010_01_mn_250uM_vs_cond_exp_GSE316010_01_control,Manganese,Positive,5004,626,311,49.68,34,23,348,105,71,67.62,5,5
+GSE324518,contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_cholesterol_10_0ug_mL_vs_cond_exp_GSE324518_01_control,Cholesterol,Unlabeled,4370,570,261,45.79,73,31,328,57,21,36.84,3,1
+GSE324518,contrast_GSE324518_exp_GSE324518_01_cond_exp_GSE324518_01_semaglutide_0_1uM_vs_cond_exp_GSE324518_01_control,Semaglutide,Unlabeled,4355,211,51,24.17,8,1,329,14,10,71.43,0,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_wt83_c6_vs_cond_exp_GSE335920_01_control_vehicle_day_45_wt83_c6,Acetaminophen,Negative,4406,632,344,54.43,76,36,327,50,32,64.0,3,3
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_wt83_c6_vs_cond_exp_GSE335920_01_control_vehicle_day_45_wt83_c6,Acetaminophen,Negative,4437,242,97,40.08,15,3,328,49,23,46.94,1,1
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_wt83_c6_vs_cond_exp_GSE335920_01_control_vehicle_day_45_wt83_c6,Acetaminophen,Negative,4409,315,81,25.71,17,4,327,58,27,46.55,1,1
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_ag28057__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28057__b,Acetaminophen,Negative,4486,1181,749,63.42,147,104,329,134,97,72.39,9,8
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_ag28057__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28057__b,Acetaminophen,Negative,4491,352,185,52.56,27,6,329,31,22,70.97,0,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_ag28057__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28057__b,Acetaminophen,Negative,4493,968,535,55.27,110,61,329,98,62,63.27,8,6
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_ag28049__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28049__b,Acetaminophen,Negative,4467,480,242,50.42,95,62,330,44,23,52.27,4,3
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_ag28049__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28049__b,Acetaminophen,Negative,4475,317,94,29.65,9,3,330,76,35,46.05,2,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_ag28049__b_vs_cond_exp_GSE335920_01_control_vehicle_day_45_ag28049__b,Acetaminophen,Negative,4461,202,115,56.93,11,6,330,13,8,61.54,1,1
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_td55_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td55,Acetaminophen,Negative,4470,682,357,52.35,31,7,328,72,41,56.94,5,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_td55_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td55,Acetaminophen,Negative,4462,436,175,40.14,57,26,328,45,23,51.11,2,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_td55_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td55,Acetaminophen,Negative,4466,477,289,60.59,33,9,329,56,41,73.21,0,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_td63_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td63,Acetaminophen,Negative,4563,30,1,3.33,1,0,330,15,7,46.67,0,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_td63_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td63,Acetaminophen,Negative,4587,475,236,49.68,54,27,331,40,26,65.0,2,2
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_td63_vs_cond_exp_GSE335920_01_control_vehicle_day_45_td63,Acetaminophen,Negative,4578,711,374,52.6,52,23,331,49,37,75.51,2,1
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_100_0uM_gm23476__c_vs_cond_exp_GSE335920_01_control_vehicle_day_45_gm23476__c,Acetaminophen,Negative,4447,500,271,54.2,34,15,328,86,49,56.98,5,3
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_25_0uM_gm23476__c_vs_cond_exp_GSE335920_01_control_vehicle_day_45_gm23476__c,Acetaminophen,Negative,4448,198,105,53.03,12,3,329,19,6,31.58,0,0
+GSE335920,contrast_GSE335920_exp_GSE335920_01_cond_exp_GSE335920_01_acetaminophen_50_0uM_gm23476__c_vs_cond_exp_GSE335920_01_control_vehicle_day_45_gm23476__c,Acetaminophen,Negative,4453,464,208,44.83,97,57,328,53,33,62.26,5,5
+GSE348515,contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_0_06uM_vs_cond_exp_GSE348515_01_control,Rotenone,Positive,5011,54,15,27.78,1,0,347,28,5,17.86,0,0
+GSE348515,contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_0_25uM_vs_cond_exp_GSE348515_01_control,Rotenone,Positive,5012,133,38,28.57,4,2,347,21,10,47.62,0,0
+GSE348515,contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_0_5uM_vs_cond_exp_GSE348515_01_control,Rotenone,Positive,5008,340,149,43.82,32,12,347,44,13,29.55,2,0
+GSE348515,contrast_GSE348515_exp_GSE348515_01_cond_exp_GSE348515_01_rotenone_1_0uM_vs_cond_exp_GSE348515_01_control,Rotenone,Positive,5011,488,215,44.06,83,41,347,72,35,48.61,9,5
+GSE63935,rel_cond_exp_GSE63935_01_cyclopamine_5.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Cyclopamine,Positive,5034,321,177,55.14,5,0,348,100,47,47.0,4,1
+GSE63935,rel_cond_exp_GSE63935_01_cyclopamine_5.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Cyclopamine,Positive,5034,57,17,29.82,0,0,348,39,9,23.08,1,0
+GSE63935,rel_cond_exp_GSE63935_01_arabinose_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Arabinose,Negative,5034,148,67,45.27,0,0,348,26,11,42.31,0,0
+GSE63935,rel_cond_exp_GSE63935_01_arabinose_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Arabinose,Negative,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_pd0325901_2.5uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,PD0325901,Unlabeled,5034,153,98,64.05,5,2,348,21,12,57.14,0,0
+GSE63935,rel_cond_exp_GSE63935_01_pd0325901_2.5uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,PD0325901,Unlabeled,5034,62,24,38.71,2,0,348,5,4,80.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_gbr_12909_1.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,GBR 12909,Unlabeled,5034,85,37,43.53,0,0,348,32,23,71.88,0,0
+GSE63935,rel_cond_exp_GSE63935_01_gbr_12909_1.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,GBR 12909,Unlabeled,5034,24,11,45.83,0,0,348,10,5,50.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_l_741_626_0.2uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,"L-741,626",Unlabeled,5034,174,89,51.15,4,0,348,31,20,64.52,2,1
+GSE63935,rel_cond_exp_GSE63935_01_l_741_626_0.2uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,"L-741,626",Unlabeled,5034,59,26,44.07,2,1,348,19,7,36.84,1,1
+GSE63935,rel_cond_exp_GSE63935_01_ouabain_500.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Ouabain,Unlabeled,5034,195,63,32.31,32,12,348,31,14,45.16,2,1
+GSE63935,rel_cond_exp_GSE63935_01_ouabain_500.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Ouabain,Unlabeled,5034,145,51,35.17,24,11,348,40,16,40.0,2,1
+GSE63935,rel_cond_exp_GSE63935_01_lactose_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Lactose,Negative,5034,164,115,70.12,0,0,348,23,14,60.87,0,0
+GSE63935,rel_cond_exp_GSE63935_01_lactose_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Lactose,Negative,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_maltose_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Maltose,Negative,5034,181,116,64.09,2,0,348,38,21,55.26,0,0
+GSE63935,rel_cond_exp_GSE63935_01_maltose_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Maltose,Negative,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_oleic_acid_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Oleic acid,Negative,5034,108,71,65.74,1,0,348,57,24,42.11,0,0
+GSE63935,rel_cond_exp_GSE63935_01_oleic_acid_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Oleic acid,Negative,5034,0,0,,0,0,348,2,2,100.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_acetaminophen_10.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Acetaminophen,Negative,5034,206,134,65.05,0,0,348,29,20,68.97,1,0
+GSE63935,rel_cond_exp_GSE63935_01_acetaminophen_10.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Acetaminophen,Negative,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_ibuprofen_20.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Ibuprofen,Negative,5034,157,104,66.24,1,0,348,22,15,68.18,1,0
+GSE63935,rel_cond_exp_GSE63935_01_ibuprofen_20.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Ibuprofen,Negative,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_glycerol_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Glycerol,Negative,5034,383,172,44.91,9,3,348,44,32,72.73,2,0
+GSE63935,rel_cond_exp_GSE63935_01_glycerol_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Glycerol,Negative,5034,2,1,50.0,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_glucosamine_0.4ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Glucosamine,Negative,5034,238,136,57.14,3,1,348,34,21,61.76,1,1
+GSE63935,rel_cond_exp_GSE63935_01_glucosamine_0.4ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Glucosamine,Negative,5034,21,3,14.29,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_aspirin_20.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Aspirin,Negative,5034,147,111,75.51,2,2,348,30,20,66.67,1,0
+GSE63935,rel_cond_exp_GSE63935_01_aspirin_20.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Aspirin,Negative,5028,46,30,65.22,0,0,347,19,12,63.16,0,0
+GSE63935,rel_cond_exp_GSE63935_01_ficoll_400_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Ficoll 400,Negative,5034,226,172,76.11,1,0,348,24,16,66.67,1,0
+GSE63935,rel_cond_exp_GSE63935_01_ficoll_400_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Ficoll 400,Negative,5034,2,0,0.0,0,0,348,3,1,33.33,0,0
+GSE63935,rel_cond_exp_GSE63935_01_naproxen_sodium_30.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Naproxen sodium,Negative,5034,216,152,70.37,0,0,348,30,16,53.33,0,0
+GSE63935,rel_cond_exp_GSE63935_01_naproxen_sodium_30.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Naproxen sodium,Negative,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_resveratrol_20.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Resveratrol,Negative,5034,58,12,20.69,0,0,348,41,21,51.22,1,1
+GSE63935,rel_cond_exp_GSE63935_01_resveratrol_20.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Resveratrol,Negative,5009,94,33,35.11,13,3,348,25,10,40.0,1,0
+GSE63935,rel_cond_exp_GSE63935_01_cefepime_20.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Cefepime,Negative,5034,140,63,45.0,1,0,348,24,16,66.67,1,0
+GSE63935,rel_cond_exp_GSE63935_01_cefepime_20.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Cefepime,Negative,5034,3,0,0.0,0,0,348,3,0,0.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_glycogen_20.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Glycogen,Negative,5034,303,193,63.7,1,1,348,33,11,33.33,0,0
+GSE63935,rel_cond_exp_GSE63935_01_glycogen_20.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Glycogen,Negative,5034,16,9,56.25,0,0,348,13,8,61.54,0,0
+GSE63935,rel_cond_exp_GSE63935_01_amoxicillin_5.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Amoxicillin,Ambiguous,5034,206,121,58.74,1,0,348,28,19,67.86,1,1
+GSE63935,rel_cond_exp_GSE63935_01_amoxicillin_5.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Amoxicillin,Ambiguous,5034,130,33,25.38,21,5,348,12,4,33.33,1,0
+GSE63935,rel_cond_exp_GSE63935_01_meropenem_5.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Meropenem,Negative,5034,141,95,67.38,2,0,348,35,18,51.43,1,0
+GSE63935,rel_cond_exp_GSE63935_01_meropenem_5.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Meropenem,Negative,5034,6,5,83.33,0,0,348,1,1,100.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_doxycycline_0.5ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Doxycycline,Negative,5034,249,156,62.65,2,1,348,29,22,75.86,0,0
+GSE63935,rel_cond_exp_GSE63935_01_doxycycline_0.5ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Doxycycline,Negative,5034,21,8,38.1,2,0,348,2,1,50.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_carbenicillin_10.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Carbenicillin,Negative,5034,266,157,59.02,2,0,348,29,17,58.62,0,0
+GSE63935,rel_cond_exp_GSE63935_01_carbenicillin_10.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Carbenicillin,Negative,5034,55,21,38.18,0,0,348,21,13,61.9,0,0
+GSE63935,rel_cond_exp_GSE63935_01_tamoxifen_0.01ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Tamoxifen,Ambiguous,5034,171,124,72.51,0,0,348,27,18,66.67,1,0
+GSE63935,rel_cond_exp_GSE63935_01_tamoxifen_0.01ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Tamoxifen,Ambiguous,5034,0,0,,0,0,348,3,2,66.67,0,0
+GSE63935,rel_cond_exp_GSE63935_01_4_hydroxy_tamoxifen_0.01ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,4-hydroxy-tamoxifen,Negative,5034,337,155,45.99,19,6,348,50,34,68.0,4,3
+GSE63935,rel_cond_exp_GSE63935_01_4_hydroxy_tamoxifen_0.01ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,4-hydroxy-tamoxifen,Negative,5034,20,4,20.0,0,0,348,11,3,27.27,0,0
+GSE63935,rel_cond_exp_GSE63935_01___estradiol_0.01ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,β-Estradiol,Ambiguous,5034,148,89,60.14,0,0,348,21,16,76.19,0,0
+GSE63935,rel_cond_exp_GSE63935_01___estradiol_0.01ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,β-Estradiol,Ambiguous,5034,5,1,20.0,0,0,348,5,2,40.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_glyphosate_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Glyphosate,Ambiguous,5034,247,164,66.4,0,0,348,21,14,66.67,0,0
+GSE63935,rel_cond_exp_GSE63935_01_glyphosate_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Glyphosate,Ambiguous,5034,55,17,30.91,9,6,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_saccharin_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Saccharin,Negative,5034,227,157,69.16,0,0,348,33,18,54.55,0,0
+GSE63935,rel_cond_exp_GSE63935_01_saccharin_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Saccharin,Negative,5034,112,49,43.75,27,12,348,5,1,20.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_sorbitol_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Sorbitol,Negative,5034,184,130,70.65,1,0,348,34,19,55.88,1,0
+GSE63935,rel_cond_exp_GSE63935_01_sorbitol_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Sorbitol,Negative,5034,117,38,32.48,30,12,348,20,2,10.0,3,0
+GSE63935,rel_cond_exp_GSE63935_01_sucrose_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Sucrose,Negative,5034,155,105,67.74,1,0,348,26,21,80.77,0,0
+GSE63935,rel_cond_exp_GSE63935_01_sucrose_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Sucrose,Negative,5034,100,34,34.0,40,16,348,34,7,20.59,4,2
+GSE63935,rel_cond_exp_GSE63935_01_fructose_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Fructose,Ambiguous,5034,191,127,66.49,1,0,348,23,9,39.13,0,0
+GSE63935,rel_cond_exp_GSE63935_01_fructose_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Fructose,Ambiguous,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_pvp__polyvinylpyrrolidone__100.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,PVP (polyvinylpyrrolidone),Negative,5034,216,148,68.52,3,0,348,24,16,66.67,0,0
+GSE63935,rel_cond_exp_GSE63935_01_pvp__polyvinylpyrrolidone__100.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,PVP (polyvinylpyrrolidone),Negative,5034,12,1,8.33,2,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_peg_3350_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,PEG 3350,Negative,5034,220,136,61.82,1,1,348,32,16,50.0,1,0
+GSE63935,rel_cond_exp_GSE63935_01_peg_3350_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,PEG 3350,Negative,5034,3,2,66.67,0,0,348,1,1,100.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_benzene_50.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Benzene,Positive,5034,203,131,64.53,2,0,348,23,11,47.83,0,0
+GSE63935,rel_cond_exp_GSE63935_01_benzene_50.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Benzene,Positive,5034,0,0,,0,0,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_pd166866_2.5uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,PD166866,Positive,5034,417,231,55.4,10,6,348,55,29,52.73,1,1
+GSE63935,rel_cond_exp_GSE63935_01_pd166866_2.5uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,PD166866,Positive,5034,837,418,49.94,44,18,348,77,50,64.94,1,1
+GSE63935,rel_cond_exp_GSE63935_01_cytarabine__ara_c__5.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Cytarabine (Ara-C),Positive,5026,23,6,26.09,12,4,348,5,4,80.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_dioxin_0.003uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Dioxin,Positive,5034,963,500,51.92,40,12,348,90,45,50.0,6,2
+GSE63935,rel_cond_exp_GSE63935_01_dioxin_0.003uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Dioxin,Positive,5034,86,23,26.74,30,12,348,33,8,24.24,2,1
+GSE63935,rel_cond_exp_GSE63935_01_arsenic_5.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Arsenic,Positive,5034,392,183,46.68,133,84,348,37,21,56.76,6,5
+GSE63935,rel_cond_exp_GSE63935_01_cadmium_50.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Cadmium,Positive,5027,595,248,41.68,126,62,348,63,38,60.32,7,5
+GSE63935,rel_cond_exp_GSE63935_01_cadmium_50.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Cadmium,Positive,5034,213,96,45.07,67,39,348,57,21,36.84,6,4
+GSE63935,rel_cond_exp_GSE63935_01_5_fluorouracil_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,5-Fluorouracil,Positive,5034,208,126,60.58,0,0,348,39,20,51.28,2,1
+GSE63935,rel_cond_exp_GSE63935_01_5_fluorouracil_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,5-Fluorouracil,Positive,5034,98,58,59.18,0,0,348,4,2,50.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_busulfan_50.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Busulfan,Positive,5034,128,70,54.69,6,0,348,13,7,53.85,0,0
+GSE63935,rel_cond_exp_GSE63935_01_busulfan_50.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Busulfan,Positive,5034,100,75,75.0,4,3,348,15,5,33.33,0,0
+GSE63935,rel_cond_exp_GSE63935_01_retinoic_acid__all_trans__1.7uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Retinoic acid (all-trans),Positive,5034,0,0,,0,0,348,18,11,61.11,3,1
+GSE63935,rel_cond_exp_GSE63935_01_retinoic_acid__all_trans__1.7uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Retinoic acid (all-trans),Positive,5026,204,57,27.94,23,7,346,11,7,63.64,0,0
+GSE63935,rel_cond_exp_GSE63935_01_thalidomide_0.1ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Thalidomide,Positive,5034,204,128,62.75,0,0,348,33,25,75.76,0,0
+GSE63935,rel_cond_exp_GSE63935_01_thalidomide_0.1ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Thalidomide,Positive,5034,35,19,54.29,0,0,348,1,1,100.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_amiodarone_1.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Amiodarone,Positive,5034,227,166,73.13,1,0,348,46,26,56.52,2,1
+GSE63935,rel_cond_exp_GSE63935_01_amiodarone_1.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Amiodarone,Positive,5034,12,0,0.0,0,0,348,1,0,0.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_bioallethrin_0.01uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Bioallethrin,Ambiguous,5034,196,139,70.92,0,0,348,26,19,73.08,0,0
+GSE63935,rel_cond_exp_GSE63935_01_bioallethrin_0.01uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Bioallethrin,Ambiguous,5034,50,12,24.0,26,10,348,25,3,12.0,2,0
+GSE63935,rel_cond_exp_GSE63935_01_carbamazepine_10.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Carbamazepine,Positive,5034,196,128,65.31,4,1,348,30,14,46.67,0,0
+GSE63935,rel_cond_exp_GSE63935_01_carbamazepine_10.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Carbamazepine,Positive,5034,3,2,66.67,0,0,348,4,0,0.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_isotretinoin_0.5ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Isotretinoin,Positive,5034,12,4,33.33,0,0,348,42,15,35.71,2,0
+GSE63935,rel_cond_exp_GSE63935_01_isotretinoin_0.5ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Isotretinoin,Positive,5034,36,10,27.78,4,1,348,4,1,25.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_lead_acetate_30.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Lead acetate,Positive,5034,212,142,66.98,0,0,348,25,13,52.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_lead_acetate_30.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Lead acetate,Positive,5034,18,4,22.22,1,0,348,6,3,50.0,1,0
+GSE63935,rel_cond_exp_GSE63935_01_bisindolylmaleimide_i_4.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Bisindolylmaleimide I,Positive,5034,199,149,74.87,1,0,348,30,19,63.33,1,1
+GSE63935,rel_cond_exp_GSE63935_01_bisindolylmaleimide_i_4.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Bisindolylmaleimide I,Positive,5034,36,27,75.0,0,0,348,19,13,68.42,0,0
+GSE63935,rel_cond_exp_GSE63935_01_k252a_0.03uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,K252a,Positive,5034,369,202,54.74,7,2,348,35,17,48.57,0,0
+GSE63935,rel_cond_exp_GSE63935_01_k252a_0.03uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,K252a,Positive,5034,34,10,29.41,0,0,348,33,19,57.58,0,0
+GSE63935,rel_cond_exp_GSE63935_01_okadaic_acid_0.003uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Okadaic acid,Positive,5034,964,469,48.65,27,10,348,120,69,57.5,1,1
+GSE63935,rel_cond_exp_GSE63935_01_okadaic_acid_0.003uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Okadaic acid,Positive,5034,506,152,30.04,49,17,348,77,42,54.55,2,0
+GSE63935,rel_cond_exp_GSE63935_01_u0126_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,U0126,Positive,5034,188,139,73.94,0,0,348,20,10,50.0,1,0
+GSE63935,rel_cond_exp_GSE63935_01_u0126_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,U0126,Positive,5034,33,3,9.09,1,0,348,6,4,66.67,0,0
+GSE63935,rel_cond_exp_GSE63935_01_vincristine_0.001uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Vincristine,Positive,5034,167,130,77.84,1,0,348,32,22,68.75,1,0
+GSE63935,rel_cond_exp_GSE63935_01_vincristine_0.001uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Vincristine,Positive,5034,13,10,76.92,0,0,348,1,1,100.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_2_imidazolidinethione_500.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,2-Imidazolidinethione,Positive,5034,219,134,61.19,7,3,348,25,14,56.0,1,0
+GSE63935,rel_cond_exp_GSE63935_01_2_imidazolidinethione_500.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,2-Imidazolidinethione,Positive,5034,0,0,,0,0,348,1,0,0.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_dexamethasone_100.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Dexamethasone,Positive,5034,182,117,64.29,0,0,348,22,12,54.55,0,0
+GSE63935,rel_cond_exp_GSE63935_01_dexamethasone_100.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Dexamethasone,Positive,5034,87,32,36.78,0,0,348,28,18,64.29,0,0
+GSE63935,rel_cond_exp_GSE63935_01_diazinon_10.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Diazinon,Positive,5034,209,140,66.99,2,0,348,21,18,85.71,1,1
+GSE63935,rel_cond_exp_GSE63935_01_diazinon_10.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Diazinon,Positive,5034,7,3,42.86,0,0,348,13,6,46.15,0,0
+GSE63935,rel_cond_exp_GSE63935_01_gdc_0449_0.05uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,GDC-0449,Positive,5034,163,116,71.17,2,0,348,26,21,80.77,0,0
+GSE63935,rel_cond_exp_GSE63935_01_gdc_0449_0.05uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,GDC-0449,Positive,5034,25,8,32.0,0,0,348,21,15,71.43,0,0
+GSE63935,rel_cond_exp_GSE63935_01_amprolium_1500.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Amprolium,Positive,5034,225,156,69.33,0,0,348,32,19,59.38,1,0
+GSE63935,rel_cond_exp_GSE63935_01_amprolium_1500.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Amprolium,Positive,5034,13,10,76.92,0,0,348,1,1,100.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_bmaa_1000.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,BMAA,Positive,5034,157,84,53.5,0,0,348,32,19,59.38,1,0
+GSE63935,rel_cond_exp_GSE63935_01_bmaa_1000.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,BMAA,Positive,5034,38,17,44.74,0,0,348,2,1,50.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_lde225_1.5uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,LDE225,Positive,5034,263,93,35.36,13,1,348,41,27,65.85,2,2
+GSE63935,rel_cond_exp_GSE63935_01_lde225_1.5uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,LDE225,Positive,5034,209,102,48.8,78,54,348,38,21,55.26,5,4
+GSE63935,rel_cond_exp_GSE63935_01_hydroxyurea_250.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Hydroxyurea,Positive,5034,80,42,52.5,0,0,348,27,14,51.85,1,0
+GSE63935,rel_cond_exp_GSE63935_01_hydroxyurea_250.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Hydroxyurea,Positive,5034,109,55,50.46,1,0,348,23,3,13.04,0,0
+GSE63935,rel_cond_exp_GSE63935_01_maneb_60.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Maneb,Positive,5034,186,117,62.9,0,0,348,32,13,40.62,1,0
+GSE63935,rel_cond_exp_GSE63935_01_maneb_60.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Maneb,Positive,5034,277,106,38.27,45,20,348,62,17,27.42,2,2
+GSE63935,rel_cond_exp_GSE63935_01_monosodium_glutamate_150.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Monosodium glutamate,Positive,5034,242,125,51.65,3,1,348,44,22,50.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_monosodium_glutamate_150.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Monosodium glutamate,Positive,5034,46,17,36.96,1,0,348,2,0,0.0,0,0
+GSE63935,rel_cond_exp_GSE63935_01_permethrin_2.5uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Permethrin,Positive,5034,187,118,63.1,3,0,348,34,16,47.06,1,0
+GSE63935,rel_cond_exp_GSE63935_01_permethrin_2.5uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Permethrin,Positive,5034,172,39,22.67,22,10,348,13,2,15.38,2,0
+GSE63935,rel_cond_exp_GSE63935_01_l_phenylalanine_1000.0uM_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,L-phenylalanine,Ambiguous,5034,191,140,73.3,0,0,348,24,8,33.33,0,0
+GSE63935,rel_cond_exp_GSE63935_01_l_phenylalanine_1000.0uM_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,L-phenylalanine,Ambiguous,5034,48,1,2.08,4,1,348,0,0,,0,0
+GSE63935,rel_cond_exp_GSE63935_01_propylthiouracil_25.0ug/mL_day_16_vs_cond_exp_GSE63935_01_control_untreated_day_16,Propylthiouracil,Positive,5034,172,132,76.74,0,0,348,30,16,53.33,1,1
+GSE63935,rel_cond_exp_GSE63935_01_propylthiouracil_25.0ug/mL_day_21_vs_cond_exp_GSE63935_01_control_untreated_day_21,Propylthiouracil,Positive,5034,42,17,40.48,20,9,348,80,23,28.75,6,4

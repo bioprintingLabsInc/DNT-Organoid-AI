@@ -64,3 +64,14 @@
   - **`ipsc_line_b` (`4v4`):** `63,140` evaluated genes, **`6,373` significant DEGs (`FDR < 0.05`)** (`2,907` up, `3,466` down; `4,227` at `FDR < 0.01`), `1,503` significant GO BP pathways (`4,973` evaluated), `136` significant KEGG pathways (`347` evaluated), `THBS1` `log2FC = -2.957` (`FDR = 2.86e-6`). Independent standalone `DESeq2` reproduction: `r(log2FC) = 1.000000`, `max |diff| = 5.00e-9`.
 - **Updated Cohort Totals (Pending Research-Team Approval for `Stages 9–12`):**
   - **26** active datasets (`242` accepted comparisons: `48` `ACCEPT` + `194` `ACCEPT_WITH_LIMITATIONS`), **112** unique active chemicals (`756` unique active GSMs; `0` GSMs lost across `2,544` master GSMs), and **31** excluded/pending comparisons (`19` mixtures, `10` `GSE166297` `EXPLORATORY_ONLY`, `2` `GSE63935` `NEEDS_REVIEW`).
+
+---
+
+## 5. Task 2 — Statistical Threshold Validation (`FDR < 0.05` vs. `FDR < 0.01`, 2026-12-23)
+
+- **Scope:** All `242` accepted comparisons (`26` datasets, `112` chemicals, `756` unique active GSMs); `31` excluded/pending comparisons excluded.
+- **Key Findings ([TASK_2_FDR_SENSITIVITY_REPORT.md](file:///C:/Projects/DNT-Organoid-AI/docs/results/scientific_audit/task2_fdr_sensitivity/TASK_2_FDR_SENSITIVITY_REPORT.md)):**
+  - Total DEGs: `300,286` (`FDR < 0.05`) vs `180,818` (`FDR < 0.01`, `60.22%` retained, `100%` strict subset); median DEGs/comparison drops from `140.5` to `17.0`; zero-DEG comparisons double (`7 -> 15`, including `4` DNT-positive comparisons).
+  - Recurrent genes across `>= 10` distinct DNT-positive chemicals drop from `1,150` (`0.05`) to `23` (`0.01`); at `>= 15` chemicals, `349 -> 0`.
+  - Pathway hits (full ranked GSEA preserved): GO BP `95,402 -> 50,289` (`52.71%`; brain-dev `8,665 -> 4,724`); KEGG `11,583 -> 6,595` (`56.94%`; brain-dev `546 -> 335`).
+- **Recommendation:** **Use both thresholds for different purposes** — retain `FDR < 0.05` for primary discovery and ML feature engineering, and apply `FDR < 0.01` as a Tier-1 high-stringency biomarker prioritization filter.

@@ -1,0 +1,113 @@
+compound_name,dnt_label,datasets,comparisons,total_sig_005,total_sig_001,max_sig_005,max_sig_001,zero_at_005,zero_at_001,lost_all_sig_at_001,retained_pct
+"2,6-Di-tert-butylphenol (DTBP)",Unlabeled,1,1,55,32,55,32,0,0,0,58.18
+2-Butoxypropanoic acid (2BPA),Unlabeled,1,6,15566,11524,5723,4494,0,0,0,74.03
+2-Imidazolidinethione,Positive,1,2,430,23,409,19,0,0,0,5.35
+4-hydroxy-tamoxifen,Negative,1,2,100,27,83,15,0,0,0,27.0
+5-Fluorouracil,Positive,1,2,90,18,80,10,0,0,0,20.0
+Acetaminophen,Negative,2,20,58667,34085,7663,5710,1,2,1,58.1
+Acetamiprid (ACE),Ambiguous,1,1,38,16,38,16,0,0,0,42.11
+Amiodarone,Positive,1,2,269,34,247,20,0,0,0,12.64
+Amoxicillin,Ambiguous,1,2,153,23,146,22,0,0,0,15.03
+Amprolium,Positive,1,2,320,28,307,16,0,0,0,8.75
+Antioxidant 168 (AO168),Unlabeled,1,1,96,65,96,65,0,0,0,67.71
+Antioxidant 2246 (AO2246),Positive,1,1,68,36,68,36,0,0,0,52.94
+Arabinose,Negative,1,2,379,23,360,16,0,0,0,6.07
+Arsenic,Positive,1,1,2085,293,2085,293,0,0,0,14.05
+Aspirin,Negative,1,2,36,21,20,15,0,0,0,58.33
+BHT-CHO,Unlabeled,1,1,10,4,10,4,0,0,0,40.0
+BHT-COOH,Unlabeled,1,1,18,12,18,12,0,0,0,66.67
+BHT-quinol,Unlabeled,1,1,46,17,46,17,0,0,0,36.96
+BHT-quinone (BHT-Q),Unlabeled,1,1,5,1,5,1,0,0,0,20.0
+BMAA,Positive,1,2,126,22,114,11,0,0,0,17.46
+Benzene,Positive,1,2,291,23,280,14,0,0,0,7.9
+Bioallethrin,Ambiguous,1,2,228,28,211,15,0,0,0,12.28
+Bisindolylmaleimide I,Positive,1,2,264,20,252,10,0,0,0,7.58
+Bisphenol A,Positive,1,6,3081,7,2743,7,3,5,2,0.23
+Busulfan,Positive,1,2,217,22,204,11,0,0,0,10.14
+Butylated hydroxyanisole (BHA),Positive,1,1,4,3,4,3,0,0,0,75.0
+Butylated hydroxytoluene (BHT),Ambiguous,1,1,2,1,2,1,0,0,0,50.0
+CHIR99021,Unlabeled,1,1,1094,539,1094,539,0,0,0,49.27
+Cadmium,Positive,1,2,14490,8107,8526,5712,0,0,0,55.95
+Carbamazepine,Positive,1,2,157,30,137,18,0,0,0,19.11
+Carbenicillin,Negative,1,2,237,31,215,20,0,0,0,13.08
+Cefepime,Negative,1,2,434,25,414,17,0,0,0,5.76
+Cholesterol,Unlabeled,1,1,1,0,1,0,0,1,1,0.0
+Cocaine,Positive,1,1,1968,1075,1968,1075,0,0,0,54.62
+Cyclopamine,Positive,1,2,871,100,847,78,0,0,0,11.48
+Cycloxaprid (CYC),Ambiguous,1,1,226,146,226,146,0,0,0,64.6
+Cytarabine (Ara-C),Positive,1,1,87,8,87,8,0,0,0,9.2
+"DEAB (N,N-diethylaminobenzaldehyde)",Positive,2,2,632,337,429,224,0,0,0,53.32
+DG,Unlabeled,1,1,18,10,18,10,0,0,0,55.56
+Dexamethasone,Positive,2,4,1558,329,953,234,0,0,0,21.12
+Diazinon,Positive,1,2,49,10,32,8,0,0,0,20.41
+Diethyl phthalate (DEP),Ambiguous,1,1,3200,2107,3200,2107,0,0,0,65.84
+Dioxin,Positive,1,2,1211,152,1180,125,0,0,0,12.55
+Dipentyl phthalate (DPP),Ambiguous,1,1,4541,3197,4541,3197,0,0,0,70.4
+Dipropyl phthalate (DPrP),Unlabeled,1,1,4128,2953,4128,2953,0,0,0,71.54
+Dolutegravir,Ambiguous,1,1,500,266,500,266,0,0,0,53.2
+Dopamine,Unlabeled,2,3,897,460,687,338,0,0,0,51.28
+Doxycycline,Negative,1,2,158,14,147,9,0,0,0,8.86
+Exenatide,Unlabeled,1,3,14754,11273,5971,4706,0,0,0,76.41
+Fentanyl,Positive,1,3,12966,9772,5725,4433,0,0,0,75.37
+Ficoll 400,Negative,1,2,75,27,58,16,0,0,0,36.0
+Fructose,Ambiguous,1,2,490,15,482,9,0,0,0,3.06
+GBR 12909,Unlabeled,1,2,488,28,475,18,0,0,0,5.74
+GDC-0449,Positive,1,2,106,16,96,10,0,0,0,15.09
+Glucosamine,Negative,1,2,778,55,763,40,0,0,0,7.07
+Glycerol,Negative,1,2,547,54,524,31,0,0,0,9.87
+Glycogen,Negative,1,2,414,52,395,35,0,0,0,12.56
+Glyphosate,Ambiguous,1,2,56,19,35,14,0,0,0,33.93
+Hydroxyurea,Positive,1,2,98,2,94,2,0,1,1,2.04
+Ibuprofen,Negative,1,2,596,16,591,12,0,0,0,2.68
+Imidacloprid (IMI),Ambiguous,1,1,41,13,41,13,0,0,0,31.71
+Imidaclothiz (IMZ),Ambiguous,1,1,335,216,335,216,0,0,0,64.48
+Isotretinoin,Positive,1,2,290,30,275,27,0,0,0,10.34
+K252a,Positive,1,2,1159,45,1138,29,0,0,0,3.88
+"L-741,626",Unlabeled,1,2,157,14,143,14,0,1,1,8.92
+L-ascorbic acid (Vitamin C),Negative,1,4,1348,262,1063,255,1,1,0,19.44
+L-phenylalanine,Ambiguous,1,2,68,27,59,19,0,0,0,39.71
+LDE225,Positive,1,2,1497,42,1485,32,0,0,0,2.81
+Lactose,Negative,1,2,221,23,218,20,0,0,0,10.41
+Lead acetate,Positive,1,2,153,27,142,16,0,0,0,17.65
+Liraglutide,Unlabeled,1,3,17981,14462,8888,7582,0,0,0,80.43
+Maltose,Negative,1,2,274,17,267,15,0,0,0,6.2
+Maneb,Positive,1,2,500,23,490,14,0,0,0,4.6
+Manganese,Positive,1,1,88,15,88,15,0,0,0,17.05
+Meropenem,Negative,1,2,80,22,65,15,0,0,0,27.5
+Methadone,Positive,1,2,16518,12288,10145,8061,0,0,0,74.39
+Methamphetamine,Positive,1,1,3,1,3,1,0,0,0,33.33
+Methotrexate,Positive,1,2,10263,7804,8596,6835,0,0,0,76.04
+Monosodium glutamate,Positive,1,2,908,36,885,21,0,0,0,3.96
+Montelukast,Ambiguous,2,2,293,179,196,113,0,0,0,61.09
+Naproxen sodium,Negative,1,2,28,20,16,13,0,0,0,71.43
+Okadaic acid,Positive,1,2,11372,5308,5851,2954,0,0,0,46.68
+Oleic acid,Negative,1,2,1114,29,1092,20,0,0,0,2.6
+Ouabain,Unlabeled,1,2,22248,18104,11507,9733,0,0,0,81.37
+PD0325901,Unlabeled,1,2,1546,271,1435,246,0,0,0,17.53
+PD166866,Positive,1,2,689,50,640,49,0,0,0,7.26
+PEG 3350,Negative,1,2,224,33,205,18,0,0,0,14.73
+PVP (polyvinylpyrrolidone),Negative,1,2,51,28,29,21,0,0,0,54.9
+Permethrin,Positive,1,2,303,12,301,10,0,0,0,3.96
+Propofol,Ambiguous,1,2,4220,2367,4214,2363,0,0,0,56.09
+Propylene glycol butyl ether (PGBE),Unlabeled,1,6,1034,650,696,430,0,0,0,62.86
+Propylthiouracil,Positive,1,2,102,9,84,8,0,0,0,8.82
+Resveratrol,Negative,1,2,28,14,20,7,0,0,0,50.0
+Retinoic acid (all-trans),Positive,1,2,769,103,599,89,0,0,0,13.39
+Rotenone,Positive,1,4,15773,10060,6480,4450,0,0,0,63.78
+Saccharin,Negative,1,2,164,40,144,23,0,0,0,24.39
+Semaglutide,Unlabeled,1,1,0,0,0,0,1,1,0,
+Sorbitol,Negative,1,2,58,30,41,16,0,0,0,51.72
+Sucrose,Negative,1,2,286,33,264,17,0,0,0,11.54
+Tamoxifen,Ambiguous,1,2,402,21,389,13,0,0,0,5.22
+Thalidomide,Positive,1,2,271,16,267,12,0,0,0,5.9
+Tri-n-butyl phosphate (TnBP),Unlabeled,1,1,16,8,16,8,0,0,0,50.0
+Triethyl phosphate (TEP),Unlabeled,1,1,13,9,13,9,0,0,0,69.23
+Triiodothyronine (T3),Unlabeled,1,4,6791,3628,6512,3529,0,0,0,53.42
+Triphenyl phosphate (TPHP),Ambiguous,1,1,50,28,50,28,0,0,0,56.0
+"Tris(1,3-dichloro-2-propyl) phosphate (TDCIPP)",Ambiguous,1,1,300,191,300,191,0,0,0,63.67
+Tris(2-chloroethyl) phosphate (TCEP),Ambiguous,1,1,53,24,53,24,0,0,0,45.28
+U0126,Positive,1,2,916,103,894,86,0,0,0,11.24
+Valproic Acid,Positive,6,10,27666,16393,9196,6590,1,2,1,59.25
+Vincristine,Positive,1,2,246,20,242,17,0,0,0,8.13
+tert-Butylhydroquinone (TBHQ),Unlabeled,1,1,2,0,2,0,0,1,1,0.0
+β-Estradiol,Ambiguous,1,2,905,37,882,22,0,0,0,4.09

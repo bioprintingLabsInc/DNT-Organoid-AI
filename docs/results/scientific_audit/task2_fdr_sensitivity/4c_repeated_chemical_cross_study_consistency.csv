@@ -1,0 +1,7 @@
+compound_name,dnt_label,n_datasets,datasets,union_005,shared_across_all_005,cross_study_jaccard_005,union_001,shared_across_all_001,cross_study_jaccard_001
+Acetaminophen,Negative,2,GSE335920;GSE63935,14660,284,0.0194,10966,5,0.0005
+"DEAB (N,N-diethylaminobenzaldehyde)",Positive,2,GSE232669;GSE241071,590,42,0.0712,316,21,0.0665
+Dexamethasone,Positive,2,GSE252522;GSE63935,1492,44,0.0295,323,3,0.0093
+Dopamine,Unlabeled,2,GSE234766;GSE234767,887,9,0.0101,455,5,0.011
+Montelukast,Ambiguous,2,GSE232669;GSE241071,282,11,0.039,174,5,0.0287
+Valproic Acid,Positive,6,GSE129241;GSE157676;GSE186814;GSE187006;GSE222509;GSE232218,14585,23,0.0016,10396,4,0.0004
