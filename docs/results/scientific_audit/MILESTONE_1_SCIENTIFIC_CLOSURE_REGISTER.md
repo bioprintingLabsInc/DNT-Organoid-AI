@@ -51,3 +51,16 @@
   - **240** eligible single-chemical comparisons (`46` `ACCEPT` + `194` `ACCEPT_WITH_LIMITATIONS`) across **111** unique chemicals and **25** datasets.
   - **32** excluded/pending comparisons in `DNT_Excluded_and_Pending_Datasets.xlsx` (`19` `EXCLUDE_FROM_SINGLE_CHEMICAL_POOLING`, `10` `EXPLORATORY_ONLY`, `2` `NEEDS_REVIEW`, `1` `GSE210682` `PENDING`).
   - **170** updated readable CSVs published to Google Drive `Scientific_Review` and [DNT_Active_Scientific_Review.xlsx](https://docs.google.com/spreadsheets/d/1LK1YdnZJ8KVRleSxbw2iauutszRvDu29/edit) updated in-place.
+
+---
+
+## 4. `GSE210682` (Methadone) Completion & Independent Validation (2026-12-23)
+
+- **Input & Quantification Provenance:**
+  - `14` samples (`GSM6435443`–`GSM6435456`), `63,140` genes (`Ensembl 112`), `STAR + featureCounts (-s 2, REVERSE_STRANDED)` completed in Colab; `GSE210682_counts.tsv` SHA-256 `49e73bb5c67f3ac7efd6225b40f2e79da78c2ecd258994f231a45bbcef21b941`.
+- **Downstream Execution (`BULK_RAW_COUNT_PIPELINE`, `R 4.4.3`, `Bioconductor 3.20`, `DESeq2 1.46.0`):**
+  - Run ID: `RUN_20261223_184040_GSE210682_673aeb13` (`overall_status: PASSED`, Stage 6A QC `PASS`, Stages 1–8D complete; Stage 8B `SKIPPED` as single-chemical dataset).
+  - **`ipsc_line_a` (`3v3`):** `63,140` evaluated genes, **`10,145` significant DEGs (`FDR < 0.05`)** (`4,771` up, `5,374` down; `8,061` at `FDR < 0.01`), `1,050` significant GO BP pathways (`4,963` evaluated), `88` significant KEGG pathways (`344` evaluated), `THBS1` `log2FC = -2.505` (`FDR = 4.71e-10`). Independent standalone `DESeq2` reproduction: `r(log2FC) = 1.000000`, `max |diff| = 1.26e-8`.
+  - **`ipsc_line_b` (`4v4`):** `63,140` evaluated genes, **`6,373` significant DEGs (`FDR < 0.05`)** (`2,907` up, `3,466` down; `4,227` at `FDR < 0.01`), `1,503` significant GO BP pathways (`4,973` evaluated), `136` significant KEGG pathways (`347` evaluated), `THBS1` `log2FC = -2.957` (`FDR = 2.86e-6`). Independent standalone `DESeq2` reproduction: `r(log2FC) = 1.000000`, `max |diff| = 5.00e-9`.
+- **Updated Cohort Totals (Pending Research-Team Approval for `Stages 9–12`):**
+  - **26** active datasets (`242` accepted comparisons: `48` `ACCEPT` + `194` `ACCEPT_WITH_LIMITATIONS`), **112** unique active chemicals (`756` unique active GSMs; `0` GSMs lost across `2,544` master GSMs), and **31** excluded/pending comparisons (`19` mixtures, `10` `GSE166297` `EXPLORATORY_ONLY`, `2` `GSE63935` `NEEDS_REVIEW`).

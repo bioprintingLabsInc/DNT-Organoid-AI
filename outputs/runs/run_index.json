@@ -489,6 +489,16 @@
       "overall_status": "PASSED",
       "route_name": "BULK_RAW_COUNT_PIPELINE",
       "start_time_utc": "2026-12-19T04:35:30.318635+00:00"
+    },
+    "RUN_20261223_184040_GSE210682_673aeb13": {
+      "artifact_count": 19,
+      "canonical_output_dir": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13",
+      "dataset_id": "GSE210682",
+      "end_time_utc": "2026-12-23T19:18:13.806847+00:00",
+      "git_commit_sha": "73906c330463359bc855b3af334061ec2d9ff23e",
+      "overall_status": "PASSED",
+      "route_name": "BULK_RAW_COUNT_PIPELINE",
+      "start_time_utc": "2026-12-23T18:40:40.854020+00:00"
     }
   },
   "version": "1.0"

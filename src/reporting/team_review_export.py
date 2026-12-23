@@ -663,9 +663,13 @@ def build_split_team_review_workbooks(
     excl_comp_gsm_set = _collect_gsms(excl_res)
 
     # Preserve shared controls: active gets all Usable GSMs referenced by active comparisons
-    is_active_gsm = (full_gsm["Dataset Stratum"] == "Usable for Training") & (
-        full_gsm["GSM Accession"].astype(str).isin(active_gsm_set)
+    gsm_tokens = (
+        full_gsm["GSM Accession"]
+        .astype(str)
+        .str.extract(r"(GSM\d+)", expand=False)
+        .fillna(full_gsm["GSM Accession"].astype(str))
     )
+    is_active_gsm = (full_gsm["Dataset Stratum"] == "Usable for Training") & gsm_tokens.isin(active_gsm_set)
     # Excluded & Pending gets all Excluded GSMs + all Usable GSMs not exclusively active
     is_excl_gsm = (full_gsm["Dataset Stratum"] != "Usable for Training") | (
         full_gsm["GSM Accession"].astype(str).isin(excl_comp_gsm_set)

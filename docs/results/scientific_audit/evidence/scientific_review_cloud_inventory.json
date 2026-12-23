@@ -106,6 +106,10 @@
     "GSE222509": {
       "folder_id": "1RY57Wzq6t2zlN7xY9xvbhc57g7IfcnRU",
       "active_comparisons": 1
+    },
+    "GSE210682": {
+      "folder_id": "1P2WM2o32CtFd9psBLL2iXlIJyyC4OZ81",
+      "active_comparisons": 2
     }
   },
   "files": {
@@ -23608,7 +23612,195 @@
       "permissions": {
         "is_public": false
       }
+    },
+    "GSE210682/stage7b/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a": {
+      "dataset_id": "GSE210682",
+      "stage": "stage7b",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__64e51d48c7__stage7b_differential_expression.csv",
+      "id": "1qkkenacrtMCVw_kIBlnB-XEiSpcklqhs",
+      "url": "https://drive.google.com/file/d/1qkkenacrtMCVw_kIBlnB-XEiSpcklqhs/view",
+      "size_bytes": 20499962,
+      "row_count": 63140,
+      "sha256": "9792f2f5b146e87c4d41f3df67ebe414ed4372519e0a97843197a815939398a6",
+      "numeric_sums": {
+        "log2_fold_change": -4877.672103826303,
+        "p_value": 13748.73555617718,
+        "adjusted_p_value_bh": 18872.3699142632
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\deseq2_results.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage7b/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b": {
+      "dataset_id": "GSE210682",
+      "stage": "stage7b",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__c999aeb928__stage7b_differential_expression.csv",
+      "id": "1EdPQ2iBM4XxF-poni5JY1tBHbzp19UMM",
+      "url": "https://drive.google.com/file/d/1EdPQ2iBM4XxF-poni5JY1tBHbzp19UMM/view",
+      "size_bytes": 21926504,
+      "row_count": 63140,
+      "sha256": "44a0916bb1ce4c788baadf7eb01c9d6dae01340585eb03b900ae213838692396",
+      "numeric_sums": {
+        "log2_fold_change": -3841.9969788296285,
+        "p_value": 16072.82513995503,
+        "adjusted_p_value_bh": 23293.926148143313
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\deseq2_results.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8a/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8a",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__64e51d48c7__stage8a_gene_response.csv",
+      "id": "1mhEG7qU6fqC-w1Xe4CUNfahmTgVIn9M5",
+      "url": "https://drive.google.com/file/d/1mhEG7qU6fqC-w1Xe4CUNfahmTgVIn9M5/view",
+      "size_bytes": 46157912,
+      "row_count": 63140,
+      "sha256": "8580f3393f2b1465887e35469e707e04ff061e119ae93f0e5efa4ed90ec37a2c",
+      "numeric_sums": {
+        "log2_fold_change": -4877.672103826303,
+        "p_value": 13748.73555617718
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\condition_gene_response_registry.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8a/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8a",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__c999aeb928__stage8a_gene_response.csv",
+      "id": "1PgbTxvBkn-LEGiWDeC4ASRSh2ZeGu7N2",
+      "url": "https://drive.google.com/file/d/1PgbTxvBkn-LEGiWDeC4ASRSh2ZeGu7N2/view",
+      "size_bytes": 46123917,
+      "row_count": 63140,
+      "sha256": "deca962ed5f3cad1727909e45158a0127d4012255347a4e2ff826f8004c08236",
+      "numeric_sums": {
+        "log2_fold_change": -3841.9969788296285,
+        "p_value": 16072.82513995503
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\condition_gene_response_registry.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8c_go/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8c_go",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__64e51d48c7__stage8c_go_bp_pathways.csv",
+      "id": "1CGdUhJz5pBOhif1WQwAsH4rk03YKPa2G",
+      "url": "https://drive.google.com/file/d/1CGdUhJz5pBOhif1WQwAsH4rk03YKPa2G/view",
+      "size_bytes": 3140930,
+      "row_count": 4963,
+      "sha256": "c7e6eebb33bf1138cef2f2bbbf30a1a2f272d81271b003401459c74bbfe68141",
+      "numeric_sums": {
+        "p_value": 1270.1478906151328
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\gsea_go_bp_results.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8c_go/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8c_go",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__c999aeb928__stage8c_go_bp_pathways.csv",
+      "id": "18zdS6YD_tS_FQk70FzRcxv-JSDSl6-Nz",
+      "url": "https://drive.google.com/file/d/18zdS6YD_tS_FQk70FzRcxv-JSDSl6-Nz/view",
+      "size_bytes": 3202476,
+      "row_count": 4973,
+      "sha256": "36ac0fed8b889a8b6bf16817788de76e274cde57220d673f9f70a004551c82f5",
+      "numeric_sums": {
+        "p_value": 1001.9290150487545
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\gsea_go_bp_results.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8c_kegg/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8c_kegg",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__64e51d48c7__stage8c_kegg_pathways.csv",
+      "id": "1zDJpl3GFB1ehPZzgwT3QjxlVBgc-HEne",
+      "url": "https://drive.google.com/file/d/1zDJpl3GFB1ehPZzgwT3QjxlVBgc-HEne/view",
+      "size_bytes": 231058,
+      "row_count": 344,
+      "sha256": "6639fdf945663d957a856241c28379e5f9176e4ed07b5915a4993c624601b96f",
+      "numeric_sums": {
+        "p_value": 83.81431385199797
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\gsea_kegg_results.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8c_kegg/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8c_kegg",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__c999aeb928__stage8c_kegg_pathways.csv",
+      "id": "1Gqoh9274ruamXLMUYqbcCY5ahzpcawQc",
+      "url": "https://drive.google.com/file/d/1Gqoh9274ruamXLMUYqbcCY5ahzpcawQc/view",
+      "size_bytes": 235104,
+      "row_count": 347,
+      "sha256": "a917826d053cfffa438de3e42d0627549e06488247bf0d56b524d08c7f18e4b2",
+      "numeric_sums": {
+        "p_value": 49.27023157296161
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\gsea_kegg_results.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8d/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8d",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__64e51d48c7__stage8d_chemical_gene_pathway_evidence.csv",
+      "id": "1WVpMBw1FFh_yutmtm03Ite8fmNKnLDW0",
+      "url": "https://drive.google.com/file/d/1WVpMBw1FFh_yutmtm03Ite8fmNKnLDW0/view",
+      "size_bytes": 176462377,
+      "row_count": 201904,
+      "sha256": "0004a105ad6f3e89126c1242ee99c6de4e0da323952726062b5a98a0291da3a8",
+      "numeric_sums": {
+        "log2_fold_change": -147353.85613433036,
+        "p_value": 14684.736814440943
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\chemical_gene_pathway_evidence.csv",
+      "permissions": {
+        "is_public": false
+      }
+    },
+    "GSE210682/stage8d/contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b": {
+      "dataset_id": "GSE210682",
+      "stage": "stage8d",
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b",
+      "filename": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM__c999aeb928__stage8d_chemical_gene_pathway_evidence.csv",
+      "id": "1inEUsCVmWRIosbWTrNVGPtB8H0wq8pEa",
+      "url": "https://drive.google.com/file/d/1inEUsCVmWRIosbWTrNVGPtB8H0wq8pEa/view",
+      "size_bytes": 180311671,
+      "row_count": 206535,
+      "sha256": "4a6702540089642be3ba6462682987699502432e2bb0782f6af5afbd38e0aed3",
+      "numeric_sums": {
+        "log2_fold_change": -85726.36456630939,
+        "p_value": 19768.873025220015
+      },
+      "source_file": "C:\\Projects\\DNT-Organoid-AI\\outputs\\runs\\RUN_20261223_184040_GSE210682_673aeb13\\chemical_gene_pathway_evidence.csv",
+      "permissions": {
+        "is_public": false
+      }
     }
   },
-  "updated_at": "2026-12-19T07:42:21.993118+00:00"
+  "updated_at": "2026-12-23T19:30:36.372221+00:00"
 }

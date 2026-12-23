@@ -24,7 +24,7 @@ def test_team_review_workbook_structure_reconciliation_and_no_technical_ids(tmp_
     ]
     assert len(dfs["Chemical & DNT Labels"]) == 131
     assert len(dfs["Dataset & Sample Metadata"]) == 3089
-    assert len(dfs["Scientific Results"]) == 272  # 271 evaluated + 1 pending GSE210682
+    assert len(dfs["Scientific Results"]) == 273  # 271 prior + 2 completed GSE210682
 
     # Ensure zero internal technical IDs (RUN_, rel_, contrast_) leak into any sheet
     for s_name, df in dfs.items():
@@ -72,11 +72,11 @@ def test_split_active_vs_excluded_workbooks_reconciliation(tmp_path: Path) -> No
         excluded_output_path=tmp_path / "DNT_Excluded_and_Pending_Datasets.xlsx",
     )
     assert p_act.exists() and p_exc.exists()
-    assert recon["active"]["comparisons"] == 240
-    assert recon["active"]["unique_chemicals"] == 111
-    assert recon["active"]["datasets"] == 25
-    assert recon["excluded_and_pending"]["comparisons"] == 32
-    assert recon["union_checks"]["total_comparisons_union"] == 272
+    assert recon["active"]["comparisons"] == 242
+    assert recon["active"]["unique_chemicals"] == 112
+    assert recon["active"]["datasets"] == 26
+    assert recon["excluded_and_pending"]["comparisons"] == 31
+    assert recon["union_checks"]["total_comparisons_union"] == 273
     assert recon["union_checks"]["gsms_lost"] == 0
     assert recon["union_checks"]["total_unique_gsms_union"] == 2544
 

@@ -1,0 +1,32 @@
+{
+  "run_id": "RUN_20261223_184040_GSE210682_673aeb13",
+  "input_sha256": "49e73bb5c67f3ac7efd6225b40f2e79da78c2ecd258994f231a45bbcef21b941",
+  "contrasts": [
+    {
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_b_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_b",
+      "evaluated_genes": 63140,
+      "sig_005": 6373,
+      "sig_001": 4227,
+      "go_total": 4973,
+      "go_sig_005": 0,
+      "kegg_total": 347,
+      "kegg_sig_005": 0,
+      "indep_r_lfc": 0.9999999999999998,
+      "indep_max_abs_lfc_diff": 5.000201031002405e-09,
+      "indep_deg_jaccard": 0.87997227997228
+    },
+    {
+      "contrast_id": "contrast_GSE210682_exp_GSE210682_01_cond_exp_GSE210682_01_methadone_1_0uM_ipsc_line_a_vs_cond_exp_GSE210682_01_control_vehicle_nuclease_free_water_day_9_ipsc_line_a",
+      "evaluated_genes": 63140,
+      "sig_005": 10145,
+      "sig_001": 8061,
+      "go_total": 4963,
+      "go_sig_005": 0,
+      "kegg_total": 344,
+      "kegg_sig_005": 0,
+      "indep_r_lfc": 1.0,
+      "indep_max_abs_lfc_diff": 1.2568970975124216e-08,
+      "indep_deg_jaccard": 0.945303764442788
+    }
+  ]
+}
