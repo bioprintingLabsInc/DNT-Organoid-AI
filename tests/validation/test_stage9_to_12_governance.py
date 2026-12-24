@@ -145,9 +145,10 @@ def test_stage10_compound_and_study_family_isolation_prevents_leakage() -> None:
     )
     net = BiologicalNetwork(
         network_id="net_leak_test",
+        network_name="Leakage Audit Network",
         relationship_type=NetworkRelationshipType.DATA_ADAPTIVE_PREDICTION_FEATURE,
-        partition_assignment=PartitionAssignment.TRAINING_ONLY,
         edges=(leaked_edge,),
+        source_database="Stage8B",
     )
     ok, violations = verify_partition_isolation(
         net,
