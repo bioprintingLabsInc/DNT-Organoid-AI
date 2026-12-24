@@ -218,6 +218,98 @@ TASK3_OVERRIDES = {
         "verified_url": "https://pubmed.ncbi.nlm.nih.gov/",
         "change_reason": "Retained NEGATIVE with LOW confidence.",
     },
+    "dg": {
+        "chemical_name_override": "Dodecyl gallate (DG)",
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "RETAIN_UNLABELED",
+        "evidence_confidence": "INSUFFICIENT",
+        "verification_depth": "FULL_TEXT_VERIFIED",
+        "verified_references": "Identity verified in PMC13504553 (Dodecyl gallate, CAS 1166-52-5); EFSA ANS 2015 (E 312); ECHA REACH skin sensitizer; 0 PubMed DNT studies",
+        "supporting_conclusion": "Identity resolved from GSE213302 source paper (PMC13504553) as Dodecyl gallate (Macklin D838055). EFSA/ECHA evaluations cover food-additive ADI and skin sensitization; no DNT studies found.",
+        "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504553/",
+        "change_reason": "Identity verified as Dodecyl gallate (PMC13504553); insufficient DNT evidence.",
+    },
+    "2_6_di_tert_butylphenol_dtbp": {
+        "chemical_name_override": "2,4-Di-tert-butylphenol (DTBP)",
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "RETAIN_UNLABELED",
+        "evidence_confidence": "INSUFFICIENT",
+        "verification_depth": "FULL_TEXT_VERIFIED",
+        "verified_references": "Identity corrected via PMC13504553 (2,4-di-tert-butylphenol, CAS 96-76-4); ECHA ED Assessment List; EPA CompTox; PMID:38461668, 24074359",
+        "supporting_conclusion": "Identity corrected from 2,6-DTBP to 2,4-di-tert-butylphenol (Macklin D806745) per PMC13504553. On ECHA ED list; literature is mixed (zebrafish microbiota PMID:38461668 vs adult PC12/mouse neuroprotection PMID:24074359) with no dedicated DNT guideline study.",
+        "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504553/",
+        "change_reason": "Isomer identity corrected to 2,4-DTBP via PMC13504553; insufficient DNT evidence.",
+    },
+    "tri_n_butyl_phosphate_tnbp": {
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "PROPOSED_AMBIGUOUS",
+        "evidence_confidence": "LOW",
+        "verification_depth": "ABSTRACT_VERIFIED",
+        "verified_references": "Chakraborty et al. 2025 (Aquat Toxicol, PMID:39667268); Zhang et al. 2016 (PMID:27018022); Shanghai cohort (PMID:38614325); EPA ToxCast DNT list / ECHA SEv",
+        "supporting_conclusion": "Zebrafish embryos (10-20 uM) showed inhibited neural growth and reduced spontaneous movement/locomotion (PMID:39667268); ECHA/MDH note mammalian guideline DNT data gap (PMID:7726100 adult only). Proposed AMBIGUOUS pending team approval.",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/39667268/",
+        "change_reason": "Task 3B: proposed AMBIGUOUS based on zebrafish DNT (PMID:39667268) vs mammalian guideline gap.",
+    },
+    "triethyl_phosphate_tep": {
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "PROPOSED_AMBIGUOUS",
+        "evidence_confidence": "LOW",
+        "verification_depth": "ABSTRACT_VERIFIED",
+        "verified_references": "Yun et al. 2024 (Chemosphere, PMID:38583538); EPA CompTox/ToxCast; ECHA group assessment",
+        "supporting_conclusion": "Zebrafish larvae (200 ug/L) showed reduced body length, decreased gap43/mbpa CNS gene expression, ROS/inflammation, and hypoactivity (PMID:38583538); EPA ToxCast shows low potency and ECHA notes no mammalian STOT-RE neurotoxicity. Proposed AMBIGUOUS pending team approval.",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/38583538/",
+        "change_reason": "Task 3B: proposed AMBIGUOUS based on zebrafish DNT (PMID:38583538) vs low mammalian/ToxCast potency.",
+    },
+    "tert_butylhydroquinone_tbhq": {
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "RETAIN_UNLABELED",
+        "evidence_confidence": "INSUFFICIENT",
+        "verification_depth": "ABSTRACT_VERIFIED",
+        "verified_references": "NTP TR-459; EFSA E 319; PMID:29945090 (zebrafish ZFET); PMID:29236469 (steroidogenesis); excluded PMID:32909836 (tests BHA, not TBHQ)",
+        "supporting_conclusion": "PMID:32909836 tests BHA rather than TBHQ and was excluded. NTP TR-459 and EFSA E 319 cover systemic/carcinogenicity/ADI without DNT endpoints; zebrafish ZFET shows general developmental edema (PMID:29945090).",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/29945090/",
+        "change_reason": "Excluded non-TBHQ PMID:32909836; insufficient DNT-specific evidence.",
+    },
+    "bht_cooh": {
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "PROPOSED_AMBIGUOUS",
+        "evidence_confidence": "LOW",
+        "verification_depth": "ABSTRACT_VERIFIED",
+        "verified_references": "Noh et al. 2025 (Sci Rep, PMID:40050344 / PMC11885457)",
+        "supporting_conclusion": "Zebrafish embryos (1-120 hpf) exposed to BHT-COOH (96h LC50 = 4.51 mg/L) showed altered locomotory behavior and heart rate alongside pericardial edema, tail/intestinal deformities (PMID:40050344). Proposed AMBIGUOUS pending team approval.",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/40050344/",
+        "change_reason": "Task 3B: proposed AMBIGUOUS (zebrafish locomotory alterations confounded by systemic/morphological toxicity in PMID:40050344).",
+    },
+    "bht_quinol": {
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "PROPOSED_AMBIGUOUS",
+        "evidence_confidence": "LOW",
+        "verification_depth": "ABSTRACT_VERIFIED",
+        "verified_references": "Noh et al. 2025 (Sci Rep, PMID:40050344 / PMC11885457)",
+        "supporting_conclusion": "Zebrafish embryos (1-120 hpf) exposed to BHT-quinol (96h LC50 = 3.46 mg/L) showed altered locomotory behavior and heart rate alongside abnormal swim bladder development (PMID:40050344). Proposed AMBIGUOUS pending team approval.",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/40050344/",
+        "change_reason": "Task 3B: proposed AMBIGUOUS (zebrafish locomotory alterations alongside swim-bladder toxicity in PMID:40050344).",
+    },
+    "dipropyl_phthalate_dprp": {
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "RETAIN_UNLABELED",
+        "evidence_confidence": "INSUFFICIENT",
+        "verification_depth": "ABSTRACT_VERIFIED",
+        "verified_references": "ECHA EC 205-015-8; EPA CompTox DTXSID5031133; PMID:39721426 (zebrafish craniofacial); EXCLUDED PMID:42456843 (direct circular overlap with GSE274212)",
+        "supporting_conclusion": "PMID:42456843 (Jung et al. 2026, human neurosphere DNT + RNA-seq) is the GSE274212 source publication and is excluded for circularity. Remaining external evidence (PMID:39721426 craniofacial; ECHA/ToxCast) is insufficient for DNT classification.",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/39721426/",
+        "change_reason": "Excluded PMID:42456843 due to direct circular overlap with GSE274212.",
+    },
+    "gbr_12909": {
+        "task3_classification": "UNLABELED",
+        "task3b_proposed": "PROPOSED_AMBIGUOUS",
+        "evidence_confidence": "LOW",
+        "verification_depth": "ABSTRACT_VERIFIED",
+        "verified_references": "PMID:9839545 (rat gestational DAT blockade); EPA CompTox/ToxCast (CAS 67469-69-6); FDA Phase III QT-prolongation safety records",
+        "supporting_conclusion": "Selective DAT inhibitor; gestational rat exposure altered striatal D1/D2 receptor density and quinpirole-induced stereotypy/motor activity (PMID:9839545), and it is not a DNT-negative benchmark. Proposed AMBIGUOUS pending team approval.",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/9839545/",
+        "change_reason": "Task 3B: excluded as DNT-negative; proposed AMBIGUOUS based on PMID:9839545.",
+    },
 }
 
 
@@ -421,6 +513,7 @@ def main() -> None:
                 "verification_depth": "REGULATORY_VERIFIED+ABSTRACT_VERIFIED",
                 "oecd_377_class": "POSITIVE",
                 "aschner_2017_match": "YES_T5" if "methadone" in aschner_t5_text else "NO",
+                "task3b_proposed_classification": "NA",
                 "verified_references": "OECD No. 377 (2023) POSITIVE; Neonatal Abstinence Syndrome clinical review (PMID:31930416)",
                 "supporting_conclusion": "OECD No. 377 lists methadone as a POSITIVE DNT reference compound; prenatal exposure causes Neonatal Abstinence Syndrome and neurodevelopmental dysregulation (PMID:31930416).",
                 "verified_url": "https://pubmed.ncbi.nlm.nih.gov/31930416/",
@@ -443,8 +536,11 @@ def main() -> None:
 
         ov_key = "estradiol" if "estradiol" in nk else nk
         ov = TASK3_OVERRIDES.get(ov_key)
+        task3b_prop = "NA"
         if ov:
+            cname = ov.get("chemical_name_override", cname)
             t3_lbl = ov["task3_classification"]
+            task3b_prop = ov.get("task3b_proposed", "RETAIN_UNLABELED" if t3_lbl == "UNLABELED" else "NA")
             conf = ov["evidence_confidence"]
             vdepth = ov["verification_depth"]
             vref = ov["verified_references"]
@@ -453,6 +549,8 @@ def main() -> None:
             rationale = ov["change_reason"]
         else:
             t3_lbl = r3_lbl
+            if t3_lbl == "UNLABELED":
+                task3b_prop = "RETAIN_UNLABELED"
             vref, concl, vurl = build_source_conclusion(r, pubmed, aschner_t4_text, aschner_t5_text)
             if t3_lbl == "UNLABELED":
                 conf = "INSUFFICIENT"
@@ -493,6 +591,7 @@ def main() -> None:
             "verification_depth": vdepth,
             "oecd_377_class": oecd_cls,
             "aschner_2017_match": asch_match,
+            "task3b_proposed_classification": task3b_prop,
             "verified_references": vref,
             "supporting_conclusion": concl,
             "verified_url": vurl,
@@ -514,11 +613,20 @@ def main() -> None:
         vc = sub["evidence_category"].value_counts().to_dict()
         ev_by_cls[cls] = {k: int(vc.get(k, 0)) for k in EVIDENCE_DISPLAY}
 
+    t3b_prop_counts = df[df["task3_classification"] == "UNLABELED"]["task3b_proposed_classification"].value_counts().to_dict()
+    post_3b_counts = {
+        "POSITIVE": int(lbl_counts.get("POSITIVE", 0)),
+        "NEGATIVE": int(lbl_counts.get("NEGATIVE", 0)),
+        "AMBIGUOUS": int(lbl_counts.get("AMBIGUOUS", 0) + t3b_prop_counts.get("PROPOSED_AMBIGUOUS", 0)),
+        "UNLABELED": int(t3b_prop_counts.get("RETAIN_UNLABELED", 0)),
+    }
     totals = {
         "active_datasets": int(active_acc["dataset_id"].nunique()),
         "active_comparisons": int(len(active_acc)),
         "active_unique_chemicals": int(len(df)),
         "task3_chemical_counts": {k: int(lbl_counts.get(k, 0)) for k in ["POSITIVE", "NEGATIVE", "AMBIGUOUS", "UNLABELED"]},
+        "task3b_proposed_post_approval_counts": post_3b_counts,
+        "task3b_32_unlabeled_reassessment": {k: int(v) for k, v in t3b_prop_counts.items()},
         "task3_comparison_counts": {k: int(comp_counts.get(k, 0)) for k in ["POSITIVE", "NEGATIVE", "AMBIGUOUS", "UNLABELED"]},
         "evidence_category_totals": {k: int(ev_counts.get(k, 0)) for k in EVIDENCE_DISPLAY},
         "evidence_category_by_classification": ev_by_cls,
@@ -548,6 +656,15 @@ def main() -> None:
     for cls in ["POSITIVE", "NEGATIVE", "AMBIGUOUS", "UNLABELED"]:
         b = ev_by_cls[cls]
         md_lines.append(f"| {cls} | {b['REGULATORY_CONFIRMED']} | {b['AUTHORITATIVE_BENCHMARK_SUPPORTED']} | {b['WEAK_PROVISIONAL_LITERATURE']} | {b['INSUFFICIENT_NO_DNT_EVIDENCE']} | {totals['task3_chemical_counts'][cls]} |")
+    md_lines.extend([
+        "",
+        "## 2. Task 3B Reassessment of 32 Unlabeled Chemicals (Pending Team Approval)",
+        f"- **Proposed Reclassifications (Weak/Provisional):** `5` chemicals proposed as `AMBIGUOUS` (`Tri-n-butyl phosphate`, `Triethyl phosphate`, `BHT-COOH`, `BHT-quinol`, `GBR 12909`); `27` retained as `UNLABELED`.",
+        f"- **Post-Approval Totals (if approved):** Positive = {post_3b_counts['POSITIVE']}, Negative = {post_3b_counts['NEGATIVE']}, Ambiguous = {post_3b_counts['AMBIGUOUS']}, Unlabeled = {post_3b_counts['UNLABELED']}.",
+        "- **Identity Resolutions (`PMC13504553`):** `DG` verified as **Dodecyl gallate** (CAS `1166-52-5`); `DTBP` corrected from `2,6-Di-tert-butylphenol` to **2,4-Di-tert-butylphenol** (CAS `96-76-4`).",
+        "- **Circularity & Misattribution Fixes:** Excluded `PMID:42456843` (`Jung et al. 2026`, human neurospheres + RNA-seq) for `Dipropyl phthalate` due to direct overlap with `GSE274212`; excluded `PMID:32909836` from `TBHQ` (tests BHA).",
+        "- **Potential Negatives (`Arabinose`, `Maltose`, `Ficoll 400`, `PEG 3350`, `PVP`, `Carbenicillin`, `GBR 12909`):** None meet DNT-negative criteria (`GBR 12909` proposed `AMBIGUOUS`; others remain `UNLABELED`).",
+    ])
     OUT_MD.write_text("\n".join(md_lines), encoding="utf-8")
 
     # Excel Workbook
@@ -585,6 +702,20 @@ def main() -> None:
         cell.fill = hdr_fill
         cell.font = hdr_font
     ws1.freeze_panes = "A2"
+
+    ws2 = wb.create_sheet("Task3B_32_Unlabeled_Audit")
+    t3b_df = df[df["task3_classification"] == "UNLABELED"].sort_values("chemical_name")
+    ws2.append(["Chemical Name", "Dataset IDs", "Previous Classification", "Task 3B Proposed", "Verified References", "Supporting Conclusion", "Direct URL", "Dr_Lee_Approval", "Dr_Pranav_Approval"])
+    for _, r in t3b_df.iterrows():
+        ws2.append([
+            r["chemical_name"], r["dataset_ids"], r["task3_classification"],
+            r["task3b_proposed_classification"], r["verified_references"],
+            r["supporting_conclusion"], r["verified_url"], "PENDING", "PENDING"
+        ])
+    for cell in ws2[1]:
+        cell.fill = hdr_fill
+        cell.font = hdr_font
+    ws2.freeze_panes = "A2"
     wb.save(OUT_XLSX)
 
     # Concise Word Document for Dr. Lee: FOUR SECTIONS, TWO COLUMNS ONLY (Chemical Name | Scientific Evidence with References)

@@ -51,3 +51,11 @@ def test_task3_deliverables_exist_and_reconcile():
     for tbl in doc.tables:
         assert len(tbl.columns) == 2
         assert [c.text for c in tbl.rows[0].cells] == ["Chemical Name", "Scientific Evidence with References"]
+
+    # Verify Task 3B identity resolutions & 32-chemical reassessment
+    names = set(df["chemical_name"])
+    assert "Dodecyl gallate (DG)" in names
+    assert "2,4-Di-tert-butylphenol (DTBP)" in names
+    assert sum(totals["task3b_32_unlabeled_reassessment"].values()) == 32
+    assert totals["task3b_32_unlabeled_reassessment"]["PROPOSED_AMBIGUOUS"] == 5
+    assert totals["task3b_32_unlabeled_reassessment"]["RETAIN_UNLABELED"] == 27
