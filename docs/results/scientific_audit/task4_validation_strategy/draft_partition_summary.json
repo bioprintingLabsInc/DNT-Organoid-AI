@@ -1,0 +1,44 @@
+{
+  "manifest_status": "DRAFT_PENDING_TEAM_APPROVAL",
+  "signature_discovery_initiated": false,
+  "model_training_initiated": false,
+  "total_binary_chemicals": 60,
+  "total_chemical_groups": 59,
+  "total_binary_comparisons": 150,
+  "development_cv": {
+    "total_chemicals": 45,
+    "positive_chemicals": 33,
+    "negative_chemicals": 12,
+    "total_comparisons": 98,
+    "external_non_gse63935_chemicals": 9
+  },
+  "test_reserved": {
+    "total_chemicals": 15,
+    "positive_chemicals": 10,
+    "negative_chemicals": 5,
+    "total_comparisons": 52,
+    "external_non_gse63935_chemicals": 6
+  },
+  "overlap_checks": {
+    "canon_key_overlap": 0,
+    "chemical_group_overlap": 0
+  },
+  "statistical_uncertainty_95_wilson_ci": {
+    "75_25_test_10_pos_at_80pct_sens": [
+      0.4902,
+      0.9433
+    ],
+    "75_25_test_5_neg_at_80pct_spec": [
+      0.3755,
+      0.9638
+    ],
+    "60_20_20_test_9_pos_at_80pct_sens": [
+      0.4526,
+      0.9368
+    ],
+    "60_20_20_test_3_neg_at_67pct_spec": [
+      0.2077,
+      0.9385
+    ]
+  }
+}
