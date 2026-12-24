@@ -1,0 +1,55 @@
+{
+  "baseline_preserved": {
+    "datasets": 26,
+    "comparisons": 242,
+    "unique_chemicals": 112
+  },
+  "newly_processed_eligible_datasets": [
+    "GSE164788",
+    "GSE247159"
+  ],
+  "newly_processed_comparisons": 12,
+  "expanded_totals": {
+    "total_accepted_datasets": 28,
+    "total_comparisons": 254,
+    "total_unique_chemicals": 113
+  },
+  "chemical_counts_pre_approval_with_metformin_proposed": {
+    "positive": 43,
+    "negative": 18,
+    "ambiguous": 20,
+    "unlabeled": 32,
+    "note": "Pending team approval; if Task 3B + Task 4C proposals (6 Task3B + CHIR99021 + Acetaminophen + Aspirin -> Ambiguous; Metformin -> Negative) are all approved: Pos=43, Neg=16, Amb=29, Unl=25."
+  },
+  "chemical_counts_if_all_task3b_and_4c_proposals_approved": {
+    "positive": 43,
+    "negative": 16,
+    "ambiguous": 29,
+    "unlabeled": 25,
+    "binary_total": 59
+  },
+  "negative_expansion_metrics": {
+    "newly_identified_unique_negative_chemicals": [
+      "Metformin"
+    ],
+    "negative_chemicals_repeated_across_independent_labs": [
+      "Acetaminophen (GSE335920, GSE63935)",
+      "Metformin (GSE164788, GSE247159)",
+      "Resveratrol (GSE164788, GSE63935)"
+    ],
+    "negatives_available_outside_gse63935": 4,
+    "negatives_outside_gse63935_list": [
+      "L-ascorbic acid (vitamin C) (GSE171566)",
+      "Metformin (GSE164788, GSE247159)",
+      "Resveratrol (GSE164788, GSE63935)",
+      "Acetaminophen (GSE335920, GSE63935 \u2014 proposed Ambiguous in 4C)"
+    ]
+  },
+  "achievable_cohorts_summary": {
+    "primary_75_25_with_metformin": {
+      "dev_total": 45,
+      "test_total": 16,
+      "note": "Target of >=10-20 independent non-GSE63935 negative chemicals is NOT achievable from currently available public human neural/organoid RNA-seq without lowering evidence standards."
+    }
+  }
+}
