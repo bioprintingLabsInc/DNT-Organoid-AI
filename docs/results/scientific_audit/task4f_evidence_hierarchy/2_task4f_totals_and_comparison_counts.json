@@ -1,6 +1,16 @@
 {
-  "total_chemicals": 113,
-  "total_comparisons_including_gse164788_and_gse247159_metformin": 250,
+  "baseline_preserved": {
+    "datasets": 26,
+    "comparisons": 242,
+    "unique_chemicals": 112,
+    "unique_gsms": 756
+  },
+  "expanded_candidate_totals": {
+    "datasets": 28,
+    "comparisons": 254,
+    "unique_chemicals": 113,
+    "unique_gsms": 832
+  },
   "task4f_proposed_chemical_counts": {
     "POSITIVE": 43,
     "NEGATIVE": 20,
@@ -8,17 +18,93 @@
     "UNLABELED": 25
   },
   "task4f_proposed_comparison_counts": {
-    "POSITIVE": 96,
-    "NEGATIVE": 66,
+    "POSITIVE": 98,
+    "NEGATIVE": 68,
     "AMBIGUOUS": 33,
     "UNLABELED": 55
   },
-  "evidence_tier_counts": {
-    "TIER3_PUBLICATION_ONLY": 38,
-    "TIER2_BENCHMARK": 32,
-    "INSUFFICIENT": 25,
-    "TIER1_REGULATORY": 18
+  "twenty_negatives_by_location": {
+    "GSE63935_ONLY": {
+      "count": 16,
+      "chemicals": [
+        "Glyphosate",
+        "Amoxicillin",
+        "Aspirin",
+        "Glucosamine",
+        "Glycerol",
+        "Ibuprofen",
+        "Lactose",
+        "Saccharin",
+        "Sorbitol",
+        "Cefepime",
+        "Doxycycline",
+        "Glycogen",
+        "Meropenem",
+        "Naproxen sodium",
+        "Oleic acid",
+        "Sucrose"
+      ]
+    },
+    "NON_GSE63935_ONLY": {
+      "count": 2,
+      "chemicals": [
+        "L-ascorbic acid (vitamin C)",
+        "Metformin"
+      ]
+    },
+    "MULTI_STUDY_WITH_GSE63935": {
+      "count": 2,
+      "chemicals": [
+        "Acetaminophen",
+        "Resveratrol"
+      ]
+    }
   },
-  "changed_from_baseline_count": 10,
+  "strict_tier1_tier2_binary_cohort": {
+    "positive": 27,
+    "negative": 12,
+    "total": 39,
+    "proposed_75_25_dev": {
+      "total": 29,
+      "pos": 20,
+      "neg": 9
+    },
+    "proposed_75_25_test": {
+      "total": 10,
+      "pos": 7,
+      "neg": 3,
+      "wilson_ci_sens_86pct": [
+        0.4869,
+        0.9743
+      ],
+      "wilson_ci_spec_67pct": [
+        0.2077,
+        0.9385
+      ]
+    }
+  },
+  "broader_tier1_tier2_tier3_binary_cohort": {
+    "positive": 43,
+    "negative": 20,
+    "total": 63,
+    "proposed_75_25_dev": {
+      "total": 47,
+      "pos": 32,
+      "neg": 15
+    },
+    "proposed_75_25_test": {
+      "total": 16,
+      "pos": 11,
+      "neg": 5,
+      "wilson_ci_sens_82pct": [
+        0.523,
+        0.9486
+      ],
+      "wilson_ci_spec_80pct": [
+        0.3755,
+        0.9638
+      ]
+    }
+  },
   "approval_status": "PENDING_TEAM_APPROVAL"
 }

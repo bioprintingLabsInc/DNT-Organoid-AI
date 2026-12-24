@@ -21,12 +21,25 @@ def test_task4f_113_chemicals_hierarchy_and_totals() -> None:
     totals = json.loads(tot_json.read_text(encoding="utf-8"))
 
     assert len(df) == 113
-    assert totals["total_chemicals"] == 113
+    assert int(df["active_comparisons"].sum()) == 254
+    assert totals["baseline_preserved"] == {"datasets": 26, "comparisons": 242, "unique_chemicals": 112, "unique_gsms": 756}
+    assert totals["expanded_candidate_totals"] == {"datasets": 28, "comparisons": 254, "unique_chemicals": 113, "unique_gsms": 832}
     assert totals["approval_status"] == "PENDING_TEAM_APPROVAL"
     assert (df["approval_status"] == "PENDING_TEAM_APPROVAL").all()
     assert totals["task4f_proposed_chemical_counts"] == {
         "POSITIVE": 43, "NEGATIVE": 20, "AMBIGUOUS": 25, "UNLABELED": 25
     }
+    assert (T4F_DIR / "3_task4d_28_dataset_publication_validation.csv").exists()
+    assert (T4F_DIR / "TASK_4D_PUBLICATION_VALIDATION_REPORT.md").exists()
+    assert (T4F_DIR / "TASK_4F_VALIDATION_FEASIBILITY_AND_ALLOCATIONS.md").exists()
+    assert (REPO / "outputs/Task_4F_113_Chemical_DNT_Evidence_Audit.xlsx").exists()
+    docx_p = REPO / "outputs/Task_4F_Dr_Lee_Chemical_Classification_Lists.docx"
+    assert docx_p.exists()
+    from docx import Document
+    doc = Document(docx_p)
+    assert len(doc.tables) == 4
+    for tbl in doc.tables:
+        assert [c.text for c in tbl.rows[0].cells] == ["Chemical Name", "Scientific Evidence with References"]
 
     by_ck = df.set_index("canon_key")
     # Tier 1/2 negatives retained/restored with conflict notes preserved separately
