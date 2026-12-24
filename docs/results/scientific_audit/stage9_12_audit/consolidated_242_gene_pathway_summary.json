@@ -1,0 +1,21 @@
+{
+  "active_datasets": 26,
+  "active_comparisons": 242,
+  "active_unique_chemicals": 112,
+  "excluded_or_pending_comparisons": 31,
+  "total_de_gene_rows": 5731729,
+  "total_degs_fdr_05": 300286,
+  "total_degs_fdr_01": 180818,
+  "total_go_bp_rows": 1184813,
+  "total_go_bp_sig_05": 95402,
+  "total_kegg_rows": 83257,
+  "total_kegg_sig_05": 11583,
+  "label_approval_status": "PENDING_TEAM_APPROVAL",
+  "training_ready": false,
+  "blocking_reasons": [
+    "Provisional chemical labels awaiting Dr. Lee / Dr. Pranav approval",
+    "Stage 10 grouped dataset splitter not yet implemented in src/models/ or src/validation/",
+    "Stage 11 training-only / CV-fold signature discovery not yet implemented in src/models/",
+    "Stage 12 model training, calibration, and untouched test evaluation not yet implemented in src/models/ or src/validation/"
+  ]
+}
