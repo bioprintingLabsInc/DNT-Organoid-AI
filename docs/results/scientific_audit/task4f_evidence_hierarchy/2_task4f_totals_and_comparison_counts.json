@@ -1,0 +1,24 @@
+{
+  "total_chemicals": 113,
+  "total_comparisons_including_gse164788_and_gse247159_metformin": 250,
+  "task4f_proposed_chemical_counts": {
+    "POSITIVE": 43,
+    "NEGATIVE": 20,
+    "AMBIGUOUS": 25,
+    "UNLABELED": 25
+  },
+  "task4f_proposed_comparison_counts": {
+    "POSITIVE": 96,
+    "NEGATIVE": 66,
+    "AMBIGUOUS": 33,
+    "UNLABELED": 55
+  },
+  "evidence_tier_counts": {
+    "TIER3_PUBLICATION_ONLY": 38,
+    "TIER2_BENCHMARK": 32,
+    "INSUFFICIENT": 25,
+    "TIER1_REGULATORY": 18
+  },
+  "changed_from_baseline_count": 10,
+  "approval_status": "PENDING_TEAM_APPROVAL"
+}
