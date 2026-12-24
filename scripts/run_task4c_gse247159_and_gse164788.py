@@ -225,7 +225,7 @@ def prepare_and_run_gse164788() -> dict:
     if not pf.is_executable:
         return {"dataset_id": "GSE164788", "status": "PREFLIGHT_BLOCKED", "message": pf.summary_message}
     res = run_governed_pipeline(cfg)
-    print(f"[GSE164788] Pipeline finished: run_id={res.run_id} stages={len(res.stage_statuses)}")
+    print(f"[GSE164788] Pipeline finished: run_id={res.run_id}")
     return {"dataset_id": "GSE164788", "status": "COMPLETED", "run_id": res.run_id}
 
 
