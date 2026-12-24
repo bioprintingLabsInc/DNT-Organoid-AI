@@ -15,8 +15,8 @@
 | UNLABELED | 0 | 0 | 0 | 32 | 32 |
 
 ## 2. Task 3B Reassessment of 32 Unlabeled Chemicals (Pending Team Approval)
-- **Proposed Reclassifications (Weak/Provisional):** `5` chemicals proposed as `AMBIGUOUS` (`Tri-n-butyl phosphate`, `Triethyl phosphate`, `BHT-COOH`, `BHT-quinol`, `GBR 12909`); `27` retained as `UNLABELED`.
-- **Post-Approval Totals (if approved):** Positive = 43, Negative = 17, Ambiguous = 25, Unlabeled = 27.
-- **Identity Resolutions (`PMC13504553`):** `DG` verified as **Dodecyl gallate** (CAS `1166-52-5`); `DTBP` corrected from `2,6-Di-tert-butylphenol` to **2,4-Di-tert-butylphenol** (CAS `96-76-4`).
-- **Circularity & Misattribution Fixes:** Excluded `PMID:42456843` (`Jung et al. 2026`, human neurospheres + RNA-seq) for `Dipropyl phthalate` due to direct overlap with `GSE274212`; excluded `PMID:32909836` from `TBHQ` (tests BHA).
-- **Potential Negatives (`Arabinose`, `Maltose`, `Ficoll 400`, `PEG 3350`, `PVP`, `Carbenicillin`, `GBR 12909`):** None meet DNT-negative criteria (`GBR 12909` proposed `AMBIGUOUS`; others remain `UNLABELED`).
+- **Proposed Reclassifications (Weak/Provisional):** `6` chemicals proposed as `AMBIGUOUS` (`Tri-n-butyl phosphate`, `Triethyl phosphate`, `tert-Butylhydroquinone`, `BHT-COOH`, `BHT-quinol`, `GBR 12909`); `26` retained as `UNLABELED`.
+- **Post-Approval Totals (if approved):** Positive = 43 (96 comparisons), Negative = 17 (54), Ambiguous = 26 (36), Unlabeled = 26 (56).
+- **Provisional Identity Resolutions (`PMC13504553`):** `DG` provisionally resolved as **Dodecyl gallate** (CAS `1166-52-5`) and `DTBP` as **2,4-Di-tert-butylphenol** (CAS `96-76-4`), noting that `PMC13504553` does not cite `GSE213302` (whose metadata lists `2,6-Di-tert-butylphenol`).
+- **TBHQ (`PMID:32909836`) & GBR12909 (`PMID:9839545` / `PMC8229148`):** Restored `PMID:32909836` (TBHQ zebrafish brain degeneration/necrosis); corrected `PMID:9839545` (cocaine-only behavioral effect) and added `PMC8229148` (reduced BDNF mRNA).
+- **Circularity Fix:** Excluded `PMID:42456843` (`Jung et al. 2026`, human neurospheres + RNA-seq) for `Dipropyl phthalate` due to direct overlap with `GSE274212`.

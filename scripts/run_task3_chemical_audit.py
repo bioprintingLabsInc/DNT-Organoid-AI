@@ -219,26 +219,26 @@ TASK3_OVERRIDES = {
         "change_reason": "Retained NEGATIVE with LOW confidence.",
     },
     "dg": {
-        "chemical_name_override": "Dodecyl gallate (DG)",
+        "chemical_name_override": "Dodecyl gallate (DG) [Provisional]",
         "task3_classification": "UNLABELED",
         "task3b_proposed": "RETAIN_UNLABELED",
         "evidence_confidence": "INSUFFICIENT",
         "verification_depth": "FULL_TEXT_VERIFIED",
-        "verified_references": "Identity verified in PMC13504553 (Dodecyl gallate, CAS 1166-52-5); EFSA ANS 2015 (E 312); ECHA REACH skin sensitizer; 0 PubMed DNT studies",
-        "supporting_conclusion": "Identity resolved from GSE213302 source paper (PMC13504553) as Dodecyl gallate (Macklin D838055). EFSA/ECHA evaluations cover food-additive ADI and skin sensitization; no DNT studies found.",
+        "verified_references": "Provisionally identified via PMC13504553 (Dodecyl gallate, Macklin D838055, CAS 1166-52-5); direct linkage to GSE213302 unconfirmed; EFSA ANS 2015; ECHA REACH; 0 PubMed DNT studies",
+        "supporting_conclusion": "Provisionally resolved as Dodecyl gallate based on PMC13504553 (same/related research group), but PMC13504553 does not cite GSE213302 (H9 hNSC study) so identity remains provisional. No DNT studies found.",
         "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504553/",
-        "change_reason": "Identity verified as Dodecyl gallate (PMC13504553); insufficient DNT evidence.",
+        "change_reason": "Provisionally resolved as Dodecyl gallate via PMC13504553; direct GSE213302 linkage unconfirmed; insufficient DNT evidence.",
     },
     "2_6_di_tert_butylphenol_dtbp": {
-        "chemical_name_override": "2,4-Di-tert-butylphenol (DTBP)",
+        "chemical_name_override": "2,4-Di-tert-butylphenol (DTBP) [Provisional]",
         "task3_classification": "UNLABELED",
         "task3b_proposed": "RETAIN_UNLABELED",
         "evidence_confidence": "INSUFFICIENT",
         "verification_depth": "FULL_TEXT_VERIFIED",
-        "verified_references": "Identity corrected via PMC13504553 (2,4-di-tert-butylphenol, CAS 96-76-4); ECHA ED Assessment List; EPA CompTox; PMID:38461668, 24074359",
-        "supporting_conclusion": "Identity corrected from 2,6-DTBP to 2,4-di-tert-butylphenol (Macklin D806745) per PMC13504553. On ECHA ED list; literature is mixed (zebrafish microbiota PMID:38461668 vs adult PC12/mouse neuroprotection PMID:24074359) with no dedicated DNT guideline study.",
+        "verified_references": "Provisionally resolved via PMC13504553 (2,4-di-tert-butylphenol, Macklin D806745, CAS 96-76-4) vs GSE213302 metadata (2,6-Di-tert-butylphenol); ECHA ED list; PMID:38461668, 24074359",
+        "supporting_conclusion": "Provisionally resolved as 2,4-di-tert-butylphenol from PMC13504553, but PMC13504553 does not cite GSE213302 (whose metadata lists 2,6-DTBP), leaving isomer uncertainty unresolved. No dedicated DNT guideline study.",
         "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504553/",
-        "change_reason": "Isomer identity corrected to 2,4-DTBP via PMC13504553; insufficient DNT evidence.",
+        "change_reason": "Provisionally resolved as 2,4-DTBP via PMC13504553 with documented GSE213302 isomer uncertainty; insufficient DNT evidence.",
     },
     "tri_n_butyl_phosphate_tnbp": {
         "task3_classification": "UNLABELED",
@@ -262,13 +262,13 @@ TASK3_OVERRIDES = {
     },
     "tert_butylhydroquinone_tbhq": {
         "task3_classification": "UNLABELED",
-        "task3b_proposed": "RETAIN_UNLABELED",
-        "evidence_confidence": "INSUFFICIENT",
+        "task3b_proposed": "PROPOSED_AMBIGUOUS",
+        "evidence_confidence": "LOW",
         "verification_depth": "ABSTRACT_VERIFIED",
-        "verified_references": "NTP TR-459; EFSA E 319; PMID:29945090 (zebrafish ZFET); PMID:29236469 (steroidogenesis); excluded PMID:32909836 (tests BHA, not TBHQ)",
-        "supporting_conclusion": "PMID:32909836 tests BHA rather than TBHQ and was excluded. NTP TR-459 and EFSA E 319 cover systemic/carcinogenicity/ADI without DNT endpoints; zebrafish ZFET shows general developmental edema (PMID:29945090).",
-        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/29945090/",
-        "change_reason": "Excluded non-TBHQ PMID:32909836; insufficient DNT-specific evidence.",
+        "verified_references": "Baran et al. 2021 (Hum Exp Toxicol, PMID:32909836); Yang et al. 2018 (PMID:29945090); PMID:29236469; NTP TR-459 / EFSA E 319 (non-DNT)",
+        "supporting_conclusion": "PMID:32909836 explicitly tested TBHQ (0.5-5 ppm) in 96 hpf zebrafish larvae and reported dose-dependent 8-OHdG oxidative DNA damage, brain tissue degeneration, and necrosis. Weak/provisional zebrafish evidence without regulatory DNT confirmation; proposed AMBIGUOUS pending team approval.",
+        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/32909836/",
+        "change_reason": "Task 3B: restored PMID:32909836 (TBHQ brain degeneration/necrosis in zebrafish); proposed AMBIGUOUS (weak/provisional).",
     },
     "bht_cooh": {
         "task3_classification": "UNLABELED",
@@ -304,11 +304,11 @@ TASK3_OVERRIDES = {
         "task3_classification": "UNLABELED",
         "task3b_proposed": "PROPOSED_AMBIGUOUS",
         "evidence_confidence": "LOW",
-        "verification_depth": "ABSTRACT_VERIFIED",
-        "verified_references": "PMID:9839545 (rat gestational DAT blockade); EPA CompTox/ToxCast (CAS 67469-69-6); FDA Phase III QT-prolongation safety records",
-        "supporting_conclusion": "Selective DAT inhibitor; gestational rat exposure altered striatal D1/D2 receptor density and quinpirole-induced stereotypy/motor activity (PMID:9839545), and it is not a DNT-negative benchmark. Proposed AMBIGUOUS pending team approval.",
-        "verified_url": "https://pubmed.ncbi.nlm.nih.gov/9839545/",
-        "change_reason": "Task 3B: excluded as DNT-negative; proposed AMBIGUOUS based on PMID:9839545.",
+        "verification_depth": "FULL_TEXT_VERIFIED",
+        "verified_references": "Lech et al. 2021 (Int J Mol Sci, PMC8229148 / PMID:34201053); Byrnes et al. 1998 (PMID:9839545); EPA CompTox/ToxCast (CAS 67469-69-6)",
+        "supporting_conclusion": "In PMID:9839545, only cocaine (not GBR 12909) altered PND19 quinpirole behavioral response or striatal D1/D2 binding. In PMC8229148, early postnatal (P5-P16) GBR 12909 alone did not alter social behavior, though reduced BDNF mRNA expression was reported (stronger effects required BSO co-exposure). Not a DNT-negative benchmark; proposed AMBIGUOUS pending team approval.",
+        "verified_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8229148/",
+        "change_reason": "Task 3B: corrected PMID:9839545 interpretation (cocaine-only behavioral effect) and added PMC8229148 BDNF mRNA findings; proposed AMBIGUOUS.",
     },
 }
 
@@ -614,11 +614,18 @@ def main() -> None:
         ev_by_cls[cls] = {k: int(vc.get(k, 0)) for k in EVIDENCE_DISPLAY}
 
     t3b_prop_counts = df[df["task3_classification"] == "UNLABELED"]["task3b_proposed_classification"].value_counts().to_dict()
+    t3b_prop_comp_counts = df[df["task3_classification"] == "UNLABELED"].groupby("task3b_proposed_classification")["active_comparisons"].sum().to_dict()
     post_3b_counts = {
         "POSITIVE": int(lbl_counts.get("POSITIVE", 0)),
         "NEGATIVE": int(lbl_counts.get("NEGATIVE", 0)),
         "AMBIGUOUS": int(lbl_counts.get("AMBIGUOUS", 0) + t3b_prop_counts.get("PROPOSED_AMBIGUOUS", 0)),
         "UNLABELED": int(t3b_prop_counts.get("RETAIN_UNLABELED", 0)),
+    }
+    post_3b_comp_counts = {
+        "POSITIVE": int(comp_counts.get("POSITIVE", 0)),
+        "NEGATIVE": int(comp_counts.get("NEGATIVE", 0)),
+        "AMBIGUOUS": int(comp_counts.get("AMBIGUOUS", 0) + t3b_prop_comp_counts.get("PROPOSED_AMBIGUOUS", 0)),
+        "UNLABELED": int(t3b_prop_comp_counts.get("RETAIN_UNLABELED", 0)),
     }
     totals = {
         "active_datasets": int(active_acc["dataset_id"].nunique()),
@@ -626,6 +633,7 @@ def main() -> None:
         "active_unique_chemicals": int(len(df)),
         "task3_chemical_counts": {k: int(lbl_counts.get(k, 0)) for k in ["POSITIVE", "NEGATIVE", "AMBIGUOUS", "UNLABELED"]},
         "task3b_proposed_post_approval_counts": post_3b_counts,
+        "task3b_proposed_post_approval_comparison_counts": post_3b_comp_counts,
         "task3b_32_unlabeled_reassessment": {k: int(v) for k, v in t3b_prop_counts.items()},
         "task3_comparison_counts": {k: int(comp_counts.get(k, 0)) for k in ["POSITIVE", "NEGATIVE", "AMBIGUOUS", "UNLABELED"]},
         "evidence_category_totals": {k: int(ev_counts.get(k, 0)) for k in EVIDENCE_DISPLAY},
@@ -659,11 +667,11 @@ def main() -> None:
     md_lines.extend([
         "",
         "## 2. Task 3B Reassessment of 32 Unlabeled Chemicals (Pending Team Approval)",
-        f"- **Proposed Reclassifications (Weak/Provisional):** `5` chemicals proposed as `AMBIGUOUS` (`Tri-n-butyl phosphate`, `Triethyl phosphate`, `BHT-COOH`, `BHT-quinol`, `GBR 12909`); `27` retained as `UNLABELED`.",
-        f"- **Post-Approval Totals (if approved):** Positive = {post_3b_counts['POSITIVE']}, Negative = {post_3b_counts['NEGATIVE']}, Ambiguous = {post_3b_counts['AMBIGUOUS']}, Unlabeled = {post_3b_counts['UNLABELED']}.",
-        "- **Identity Resolutions (`PMC13504553`):** `DG` verified as **Dodecyl gallate** (CAS `1166-52-5`); `DTBP` corrected from `2,6-Di-tert-butylphenol` to **2,4-Di-tert-butylphenol** (CAS `96-76-4`).",
-        "- **Circularity & Misattribution Fixes:** Excluded `PMID:42456843` (`Jung et al. 2026`, human neurospheres + RNA-seq) for `Dipropyl phthalate` due to direct overlap with `GSE274212`; excluded `PMID:32909836` from `TBHQ` (tests BHA).",
-        "- **Potential Negatives (`Arabinose`, `Maltose`, `Ficoll 400`, `PEG 3350`, `PVP`, `Carbenicillin`, `GBR 12909`):** None meet DNT-negative criteria (`GBR 12909` proposed `AMBIGUOUS`; others remain `UNLABELED`).",
+        f"- **Proposed Reclassifications (Weak/Provisional):** `6` chemicals proposed as `AMBIGUOUS` (`Tri-n-butyl phosphate`, `Triethyl phosphate`, `tert-Butylhydroquinone`, `BHT-COOH`, `BHT-quinol`, `GBR 12909`); `26` retained as `UNLABELED`.",
+        f"- **Post-Approval Totals (if approved):** Positive = {post_3b_counts['POSITIVE']} ({post_3b_comp_counts['POSITIVE']} comparisons), Negative = {post_3b_counts['NEGATIVE']} ({post_3b_comp_counts['NEGATIVE']}), Ambiguous = {post_3b_counts['AMBIGUOUS']} ({post_3b_comp_counts['AMBIGUOUS']}), Unlabeled = {post_3b_counts['UNLABELED']} ({post_3b_comp_counts['UNLABELED']}).",
+        "- **Provisional Identity Resolutions (`PMC13504553`):** `DG` provisionally resolved as **Dodecyl gallate** (CAS `1166-52-5`) and `DTBP` as **2,4-Di-tert-butylphenol** (CAS `96-76-4`), noting that `PMC13504553` does not cite `GSE213302` (whose metadata lists `2,6-Di-tert-butylphenol`).",
+        "- **TBHQ (`PMID:32909836`) & GBR12909 (`PMID:9839545` / `PMC8229148`):** Restored `PMID:32909836` (TBHQ zebrafish brain degeneration/necrosis); corrected `PMID:9839545` (cocaine-only behavioral effect) and added `PMC8229148` (reduced BDNF mRNA).",
+        "- **Circularity Fix:** Excluded `PMID:42456843` (`Jung et al. 2026`, human neurospheres + RNA-seq) for `Dipropyl phthalate` due to direct overlap with `GSE274212`.",
     ])
     OUT_MD.write_text("\n".join(md_lines), encoding="utf-8")
 
