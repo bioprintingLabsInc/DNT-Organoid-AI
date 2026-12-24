@@ -1,0 +1,29 @@
+{
+  "pilot_run_id": "RUN_20261208_033912_GSE63935_8ed458a4",
+  "git_commit_sha": "4c9b4a31100d481894a59fe6e7cbd304e2ba5bdf",
+  "overall_status": "PASSED",
+  "pilot_script_path": "scripts/production/pilot_gse63935_preflight.py",
+  "pilot_script_sha256": "79df00149b339d4beb5ac4533e103ae7441d1d424726cbbb57bb1c6c8052aa1b",
+  "canonical_metadata_sha256": "204a1b372c39a122e767a191536dd8bf30afc0fa64b129a2c7b48aaa0b7de219",
+  "input_matrix_sha256": "656124b7d717c72d34f887f6cfcef75ced94cf88ea1ce0d262b0bceffd60b55c",
+  "pilot_artifacts_sha256": {
+    "canonical_metadata.json": "c599bb54ab3196c000801e97ed533d2434558884530f24c5099acc18574361c7",
+    "chemical_gene_pathway_evidence.csv": "4cabb9430d3839d2abd8d9ca4665993a2cb3d1b650d0e44cee2201a49da3954c",
+    "chemical_gene_pathway_evidence_rel_cond_exp_GSE63935_01_cyclop_4b23dcc1.csv": "400a3775d296520c12841ebf1bce59b61f0c4391d3969203d0d32c53fce8b645",
+    "chemical_gene_pathway_evidence_rel_cond_exp_GSE63935_01_cyclop_53dbee93.csv": "6975e2dcaf9d5550607356d86200b29fc10897b945bb43ed1ab00db5cceb64fa",
+    "chemical_gene_pathway_evidence_rel_cond_exp_GSE63935_01_merope_8e35155f.csv": "6f9df5af51cc0a4f259893e138f939f824919f2c692a4a78aad4cab338ac6d98",
+    "condition_gene_response_registry.csv": "5fbd133c43e69c14a749bb8a8cb12a351c9e9cc21adec53479861f48e3933753",
+    "deseq2_results.csv": "60cc6c55b97de0f97ef091b4535486701aa22e0be6e576069dfeba42249a9ba1",
+    "gsea_go_bp_rel_cond_exp_GSE63935_01_cyclop_4b23dcc1.csv": "10aada5cfcb67bf968bfb48ead49416e693239f451337e0d9d7d514592c26324",
+    "gsea_go_bp_rel_cond_exp_GSE63935_01_cyclop_53dbee93.csv": "cb83b7e012495e331ae2d442857f0e21b56e2c28847bae943b8e599d84f222c2",
+    "gsea_go_bp_rel_cond_exp_GSE63935_01_merope_8e35155f.csv": "f176155ff497d1671e2cfa920102e47d420f2d224fb47fcc3abc2534d5286c9c",
+    "gsea_go_bp_results.csv": "35a3a88fd3dfcf8e27e56dc99c6fa912e5559e3cd5fc277c19832df030ba356b",
+    "gsea_kegg_rel_cond_exp_GSE63935_01_cyclop_4b23dcc1.csv": "53f8556bcc19ac4c919120523c494b81287417327a3f843a4783fe8fe42caa0b",
+    "gsea_kegg_rel_cond_exp_GSE63935_01_cyclop_53dbee93.csv": "4989c4f4e0bb19e643283af5b4e37132d0a0cf142f0b3eebb40daaae6bb82f67",
+    "gsea_kegg_rel_cond_exp_GSE63935_01_merope_8e35155f.csv": "ca83b06f108c294b8a35bb783e12cd3f6df192e9980698f05f75c54baef0af28",
+    "gsea_kegg_results.csv": "ffa43ab82db0d144debbc57c7ea9f07de22bdc7263f6bc7a51fa36c525bb30c6",
+    "retained_non_entrez_genes.csv": "ea96942156056c5ff2a149f99ece996096accbe42b3a247a696cd6e8569e6eba",
+    "statistical_design_evidence.json": "9340b28f644e1309bae4a68e9908000ebeb37998f30d072259804a5cc33b1332",
+    "statistically_eligible_universe.csv": "c459121c077861fcf0dfe0d87855207f41151e848c55c52cf3239fed26c6679a"
+  }
+}

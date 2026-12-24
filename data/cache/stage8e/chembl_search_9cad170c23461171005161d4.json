@@ -1,0 +1,10 @@
+{
+  "source": "chembl_search",
+  "key": "2,6-di-tert-butyl-4-hydroxy-4-methylcyclohexa-2,5-dien-1-one",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=2%2C6-di-tert-butyl-4-hydroxy-4-methylcyclohexa-2%2C5-dien-1-one&limit=3",
+  "retrieved_at_utc": "2026-12-14T02:11:24.623055+00:00",
+  "status_code": null,
+  "ok": false,
+  "payload": null,
+  "error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=15.0)"
+}

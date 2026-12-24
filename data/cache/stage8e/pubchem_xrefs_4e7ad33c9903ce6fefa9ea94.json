@@ -1,0 +1,65 @@
+{
+  "source": "pubchem_xrefs",
+  "key": "15558638",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/15558638/xrefs/RegistryID/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:49.752716+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 15558638,
+          "RegistryID": [
+            "0000584792",
+            "0260359577",
+            "04206094",
+            "057A489",
+            "1028312",
+            "10705383",
+            "126159",
+            "15558638",
+            "18923353",
+            "190000031335",
+            "2023-05-11B1900",
+            "22051081-676951146",
+            "260359-57-7",
+            "28037",
+            "29354",
+            "584-79-2",
+            "ACM260359577",
+            "AKOS015965038",
+            "APS260359577",
+            "AY10312",
+            "B1148691",
+            "CCPD102136",
+            "CHEBI:143255",
+            "CHEBI:39118",
+            "CHEMBL1788403",
+            "CQ_260359-57-7",
+            "CQ_28057-48-9",
+            "DRE-CA10610000",
+            "DTXSID00180679",
+            "FCBC793D7CDDC45AEB9E8BCF2D7DB61B",
+            "G79DM7O471",
+            "LLCD100130-HE",
+            "LLPD100130",
+            "LMPR0102060007",
+            "LQ4586",
+            "MSK20198",
+            "PD060949",
+            "PH-3708C",
+            "Q27118146",
+            "R173308",
+            "RCLS3C05809",
+            "SCHEMBL411848",
+            "SH-14398",
+            "TX01FP4C",
+            "ZCVAOQKBXKSDMS-AQYZNVCMSA-N",
+            "ZEROPMID0108694"
+          ]
+        }
+      ]
+    }
+  }
+}

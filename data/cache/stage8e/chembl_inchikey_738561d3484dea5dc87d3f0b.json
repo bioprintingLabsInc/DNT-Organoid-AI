@@ -1,0 +1,104 @@
+{
+  "source": "chembl_inchikey",
+  "key": "ZZVUWRFHKOJYTH-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/ZZVUWRFHKOJYTH-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:13:16.896839+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "D04AA32",
+      "R06AA52",
+      "R06AA02"
+    ],
+    "availability_type": 2,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": 1946,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL657",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL657",
+      "molecule_chembl_id": "CHEMBL657",
+      "parent_chembl_id": "CHEMBL657"
+    },
+    "molecule_properties": {
+      "alogp": "3.35",
+      "aromatic_rings": 2,
+      "full_molformula": "C17H21NO",
+      "full_mwt": "255.36",
+      "hba": 2,
+      "hbd": 0,
+      "heavy_atoms": 19,
+      "mw_freebase": "255.36",
+      "np_likeness_score": "-0.52",
+      "num_ro5_violations": 0,
+      "psa": "12.47",
+      "qed_weighted": "0.78",
+      "ro3_pass": "N",
+      "rtb": 6
+    },
+    "molecule_structures": {
+      "canonical_smiles": "CN(C)CCOC(c1ccccc1)c1ccccc1",
+      "molfile": "\n     RDKit          2D\n\n 19 20  0  0  0  0  0  0  0  0999 V2000\n    5.4250   -5.5042    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0292   -5.1375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4292   -6.2042    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9625   -5.5167    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8125   -5.1417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1917   -5.5125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5792   -5.1625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0417   -6.5500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8250   -6.5625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0292   -4.4292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.6542   -5.4792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3417   -5.1667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9667   -6.2167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8292   -7.2750    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.6417   -4.0667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.2750   -5.1292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0500   -7.2667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.2667   -4.4167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4375   -7.6292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  1  0\n  3  1  1  0\n  4  7  1  0\n  5  1  1  0\n  6  5  1  0\n  7  6  1  0\n  8  3  1  0\n  9  3  2  0\n 10  2  1  0\n 11  2  2  0\n 12  4  1  0\n 13  4  1  0\n 14  9  1  0\n 15 10  2  0\n 16 11  1  0\n 17  8  2  0\n 18 15  1  0\n 19 14  2  0\n 19 17  1  0\n 18 16  2  0\nM  END\n> <chembl_id>\nCHEMBL657\n\n> <chembl_pref_name>\nDIPHENHYDRAMINE",
+      "standard_inchi": "InChI=1S/C17H21NO/c1-18(2)13-14-19-17(15-9-5-3-6-10-15)16-11-7-4-8-12-16/h3-12,17H,13-14H2,1-2H3",
+      "standard_inchi_key": "ZZVUWRFHKOJYTH-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Difenhidramina",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "DIFENHIDRAMINA"
+      },
+      {
+        "molecule_synonym": "Diphenhdyra",
+        "syn_type": "OTHER",
+        "synonyms": "DIPHENHDYRA"
+      },
+      {
+        "molecule_synonym": "Diphenhydramine",
+        "syn_type": "ATC",
+        "synonyms": "DIPHENHYDRAMINE"
+      },
+      {
+        "molecule_synonym": "Diphenhydramine",
+        "syn_type": "INN",
+        "synonyms": "DIPHENHYDRAMINE"
+      },
+      {
+        "molecule_synonym": "Diphenhydramine",
+        "syn_type": "OTHER",
+        "synonyms": "DIPHENHYDRAMINE"
+      },
+      {
+        "molecule_synonym": "Restamin",
+        "syn_type": "OTHER",
+        "synonyms": "RESTAMIN"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": true,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "DIPHENHYDRAMINE",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

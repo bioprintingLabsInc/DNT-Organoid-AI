@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "U0126",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/U0126/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:31.718707+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        3006531
+      ]
+    }
+  }
+}

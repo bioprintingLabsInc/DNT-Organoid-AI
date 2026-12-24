@@ -1,0 +1,140 @@
+{
+  "source": "chembl_inchikey",
+  "key": "ZQPPMHVWECSIRJ-KTKRTIGZSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/ZQPPMHVWECSIRJ-KTKRTIGZSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:15:24.696249+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [],
+    "availability_type": null,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": null,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "2.0",
+    "molecule_chembl_id": "CHEMBL8659",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL8659",
+      "molecule_chembl_id": "CHEMBL8659",
+      "parent_chembl_id": "CHEMBL8659"
+    },
+    "molecule_properties": {
+      "alogp": "6.11",
+      "aromatic_rings": 0,
+      "full_molformula": "C18H34O2",
+      "full_mwt": "282.47",
+      "hba": 1,
+      "hbd": 1,
+      "heavy_atoms": 20,
+      "mw_freebase": "282.47",
+      "np_likeness_score": "0.87",
+      "num_ro5_violations": 1,
+      "psa": "37.30",
+      "qed_weighted": "0.29",
+      "ro3_pass": "N",
+      "rtb": 15
+    },
+    "molecule_structures": {
+      "canonical_smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)O",
+      "molfile": "\n     RDKit          2D\n\n 20 19  0  0  0  0  0  0  0  0999 V2000\n   -2.9000    0.6625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.8958   -0.0042    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5375    0.5708    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5375   -0.1042    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4833    0.9958    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3208    1.0083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9667    0.9333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9667   -0.4750    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7875    0.5833    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4292    0.5333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4292   -0.0792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3458   -0.3167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7625    0.0208    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6708   -0.0542    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2208    0.9458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6833    0.5458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2458   -0.4125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1333   -0.4542    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1250    0.9208    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2208   -0.9667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  2  0\n  3  7  1  0\n  4  3  2  0\n  5  1  1  0\n  6  1  1  0\n  7 10  1  0\n  8  4  1  0\n  9  6  1  0\n 10 19  1  0\n 11  8  1  0\n 12 13  1  0\n 13 17  1  0\n 14 18  1  0\n 15  9  1  0\n 16 15  1  0\n 17 14  1  0\n 18 11  1  0\n 19 16  1  0\n 20 12  1  0\nM  END\n> <chembl_id>\nCHEMBL8659\n\n> <chembl_pref_name>\nOLEIC ACID",
+      "standard_inchi": "InChI=1S/C18H34O2/c1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18(19)20/h9-10H,2-8,11-17H2,1H3,(H,19,20)/b10-9-",
+      "standard_inchi_key": "ZQPPMHVWECSIRJ-KTKRTIGZSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "18:1(N-9)",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "18:1(N-9)"
+      },
+      {
+        "molecule_synonym": "9-octadecenoic acid, (z)-",
+        "syn_type": "OTHER",
+        "synonyms": "9-OCTADECENOIC ACID, (Z)-"
+      },
+      {
+        "molecule_synonym": "9z-octadecenoic acid",
+        "syn_type": "OTHER",
+        "synonyms": "9Z-OCTADECENOIC ACID"
+      },
+      {
+        "molecule_synonym": "FEMA NO. 2815",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "FEMA NO. 2815"
+      },
+      {
+        "molecule_synonym": "NSC-9856",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-9856"
+      },
+      {
+        "molecule_synonym": "Oleate",
+        "syn_type": "OTHER",
+        "synonyms": "OLEATE"
+      },
+      {
+        "molecule_synonym": "Oleic acid",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "OLEIC ACID"
+      },
+      {
+        "molecule_synonym": "Oleic acid",
+        "syn_type": "OTHER",
+        "synonyms": "OLEIC ACID"
+      },
+      {
+        "molecule_synonym": "Oleic acid",
+        "syn_type": "USP",
+        "synonyms": "OLEIC ACID"
+      },
+      {
+        "molecule_synonym": "Oleic acid component of endocine",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "OLEIC ACID COMPONENT OF ENDOCINE"
+      },
+      {
+        "molecule_synonym": "Osteum",
+        "syn_type": "OTHER",
+        "synonyms": "OSTEUM"
+      },
+      {
+        "molecule_synonym": "Priolene 6936",
+        "syn_type": "OTHER",
+        "synonyms": "PRIOLENE 6936"
+      },
+      {
+        "molecule_synonym": "Vopcolene 27",
+        "syn_type": "OTHER",
+        "synonyms": "VOPCOLENE 27"
+      },
+      {
+        "molecule_synonym": "Wecoline oo",
+        "syn_type": "OTHER",
+        "synonyms": "WECOLINE OO"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "OLEIC ACID",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": false,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

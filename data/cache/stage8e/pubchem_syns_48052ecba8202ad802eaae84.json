@@ -1,0 +1,70 @@
+{
+  "source": "pubchem_syns",
+  "key": "16134956",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16134956/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:45.154302+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 16134956,
+          "Synonym": [
+            "Liraglutide",
+            "204656-20-2",
+            "victoza",
+            "Liraglutida",
+            "Liraglutidum",
+            "NN2211",
+            "Saxenda",
+            "NN-2211",
+            "Liraglutide recombinant",
+            "NNC 90-1170",
+            "Liraglutide (rDNA origin)",
+            "NNC-90-1170",
+            "CHEBI:71193",
+            "DTXSID60174433",
+            "N26-(Hexadecanoyl-gamma-glutamyle)-(34-arginine)GLP-1-(7-37)-peptide",
+            "Liraglutide (genetical recombination)",
+            "NN9924",
+            "839I73S42A",
+            "NN-9924",
+            "Arg34Lys26-(N-epsilon-(gamma-Glu(N-alpha-hexadecanoyl)))-GLP-1(7-37)",
+            "N26-(Hexadecanoyl-gamma-glutamyle)-(34-arginine)glucagon-like-peptide-1-(7-37)-peptide",
+            "RefChem:5950",
+            "A10BJ02",
+            "DTXCID701508545",
+            "XULTOPHY 100/3.6 COMPONENT LIRAGLUTIDE",
+            "Glycine, L-histidyl-L-alanyl-L-alpha-glutamylglycyl-L-threonyl-L-phenylalanyl-L-threonyl-L-seryl-L-alpha-aspartyl-L-valyl-L-seryl-L-seryl-L-tyrosyl-L-leucyl-L-alpha-glutamylglycyl-L-glutaminyl-L-alanyl-L-alanyl-N6-(N-(1-oxohexadecyl)-L-gamma-glutamyl)-L-lysyl-L-alpha-glutamyl-L-phenylalanyl-L-isoleucyl-L-alanyl-L-tryptophyl-L-leucyl-L-valyl-L-arginylglycyl-L-arginyl-",
+            "NN 2211",
+            "CHEMBL4084119",
+            "Liraglutidum [INN-Latin]",
+            "Liraglutida [INN-Spanish]",
+            "Liraglutide?",
+            "UNII-839I73S42A",
+            "HSDB 8205",
+            "L-Histidyl-L-alanyl-L-a-glutamylglycyl-L-threonyl-L-phenylalanyl-L-threonyl-L-seryl-L-a-aspartyl-L-valyl-L-seryl-L-seryl-L-tyrosyl-L-leucyl-L-a-glutamylglycyl-L-glutaminyl-L-alanyl-L-alanyl-N6-[N-(1-oxohexadecyl)-L-?-glutamyl]-L-lysyl-L-a-glutamyl-L-phenylalanyl-L-isoleucyl-L-alanyl-L-tryptophyl-L-leucyl-L-valyl-L-arginylglycyl-L-arginylglycine",
+            "Liraglutide [USAN:INN:BAN:JAN]",
+            "NN2211, Saxenda",
+            "GTPL1133",
+            "orb1300385",
+            "SCHEMBL29350802",
+            "EX-A2418",
+            "BDBM50240819",
+            "MFCD28126980",
+            "AKOS037435224",
+            "AS-56276",
+            "DA-65005",
+            "FL109949",
+            "SY226906",
+            "T6876",
+            "A16115",
+            "(Lys(?-Glu-palmitoyl)(2)?,Arg(3)?)-GLP-1 (7-37)",
+            "N(sup 26)-(Hexadecanoyl-gamma-glutamyle)-(34-arginine)GLP-1-(7-37)-peptide"
+          ]
+        }
+      ]
+    }
+  }
+}

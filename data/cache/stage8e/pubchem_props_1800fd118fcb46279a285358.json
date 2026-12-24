@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Bioallethrin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Bioallethrin/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:48.901284+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 15558638,
+          "MolecularFormula": "C19H26O3",
+          "MolecularWeight": "302.4",
+          "SMILES": "CC1=C(C(=O)CC1OC(=O)[C@@H]2[C@H](C2(C)C)C=C(C)C)CC=C",
+          "ConnectivitySMILES": "CC1=C(C(=O)CC1OC(=O)C2C(C2(C)C)C=C(C)C)CC=C",
+          "InChI": "InChI=1S/C19H26O3/c1-7-8-13-12(4)16(10-15(13)20)22-18(21)17-14(9-11(2)3)19(17,5)6/h7,9,14,16-17H,1,8,10H2,2-6H3/t14-,16?,17+/m1/s1",
+          "InChIKey": "ZCVAOQKBXKSDMS-AQYZNVCMSA-N",
+          "XLogP": 4.8,
+          "TPSA": 43.4,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 22,
+          "Title": "Bioallethrin"
+        }
+      ]
+    }
+  }
+}

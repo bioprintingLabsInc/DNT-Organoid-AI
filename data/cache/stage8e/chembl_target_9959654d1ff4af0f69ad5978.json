@@ -1,0 +1,1820 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2354204",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2354204.json",
+  "retrieved_at_utc": "2026-12-14T02:10:54.168455+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Bacteria",
+    "pref_name": "Bacterial penicillin-binding protein",
+    "species_group_flag": true,
+    "target_chembl_id": "CHEMBL2354204",
+    "target_components": [
+      {
+        "accession": "P24228",
+        "component_description": "D-alanyl-D-alanine carboxypeptidase DacB",
+        "component_id": 70,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "3.4.16.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3.4.21.-",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "dacB",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "D-alanyl-D-alanine carboxypeptidase DacB",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "D-alanyl-D-alanine endopeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DD-carboxypeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DD-endopeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DD-peptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP-4",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-binding protein 4",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "2EX9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2EX8",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2EX6",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2EX2",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2EXB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2EXA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0043093",
+            "xref_name": "FtsZ-dependent cytokinesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0004175",
+            "xref_name": "endopeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004180",
+            "xref_name": "carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004185",
+            "xref_name": "serine-type carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004252",
+            "xref_name": "serine-type endopeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008658",
+            "xref_name": "penicillin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0009002",
+            "xref_name": "serine-type D-Ala-D-Ala carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016787",
+            "xref_name": "hydrolase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006508",
+            "xref_name": "proteolysis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008360",
+            "xref_name": "regulation of cell shape",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009252",
+            "xref_name": "peptidoglycan biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0046677",
+            "xref_name": "response to antibiotic",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051301",
+            "xref_name": "cell division",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071555",
+            "xref_name": "cell wall organization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042597",
+            "xref_name": "periplasmic space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "Q2M930",
+            "xref_name": "D-alanyl-D-alanine carboxypeptidase DacB",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P24228",
+            "xref_name": "D-alanyl-D-alanine carboxypeptidase DacB",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "2EX2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2EX6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2EX8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2EX9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2EXA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2EXB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P24228",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P24228",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR012338",
+            "xref_name": "Beta-lactam/transpept-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR000667",
+            "xref_name": "Peptidase_S13",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR30023",
+            "xref_name": "D-ALANYL-D-ALANINE CARBOXYPEPTIDASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR30023:SF0",
+            "xref_name": "PENICILLIN-SENSITIVE CARBOXYPEPTIDASE A",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF02113",
+            "xref_name": "Peptidase_S13",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P0AD68",
+        "component_description": "Peptidoglycan D,D-transpeptidase FtsI",
+        "component_id": 90,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "3.4.16.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "Essential cell division protein FtsI",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "ftsI",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Murein transpeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP-3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-binding protein 3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peptidoglycan D,D-transpeptidase FtsI",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peptidoglycan synthase FtsI",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "6HZQ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6I1I",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7ONN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7ONO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8RTZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7ONW",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0009252",
+            "xref_name": "peptidoglycan biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051301",
+            "xref_name": "cell division",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0004180",
+            "xref_name": "carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008658",
+            "xref_name": "penicillin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008955",
+            "xref_name": "peptidoglycan glycosyltransferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0009002",
+            "xref_name": "serine-type D-Ala-D-Ala carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000917",
+            "xref_name": "division septum assembly",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006508",
+            "xref_name": "proteolysis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008360",
+            "xref_name": "regulation of cell shape",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043093",
+            "xref_name": "FtsZ-dependent cytokinesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071555",
+            "xref_name": "cell wall organization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0032153",
+            "xref_name": "cell division site",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:1990586",
+            "xref_name": "divisome complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "P04286",
+            "xref_name": "Peptidoglycan D,D-transpeptidase FtsI",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P0AD68",
+            "xref_name": "Peptidoglycan D,D-transpeptidase FtsI",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "6HZQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6I1I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ONN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ONO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ONW",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RTZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P0AD68",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P0AD68",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR050515",
+            "xref_name": "Beta-lactam/transpept",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012338",
+            "xref_name": "Beta-lactam/transpept-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR037532",
+            "xref_name": "FtsI_transpept",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR005311",
+            "xref_name": "PBP_dimer",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036138",
+            "xref_name": "PBP_dimer_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001460",
+            "xref_name": "PCN-bd_Tpept",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR30627",
+            "xref_name": "PEPTIDOGLYCAN D,D-TRANSPEPTIDASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR30627:SF1",
+            "xref_name": "PEPTIDOGLYCAN D,D-TRANSPEPTIDASE FTSI",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF03717",
+            "xref_name": "PBP_dimer",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00905",
+            "xref_name": "Transpeptidase",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P02918",
+        "component_description": "Penicillin-binding protein 1A",
+        "component_id": 110,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.4.99.28",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3.4.16.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "DD-transpeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "mrcA",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "PBP-1a",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP1a",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-binding protein 1A",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-insensitive transglycosylase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-sensitive transpeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peptidoglycan TGase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "ponA ",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0008360",
+            "xref_name": "regulation of cell shape",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009252",
+            "xref_name": "peptidoglycan biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0046677",
+            "xref_name": "response to antibiotic",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0004180",
+            "xref_name": "carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004185",
+            "xref_name": "serine-type carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008658",
+            "xref_name": "penicillin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008955",
+            "xref_name": "peptidoglycan glycosyltransferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0009002",
+            "xref_name": "serine-type D-Ala-D-Ala carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016757",
+            "xref_name": "glycosyltransferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006508",
+            "xref_name": "proteolysis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071555",
+            "xref_name": "cell wall organization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030288",
+            "xref_name": "outer membrane-bounded periplasmic space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "P76688",
+            "xref_name": "Penicillin-binding protein 1A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q2M761",
+            "xref_name": "Penicillin-binding protein 1A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P02918",
+            "xref_name": "Penicillin-binding protein 1A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P02918",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P02918",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR012338",
+            "xref_name": "Beta-lactam/transpept-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001264",
+            "xref_name": "Glyco_trans_51",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR050396",
+            "xref_name": "Glycosyltr_51/Transpeptidase",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR023346",
+            "xref_name": "Lysozyme-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036950",
+            "xref_name": "PBP_transglycosylase",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR031376",
+            "xref_name": "PCB_OB",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001460",
+            "xref_name": "PCN-bd_Tpept",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR32282",
+            "xref_name": "BINDING PROTEIN TRANSPEPTIDASE, PUTATIVE-RELATED",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR32282:SF27",
+            "xref_name": "PENICILLIN-BINDING PROTEIN 1A",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF17092",
+            "xref_name": "PCB_OB",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00912",
+            "xref_name": "Transgly",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00905",
+            "xref_name": "Transpeptidase",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P02919",
+        "component_description": "Penicillin-binding protein 1B",
+        "component_id": 111,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.4.99.28",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3.4.16.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "DD-transpeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "mrcB",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Murein polymerase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP-1b",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP1b",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "pbpF",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Penicillin-binding protein 1B",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-insensitive transglycosylase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-sensitive transpeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peptidoglycan glycosyltransferase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peptidoglycan TGase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "ponB",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "3FWL",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5HLB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5HLA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5HLD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5HL9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6YN0",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5FGZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3VMA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0009252",
+            "xref_name": "peptidoglycan biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051518",
+            "xref_name": "positive regulation of bipolar cell growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0004180",
+            "xref_name": "carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008233",
+            "xref_name": "peptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008658",
+            "xref_name": "penicillin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008955",
+            "xref_name": "peptidoglycan glycosyltransferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0009002",
+            "xref_name": "serine-type D-Ala-D-Ala carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016757",
+            "xref_name": "glycosyltransferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006508",
+            "xref_name": "proteolysis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008360",
+            "xref_name": "regulation of cell shape",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0046677",
+            "xref_name": "response to antibiotic",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071433",
+            "xref_name": "cell wall repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071555",
+            "xref_name": "cell wall organization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030288",
+            "xref_name": "outer membrane-bounded periplasmic space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0009274",
+            "xref_name": "peptidoglycan-based cell wall",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "A0A7H2C765",
+            "xref_name": "Penicillin-binding protein 1B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P75664",
+            "xref_name": "Penicillin-binding protein 1B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P02919",
+            "xref_name": "Penicillin-binding protein 1B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "3FWL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3VMA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5FGZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5HL9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5HLA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5HLB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5HLD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6FZK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6G5R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6YN0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7LQ6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P02919",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P02919",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "R-HSA-9638771",
+            "xref_name": "Action of antimicrobials",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "IPR012338",
+            "xref_name": "Beta-lactam/transpept-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001264",
+            "xref_name": "Glyco_trans_51",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR050396",
+            "xref_name": "Glycosyltr_51/Transpeptidase",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR023346",
+            "xref_name": "Lysozyme-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR032730",
+            "xref_name": "PBP1b_TM",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR011813",
+            "xref_name": "PBP_1b",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036950",
+            "xref_name": "PBP_transglycosylase",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001460",
+            "xref_name": "PCN-bd_Tpept",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR028166",
+            "xref_name": "UB2H",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR32282",
+            "xref_name": "BINDING PROTEIN TRANSPEPTIDASE, PUTATIVE-RELATED",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR32282:SF11",
+            "xref_name": "PENICILLIN-BINDING PROTEIN 1B",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF14812",
+            "xref_name": "PBP1_TM",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00912",
+            "xref_name": "Transgly",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00905",
+            "xref_name": "Transpeptidase",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF14814",
+            "xref_name": "UB2H",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P0AEB2",
+        "component_description": "D-alanyl-D-alanine carboxypeptidase DacA",
+        "component_id": 113,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "3.4.16.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3.5.2.6",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "Beta-lactamase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "dacA",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "D-alanyl-D-alanine carboxypeptidase DacA",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DD-carboxypeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DD-peptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP-5",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-binding protein 5",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "pfv ",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "1NZO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6NTZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5J8X",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1Z6F",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1NZU",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1NJ4",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3BEB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3BEC",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1SDN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1HD8",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3MZD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3MZE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3MZF",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0008360",
+            "xref_name": "regulation of cell shape",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051301",
+            "xref_name": "cell division",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0004180",
+            "xref_name": "carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008233",
+            "xref_name": "peptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008658",
+            "xref_name": "penicillin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008800",
+            "xref_name": "beta-lactamase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0009002",
+            "xref_name": "serine-type D-Ala-D-Ala carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0042803",
+            "xref_name": "protein homodimerization activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006508",
+            "xref_name": "proteolysis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009252",
+            "xref_name": "peptidoglycan biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071555",
+            "xref_name": "cell wall organization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030288",
+            "xref_name": "outer membrane-bounded periplasmic space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "P04287",
+            "xref_name": "D-alanyl-D-alanine carboxypeptidase DacA",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P77106",
+            "xref_name": "D-alanyl-D-alanine carboxypeptidase DacA",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P0AEB2",
+            "xref_name": "D-alanyl-D-alanine carboxypeptidase DacA",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "1HD8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1NJ4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1NZO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1NZU",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1SDN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1Z6F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3BEB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3BEC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3MZD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3MZE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3MZF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5J8X",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6NTZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P0AEB2",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P0AEB2",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR012338",
+            "xref_name": "Beta-lactam/transpept-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR015956",
+            "xref_name": "Peniciliin-bd_prot_C_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR018044",
+            "xref_name": "Peptidase_S11",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012907",
+            "xref_name": "Peptidase_S11_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR037167",
+            "xref_name": "Peptidase_S11_C_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001967",
+            "xref_name": "Peptidase_S11_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR21581",
+            "xref_name": "D-ALANYL-D-ALANINE CARBOXYPEPTIDASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR21581:SF27",
+            "xref_name": "D-ALANYL-D-ALANINE CARBOXYPEPTIDASE DACA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF07943",
+            "xref_name": "PBP5_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00768",
+            "xref_name": "Peptidase_S11",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P0AD65",
+        "component_description": "Peptidoglycan D,D-transpeptidase MrdA",
+        "component_id": 140,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "3.4.16.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "Class B penicillin-binding protein 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "mrdA",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "PBP-2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-binding protein 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peptidoglycan D,D-transpeptidase MrdA",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Synonyms=pbpA",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Synonyms=pbpA {ECO:0000303|PubMed:3533535",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "TP PBP2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Transpeptidase PBP2",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "6G9P",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6G9S",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6G9F",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0008360",
+            "xref_name": "regulation of cell shape",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009252",
+            "xref_name": "peptidoglycan biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0046677",
+            "xref_name": "response to antibiotic",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071555",
+            "xref_name": "cell wall organization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0004180",
+            "xref_name": "carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008658",
+            "xref_name": "penicillin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0009002",
+            "xref_name": "serine-type D-Ala-D-Ala carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0071972",
+            "xref_name": "peptidoglycan L,D-transpeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006508",
+            "xref_name": "proteolysis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030288",
+            "xref_name": "outer membrane-bounded periplasmic space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "P08150",
+            "xref_name": "Peptidoglycan D,D-transpeptidase MrdA",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P0AD65",
+            "xref_name": "Peptidoglycan D,D-transpeptidase MrdA",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "6G9F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6G9P",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6G9S",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TJ3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P0AD65",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P0AD65",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR050515",
+            "xref_name": "Beta-lactam/transpept",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012338",
+            "xref_name": "Beta-lactam/transpept-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR005311",
+            "xref_name": "PBP_dimer",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036138",
+            "xref_name": "PBP_dimer_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001460",
+            "xref_name": "PCN-bd_Tpept",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR017790",
+            "xref_name": "Penicillin-binding_protein_2",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR30627",
+            "xref_name": "PEPTIDOGLYCAN D,D-TRANSPEPTIDASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR30627:SF2",
+            "xref_name": "PEPTIDOGLYCAN D,D-TRANSPEPTIDASE MRDA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF03717",
+            "xref_name": "PBP_dimer",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00905",
+            "xref_name": "Transpeptidase",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P08506",
+        "component_description": "D-alanyl-D-alanine carboxypeptidase DacC",
+        "component_id": 365,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "3.4.16.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "dacC",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "D-alanyl-D-alanine carboxypeptidase DacC",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DD-carboxypeptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DD-peptidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PBP-6",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Penicillin-binding protein 6",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "3IT9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3ITA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3ITB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0008360",
+            "xref_name": "regulation of cell shape",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009252",
+            "xref_name": "peptidoglycan biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0004180",
+            "xref_name": "carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008233",
+            "xref_name": "peptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008658",
+            "xref_name": "penicillin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0009002",
+            "xref_name": "serine-type D-Ala-D-Ala carboxypeptidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0042803",
+            "xref_name": "protein homodimerization activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006508",
+            "xref_name": "proteolysis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071555",
+            "xref_name": "cell wall organization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030288",
+            "xref_name": "outer membrane-bounded periplasmic space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "P77287",
+            "xref_name": "D-alanyl-D-alanine carboxypeptidase DacC",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P08506",
+            "xref_name": "D-alanyl-D-alanine carboxypeptidase DacC",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "3IT9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3ITA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3ITB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P08506",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P08506",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR012338",
+            "xref_name": "Beta-lactam/transpept-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR015956",
+            "xref_name": "Peniciliin-bd_prot_C_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR018044",
+            "xref_name": "Peptidase_S11",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012907",
+            "xref_name": "Peptidase_S11_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR037167",
+            "xref_name": "Peptidase_S11_C_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001967",
+            "xref_name": "Peptidase_S11_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR21581",
+            "xref_name": "D-ALANYL-D-ALANINE CARBOXYPEPTIDASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR21581:SF6",
+            "xref_name": "TRAFFICKING PROTEIN PARTICLE COMPLEX SUBUNIT 12",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF07943",
+            "xref_name": "PBP5_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00768",
+            "xref_name": "Peptidase_S11",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      }
+    ],
+    "target_type": "PROTEIN FAMILY",
+    "tax_id": 2
+  }
+}

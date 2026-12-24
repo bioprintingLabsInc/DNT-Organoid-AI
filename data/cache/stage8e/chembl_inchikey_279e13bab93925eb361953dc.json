@@ -1,0 +1,10 @@
+{
+  "source": "chembl_inchikey",
+  "key": "DQBHJILNHNRDTM-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/DQBHJILNHNRDTM-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:11:24.242464+00:00",
+  "status_code": 404,
+  "ok": false,
+  "payload": null,
+  "error": "http_404"
+}

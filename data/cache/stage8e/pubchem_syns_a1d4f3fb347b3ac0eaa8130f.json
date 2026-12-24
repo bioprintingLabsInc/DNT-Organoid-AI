@@ -1,0 +1,56 @@
+{
+  "source": "pubchem_syns",
+  "key": "439177",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/439177/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:59.501737+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 439177,
+          "Synonym": [
+            "GLYCOGEN",
+            "9005-79-2",
+            "Lyoglycogen",
+            "(2S,3R,4S,5S,6R)-2-{[(2R,3S,4R,5R,6R)-4,5-dihydroxy-6-{[(2R,3S,4R,5R,6S)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxy}-3-{[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy}oxan-2-yl]methoxy}-6-(hydroxymethyl)oxane-3,4,5-triol",
+            "(2R,3R,4S,5S,6R)-2-{[(2R,3S,4R,5R,6R)-4,5-dihydroxy-6-{[(2R,3S,4R,5R,6S)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxy}-2-({[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy}methyl)oxan-3-yl]oxy}-6-(hydroxymethyl)oxane-3,4,5-triol",
+            "232-683-8",
+            "309GSC92U1",
+            "CHEBI:28087",
+            "DTXSID3093812",
+            "G99991IU",
+            "Glycogenum",
+            "GlyTouCan:G99991IU",
+            "Phytoglycogen",
+            "RefChem:7488",
+            "(2S,3R,4S,5S,6R)-2-[[(2R,3S,4R,5R,6R)-4,5-dihydroxy-3-[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[(2R,3S,4R,5R,6S)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxyoxan-2-yl]methoxy]-6-(hydroxymethyl)oxane-3,4,5-triol",
+            "Glycogen, Mussel",
+            "MFCD00081547",
+            "bmse000232",
+            "C00182",
+            "Glycogen type II from oyster",
+            "orb1217505",
+            "orb1307061",
+            "SCHEMBL3186799",
+            "DTXSID201112573",
+            "AKOS016010322",
+            "EBC-616033",
+            "(2R,3R,4S,5S,6R)-2-[(2R,3S,4R,5R,6R)-4,5-dihydroxy-6-[(2R,3S,4R,5R,6S)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxy-2-[[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-3-yl]oxy-6-(hydroxymethyl)oxane-3,4,5-triol",
+            "149820-99-5",
+            "TS-08059",
+            "NS00013711",
+            "A22037",
+            "T19344",
+            "F996429",
+            "Q174936",
+            "(2S,3R,4S,5S,6R)-2-[[(2R,3S,4R,5R,6R)-4,5-dihydroxy-3-[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)tetrahydropyran-2-yl]oxy-6-[(2R,3S,4R,5R,6S)-4,5,6-trihydroxy-2-(hydroxymethyl)tetrahydropyran-3-yl]oxy-tetrahydropyran-2-yl]methoxy]-6-(hydroxymethyl)tetrahydropyran-3,4,5-triol",
+            "alpha-D-Glucopyranosyl-(1->4)-[alpha-D-glucopyranosyl-(1->6)]-alpha-D-glucopyranosyl-(1->4)-alpha-D-glucopyranose",
+            "I+/--D-Glucopyranose, O-I+/--D-glucopyranosyl-(1a4)-O-[I+/--D-glucopyranosyl-(1a6)]-O-I+/--D-glucopyranosyl-(1a4)-"
+          ]
+        }
+      ]
+    }
+  }
+}

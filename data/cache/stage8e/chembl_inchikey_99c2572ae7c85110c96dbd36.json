@@ -1,0 +1,390 @@
+{
+  "source": "chembl_inchikey",
+  "key": "PJMPHNIQZUBGLI-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/PJMPHNIQZUBGLI-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:13:36.147124+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "N02AB03",
+      "N01AH01",
+      "N01AH51"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 1,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [
+      {
+        "xref_id": "veterinary/EPAR/recuvyra",
+        "xref_name": "recuvyra",
+        "xref_src": "EMA"
+      },
+      {
+        "xref_id": "fentanyl",
+        "xref_name": "fentanyl",
+        "xref_src": "DailyMed"
+      }
+    ],
+    "dosed_ingredient": true,
+    "first_approval": 1968,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL596",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL596",
+      "molecule_chembl_id": "CHEMBL596",
+      "parent_chembl_id": "CHEMBL596"
+    },
+    "molecule_properties": {
+      "alogp": "4.14",
+      "aromatic_rings": 2,
+      "full_molformula": "C22H28N2O",
+      "full_mwt": "336.48",
+      "hba": 2,
+      "hbd": 0,
+      "heavy_atoms": 25,
+      "mw_freebase": "336.48",
+      "np_likeness_score": "-1.26",
+      "num_ro5_violations": 0,
+      "psa": "23.55",
+      "qed_weighted": "0.79",
+      "ro3_pass": "N",
+      "rtb": 6
+    },
+    "molecule_structures": {
+      "canonical_smiles": "CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1",
+      "molfile": "\n     RDKit          2D\n\n 25 27  0  0  1  0  0  0  0  0999 V2000\n   -0.3701   -7.0841    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0846   -7.4966    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0846   -8.3216    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.3701   -8.7341    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3443   -8.3216    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3443   -7.4966    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7733   -7.4966    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0588   -7.0841    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2023   -7.4967    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4878   -7.0842    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4878   -6.2591    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2023   -5.8466    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9167   -6.2591    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9167   -7.0842    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3457   -7.0842    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3457   -6.2592    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6312   -5.8467    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    6.7747   -6.2592    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0602   -5.8467    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3457   -4.6091    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6312   -5.0216    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9167   -4.6091    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6312   -3.3716    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9167   -3.7841    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3457   -3.7841    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  2  0\n  1  6  1  0\n  7  8  1  0\n  6  8  1  0\n  9 10  1  0\n  7 10  1  0\n 11 12  1  0\n 12 13  1  0\n 13 14  1  0\n  9 14  1  0\n 10 11  1  0\n 15 16  2  0\n 16 17  1  0\n 13 17  1  0\n 18 19  1  0\n 16 19  1  0\n 20 21  1  0\n 21 17  1  0\n 22 21  2  0\n 23 24  2  0\n 23 25  1  0\n 20 25  2  0\n 24 22  1  0\nM  END\n> <chembl_id>\nCHEMBL596\n\n> <chembl_pref_name>\nFENTANYL",
+      "standard_inchi": "InChI=1S/C22H28N2O/c1-2-22(25)24(20-11-7-4-8-12-20)21-14-17-23(18-15-21)16-13-19-9-5-3-6-10-19/h3-12,21H,2,13-18H2,1H3",
+      "standard_inchi_key": "PJMPHNIQZUBGLI-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "AD 923",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "AD 923"
+      },
+      {
+        "molecule_synonym": "AD-923",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "AD-923"
+      },
+      {
+        "molecule_synonym": "Breakyl",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "BREAKYL"
+      },
+      {
+        "molecule_synonym": "Duragesic",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DURAGESIC"
+      },
+      {
+        "molecule_synonym": "Duragesic-100",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DURAGESIC-100"
+      },
+      {
+        "molecule_synonym": "Duragesic-12",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DURAGESIC-12"
+      },
+      {
+        "molecule_synonym": "Duragesic-25",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DURAGESIC-25"
+      },
+      {
+        "molecule_synonym": "Duragesic-37",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DURAGESIC-37"
+      },
+      {
+        "molecule_synonym": "Duragesic-50",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DURAGESIC-50"
+      },
+      {
+        "molecule_synonym": "Duragesic-75",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DURAGESIC-75"
+      },
+      {
+        "molecule_synonym": "Durogesic",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DUROGESIC"
+      },
+      {
+        "molecule_synonym": "Durogesic d-trans",
+        "syn_type": "OTHER",
+        "synonyms": "DUROGESIC D-TRANS"
+      },
+      {
+        "molecule_synonym": "Durogesic dtrans",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DUROGESIC DTRANS"
+      },
+      {
+        "molecule_synonym": "EN-3267",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "EN-3267"
+      },
+      {
+        "molecule_synonym": "En3267",
+        "syn_type": "OTHER",
+        "synonyms": "EN3267"
+      },
+      {
+        "molecule_synonym": "Fencino",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENCINO"
+      },
+      {
+        "molecule_synonym": "Fendrop",
+        "syn_type": "OTHER",
+        "synonyms": "FENDROP"
+      },
+      {
+        "molecule_synonym": "Fentalis reservoir",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTALIS RESERVOIR"
+      },
+      {
+        "molecule_synonym": "Fentanest",
+        "syn_type": "OTHER",
+        "synonyms": "FENTANEST"
+      },
+      {
+        "molecule_synonym": "Fentanilo",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "FENTANILO"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "ATC",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "BAN",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "BNF",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "EMA",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "FDA",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "INN",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "JAN",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "OTHER",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "USAN",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl",
+        "syn_type": "USP",
+        "synonyms": "FENTANYL"
+      },
+      {
+        "molecule_synonym": "Fentanyl-100",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-100"
+      },
+      {
+        "molecule_synonym": "Fentanyl-12",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-12"
+      },
+      {
+        "molecule_synonym": "Fentanyl-25",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-25"
+      },
+      {
+        "molecule_synonym": "Fentanyl-37",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-37"
+      },
+      {
+        "molecule_synonym": "Fentanyl-50",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-50"
+      },
+      {
+        "molecule_synonym": "Fentanyl-62",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-62"
+      },
+      {
+        "molecule_synonym": "Fentanyl-75",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-75"
+      },
+      {
+        "molecule_synonym": "Fentanyl-87",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL-87"
+      },
+      {
+        "molecule_synonym": "Fentanyl cii",
+        "syn_type": "USP",
+        "synonyms": "FENTANYL CII"
+      },
+      {
+        "molecule_synonym": "Fentanyl component of tranq",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "FENTANYL COMPONENT OF TRANQ"
+      },
+      {
+        "molecule_synonym": "IDS-NF-001",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "IDS-NF-001"
+      },
+      {
+        "molecule_synonym": "Innovar",
+        "syn_type": "OTHER",
+        "synonyms": "Innovar"
+      },
+      {
+        "molecule_synonym": "Matrifen",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "MATRIFEN"
+      },
+      {
+        "molecule_synonym": "Mezolar matrix",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "MEZOLAR MATRIX"
+      },
+      {
+        "molecule_synonym": "Mylafent",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "MYLAFENT"
+      },
+      {
+        "molecule_synonym": "N02AB03",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "N02AB03"
+      },
+      {
+        "molecule_synonym": "Opiodur",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "OPIODUR"
+      },
+      {
+        "molecule_synonym": "Oralet",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "Oralet"
+      },
+      {
+        "molecule_synonym": "Osmach",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "OSMACH"
+      },
+      {
+        "molecule_synonym": "Osmanil",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "OSMANIL"
+      },
+      {
+        "molecule_synonym": "Phentanyl",
+        "syn_type": "OTHER",
+        "synonyms": "PHENTANYL"
+      },
+      {
+        "molecule_synonym": "R 4263",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "R 4263"
+      },
+      {
+        "molecule_synonym": "Recivit",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "RECIVIT"
+      },
+      {
+        "molecule_synonym": "Recuvyra",
+        "syn_type": "OTHER",
+        "synonyms": "RECUVYRA"
+      },
+      {
+        "molecule_synonym": "Recuvyra",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "RECUVYRA"
+      },
+      {
+        "molecule_synonym": "Sublimase",
+        "syn_type": "OTHER",
+        "synonyms": "SUBLIMASE"
+      },
+      {
+        "molecule_synonym": "Subsys",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "SUBSYS"
+      },
+      {
+        "molecule_synonym": "Tilofyl",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TILOFYL"
+      },
+      {
+        "molecule_synonym": "Victanyl",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "VICTANYL"
+      },
+      {
+        "molecule_synonym": "Yemex",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "YEMEX"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": true,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "FENTANYL",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": true,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": 1963,
+    "veterinary": 1,
+    "withdrawn_flag": false
+  }
+}

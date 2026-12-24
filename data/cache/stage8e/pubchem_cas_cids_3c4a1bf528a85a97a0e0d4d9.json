@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "71-43-2",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/71-43-2/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:10.197284+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        241
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "5-Fluorouracil",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/5-Fluorouracil/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:31.496381+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3385,
+          "MolecularFormula": "C4H3FN2O2",
+          "MolecularWeight": "130.08",
+          "SMILES": "C1=C(C(=O)NC(=O)N1)F",
+          "ConnectivitySMILES": "C1=C(C(=O)NC(=O)N1)F",
+          "InChI": "InChI=1S/C4H3FN2O2/c5-2-1-6-4(9)7-3(2)8/h1H,(H2,6,7,8,9)",
+          "InChIKey": "GHASVSINZRGABV-UHFFFAOYSA-N",
+          "XLogP": -0.9,
+          "TPSA": 58.2,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 9,
+          "Title": "5-Fluorouracil"
+        }
+      ]
+    }
+  }
+}

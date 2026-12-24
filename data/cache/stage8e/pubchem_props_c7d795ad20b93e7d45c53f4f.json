@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Estradiol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Estradiol/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:17:02.687239+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5757,
+          "MolecularFormula": "C18H24O2",
+          "MolecularWeight": "272.4",
+          "SMILES": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O",
+          "ConnectivitySMILES": "CC12CCC3C(C1CCC2O)CCC4=C3C=CC(=C4)O",
+          "InChI": "InChI=1S/C18H24O2/c1-18-9-8-14-13-5-3-12(19)10-11(13)2-4-15(14)16(18)6-7-17(18)20/h3,5,10,14-17,19-20H,2,4,6-9H2,1H3/t14-,15-,16+,17+,18+/m1/s1",
+          "InChIKey": "VOXZDWNPVJITMN-ZBRFXRBCSA-N",
+          "XLogP": 4,
+          "TPSA": 40.5,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 20,
+          "Title": "Estradiol"
+        }
+      ]
+    }
+  }
+}

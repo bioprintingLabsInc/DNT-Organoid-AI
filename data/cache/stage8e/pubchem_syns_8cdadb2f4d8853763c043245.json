@@ -1,0 +1,60 @@
+{
+  "source": "pubchem_syns",
+  "key": "5284643",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5284643/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:29.699764+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 5284643,
+          "Synonym": [
+            "4'-hydroxytamoxifen",
+            "82413-23-8",
+            "DTXSID00873019",
+            "RefChem:1069047",
+            "DTXCID90820532",
+            "4-Hydroxy-tamoxifen",
+            "4'-Hydroxy tamoxifen",
+            "4'-Hydroxy Tamoxifen (contains up to 10% E isomer)",
+            "4-[(Z)-1-[4-[2-(dimethylamino)ethoxy]phenyl]-1-phenylbut-1-en-2-yl]phenol",
+            "4 inverted exclamation mark -hydroxy Tamoxifen",
+            "trans-Hydroxytamoxifen",
+            "(Z)-4'-hydroxytamoxifen",
+            "NCGC00091028-01",
+            "4??-hydroxy Tamoxifen",
+            "CHEMBL10041",
+            "GTPL2817",
+            "orb1704736",
+            "SCHEMBL2165503",
+            "4'-Hydroxytamoxifen (Standard)",
+            "CHEBI:231618",
+            "BDBM50180684",
+            "EX-A13819",
+            "MFCD09840778",
+            "AKOS030532715",
+            "HY-124414R",
+            "4-[(1Z)-1-{4-[2-(dimethylamino)ethoxy]phenyl}-1-phenylbut-1-en-2-yl]phenol",
+            "NCGC00091028-02",
+            "HY-124414",
+            "CS-0086430",
+            "NS00116316",
+            "4'-Hydroxytamoxifen (metabolite of Tamoxifen)",
+            "A70180",
+            "T22512",
+            "Q27073761",
+            "4'-Hydroxy Tamoxifen (contains up to 10per cent E isomer)",
+            "(Z)-4-(1-(4-(2-(Dimethylamino)ethoxy)phenyl)-1-phenylbut-1-en-2-yl)phenol",
+            "4-[(1Z)-1-[[4-[2-(dimethylamino)ethoxy]phenyl]-phenyl-methylene]propyl]phenol",
+            "4-[(1Z)-1-[[4-[2-(dimethylamino)ethoxy]phenyl]phenylmethylene]propyl]-phenol",
+            "4-{(1Z)-1-[{4-[2-(dimethylamino)ethoxy]phenyl}(phenyl)methylene]propyl}phenol",
+            "Phenol,4-[(1Z)-1-[[4-[2-(dimethylamino)ethoxy]phenyl]phenylmethylene]propyl]-",
+            "4HT"
+          ]
+        }
+      ]
+    }
+  }
+}

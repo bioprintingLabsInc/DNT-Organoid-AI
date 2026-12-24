@@ -1,0 +1,49 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL108",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL108",
+  "retrieved_at_utc": "2026-12-14T02:12:21.205539+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "BLOCKER",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 1972,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Sodium channel alpha subunit blocker",
+        "mechanism_refs": [
+          {
+            "ref_id": "15208697",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/15208697"
+          },
+          {
+            "ref_id": "23205958",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/23205958"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL108",
+        "parent_molecule_chembl_id": "CHEMBL108",
+        "record_id": 1344571,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL2331043",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

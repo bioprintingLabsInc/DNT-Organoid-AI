@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Arabinose",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Arabinose/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:04.870784+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 439195,
+          "MolecularFormula": "C5H10O5",
+          "MolecularWeight": "150.13",
+          "SMILES": "C1[C@@H]([C@@H]([C@H](C(O1)O)O)O)O",
+          "ConnectivitySMILES": "C1C(C(C(C(O1)O)O)O)O",
+          "InChI": "InChI=1S/C5H10O5/c6-2-1-10-5(9)4(8)3(2)7/h2-9H,1H2/t2-,3-,4+,5?/m0/s1",
+          "InChIKey": "SRBFZHDQGSBBOR-HWQSCIPKSA-N",
+          "XLogP": -2.5,
+          "TPSA": 90.2,
+          "Charge": 0,
+          "HBondDonorCount": 4,
+          "HBondAcceptorCount": 5,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 10,
+          "Title": "L-Arabinose"
+        }
+      ]
+    }
+  }
+}

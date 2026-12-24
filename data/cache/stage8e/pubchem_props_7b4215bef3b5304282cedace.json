@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Cadmium",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Cadmium/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:12.895626+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 23973,
+          "MolecularFormula": "Cd",
+          "MolecularWeight": "112.41",
+          "SMILES": "[Cd]",
+          "ConnectivitySMILES": "[Cd]",
+          "InChI": "InChI=1S/Cd",
+          "InChIKey": "BDOSMKKIYDKNTQ-UHFFFAOYSA-N",
+          "TPSA": 0,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 0,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 1,
+          "Title": "Cadmium"
+        }
+      ]
+    }
+  }
+}

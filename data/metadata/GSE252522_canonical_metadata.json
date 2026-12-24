@@ -1,0 +1,2585 @@
+{
+  "studies": [
+    {
+      "study_id": "GSE252522",
+      "source_type": "public",
+      "study_title": {
+        "original_value": "Single-cell RNA-seq of human neural organoids (FOK4 and 409b2) exposed to 100 nM Dexamethasone for 10 days (Day 60-70)",
+        "normalized_value": "Single-cell RNA-seq of human neural organoids (FOK4 and 409b2) exposed to 100 nM Dexamethasone for 10 days (Day 60-70)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_studies_GSE252522_1"
+        ]
+      },
+      "public_accessions": [
+        {
+          "namespace": "GSE",
+          "identifier": "GSE252522",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252522"
+        }
+      ],
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_GSE252522_01",
+      "study_id": "GSE252522",
+      "experiment_title": {
+        "original_value": "Single-cell RNA-seq of human neural organoids (FOK4 and 409b2) exposed to 100 nM Dexamethasone for 10 days (Day 60-70)",
+        "normalized_value": "Single-cell RNA-seq of human neural organoids (FOK4 and 409b2) exposed to 100 nM Dexamethasone for 10 days (Day 60-70)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_experiments_exp_GSE252522_01_2"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_label": {
+        "original_value": "Dexamethasone 0.1 uM (fok4)",
+        "normalized_value": "Dexamethasone 0.1 uM (fok4)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_8"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_7"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_label": {
+        "original_value": "Control (vehicle dmso day_60 fok4)",
+        "normalized_value": "Control (vehicle dmso day_60 fok4)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_37"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_36"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_38"
+        ]
+      }
+    },
+    {
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_label": {
+        "original_value": "Dexamethasone 0.1 uM (409b2)",
+        "normalized_value": "Dexamethasone 0.1 uM (409b2)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_65"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_64"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_label": {
+        "original_value": "Control (vehicle dmso day_60 409b2)",
+        "normalized_value": "Control (vehicle dmso day_60 409b2)",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_94"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_93"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_95"
+        ]
+      }
+    }
+  ],
+  "biological_sources": [
+    {
+      "biological_source_id": "source_FOK4",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_FOK4_3"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "FOK4",
+        "normalized_value": "FOK4",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_FOK4_4"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "biological_source_id": "source_409b2",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_409b2_62"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "409b2",
+        "normalized_value": "409b2",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_409b2_63"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "organoid_contexts": [
+    {
+      "organoid_context_id": "ctx_neural_organoid",
+      "organoid_type": {
+        "original_value": "neural_organoid",
+        "normalized_value": "neural_organoid",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_organoid_contexts_ctx_neural_organoid_5"
+        ]
+      },
+      "brain_region_or_model_identity": {
+        "original_value": "unguided_neural_organoid",
+        "normalized_value": "unguided_neural_organoid",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_organoid_contexts_ctx_neural_organoid_6"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM8002515",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002515",
+        "normalized_value": "GSM8002515",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002515_16"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002515_17"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002515_18"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002516",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002516",
+        "normalized_value": "GSM8002516",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002516_21"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002516_22"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002516_23"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002517",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002517",
+        "normalized_value": "GSM8002517",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002517_26"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002517_27"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002517_28"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002518",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002518",
+        "normalized_value": "GSM8002518",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002518_31"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002518_32"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002518_33"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002519",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002519",
+        "normalized_value": "GSM8002519",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002519_44"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002519_45"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002519_46"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002520",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002520",
+        "normalized_value": "GSM8002520",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002520_49"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002520_50"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002520_51"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002521",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002521",
+        "normalized_value": "GSM8002521",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002521_54"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002521_55"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002521_56"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002522",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "biological_source_id": "source_FOK4",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002522",
+        "normalized_value": "GSM8002522",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002522_59"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002522_60"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002522_61"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002531",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002531",
+        "normalized_value": "GSM8002531",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002531_73"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002531_74"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002531_75"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002532",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002532",
+        "normalized_value": "GSM8002532",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002532_78"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002532_79"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002532_80"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002533",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002533",
+        "normalized_value": "GSM8002533",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002533_83"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002533_84"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002533_85"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002534",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002534",
+        "normalized_value": "GSM8002534",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002534_88"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002534_89"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002534_90"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002535",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002535",
+        "normalized_value": "GSM8002535",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002535_101"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002535_102"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002535_103"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002536",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002536",
+        "normalized_value": "GSM8002536",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002536_106"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002536_107"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002536_108"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002537",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002537",
+        "normalized_value": "GSM8002537",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002537_111"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002537_112"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002537_113"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM8002538",
+      "experiment_id": "exp_GSE252522_01",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "biological_source_id": "source_409b2",
+      "organoid_context_id": "ctx_neural_organoid",
+      "biological_replicate_id": {
+        "original_value": "GSM8002538",
+        "normalized_value": "GSM8002538",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002538_116"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 70",
+        "normalized_value": "Day 70",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002538_117"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "240 hours",
+        "normalized_value": "240.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM8002538_118"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "exposures": [
+    {
+      "exposure_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_9"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "exposure_start_time_or_stage": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_10"
+        ]
+      },
+      "agent_name": {
+        "original_value": "Dexamethasone",
+        "normalized_value": "Dexamethasone",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_11"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "0.1",
+        "normalized_value": 0.1,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_12"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "uM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_13"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "240",
+        "normalized_value": 240.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_14"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_15"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_39"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "exposure_start_time_or_stage": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_40"
+        ]
+      },
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_41"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "240",
+        "normalized_value": 240.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_42"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_43"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "condition_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_66"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "exposure_start_time_or_stage": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_67"
+        ]
+      },
+      "agent_name": {
+        "original_value": "Dexamethasone",
+        "normalized_value": "Dexamethasone",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_68"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "0.1",
+        "normalized_value": 0.1,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_69"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "uM",
+        "normalized_value": "uM",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_70"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "240",
+        "normalized_value": 240.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_71"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_72"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "condition_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_96"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "exposure_start_time_or_stage": {
+        "original_value": "Day 60",
+        "normalized_value": "Day 60",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_97"
+        ]
+      },
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_98"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "240",
+        "normalized_value": 240.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_99"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_100"
+        ]
+      }
+    }
+  ],
+  "treatment_control_relationships": [
+    {
+      "relationship_id": "rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "treatment_condition_ids": [
+        "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_125"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "relationship_id": "rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "treatment_condition_ids": [
+        "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_126"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "sample_comparison_exceptions": [],
+  "sequencing_assays": [
+    {
+      "assay_id": "assay_exp_GSE252522_01_sc",
+      "sample_ids": [
+        "GSM8002515",
+        "GSM8002516",
+        "GSM8002517",
+        "GSM8002518",
+        "GSM8002519",
+        "GSM8002520",
+        "GSM8002521",
+        "GSM8002522",
+        "GSM8002531",
+        "GSM8002532",
+        "GSM8002533",
+        "GSM8002534",
+        "GSM8002535",
+        "GSM8002536",
+        "GSM8002537",
+        "GSM8002538"
+      ],
+      "rna_seq_modality": {
+        "original_value": "scRNA_seq",
+        "normalized_value": "scRNA_seq",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE252522_01_sc_121"
+        ]
+      },
+      "library_strategy": {
+        "original_value": "10x Genomics",
+        "normalized_value": "10x Genomics",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE252522_01_sc_122"
+        ]
+      },
+      "sequencing_platform": {
+        "original_value": "Illumina",
+        "normalized_value": "Illumina",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE252522_01_sc_123"
+        ]
+      },
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "input_data_assets": [
+    {
+      "asset_id": "asset_exp_GSE252522_01_h5ad",
+      "assay_ids": [
+        "assay_exp_GSE252522_01_sc"
+      ],
+      "input_data_format": {
+        "original_value": "H5AD",
+        "normalized_value": "H5AD",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE252522_01_h5ad_124"
+        ]
+      },
+      "gene_identifier_type": {
+        "original_value": "Ensembl Gene ID",
+        "normalized_value": "Ensembl Gene ID",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE252522_01_h5ad_125"
+        ]
+      },
+      "source_file_identifier_or_reference": {
+        "original_value": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE252522\\GSE252522_raw_umi.h5ad",
+        "normalized_value": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE252522\\GSE252522_raw_umi.h5ad",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE252522_01_h5ad_126"
+        ]
+      },
+      "availability": "available",
+      "metadata_validation_status": "valid"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "prov_studies_GSE252522_1",
+      "entity_type": "studies",
+      "entity_id": "GSE252522",
+      "field_path": "study_title",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.926115+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_experiments_exp_GSE252522_01_2",
+      "entity_type": "experiments",
+      "entity_id": "exp_GSE252522_01",
+      "field_path": "experiment_title",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.926141+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_3",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928530+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_4",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928547+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_organoid_contexts_ctx_neural_organoid_5",
+      "entity_type": "organoid_contexts",
+      "entity_id": "ctx_neural_organoid",
+      "field_path": "organoid_type",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "organoid",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928567+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_organoid_contexts_ctx_neural_organoid_6",
+      "entity_type": "organoid_contexts",
+      "entity_id": "ctx_neural_organoid",
+      "field_path": "brain_region_or_model_identity",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "region",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928575+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_7",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "treatment_control_status",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928597+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_8",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928605+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_9",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "developmental_age_or_stage_at_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928613+00:00",
+      "notes": "GSM8002515"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_10",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "exposure_start_time_or_stage",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928620+00:00",
+      "notes": "GSM8002515"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_11",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "agent_name",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928627+00:00",
+      "notes": "GSM8002515"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_12",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "concentration_or_dose",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928635+00:00",
+      "notes": "GSM8002515"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_13",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928641+00:00",
+      "notes": "GSM8002515"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_14",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928648+00:00",
+      "notes": "GSM8002515"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_15",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928654+00:00",
+      "notes": "GSM8002515"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002515_16",
+      "entity_type": "samples",
+      "entity_id": "GSM8002515",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928665+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002515_17",
+      "entity_type": "samples",
+      "entity_id": "GSM8002515",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928672+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002515_18",
+      "entity_type": "samples",
+      "entity_id": "GSM8002515",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928680+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_19",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928974+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_20",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.928983+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002516_21",
+      "entity_type": "samples",
+      "entity_id": "GSM8002516",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929013+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002516_22",
+      "entity_type": "samples",
+      "entity_id": "GSM8002516",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929021+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002516_23",
+      "entity_type": "samples",
+      "entity_id": "GSM8002516",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929031+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_24",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929289+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_25",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929298+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002517_26",
+      "entity_type": "samples",
+      "entity_id": "GSM8002517",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929322+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002517_27",
+      "entity_type": "samples",
+      "entity_id": "GSM8002517",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929330+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002517_28",
+      "entity_type": "samples",
+      "entity_id": "GSM8002517",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929338+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_29",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929585+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_30",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929593+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002518_31",
+      "entity_type": "samples",
+      "entity_id": "GSM8002518",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929638+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002518_32",
+      "entity_type": "samples",
+      "entity_id": "GSM8002518",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929647+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002518_33",
+      "entity_type": "samples",
+      "entity_id": "GSM8002518",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929655+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_34",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929876+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_35",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929884+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_36",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "treatment_control_status",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929911+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_37",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929919+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_38",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "control_type",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929926+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_39",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "developmental_age_or_stage_at_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929934+00:00",
+      "notes": "GSM8002519"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_40",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "exposure_start_time_or_stage",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929942+00:00",
+      "notes": "GSM8002519"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_41",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "vehicle",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929949+00:00",
+      "notes": "GSM8002519"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_42",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929956+00:00",
+      "notes": "GSM8002519"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_43",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929962+00:00",
+      "notes": "GSM8002519"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002519_44",
+      "entity_type": "samples",
+      "entity_id": "GSM8002519",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929972+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002519_45",
+      "entity_type": "samples",
+      "entity_id": "GSM8002519",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929978+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002519_46",
+      "entity_type": "samples",
+      "entity_id": "GSM8002519",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.929986+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_47",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930208+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_48",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930216+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002520_49",
+      "entity_type": "samples",
+      "entity_id": "GSM8002520",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930244+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002520_50",
+      "entity_type": "samples",
+      "entity_id": "GSM8002520",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930251+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002520_51",
+      "entity_type": "samples",
+      "entity_id": "GSM8002520",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930260+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_52",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930480+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_53",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930488+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002521_54",
+      "entity_type": "samples",
+      "entity_id": "GSM8002521",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930512+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002521_55",
+      "entity_type": "samples",
+      "entity_id": "GSM8002521",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930519+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002521_56",
+      "entity_type": "samples",
+      "entity_id": "GSM8002521",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930527+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_57",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930744+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_FOK4_58",
+      "entity_type": "biological_sources",
+      "entity_id": "source_FOK4",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930752+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002522_59",
+      "entity_type": "samples",
+      "entity_id": "GSM8002522",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930774+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002522_60",
+      "entity_type": "samples",
+      "entity_id": "GSM8002522",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930782+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002522_61",
+      "entity_type": "samples",
+      "entity_id": "GSM8002522",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.930789+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_62",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931033+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_63",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931042+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_64",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "treatment_control_status",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931062+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_65",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931070+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_66",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "developmental_age_or_stage_at_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931079+00:00",
+      "notes": "GSM8002531"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_67",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "exposure_start_time_or_stage",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931086+00:00",
+      "notes": "GSM8002531"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_68",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "agent_name",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931093+00:00",
+      "notes": "GSM8002531"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_69",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "concentration_or_dose",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931100+00:00",
+      "notes": "GSM8002531"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_70",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931107+00:00",
+      "notes": "GSM8002531"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_71",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931114+00:00",
+      "notes": "GSM8002531"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_72",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931120+00:00",
+      "notes": "GSM8002531"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002531_73",
+      "entity_type": "samples",
+      "entity_id": "GSM8002531",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931129+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002531_74",
+      "entity_type": "samples",
+      "entity_id": "GSM8002531",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931136+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002531_75",
+      "entity_type": "samples",
+      "entity_id": "GSM8002531",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931143+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_76",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931395+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_77",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931404+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002532_78",
+      "entity_type": "samples",
+      "entity_id": "GSM8002532",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931427+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002532_79",
+      "entity_type": "samples",
+      "entity_id": "GSM8002532",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931435+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002532_80",
+      "entity_type": "samples",
+      "entity_id": "GSM8002532",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931443+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_81",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931705+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_82",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931713+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002533_83",
+      "entity_type": "samples",
+      "entity_id": "GSM8002533",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931736+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002533_84",
+      "entity_type": "samples",
+      "entity_id": "GSM8002533",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931743+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002533_85",
+      "entity_type": "samples",
+      "entity_id": "GSM8002533",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931751+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_86",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.931997+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_87",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932006+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002534_88",
+      "entity_type": "samples",
+      "entity_id": "GSM8002534",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932027+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002534_89",
+      "entity_type": "samples",
+      "entity_id": "GSM8002534",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932035+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002534_90",
+      "entity_type": "samples",
+      "entity_id": "GSM8002534",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932042+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_91",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932258+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_92",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932266+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_93",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "treatment_control_status",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932296+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_94",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932306+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_95",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "control_type",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932313+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_96",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "developmental_age_or_stage_at_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932321+00:00",
+      "notes": "GSM8002535"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_97",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "exposure_start_time_or_stage",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932327+00:00",
+      "notes": "GSM8002535"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_98",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "vehicle",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932334+00:00",
+      "notes": "GSM8002535"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_99",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932341+00:00",
+      "notes": "GSM8002535"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_100",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932348+00:00",
+      "notes": "GSM8002535"
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002535_101",
+      "entity_type": "samples",
+      "entity_id": "GSM8002535",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932357+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002535_102",
+      "entity_type": "samples",
+      "entity_id": "GSM8002535",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932363+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002535_103",
+      "entity_type": "samples",
+      "entity_id": "GSM8002535",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932371+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_104",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932592+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_105",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932600+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002536_106",
+      "entity_type": "samples",
+      "entity_id": "GSM8002536",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932623+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002536_107",
+      "entity_type": "samples",
+      "entity_id": "GSM8002536",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932631+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002536_108",
+      "entity_type": "samples",
+      "entity_id": "GSM8002536",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932639+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_109",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932843+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_110",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932851+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002537_111",
+      "entity_type": "samples",
+      "entity_id": "GSM8002537",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932872+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002537_112",
+      "entity_type": "samples",
+      "entity_id": "GSM8002537",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932879+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002537_113",
+      "entity_type": "samples",
+      "entity_id": "GSM8002537",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.932887+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_114",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933092+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_409b2_115",
+      "entity_type": "biological_sources",
+      "entity_id": "source_409b2",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933100+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002538_116",
+      "entity_type": "samples",
+      "entity_id": "GSM8002538",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933121+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002538_117",
+      "entity_type": "samples",
+      "entity_id": "GSM8002538",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933128+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM8002538_118",
+      "entity_type": "samples",
+      "entity_id": "GSM8002538",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933136+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4_125",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_fok4_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_fok4",
+      "field_path": "matching_basis",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933292+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2_126",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE252522_01_dexamethasone_0.1uM_409b2_vs_cond_exp_GSE252522_01_control_vehicle_dmso_day_60_409b2",
+      "field_path": "matching_basis",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933309+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE252522_01_sc_121",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE252522_01_sc",
+      "field_path": "rna_seq_modality",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "assay",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933330+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE252522_01_sc_122",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE252522_01_sc",
+      "field_path": "library_strategy",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "library",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933330+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE252522_01_sc_123",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE252522_01_sc",
+      "field_path": "sequencing_platform",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "platform",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933330+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE252522_01_h5ad_124",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE252522_01_h5ad",
+      "field_path": "input_data_format",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "format",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933330+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE252522_01_h5ad_125",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE252522_01_h5ad",
+      "field_path": "gene_identifier_type",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "gene_id",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933330+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE252522_01_h5ad_126",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE252522_01_h5ad",
+      "field_path": "source_file_identifier_or_reference",
+      "source_kind": "public_repository",
+      "source_reference": "GSE252522_geo_brief.txt",
+      "original_metadata_key": "path",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T20:51:06.933330+00:00",
+      "notes": null
+    }
+  ],
+  "dnt_reference_evidence": []
+}

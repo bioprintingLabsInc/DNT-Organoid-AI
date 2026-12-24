@@ -1,0 +1,313 @@
+{
+  "source": "chembl_inchikey",
+  "key": "FFGPTBGBLSHEPO-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/FFGPTBGBLSHEPO-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:12:20.691927+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "N03AF01"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 1,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [
+      {
+        "xref_id": "carbamazepine",
+        "xref_name": "carbamazepine",
+        "xref_src": "DailyMed"
+      }
+    ],
+    "dosed_ingredient": true,
+    "first_approval": 1968,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL108",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL108",
+      "molecule_chembl_id": "CHEMBL108",
+      "parent_chembl_id": "CHEMBL108"
+    },
+    "molecule_properties": {
+      "alogp": "3.39",
+      "aromatic_rings": 2,
+      "full_molformula": "C15H12N2O",
+      "full_mwt": "236.27",
+      "hba": 1,
+      "hbd": 1,
+      "heavy_atoms": 18,
+      "mw_freebase": "236.27",
+      "np_likeness_score": "-0.13",
+      "num_ro5_violations": 0,
+      "psa": "46.33",
+      "qed_weighted": "0.75",
+      "ro3_pass": "N",
+      "rtb": 0
+    },
+    "molecule_structures": {
+      "canonical_smiles": "NC(=O)N1c2ccccc2C=Cc2ccccc21",
+      "molfile": "\n     RDKit          2D\n\n 18 20  0  0  0  0  0  0  0  0999 V2000\n    5.0667   -5.0667    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0667   -5.7750    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4292   -4.7625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.7042   -4.7625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4167   -3.5167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7167   -3.5167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8667   -4.0667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2792   -4.0667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6875   -6.1375    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4542   -6.1375    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2292   -5.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9125   -5.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5917   -3.8625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.5417   -3.8625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.9125   -5.0292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2292   -5.0292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.0750   -4.3417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0667   -4.3417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  1  0\n  3  1  1  0\n  4  1  1  0\n  5  7  1  0\n  6  8  1  0\n  7  4  1  0\n  8  3  2  0\n  9  2  2  0\n 10  2  1  0\n 11  4  2  0\n 12  3  1  0\n 13  8  1  0\n 14  7  2  0\n 15 11  1  0\n 16 12  2  0\n 17 15  2  0\n 18 16  1  0\n  6  5  2  0\n 17 14  1  0\n 18 13  2  0\nM  END\n> <chembl_id>\nCHEMBL108\n\n> <chembl_pref_name>\nCARBAMAZEPINE",
+      "standard_inchi": "InChI=1S/C15H12N2O/c16-15(18)17-13-7-3-1-5-11(13)9-10-12-6-2-4-8-14(12)17/h1-10H,(H2,16,18)",
+      "standard_inchi_key": "FFGPTBGBLSHEPO-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Arbil mr",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ARBIL MR"
+      },
+      {
+        "molecule_synonym": "Biston",
+        "syn_type": "OTHER",
+        "synonyms": "BISTON"
+      },
+      {
+        "molecule_synonym": "Carbagen sr",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "CARBAGEN SR"
+      },
+      {
+        "molecule_synonym": "Carbamazepina",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "CARBAMAZEPINA"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "ATC",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "BAN",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "BNF",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "FDA",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "INN",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "JAN",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "OTHER",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "USAN",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine",
+        "syn_type": "USP",
+        "synonyms": "CARBAMAZEPINE"
+      },
+      {
+        "molecule_synonym": "Carbamazepine anhydrous",
+        "syn_type": "OTHER",
+        "synonyms": "CARBAMAZEPINE ANHYDROUS"
+      },
+      {
+        "molecule_synonym": "Carbamazepine extended release",
+        "syn_type": "OTHER",
+        "synonyms": "CARBAMAZEPINE EXTENDED RELEASE"
+      },
+      {
+        "molecule_synonym": "Carbamazepinum",
+        "syn_type": "OTHER",
+        "synonyms": "CARBAMAZEPINUM"
+      },
+      {
+        "molecule_synonym": "Carbatrol",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "CARBATROL"
+      },
+      {
+        "molecule_synonym": "Carnexiv",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "CARNEXIV"
+      },
+      {
+        "molecule_synonym": "Epimaz",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "EPIMAZ"
+      },
+      {
+        "molecule_synonym": "Epimaz ret",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "EPIMAZ RET"
+      },
+      {
+        "molecule_synonym": "Epitol",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "EPITOL"
+      },
+      {
+        "molecule_synonym": "Equetro",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "EQUETRO"
+      },
+      {
+        "molecule_synonym": "Finlepsin",
+        "syn_type": "OTHER",
+        "synonyms": "FINLEPSIN"
+      },
+      {
+        "molecule_synonym": "G-32883",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "G-32883"
+      },
+      {
+        "molecule_synonym": "GEIGY 32883",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "GEIGY 32883"
+      },
+      {
+        "molecule_synonym": "Karbamazepin",
+        "syn_type": "OTHER",
+        "synonyms": "KARBAMAZEPIN"
+      },
+      {
+        "molecule_synonym": "Karbelex",
+        "syn_type": "OTHER",
+        "synonyms": "KARBELEX"
+      },
+      {
+        "molecule_synonym": "Neurotol",
+        "syn_type": "OTHER",
+        "synonyms": "NEUROTOL"
+      },
+      {
+        "molecule_synonym": "Neurotop",
+        "syn_type": "OTHER",
+        "synonyms": "NEUROTOP"
+      },
+      {
+        "molecule_synonym": "NSC-169864",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-169864"
+      },
+      {
+        "molecule_synonym": "Sirtal",
+        "syn_type": "OTHER",
+        "synonyms": "SIRTAL"
+      },
+      {
+        "molecule_synonym": "Sirtal ret",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "SIRTAL RET"
+      },
+      {
+        "molecule_synonym": "Stazepine",
+        "syn_type": "OTHER",
+        "synonyms": "STAZEPINE"
+      },
+      {
+        "molecule_synonym": "Tegretal",
+        "syn_type": "OTHER",
+        "synonyms": "TEGRETAL"
+      },
+      {
+        "molecule_synonym": "Tegretol",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TEGRETOL"
+      },
+      {
+        "molecule_synonym": "Tegretol chewtab",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TEGRETOL CHEWTAB"
+      },
+      {
+        "molecule_synonym": "Tegretol prolonged release",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TEGRETOL PROLONGED RELEASE"
+      },
+      {
+        "molecule_synonym": "Tegretol xr",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "Tegretol XR"
+      },
+      {
+        "molecule_synonym": "Tegretol-xr",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TEGRETOL-XR"
+      },
+      {
+        "molecule_synonym": "Telesmin",
+        "syn_type": "OTHER",
+        "synonyms": "TELESMIN"
+      },
+      {
+        "molecule_synonym": "Teril",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TERIL"
+      },
+      {
+        "molecule_synonym": "Teril ret",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TERIL RET"
+      },
+      {
+        "molecule_synonym": "Timonil",
+        "syn_type": "OTHER",
+        "synonyms": "TIMONIL"
+      },
+      {
+        "molecule_synonym": "Timonil 200 ret",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TIMONIL 200 RET"
+      },
+      {
+        "molecule_synonym": "Timonil 400 ret",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TIMONIL 400 RET"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": true,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "CARBAMAZEPINE",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": "-pine",
+    "usan_stem_definition": "tricyclic compounds",
+    "usan_substem": "-pine",
+    "usan_year": 1965,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

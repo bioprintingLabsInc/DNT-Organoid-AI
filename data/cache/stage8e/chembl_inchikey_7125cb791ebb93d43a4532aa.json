@@ -1,0 +1,123 @@
+{
+  "source": "chembl_inchikey",
+  "key": "SUDAHWBOROXANE-SECBINFHSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/SUDAHWBOROXANE-SECBINFHSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:15:33.394902+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "L01EE05"
+    ],
+    "availability_type": null,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 1,
+    "cross_references": [
+      {
+        "xref_id": "https://searchusan.ama-assn.org/finder/usan/search/MIRDAMETINIB/relevant/1/",
+        "xref_name": "MIRDAMETINIB",
+        "xref_src": "USAN"
+      }
+    ],
+    "dosed_ingredient": false,
+    "first_approval": null,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "2.0",
+    "molecule_chembl_id": "CHEMBL507361",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL507361",
+      "molecule_chembl_id": "CHEMBL507361",
+      "parent_chembl_id": "CHEMBL507361"
+    },
+    "molecule_properties": {
+      "alogp": "2.47",
+      "aromatic_rings": 2,
+      "full_molformula": "C16H14F3IN2O4",
+      "full_mwt": "482.20",
+      "hba": 5,
+      "hbd": 4,
+      "heavy_atoms": 26,
+      "mw_freebase": "482.20",
+      "np_likeness_score": "-1.20",
+      "num_ro5_violations": 0,
+      "psa": "90.82",
+      "qed_weighted": "0.36",
+      "ro3_pass": "N",
+      "rtb": 7
+    },
+    "molecule_structures": {
+      "canonical_smiles": "O=C(NOC[C@H](O)CO)c1ccc(F)c(F)c1Nc1ccc(I)cc1F",
+      "molfile": "\n     RDKit          2D\n\n 26 27  0  0  0  0  0  0  0  0999 V2000\n   -4.4221    2.3640    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.4221    0.7139    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.7076    1.1265    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.7076    1.9515    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9931    0.7139    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2786    1.1264    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2786    1.9514    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9931    2.3639    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.4221   -0.1111    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.7076   -0.5236    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9931   -0.1111    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5642   -0.1111    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5642    0.7139    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.7076   -1.3486    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9931   -1.7611    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.1365   -0.5236    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.1365   -1.3486    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.4221   -1.7611    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8497    1.1265    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1353    0.7139    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2937   -0.1111    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2937    0.7139    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5792    1.1264    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7226    0.7139    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0082    1.1264    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8716   -1.7231    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0\n  2  3  1  0\n  3  4  2  0\n  1  4  1  0\n  5  6  2  0\n  6  7  1  0\n  7  8  2  0\n  3  5  1  0\n  4  8  1  0\n  9 10  1  0\n 10 11  1  0\n 11  5  1  0\n 12 13  2  0\n  6 13  1  0\n 14 15  1  0\n 10 14  2  0\n 16 17  1  0\n 17 18  2  0\n  9 16  2  0\n 18 14  1  0\n 19 20  1  0\n 19 13  1  0\n 22 21  1  1\n 22 23  1  0\n 20 23  1  0\n 24 25  1  0\n 22 25  1  0\n 17 26  1  0\nM  END\n> <chembl_id>\nCHEMBL507361\n\n> <chembl_pref_name>\nMIRDAMETINIB",
+      "standard_inchi": "InChI=1S/C16H14F3IN2O4/c17-11-3-2-10(16(25)22-26-7-9(24)6-23)15(14(11)19)21-13-4-1-8(20)5-12(13)18/h1-5,9,21,23-24H,6-7H2,(H,22,25)/t9-/m1/s1",
+      "standard_inchi_key": "SUDAHWBOROXANE-SECBINFHSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Mirdametinib",
+        "syn_type": "ATC",
+        "synonyms": "MIRDAMETINIB"
+      },
+      {
+        "molecule_synonym": "Mirdametinib",
+        "syn_type": "INN",
+        "synonyms": "MIRDAMETINIB"
+      },
+      {
+        "molecule_synonym": "Mirdametinib",
+        "syn_type": "OTHER",
+        "synonyms": "MIRDAMETINIB"
+      },
+      {
+        "molecule_synonym": "Mirdametinib",
+        "syn_type": "USAN",
+        "synonyms": "MIRDAMETINIB"
+      },
+      {
+        "molecule_synonym": "Pd 0325901",
+        "syn_type": "OTHER",
+        "synonyms": "PD 0325901"
+      },
+      {
+        "molecule_synonym": "Pd-0325901",
+        "syn_type": "OTHER",
+        "synonyms": "PD-0325901"
+      },
+      {
+        "molecule_synonym": "PD-0325901",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "PD-0325901"
+      },
+      {
+        "molecule_synonym": "Pd 03525901",
+        "syn_type": "OTHER",
+        "synonyms": "PD 03525901"
+      },
+      {
+        "molecule_synonym": "Pd 901",
+        "syn_type": "OTHER",
+        "synonyms": "PD 901"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 0,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "MIRDAMETINIB",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": false,
+    "topical": false,
+    "usan_stem": "-tinib",
+    "usan_stem_definition": "tyrosine kinase inhibitors: tyrosine kinase inhibitors; MEK (MAPK kinase) inhibitors",
+    "usan_substem": "-tinib (-metinib)",
+    "usan_year": 2019,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

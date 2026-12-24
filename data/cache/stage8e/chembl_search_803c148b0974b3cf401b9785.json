@@ -1,0 +1,76 @@
+{
+  "source": "chembl_search",
+  "key": "Maneb",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=Maneb&limit=3",
+  "retrieved_at_utc": "2026-12-14T02:14:51.511628+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "molecules": [
+      {
+        "atc_classifications": [],
+        "availability_type": -1,
+        "biotherapeutic": null,
+        "black_box_warning": 0,
+        "chemical_probe": 0,
+        "chirality": -1,
+        "cross_references": [],
+        "dosed_ingredient": false,
+        "first_approval": null,
+        "first_in_class": -1,
+        "helm_notation": null,
+        "inorganic_flag": -1,
+        "max_phase": null,
+        "molecule_chembl_id": "CHEMBL491517",
+        "molecule_hierarchy": {
+          "active_chembl_id": "CHEMBL491517",
+          "molecule_chembl_id": "CHEMBL491517",
+          "parent_chembl_id": "CHEMBL491517"
+        },
+        "molecule_properties": {
+          "alogp": null,
+          "aromatic_rings": null,
+          "full_molformula": "C4H6MnN2S4",
+          "full_mwt": "265.31",
+          "hba": null,
+          "hbd": null,
+          "heavy_atoms": null,
+          "mw_freebase": "265.31",
+          "np_likeness_score": null,
+          "num_ro5_violations": null,
+          "psa": null,
+          "qed_weighted": null,
+          "ro3_pass": null,
+          "rtb": null
+        },
+        "molecule_structures": null,
+        "molecule_synonyms": [],
+        "molecule_type": "Small molecule",
+        "natural_product": 1,
+        "oral": false,
+        "orphan": -1,
+        "parenteral": false,
+        "polymer_flag": 0,
+        "pref_name": "maneb",
+        "prodrug": -1,
+        "score": 32.0,
+        "structure_type": "NONE",
+        "therapeutic_flag": false,
+        "topical": false,
+        "usan_stem": null,
+        "usan_stem_definition": null,
+        "usan_substem": null,
+        "usan_year": null,
+        "veterinary": -1,
+        "withdrawn_flag": false
+      }
+    ],
+    "page_meta": {
+      "limit": 3,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

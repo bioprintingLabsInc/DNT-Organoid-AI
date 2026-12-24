@@ -1,0 +1,1859 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2363069",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2363069.json",
+  "retrieved_at_utc": "2026-12-14T02:14:19.359435+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "Retinoic acid receptor",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2363069",
+    "target_components": [
+      {
+        "accession": "P13631",
+        "component_description": "Retinoic acid receptor gamma",
+        "component_id": 334,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "NR1B3",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Nuclear receptor subfamily 1 group B member 3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RARG",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "RAR-gamma",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Retinoic acid receptor gamma",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P13631",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P13631",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0000785",
+            "xref_name": "chromatin",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005667",
+            "xref_name": "transcription regulator complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0000978",
+            "xref_name": "RNA polymerase II cis-regulatory region sequence-specific DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003682",
+            "xref_name": "chromatin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004879",
+            "xref_name": "nuclear receptor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008270",
+            "xref_name": "zinc ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0043565",
+            "xref_name": "sequence-specific DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046965",
+            "xref_name": "nuclear retinoid X receptor binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:1990837",
+            "xref_name": "sequence-specific double-stranded DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000122",
+            "xref_name": "negative regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001843",
+            "xref_name": "neural tube closure",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0002063",
+            "xref_name": "chondrocyte development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0002068",
+            "xref_name": "glandular epithelial cell development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003417",
+            "xref_name": "growth plate cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003430",
+            "xref_name": "growth plate cartilage chondrocyte growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006915",
+            "xref_name": "apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008283",
+            "xref_name": "cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008284",
+            "xref_name": "positive regulation of cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008285",
+            "xref_name": "negative regulation of cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008361",
+            "xref_name": "regulation of cell size",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009952",
+            "xref_name": "anterior/posterior pattern specification",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010628",
+            "xref_name": "positive regulation of gene expression",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0012501",
+            "xref_name": "programmed cell death",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030154",
+            "xref_name": "cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031076",
+            "xref_name": "embryonic camera-type eye development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031641",
+            "xref_name": "regulation of myelination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032331",
+            "xref_name": "negative regulation of chondrocyte differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035116",
+            "xref_name": "embryonic hindlimb morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035264",
+            "xref_name": "multicellular organism growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043065",
+            "xref_name": "positive regulation of apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043068",
+            "xref_name": "positive regulation of programmed cell death",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045596",
+            "xref_name": "negative regulation of cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045637",
+            "xref_name": "regulation of myeloid cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045944",
+            "xref_name": "positive regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048048",
+            "xref_name": "embryonic eye morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048384",
+            "xref_name": "retinoic acid receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048608",
+            "xref_name": "reproductive structure development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048732",
+            "xref_name": "gland development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060070",
+            "xref_name": "canonical Wnt signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060173",
+            "xref_name": "limb development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060324",
+            "xref_name": "face development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060348",
+            "xref_name": "bone development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060349",
+            "xref_name": "bone morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060429",
+            "xref_name": "epithelium development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060534",
+            "xref_name": "trachea cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060740",
+            "xref_name": "prostate gland epithelium morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061037",
+            "xref_name": "negative regulation of cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070384",
+            "xref_name": "Harderian gland development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071300",
+            "xref_name": "cellular response to retinoic acid",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0072089",
+            "xref_name": "stem cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000647",
+            "xref_name": "negative regulation of stem cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:9866",
+            "xref_name": "RARG",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "P13631",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000536",
+            "xref_name": "Nucl_hrmn_rcpt_lig-bd",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001628",
+            "xref_name": "Znf_hrmn_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001723",
+            "xref_name": "Nuclear_hrmn_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR003078",
+            "xref_name": "Retinoic_acid_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013088",
+            "xref_name": "Znf_NHR/GATA",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR035500",
+            "xref_name": "NHR-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR047158",
+            "xref_name": "NR_LBD_RAR",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR047159",
+            "xref_name": "NR_DBD_RAR",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR24085",
+            "xref_name": "NUCLEAR HORMONE RECEPTOR",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR24085:SF7",
+            "xref_name": "RETINOIC ACID RECEPTOR GAMMA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "1EXA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1EXX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1FCX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1FCY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1FCZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1FD0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2LBD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3LBD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4LBD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5M24",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6FX0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1EXA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1EXX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1FCX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1FCY",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1FCZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1FD0",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2LBD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3LBD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4LBD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5M24",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6FX0",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF00104",
+            "xref_name": "Hormone_recep",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00105",
+            "xref_name": "zf-C4",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA34227",
+            "xref_name": "retinoic acid receptor gamma",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P13631",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-383280",
+            "xref_name": "Nuclear Receptor transcription pathway",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5362517",
+            "xref_name": "Signaling by Retinoic Acid",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5617472",
+            "xref_name": "Activation of anterior HOX genes in hindbrain development during early embryogenesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "B7Z492",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "B7Z4F1",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "B7ZAE4",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "J3KNP6",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P13631",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P22932",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q15281",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q52LZ8",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9BYX8",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9H1I3",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UJ38",
+            "xref_name": "Retinoic acid receptor gamma",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      },
+      {
+        "accession": "P10826",
+        "component_description": "Retinoic acid receptor beta",
+        "component_id": 339,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "HAP",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "HBV-activated protein",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "NR1B2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Nuclear receptor subfamily 1 group B member 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RARB",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "RAR-beta",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RAR-epsilon",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Retinoic acid receptor beta",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P10826",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P10826",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0000785",
+            "xref_name": "chromatin",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0000978",
+            "xref_name": "RNA polymerase II cis-regulatory region sequence-specific DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004879",
+            "xref_name": "nuclear receptor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008270",
+            "xref_name": "zinc ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0043565",
+            "xref_name": "sequence-specific DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046965",
+            "xref_name": "nuclear retinoid X receptor binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:1990837",
+            "xref_name": "sequence-specific double-stranded DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000122",
+            "xref_name": "negative regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001657",
+            "xref_name": "ureteric bud development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0002068",
+            "xref_name": "glandular epithelial cell development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003148",
+            "xref_name": "outflow tract septum morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003417",
+            "xref_name": "growth plate cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006915",
+            "xref_name": "apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007165",
+            "xref_name": "signal transduction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008283",
+            "xref_name": "cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0012501",
+            "xref_name": "programmed cell death",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021756",
+            "xref_name": "striatum development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0022008",
+            "xref_name": "neurogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030154",
+            "xref_name": "cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031641",
+            "xref_name": "regulation of myelination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032331",
+            "xref_name": "negative regulation of chondrocyte differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035116",
+            "xref_name": "embryonic hindlimb morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035264",
+            "xref_name": "multicellular organism growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043065",
+            "xref_name": "positive regulation of apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043066",
+            "xref_name": "negative regulation of apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043068",
+            "xref_name": "positive regulation of programmed cell death",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045944",
+            "xref_name": "positive regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048048",
+            "xref_name": "embryonic eye morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048384",
+            "xref_name": "retinoic acid receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048566",
+            "xref_name": "embryonic digestive tract development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055012",
+            "xref_name": "ventricular cardiac muscle cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060348",
+            "xref_name": "bone development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061037",
+            "xref_name": "negative regulation of cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061351",
+            "xref_name": "neural precursor cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0072089",
+            "xref_name": "stem cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000647",
+            "xref_name": "negative regulation of stem cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:9865",
+            "xref_name": "RARB",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "P10826",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000536",
+            "xref_name": "Nucl_hrmn_rcpt_lig-bd",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001628",
+            "xref_name": "Znf_hrmn_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001723",
+            "xref_name": "Nuclear_hrmn_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR003078",
+            "xref_name": "Retinoic_acid_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013088",
+            "xref_name": "Znf_NHR/GATA",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR035500",
+            "xref_name": "NHR-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR047158",
+            "xref_name": "NR_LBD_RAR",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR047159",
+            "xref_name": "NR_DBD_RAR",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR24085",
+            "xref_name": "NUCLEAR HORMONE RECEPTOR",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR24085:SF5",
+            "xref_name": "RETINOIC ACID RECEPTOR BETA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "1HRA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1XAP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4DM6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4DM8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4JYG",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4JYH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4JYI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5UAN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6SSQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1XAP",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4DM6",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4DM8",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4JYG",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4JYH",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4JYI",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5UAN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6SSQ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF00104",
+            "xref_name": "Hormone_recep",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00105",
+            "xref_name": "zf-C4",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA34226",
+            "xref_name": "retinoic acid receptor beta",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P10826",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-383280",
+            "xref_name": "Nuclear Receptor transcription pathway",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5362517",
+            "xref_name": "Signaling by Retinoic Acid",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5617472",
+            "xref_name": "Activation of anterior HOX genes in hindbrain development during early embryogenesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P10826",
+            "xref_name": "Retinoic acid receptor beta",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P12891",
+            "xref_name": "Retinoic acid receptor beta",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q00989",
+            "xref_name": "Retinoic acid receptor beta",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q15298",
+            "xref_name": "Retinoic acid receptor beta",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UN48",
+            "xref_name": "Retinoic acid receptor beta",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      },
+      {
+        "accession": "P10276",
+        "component_description": "Retinoic acid receptor alpha",
+        "component_id": 395,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "NR1B1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Nuclear receptor subfamily 1 group B member 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RARA",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "RAR-alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Retinoic acid receptor alpha",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P10276",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P10276",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0000785",
+            "xref_name": "chromatin",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005667",
+            "xref_name": "transcription regulator complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005730",
+            "xref_name": "nucleolus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0015629",
+            "xref_name": "actin cytoskeleton",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030425",
+            "xref_name": "dendrite",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0032991",
+            "xref_name": "protein-containing complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0048471",
+            "xref_name": "perinuclear region of cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0090575",
+            "xref_name": "RNA polymerase II transcription regulator complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0000900",
+            "xref_name": "mRNA regulatory element binding translation repressor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000976",
+            "xref_name": "transcription cis-regulatory region binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000977",
+            "xref_name": "RNA polymerase II transcription regulatory region sequence-specific DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000978",
+            "xref_name": "RNA polymerase II cis-regulatory region sequence-specific DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0001223",
+            "xref_name": "transcription coactivator binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0001972",
+            "xref_name": "retinoic acid binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003682",
+            "xref_name": "chromatin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004879",
+            "xref_name": "nuclear receptor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005102",
+            "xref_name": "signaling receptor binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008270",
+            "xref_name": "zinc ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019899",
+            "xref_name": "enzyme binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019904",
+            "xref_name": "protein domain specific binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0031490",
+            "xref_name": "chromatin DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0042826",
+            "xref_name": "histone deacetylase binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0043422",
+            "xref_name": "protein kinase B binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0043565",
+            "xref_name": "sequence-specific DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0044323",
+            "xref_name": "retinoic acid-responsive element binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0048027",
+            "xref_name": "mRNA 5'-UTR binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0051018",
+            "xref_name": "protein kinase A binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0051393",
+            "xref_name": "alpha-actinin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:1990837",
+            "xref_name": "sequence-specific double-stranded DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000122",
+            "xref_name": "negative regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001657",
+            "xref_name": "ureteric bud development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001843",
+            "xref_name": "neural tube closure",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001889",
+            "xref_name": "liver development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0002068",
+            "xref_name": "glandular epithelial cell development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003148",
+            "xref_name": "outflow tract septum morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003417",
+            "xref_name": "growth plate cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006468",
+            "xref_name": "protein phosphorylation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007281",
+            "xref_name": "germ cell development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007283",
+            "xref_name": "spermatogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007565",
+            "xref_name": "female pregnancy",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008284",
+            "xref_name": "positive regulation of cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008285",
+            "xref_name": "negative regulation of cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008584",
+            "xref_name": "male gonad development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010628",
+            "xref_name": "positive regulation of gene expression",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010629",
+            "xref_name": "negative regulation of gene expression",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0017148",
+            "xref_name": "negative regulation of translation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021766",
+            "xref_name": "hippocampus development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030154",
+            "xref_name": "cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030850",
+            "xref_name": "prostate gland development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030852",
+            "xref_name": "regulation of granulocyte differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030853",
+            "xref_name": "negative regulation of granulocyte differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031076",
+            "xref_name": "embryonic camera-type eye development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031641",
+            "xref_name": "regulation of myelination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032689",
+            "xref_name": "negative regulation of type II interferon production",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032720",
+            "xref_name": "negative regulation of tumor necrosis factor production",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032736",
+            "xref_name": "positive regulation of interleukin-13 production",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032753",
+            "xref_name": "positive regulation of interleukin-4 production",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032754",
+            "xref_name": "positive regulation of interleukin-5 production",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035264",
+            "xref_name": "multicellular organism growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042981",
+            "xref_name": "regulation of apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043066",
+            "xref_name": "negative regulation of apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043277",
+            "xref_name": "apoptotic cell clearance",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045596",
+            "xref_name": "negative regulation of cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045630",
+            "xref_name": "positive regulation of T-helper 2 cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045666",
+            "xref_name": "positive regulation of neuron differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045787",
+            "xref_name": "positive regulation of cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045892",
+            "xref_name": "negative regulation of DNA-templated transcription",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045893",
+            "xref_name": "positive regulation of DNA-templated transcription",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045944",
+            "xref_name": "positive regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048167",
+            "xref_name": "regulation of synaptic plasticity",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048384",
+            "xref_name": "retinoic acid receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055012",
+            "xref_name": "ventricular cardiac muscle cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060010",
+            "xref_name": "Sertoli cell fate commitment",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060173",
+            "xref_name": "limb development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060324",
+            "xref_name": "face development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060348",
+            "xref_name": "bone development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060534",
+            "xref_name": "trachea cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060591",
+            "xref_name": "chondroblast differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061037",
+            "xref_name": "negative regulation of cartilage development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071222",
+            "xref_name": "cellular response to lipopolysaccharide",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071300",
+            "xref_name": "cellular response to retinoic acid",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071391",
+            "xref_name": "cellular response to estrogen stimulus",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1901532",
+            "xref_name": "regulation of hematopoietic progenitor cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1902894",
+            "xref_name": "negative regulation of miRNA transcription",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:9864",
+            "xref_name": "RARA",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "P10276",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000536",
+            "xref_name": "Nucl_hrmn_rcpt_lig-bd",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001628",
+            "xref_name": "Znf_hrmn_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001723",
+            "xref_name": "Nuclear_hrmn_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR003078",
+            "xref_name": "Retinoic_acid_rcpt",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013088",
+            "xref_name": "Znf_NHR/GATA",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR035500",
+            "xref_name": "NHR-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR047158",
+            "xref_name": "NR_LBD_RAR",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR047159",
+            "xref_name": "NR_DBD_RAR",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR24085",
+            "xref_name": "NUCLEAR HORMONE RECEPTOR",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR24085:SF8",
+            "xref_name": "RETINOIC ACID RECEPTOR ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "1DKF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1DSZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3A9E",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3KMR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3KMZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4DQM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5K13",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6XWG",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7AOS",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7APO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7QAA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7WQQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9GFE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9GFI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1DKF",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1DSZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3A9E",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3KMR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3KMZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4DQM",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5K13",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6XWG",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7AOS",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7APO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7QAA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7WQQ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9GFE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9GFI",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF00104",
+            "xref_name": "Hormone_recep",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00105",
+            "xref_name": "zf-C4",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA34225",
+            "xref_name": "retinoic acid receptor alpha",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P10276",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-383280",
+            "xref_name": "Nuclear Receptor transcription pathway",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-4090294",
+            "xref_name": "SUMOylation of intracellular receptors",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5362517",
+            "xref_name": "Signaling by Retinoic Acid",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5617472",
+            "xref_name": "Activation of anterior HOX genes in hindbrain development during early embryogenesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9616222",
+            "xref_name": "Transcriptional regulation of granulopoiesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9839394",
+            "xref_name": "TGFBR3 expression",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "B8Y636",
+            "xref_name": "Retinoic acid receptor alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P10276",
+            "xref_name": "Retinoic acid receptor alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P78456",
+            "xref_name": "Retinoic acid receptor alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q13440",
+            "xref_name": "Retinoic acid receptor alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q13441",
+            "xref_name": "Retinoic acid receptor alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q96S41",
+            "xref_name": "Retinoic acid receptor alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NQS0",
+            "xref_name": "Retinoic acid receptor alpha",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      }
+    ],
+    "target_type": "PROTEIN FAMILY",
+    "tax_id": 9606
+  }
+}

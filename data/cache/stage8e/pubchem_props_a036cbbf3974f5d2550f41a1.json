@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "U0126",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/U0126/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:49.027607+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3006531,
+          "MolecularFormula": "C18H16N6S2",
+          "MolecularWeight": "380.5",
+          "SMILES": "C1=CC=C(C(=C1)N)S/C(=C(/C(=C(/SC2=CC=CC=C2N)\\N)/C#N)\\C#N)/N",
+          "ConnectivitySMILES": "C1=CC=C(C(=C1)N)SC(=C(C#N)C(=C(N)SC2=CC=CC=C2N)C#N)N",
+          "InChI": "InChI=1S/C18H16N6S2/c19-9-11(17(23)25-15-7-3-1-5-13(15)21)12(10-20)18(24)26-16-8-4-2-6-14(16)22/h1-8H,21-24H2/b17-11+,18-12+",
+          "InChIKey": "DVEXZJFMOKTQEZ-JYFOCSDGSA-N",
+          "XLogP": 2,
+          "TPSA": 202,
+          "Charge": 0,
+          "HBondDonorCount": 4,
+          "HBondAcceptorCount": 8,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 26,
+          "Title": "U0126"
+        }
+      ]
+    }
+  }
+}

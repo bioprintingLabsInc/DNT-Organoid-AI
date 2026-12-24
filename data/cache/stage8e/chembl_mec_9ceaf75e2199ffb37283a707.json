@@ -1,0 +1,44 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL473417",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL473417",
+  "retrieved_at_utc": "2026-12-14T02:13:50.490451+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "INHIBITOR",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 1030,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Smoothened homolog inhibitor",
+        "mechanism_refs": [
+          {
+            "ref_id": "label/2012/203388lbl.pdf",
+            "ref_type": "FDA",
+            "ref_url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2012/203388lbl.pdf"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL473417",
+        "parent_molecule_chembl_id": "CHEMBL473417",
+        "record_id": 1583660,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL5971",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

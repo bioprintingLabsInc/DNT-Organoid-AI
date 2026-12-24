@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Monosodium glutamate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Monosodium%20glutamate/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:08.472575+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        23689119
+      ]
+    }
+  }
+}

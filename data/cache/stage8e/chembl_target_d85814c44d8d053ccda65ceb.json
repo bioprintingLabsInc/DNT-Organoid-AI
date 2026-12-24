@@ -1,0 +1,3835 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2363042",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2363042.json",
+  "retrieved_at_utc": "2026-12-14T02:12:54.620001+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "DNA polymerase (alpha/delta/epsilon)",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2363042",
+    "target_components": [
+      {
+        "accession": "P09884",
+        "component_description": "DNA polymerase alpha catalytic subunit",
+        "component_id": 125,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.7.7.7",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "DNA polymerase alpha catalytic subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase alpha catalytic subunit p180",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "POLA",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "POLA1",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "5EXR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4Q5V",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6AS7",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7N2M",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5IUD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4Y97",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4QCL",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006289",
+            "xref_name": "nucleotide-excision repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1904161",
+            "xref_name": "DNA synthesis involved in UV-damage excision repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0000166",
+            "xref_name": "nucleotide binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003682",
+            "xref_name": "chromatin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003688",
+            "xref_name": "DNA replication origin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003697",
+            "xref_name": "single-stranded DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003887",
+            "xref_name": "DNA-directed DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008270",
+            "xref_name": "zinc ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019901",
+            "xref_name": "protein kinase binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0034061",
+            "xref_name": "DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000731",
+            "xref_name": "DNA synthesis involved in DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006270",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006271",
+            "xref_name": "DNA strand elongation involved in DNA replication",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006272",
+            "xref_name": "leading strand elongation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006273",
+            "xref_name": "lagging strand elongation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006303",
+            "xref_name": "double-strand break repair via nonhomologous end joining",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032479",
+            "xref_name": "regulation of type I interferon production",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1902975",
+            "xref_name": "mitotic DNA replication initiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0000785",
+            "xref_name": "chromatin",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005635",
+            "xref_name": "nuclear envelope",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005730",
+            "xref_name": "nucleolus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016363",
+            "xref_name": "nuclear matrix",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005658",
+            "xref_name": "alpha DNA polymerase:primase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA162399856",
+            "xref_name": "DNA polymerase alpha 1, catalytic subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q86UQ7",
+            "xref_name": "DNA polymerase alpha catalytic subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P09884",
+            "xref_name": "DNA polymerase alpha catalytic subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "1K0P",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1K18",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1N5G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4Q5V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4QCL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4Y97",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5EXR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5IUD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6AS7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7N2M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7U5C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D96",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8QJ7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8VY3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9C8V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9MJ5",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P09884",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P09884",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9173",
+            "xref_name": "POLA1",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-113501",
+            "xref_name": "Inhibition of replication initiation of damaged DNA by RB1/E2F1",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174430",
+            "xref_name": "Telomere C-strand synthesis initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68952",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68962",
+            "xref_name": "Activation of the pre-replicative complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69205",
+            "xref_name": "G1/S-Specific Transcription",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9710421",
+            "xref_name": "Defective pyroptosis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P09884",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "P09884",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR006172",
+            "xref_name": "DNA-dir_DNA_pol_B",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR017964",
+            "xref_name": "DNA-dir_DNA_pol_B_CS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR006133",
+            "xref_name": "DNA-dir_DNA_pol_B_exonuc",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR006134",
+            "xref_name": "DNA-dir_DNA_pol_B_multi_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043502",
+            "xref_name": "DNA/RNA_pol_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024647",
+            "xref_name": "DNA_pol_a_cat_su_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR042087",
+            "xref_name": "DNA_pol_B_thumb",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR023211",
+            "xref_name": "DNA_pol_palm_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR038256",
+            "xref_name": "Pol_alpha_znc_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR045846",
+            "xref_name": "POLBc_alpha",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012337",
+            "xref_name": "RNaseH-like_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036397",
+            "xref_name": "RNaseH_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR015088",
+            "xref_name": "Znf_DNA-dir_DNA_pol_B_alpha",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR45861",
+            "xref_name": "DNA POLYMERASE ALPHA CATALYTIC SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR45861:SF1",
+            "xref_name": "DNA POLYMERASE ALPHA CATALYTIC SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF12254",
+            "xref_name": "DNA_pol_alpha_N",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF00136",
+            "xref_name": "DNA_pol_B",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF03104",
+            "xref_name": "DNA_pol_B_exo1",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF08996",
+            "xref_name": "zf-DNA_Pol",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q9HCU8",
+        "component_description": "DNA polymerase delta subunit 4",
+        "component_id": 509,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "DNA polymerase delta subunit 4",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase delta subunit p12",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "POLD4",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "POLDS",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "6HVO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0003887",
+            "xref_name": "DNA-directed DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000731",
+            "xref_name": "DNA synthesis involved in DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001938",
+            "xref_name": "positive regulation of endothelial cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043625",
+            "xref_name": "delta DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA33498",
+            "xref_name": "DNA polymerase delta 4, accessory subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "F5H506",
+            "xref_name": "DNA polymerase delta subunit 4",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9HCU8",
+            "xref_name": "DNA polymerase delta subunit 4",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "6HVO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9EKB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q9HCU8",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q9HCU8",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:14106",
+            "xref_name": "POLD4",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174414",
+            "xref_name": "Processive synthesis on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174417",
+            "xref_name": "Telomere C-strand (Lagging Strand) Synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174437",
+            "xref_name": "Removal of the Flap Intermediate from the C-strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358565",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH6 (MutSalpha)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358606",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH3 (MutSbeta)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5651801",
+            "xref_name": "PCNA-Dependent Long Patch Base Excision Repair",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5656169",
+            "xref_name": "Termination of translesion DNA synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5685942",
+            "xref_name": "HDR through Homologous Recombination (HRR)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696397",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q9HCU8",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q9HCU8",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR007218",
+            "xref_name": "DNA_pol_delta_4",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR14303",
+            "xref_name": "DNA POLYMERASE DELTA SUBUNIT 4",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR14303:SF0",
+            "xref_name": "DNA POLYMERASE DELTA SUBUNIT 4",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF04081",
+            "xref_name": "DNA_pol_delta_4",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q15054",
+        "component_description": "DNA polymerase delta subunit 3",
+        "component_id": 601,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "DNA polymerase delta subunit 3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase delta subunit C",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase delta subunit p66",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase delta subunit p68",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "KIAA0039",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "POLD3",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "1U76",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3E0J",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0003887",
+            "xref_name": "DNA-directed DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0030674",
+            "xref_name": "protein-macromolecule adaptor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000731",
+            "xref_name": "DNA synthesis involved in DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006271",
+            "xref_name": "DNA strand elongation involved in DNA replication",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006297",
+            "xref_name": "nucleotide-excision repair, DNA gap filling",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006298",
+            "xref_name": "mismatch repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042276",
+            "xref_name": "error-prone translesion synthesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071897",
+            "xref_name": "DNA biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1904161",
+            "xref_name": "DNA synthesis involved in UV-damage excision repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016035",
+            "xref_name": "zeta DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043625",
+            "xref_name": "delta DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA134868595",
+            "xref_name": "DNA polymerase delta 3, accessory subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "B7ZAI6",
+            "xref_name": "DNA polymerase delta subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q32MZ9",
+            "xref_name": "DNA polymerase delta subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q32N00",
+            "xref_name": "DNA polymerase delta subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q15054",
+            "xref_name": "DNA polymerase delta subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "1U76",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2N1G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3E0J",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9EKB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q15054",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q15054",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:20932",
+            "xref_name": "POLD3",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174414",
+            "xref_name": "Processive synthesis on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174417",
+            "xref_name": "Telomere C-strand (Lagging Strand) Synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174437",
+            "xref_name": "Removal of the Flap Intermediate from the C-strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358565",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH6 (MutSalpha)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358606",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH3 (MutSbeta)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5651801",
+            "xref_name": "PCNA-Dependent Long Patch Base Excision Repair",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5656169",
+            "xref_name": "Termination of translesion DNA synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5685942",
+            "xref_name": "HDR through Homologous Recombination (HRR)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696397",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q15054",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q15054",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR019038",
+            "xref_name": "POLD3",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR041913",
+            "xref_name": "POLD3_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR17598",
+            "xref_name": "DNA POLYMERASE DELTA SUBUNIT 3",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR17598:SF13",
+            "xref_name": "DNA POLYMERASE DELTA SUBUNIT 3",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF09507",
+            "xref_name": "CDC27",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P28340",
+        "component_description": "DNA polymerase delta catalytic subunit",
+        "component_id": 1071,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.7.7.7",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3.1.11.-",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3'-5' exodeoxyribonuclease",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase delta catalytic subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase subunit delta p125",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "POLD",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "POLD1",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0000781",
+            "xref_name": "chromosome, telomeric region",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0000166",
+            "xref_name": "nucleotide binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003682",
+            "xref_name": "chromatin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003684",
+            "xref_name": "damaged DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003887",
+            "xref_name": "DNA-directed DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004527",
+            "xref_name": "exonuclease activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008296",
+            "xref_name": "3'-5'-DNA exonuclease activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008408",
+            "xref_name": "3'-5' exonuclease activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019899",
+            "xref_name": "enzyme binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0034061",
+            "xref_name": "DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000731",
+            "xref_name": "DNA synthesis involved in DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006287",
+            "xref_name": "base-excision repair, gap-filling",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006297",
+            "xref_name": "nucleotide-excision repair, DNA gap filling",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034644",
+            "xref_name": "cellular response to UV",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045004",
+            "xref_name": "DNA replication proofreading",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055089",
+            "xref_name": "fatty acid homeostasis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070987",
+            "xref_name": "error-free translesion synthesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071897",
+            "xref_name": "DNA biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016235",
+            "xref_name": "aggresome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0000109",
+            "xref_name": "nucleotide-excision repair complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043625",
+            "xref_name": "delta DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA33496",
+            "xref_name": "DNA polymerase delta 1, catalytic subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "PF00136",
+            "xref_name": "DNA_pol_B",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "Q8NER3",
+            "xref_name": "DNA polymerase delta catalytic subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q96H98",
+            "xref_name": "DNA polymerase delta catalytic subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P28340",
+            "xref_name": "DNA polymerase delta catalytic subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "6S1M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9EKB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P28340",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P28340",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9175",
+            "xref_name": "POLD1",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174414",
+            "xref_name": "Processive synthesis on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174417",
+            "xref_name": "Telomere C-strand (Lagging Strand) Synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174437",
+            "xref_name": "Removal of the Flap Intermediate from the C-strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-2564830",
+            "xref_name": "Cytosolic iron-sulfur cluster assembly",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358565",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH6 (MutSalpha)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358606",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH3 (MutSbeta)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5651801",
+            "xref_name": "PCNA-Dependent Long Patch Base Excision Repair",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5656169",
+            "xref_name": "Termination of translesion DNA synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5685942",
+            "xref_name": "HDR through Homologous Recombination (HRR)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696397",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P28340",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "P28340",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR006172",
+            "xref_name": "DNA-dir_DNA_pol_B",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR017964",
+            "xref_name": "DNA-dir_DNA_pol_B_CS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR006133",
+            "xref_name": "DNA-dir_DNA_pol_B_exonuc",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR006134",
+            "xref_name": "DNA-dir_DNA_pol_B_multi_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043502",
+            "xref_name": "DNA/RNA_pol_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR042087",
+            "xref_name": "DNA_pol_B_thumb",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR023211",
+            "xref_name": "DNA_pol_palm_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR050240",
+            "xref_name": "DNA_pol_type-B",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR056435",
+            "xref_name": "DPOD/Z_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012337",
+            "xref_name": "RNaseH-like_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036397",
+            "xref_name": "RNaseH_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR025687",
+            "xref_name": "Znf-C4pol",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10322",
+            "xref_name": "DNA POLYMERASE CATALYTIC SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10322:SF23",
+            "xref_name": "DNA POLYMERASE DELTA CATALYTIC SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF03104",
+            "xref_name": "DNA_pol_B_exo1",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24055",
+            "xref_name": "POL3_N",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF14260",
+            "xref_name": "zf-C4pol",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P49005",
+        "component_description": "DNA polymerase delta subunit 2",
+        "component_id": 1096,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "DNA polymerase delta subunit 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase delta subunit p50",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "POLD2",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "3E0J",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006259",
+            "xref_name": "DNA metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006271",
+            "xref_name": "DNA strand elongation involved in DNA replication",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042276",
+            "xref_name": "error-prone translesion synthesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071897",
+            "xref_name": "DNA biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016035",
+            "xref_name": "zeta DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043625",
+            "xref_name": "delta DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA33497",
+            "xref_name": "DNA polymerase delta 2, accessory subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A4D2J4",
+            "xref_name": "DNA polymerase delta subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "B2R5S4",
+            "xref_name": "DNA polymerase delta subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P49005",
+            "xref_name": "DNA polymerase delta subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "3E0J",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6S1O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TNZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9EKB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P49005",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P49005",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9176",
+            "xref_name": "POLD2",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174414",
+            "xref_name": "Processive synthesis on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174417",
+            "xref_name": "Telomere C-strand (Lagging Strand) Synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174437",
+            "xref_name": "Removal of the Flap Intermediate from the C-strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358565",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH6 (MutSalpha)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5358606",
+            "xref_name": "Mismatch repair (MMR) directed by MSH2:MSH3 (MutSbeta)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5651801",
+            "xref_name": "PCNA-Dependent Long Patch Base Excision Repair",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5656169",
+            "xref_name": "Termination of translesion DNA synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5685942",
+            "xref_name": "HDR through Homologous Recombination (HRR)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696397",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P49005",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "P49005",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR007185",
+            "xref_name": "DNA_pol_a/d/e_bsu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR040663",
+            "xref_name": "DNA_pol_D_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024826",
+            "xref_name": "DNA_pol_delta/II_ssu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR041863",
+            "xref_name": "PolD2_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10416",
+            "xref_name": "DNA POLYMERASE DELTA SUBUNIT 2",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10416:SF0",
+            "xref_name": "DNA POLYMERASE DELTA SUBUNIT 2",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF18018",
+            "xref_name": "DNA_pol_D_N",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF04042",
+            "xref_name": "DNA_pol_E_B",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q07864",
+        "component_description": "DNA polymerase epsilon catalytic subunit A",
+        "component_id": 7380,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.7.7.7",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3.1.11.-",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "3'-5' exodeoxyribonuclease",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase epsilon catalytic subunit A",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase II subunit A",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "POLE",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "POLE1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "5VBN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0000166",
+            "xref_name": "nucleotide binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003682",
+            "xref_name": "chromatin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003887",
+            "xref_name": "DNA-directed DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008270",
+            "xref_name": "zinc ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008310",
+            "xref_name": "single-stranded DNA 3'-5' DNA exonuclease activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016787",
+            "xref_name": "hydrolase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0034061",
+            "xref_name": "DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000082",
+            "xref_name": "G1/S transition of mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0000278",
+            "xref_name": "mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0000731",
+            "xref_name": "DNA synthesis involved in DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006272",
+            "xref_name": "leading strand elongation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006287",
+            "xref_name": "base-excision repair, gap-filling",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006297",
+            "xref_name": "nucleotide-excision repair, DNA gap filling",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045004",
+            "xref_name": "DNA replication proofreading",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048568",
+            "xref_name": "embryonic organ development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071897",
+            "xref_name": "DNA biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0008622",
+            "xref_name": "epsilon DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA277",
+            "xref_name": "DNA polymerase epsilon, catalytic subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q13533",
+            "xref_name": "DNA polymerase epsilon catalytic subunit A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q86VH9",
+            "xref_name": "DNA polymerase epsilon catalytic subunit A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q07864",
+            "xref_name": "DNA polymerase epsilon catalytic subunit A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "5VBN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7PFO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7PLO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9B8S",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9B8T",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9F6D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9F6E",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9F6F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9F6I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9F6J",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9F6K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9F6L",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9NE6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9NE7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9NE8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9NE9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9NEA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q07864",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q07864",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9177",
+            "xref_name": "POLE",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5651801",
+            "xref_name": "PCNA-Dependent Long Patch Base Excision Repair",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5656169",
+            "xref_name": "Termination of translesion DNA synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5685942",
+            "xref_name": "HDR through Homologous Recombination (HRR)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696397",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68952",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68962",
+            "xref_name": "Activation of the pre-replicative complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q07864",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q07864",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR006172",
+            "xref_name": "DNA-dir_DNA_pol_B",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR006133",
+            "xref_name": "DNA-dir_DNA_pol_B_exonuc",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043502",
+            "xref_name": "DNA/RNA_pol_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR042087",
+            "xref_name": "DNA_pol_B_thumb",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013697",
+            "xref_name": "DNA_pol_e_suA_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR023211",
+            "xref_name": "DNA_pol_palm_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR029703",
+            "xref_name": "POL2",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR055191",
+            "xref_name": "POL2_thumb",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012337",
+            "xref_name": "RNaseH-like_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036397",
+            "xref_name": "RNaseH_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR054475",
+            "xref_name": "Znf-DPOE",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10670",
+            "xref_name": "DNA POLYMERASE EPSILON CATALYTIC SUBUNIT A",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10670:SF0",
+            "xref_name": "DNA POLYMERASE EPSILON CATALYTIC SUBUNIT A",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF03104",
+            "xref_name": "DNA_pol_B_exo1",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF08490",
+            "xref_name": "DUF1744",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF22634",
+            "xref_name": "POL2_thumb",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF22912",
+            "xref_name": "zf-DPOE",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF23250",
+            "xref_name": "zf_DPOE_2",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q14181",
+        "component_description": "DNA polymerase alpha subunit B",
+        "component_id": 17114,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "DNA polymerase alpha 70 kDa subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase alpha subunit B",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "POLA2",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "4E2I",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5EXR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4Y97",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006270",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005658",
+            "xref_name": "alpha DNA polymerase:primase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA411",
+            "xref_name": "DNA polymerase alpha 2, accessory subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "B4DNB4",
+            "xref_name": "DNA polymerase alpha subunit B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9BPV3",
+            "xref_name": "DNA polymerase alpha subunit B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q14181",
+            "xref_name": "DNA polymerase alpha subunit B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "2KEB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4E2I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4Y97",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5EXR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7U5C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8QJ7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8VY3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9C8V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q14181",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q14181",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:30073",
+            "xref_name": "POLA2",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-113501",
+            "xref_name": "Inhibition of replication initiation of damaged DNA by RB1/E2F1",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174430",
+            "xref_name": "Telomere C-strand synthesis initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68952",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68962",
+            "xref_name": "Activation of the pre-replicative complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9710421",
+            "xref_name": "Defective pyroptosis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q14181",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q14181",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR007185",
+            "xref_name": "DNA_pol_a/d/e_bsu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043034",
+            "xref_name": "DNA_pol_alpha_B_N_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR016722",
+            "xref_name": "DNA_pol_alpha_bsu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR054300",
+            "xref_name": "OB_DPOA2",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013627",
+            "xref_name": "Pol_alpha_B_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR23061",
+            "xref_name": "DNA POLYMERASE 2 ALPHA 70 KDA SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR23061:SF12",
+            "xref_name": "DNA POLYMERASE ALPHA SUBUNIT B",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF04042",
+            "xref_name": "DNA_pol_E_B",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF22062",
+            "xref_name": "OB_DPOA2",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF08418",
+            "xref_name": "Pol_alpha_B_N",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P49642",
+        "component_description": "DNA primase small subunit",
+        "component_id": 17115,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.7.7.102",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "DNA primase 49 kDa subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA primase small subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "p49",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PRIM1",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "4LIK",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6R4S",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4LIL",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6R4U",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6R4T",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4RR2",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4BPU",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4BPW",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4BPX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6R5D",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5EXR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6R5E",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6RB4",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4MHQ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0000287",
+            "xref_name": "magnesium ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003896",
+            "xref_name": "DNA primase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008270",
+            "xref_name": "zinc ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016779",
+            "xref_name": "nucleotidyltransferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0032553",
+            "xref_name": "ribonucleotide binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006270",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0000428",
+            "xref_name": "DNA-directed RNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005658",
+            "xref_name": "alpha DNA polymerase:primase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA33739",
+            "xref_name": "DNA primase subunit 1",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P49642",
+            "xref_name": "DNA primase small subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "4BPU",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4BPW",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4BPX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4LIK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4LIL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4MHQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4RR2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5EXR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R4S",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R4T",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R4U",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R5D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R5E",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6RB4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7U5C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8QJ7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8VY3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9C8V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P49642",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P49642",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9369",
+            "xref_name": "PRIM1",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-113501",
+            "xref_name": "Inhibition of replication initiation of damaged DNA by RB1/E2F1",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174430",
+            "xref_name": "Telomere C-strand synthesis initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68952",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68962",
+            "xref_name": "Activation of the pre-replicative complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9710421",
+            "xref_name": "Defective pyroptosis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P49642",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "P49642",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR002755",
+            "xref_name": "DNA_primase_S",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR014052",
+            "xref_name": "DNA_primase_ssu_euk/arc",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10536",
+            "xref_name": "DNA PRIMASE SMALL SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF01896",
+            "xref_name": "DNA_primase_S",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P49643",
+        "component_description": "DNA primase large subunit",
+        "component_id": 17116,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "DNA primase 58 kDa subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA primase large subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "p58",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PRIM2",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "PRIM2A",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "5EXR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5I7M",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5DQO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6DHW",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4RR2",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3L9Q",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3Q36",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4BPU",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5F0Q",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4BPW",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5F0S",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4BPX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0071667",
+            "xref_name": "DNA/RNA hybrid binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006270",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1903934",
+            "xref_name": "positive regulation of DNA primase activity",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005658",
+            "xref_name": "alpha DNA polymerase:primase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA162400108",
+            "xref_name": "DNA primase subunit 2",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q53FJ8",
+            "xref_name": "DNA primase large subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6P1Q7",
+            "xref_name": "DNA primase large subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8WVL2",
+            "xref_name": "DNA primase large subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9H413",
+            "xref_name": "DNA primase large subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P49643",
+            "xref_name": "DNA primase large subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "3L9Q",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3Q36",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4BPU",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4BPW",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4BPX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4RR2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5DQO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5EXR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5F0Q",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5F0S",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5I7M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6DHW",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7U5C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D0K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D96",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D9D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8QJ7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8VY3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9C8V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P49643",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P49643",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9370",
+            "xref_name": "PRIM2",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-113501",
+            "xref_name": "Inhibition of replication initiation of damaged DNA by RB1/E2F1",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174411",
+            "xref_name": "Polymerase switching on the C-strand of the telomere",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-174430",
+            "xref_name": "Telomere C-strand synthesis initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68952",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68962",
+            "xref_name": "Activation of the pre-replicative complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69091",
+            "xref_name": "Polymerase switching",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69166",
+            "xref_name": "Removal of the Flap Intermediate",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69183",
+            "xref_name": "Processive synthesis on the lagging strand",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9710421",
+            "xref_name": "Defective pyroptosis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P49643",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "P49643",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR058560",
+            "xref_name": "DNA_primase_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR016558",
+            "xref_name": "DNA_primase_lsu_euk",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR007238",
+            "xref_name": "DNA_primase_lsu_euk/arc",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10537",
+            "xref_name": "DNA PRIMASE LARGE SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10537:SF3",
+            "xref_name": "DNA PRIMASE LARGE SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF04104",
+            "xref_name": "DNA_primase_lrg",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF26466",
+            "xref_name": "DNA_primase_lrg_N",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P56282",
+        "component_description": "DNA polymerase epsilon subunit 2",
+        "component_id": 17117,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "DNA polymerase epsilon subunit 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase epsilon subunit B",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase II subunit 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DPE2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "POLE2",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "5VBN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003887",
+            "xref_name": "DNA-directed DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006259",
+            "xref_name": "DNA metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042276",
+            "xref_name": "error-prone translesion synthesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005694",
+            "xref_name": "chromosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016604",
+            "xref_name": "nuclear body",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0008622",
+            "xref_name": "epsilon DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA278",
+            "xref_name": "DNA polymerase epsilon 2, accessory subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A0AV55",
+            "xref_name": "DNA polymerase epsilon subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "A4FU92",
+            "xref_name": "DNA polymerase epsilon subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "A4LBB7",
+            "xref_name": "DNA polymerase epsilon subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "A6NH58",
+            "xref_name": "DNA polymerase epsilon subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "B4DDE6",
+            "xref_name": "DNA polymerase epsilon subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "O43560",
+            "xref_name": "DNA polymerase epsilon subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P56282",
+            "xref_name": "DNA polymerase epsilon subunit 2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "2V6Z",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5VBN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7PFO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7PLO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P56282",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P56282",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9178",
+            "xref_name": "POLE2",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5651801",
+            "xref_name": "PCNA-Dependent Long Patch Base Excision Repair",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5656169",
+            "xref_name": "Termination of translesion DNA synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5685942",
+            "xref_name": "HDR through Homologous Recombination (HRR)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696397",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68952",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68962",
+            "xref_name": "Activation of the pre-replicative complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P56282",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "P56282",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR007185",
+            "xref_name": "DNA_pol_a/d/e_bsu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024639",
+            "xref_name": "DNA_pol_e_bsu_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR016266",
+            "xref_name": "POLE2",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR12708:SF0",
+            "xref_name": "DNA POLYMERASE EPSILON SUBUNIT 2",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR12708",
+            "xref_name": "DNA POLYMERASE EPSILON SUBUNIT B",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF04042",
+            "xref_name": "DNA_pol_E_B",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF12213",
+            "xref_name": "Dpoe2NT",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q9NRF9",
+        "component_description": "DNA polymerase epsilon subunit 3",
+        "component_id": 17118,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "Arsenic-transactivated protein",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "AsTP",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "CHRAC-17",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "CHRAC17",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Chromatin accessibility complex 17 kDa protein",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase epsilon subunit 3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase epsilon subunit p17",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA polymerase II subunit 3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "HuCHRAC17",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "POLE3",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003887",
+            "xref_name": "DNA-directed DNA polymerase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0031490",
+            "xref_name": "chromatin DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046982",
+            "xref_name": "protein heterodimerization activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000122",
+            "xref_name": "negative regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006272",
+            "xref_name": "leading strand elongation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006334",
+            "xref_name": "nucleosome assembly",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006974",
+            "xref_name": "DNA damage response",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031507",
+            "xref_name": "heterochromatin formation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071897",
+            "xref_name": "DNA biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005721",
+            "xref_name": "pericentric heterochromatin",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0008622",
+            "xref_name": "epsilon DNA polymerase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0008623",
+            "xref_name": "CHRAC",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0140672",
+            "xref_name": "ATAC complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA33499",
+            "xref_name": "DNA polymerase epsilon 3, accessory subunit",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q5W0U1",
+            "xref_name": "DNA polymerase epsilon subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8N758",
+            "xref_name": "DNA polymerase epsilon subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8NCE5",
+            "xref_name": "DNA polymerase epsilon subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NR32",
+            "xref_name": "DNA polymerase epsilon subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NRF9",
+            "xref_name": "DNA polymerase epsilon subunit 3",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NRF9",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q9NRF9",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:13546",
+            "xref_name": "POLE3",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5651801",
+            "xref_name": "PCNA-Dependent Long Patch Base Excision Repair",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5656169",
+            "xref_name": "Termination of translesion DNA synthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5685942",
+            "xref_name": "HDR through Homologous Recombination (HRR)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696397",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68952",
+            "xref_name": "DNA replication initiation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68962",
+            "xref_name": "Activation of the pre-replicative complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q9NRF9",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q9NRF9",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR003958",
+            "xref_name": "CBFA_NFYB_domain",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR051377",
+            "xref_name": "DNA_Pol-Epsilon_Subunit",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR009072",
+            "xref_name": "Histone-fold",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR46172",
+            "xref_name": "DNA POLYMERASE EPSILON SUBUNIT 3",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR46172:SF1",
+            "xref_name": "DNA POLYMERASE EPSILON SUBUNIT 3",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00808",
+            "xref_name": "CBFD_NFYB_HMF",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      }
+    ],
+    "target_type": "PROTEIN FAMILY",
+    "tax_id": 9606
+  }
+}

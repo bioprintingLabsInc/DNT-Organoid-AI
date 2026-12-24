@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Manganese",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Manganese/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:52.331365+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 23930,
+          "MolecularFormula": "Mn",
+          "MolecularWeight": "54.93804",
+          "SMILES": "[Mn]",
+          "ConnectivitySMILES": "[Mn]",
+          "InChI": "InChI=1S/Mn",
+          "InChIKey": "PWHULOQIROXLJO-UHFFFAOYSA-N",
+          "TPSA": 0,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 0,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 1,
+          "Title": "Manganese"
+        }
+      ]
+    }
+  }
+}

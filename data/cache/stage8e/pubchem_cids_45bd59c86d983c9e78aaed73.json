@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Dipentyl phthalate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Dipentyl%20phthalate/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:27.410882+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        8561
+      ]
+    }
+  }
+}

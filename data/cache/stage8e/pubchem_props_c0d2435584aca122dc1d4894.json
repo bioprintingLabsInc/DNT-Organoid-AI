@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "tert-Butylhydroquinone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/tert-Butylhydroquinone/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:59.103212+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 16043,
+          "MolecularFormula": "C10H14O2",
+          "MolecularWeight": "166.22",
+          "SMILES": "CC(C)(C)C1=C(C=CC(=C1)O)O",
+          "ConnectivitySMILES": "CC(C)(C)C1=C(C=CC(=C1)O)O",
+          "InChI": "InChI=1S/C10H14O2/c1-10(2,3)8-6-7(11)4-5-9(8)12/h4-6,11-12H,1-3H3",
+          "InChIKey": "BGNXCDMCOKJUMV-UHFFFAOYSA-N",
+          "XLogP": 2.8,
+          "TPSA": 40.5,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 1,
+          "HeavyAtomCount": 12,
+          "Title": "Tert-Butylhydroquinone"
+        }
+      ]
+    }
+  }
+}

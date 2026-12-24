@@ -1,0 +1,50 @@
+{
+  "source": "pubchem_syns",
+  "key": "184601",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/184601/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:14.853423+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 184601,
+          "Synonym": [
+            "IMIDACLOTHIZ",
+            "105843-36-5",
+            "E070T0J4TU",
+            "(EZ)-1-(2-Chloro-1,3-thiazol-5-ylmethyl)-N-nitroimidazolidin-2-ylideneamine",
+            "1-((2-Chloro-5-thiazolyl)methyl)-4,5-dihydro-N-nitro-1H-imidazol-2-amine",
+            "DTXSID4057926",
+            "1-[(2-chloro-5-thiazolyl)methyl]-4,5-dihydro-N-nitro-1H-imidazol-2-amine",
+            "RefChem:147953",
+            "DTXCID9031694",
+            "N-[1-[(2-chloro-1,3-thiazol-5-yl)methyl]-4,5-dihydroimidazol-2-yl]nitramide",
+            "UNII-E070T0J4TU",
+            "1H-Imidazol-2-amine, 1-[(2-chloro-5-thiazolyl)methyl]-4,5-dihydro-N-nitro-; Imidaclothiz",
+            "1-[(2-chloro-1,3-thiazol-5-yl)methyl]-n-nitro-4,5-dihydro-1h-imidazol-2-amine",
+            "Imidaclothiz (Standard)",
+            "C7H8ClN5O2S",
+            "orb2565970",
+            "SCHEMBL20591245",
+            "HY-W338247R",
+            "MSK20446",
+            "MFCD28899012",
+            "HY-W338247",
+            "AS-85146",
+            "DB-215858",
+            "CS-0449549",
+            "B11426",
+            "G76793",
+            "T86714",
+            "F987528",
+            "N-[1-[(2-chlorothiazol-5-yl)methyl]-4,5-dihydroimidazol-2-yl]nitramide",
+            "1H-Imidazol-2-amine, 1-[(2-chloro-5-thiazolyl)methyl]-4,5-dihydro-N-nitro-",
+            "N-{1-[(2-Chloro-1,3-thiazol-5-yl)methyl]-4,5-dihydro-1H-imidazol-2-yl}nitramide"
+          ]
+        }
+      ]
+    }
+  }
+}

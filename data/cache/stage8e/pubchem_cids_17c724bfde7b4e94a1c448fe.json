@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Benzene",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Benzene/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:09.903176+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        241
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL34259",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL34259",
+  "retrieved_at_utc": "2026-12-14T02:15:07.288613+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "INHIBITOR",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 2256,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Dihydrofolate reductase inhibitor",
+        "mechanism_refs": [
+          {
+            "ref_id": "setid=9ab8ce16-f7de-41d4-a4c8-1c742621b6d5",
+            "ref_type": "DailyMed",
+            "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9ab8ce16-f7de-41d4-a4c8-1c742621b6d5"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL34259",
+        "parent_molecule_chembl_id": "CHEMBL34259",
+        "record_id": 1705350,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL202",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

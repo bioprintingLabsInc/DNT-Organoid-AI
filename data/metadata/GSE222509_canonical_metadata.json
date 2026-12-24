@@ -1,0 +1,1223 @@
+{
+  "studies": [
+    {
+      "study_id": "GSE222509",
+      "source_type": "public",
+      "study_title": {
+        "original_value": "Human iPSC-derived neurons exposed to 200 ug/ml Valproic Acid for 24h at Day 64",
+        "normalized_value": "Human iPSC-derived neurons exposed to 200 ug/ml Valproic Acid for 24h at Day 64",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_studies_GSE222509_1"
+        ]
+      },
+      "public_accessions": [
+        {
+          "namespace": "GSE",
+          "identifier": "GSE222509",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222509"
+        }
+      ],
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_GSE222509_01",
+      "study_id": "GSE222509",
+      "experiment_title": {
+        "original_value": "Human iPSC-derived neurons exposed to 200 ug/ml Valproic Acid for 24h at Day 64",
+        "normalized_value": "Human iPSC-derived neurons exposed to 200 ug/ml Valproic Acid for 24h at Day 64",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_experiments_exp_GSE222509_01_2"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "cond_exp_GSE222509_01_control",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_label": {
+        "original_value": "Vehicle Control",
+        "normalized_value": "Vehicle Control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE222509_01_control_7"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "control",
+        "normalized_value": "control",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE222509_01_control_6"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "control_type": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE222509_01_control_8"
+        ]
+      }
+    },
+    {
+      "condition_id": "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_label": {
+        "original_value": "Valproic Acid 200.0 ug/mL",
+        "normalized_value": "Valproic Acid 200.0 ug/mL",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_30"
+        ]
+      },
+      "treatment_control_status": {
+        "original_value": "treatment",
+        "normalized_value": "treatment",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_conditions_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_29"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "biological_sources": [
+    {
+      "biological_source_id": "source_I_93_7",
+      "species": {
+        "original_value": "Homo sapiens",
+        "normalized_value": "Homo sapiens",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_I_93_7_3"
+        ]
+      },
+      "source_material_type": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "cell_line_or_source_identifier": {
+        "original_value": "I-93-7",
+        "normalized_value": "I-93-7",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_biological_sources_source_I_93_7_4"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "organoid_contexts": [
+    {
+      "organoid_context_id": "ctx_iPSC_derived_neurons",
+      "organoid_type": {
+        "original_value": "iPSC-derived neurons",
+        "normalized_value": "iPSC-derived neurons",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_organoid_contexts_ctx_iPSC_derived_neurons_5"
+        ]
+      },
+      "brain_region_or_model_identity": {
+        "original_value": null,
+        "normalized_value": null,
+        "value_status": "unknown",
+        "assertion_provenance_ids": []
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM6925115",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_id": "cond_exp_GSE222509_01_control",
+      "biological_source_id": "source_I_93_7",
+      "organoid_context_id": "ctx_iPSC_derived_neurons",
+      "biological_replicate_id": {
+        "original_value": "GSM6925115",
+        "normalized_value": "GSM6925115",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925115_14"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 65",
+        "normalized_value": "Day 65",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925115_15"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "24 hours",
+        "normalized_value": "24.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925115_16"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM6925116",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_id": "cond_exp_GSE222509_01_control",
+      "biological_source_id": "source_I_93_7",
+      "organoid_context_id": "ctx_iPSC_derived_neurons",
+      "biological_replicate_id": {
+        "original_value": "GSM6925116",
+        "normalized_value": "GSM6925116",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925116_19"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 65",
+        "normalized_value": "Day 65",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925116_20"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "24 hours",
+        "normalized_value": "24.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925116_21"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM6925117",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_id": "cond_exp_GSE222509_01_control",
+      "biological_source_id": "source_I_93_7",
+      "organoid_context_id": "ctx_iPSC_derived_neurons",
+      "biological_replicate_id": {
+        "original_value": "GSM6925117",
+        "normalized_value": "GSM6925117",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925117_24"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 65",
+        "normalized_value": "Day 65",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925117_25"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "24 hours",
+        "normalized_value": "24.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925117_26"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM6925118",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_id": "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "biological_source_id": "source_I_93_7",
+      "organoid_context_id": "ctx_iPSC_derived_neurons",
+      "biological_replicate_id": {
+        "original_value": "GSM6925118",
+        "normalized_value": "GSM6925118",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925118_38"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 65",
+        "normalized_value": "Day 65",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925118_39"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "24 hours",
+        "normalized_value": "24.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925118_40"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM6925119",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_id": "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "biological_source_id": "source_I_93_7",
+      "organoid_context_id": "ctx_iPSC_derived_neurons",
+      "biological_replicate_id": {
+        "original_value": "GSM6925119",
+        "normalized_value": "GSM6925119",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925119_43"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 65",
+        "normalized_value": "Day 65",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925119_44"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "24 hours",
+        "normalized_value": "24.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925119_45"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    },
+    {
+      "sample_id": "GSM6925120",
+      "experiment_id": "exp_GSE222509_01",
+      "condition_id": "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "biological_source_id": "source_I_93_7",
+      "organoid_context_id": "ctx_iPSC_derived_neurons",
+      "biological_replicate_id": {
+        "original_value": "GSM6925120",
+        "normalized_value": "GSM6925120",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925120_48"
+        ]
+      },
+      "developmental_age_or_stage_at_collection": {
+        "original_value": "Day 65",
+        "normalized_value": "Day 65",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925120_49"
+        ]
+      },
+      "collection_time_relative_to_exposure": {
+        "original_value": "24 hours",
+        "normalized_value": "24.0 h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_samples_GSM6925120_50"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "exposures": [
+    {
+      "exposure_id": "exp_cond_exp_GSE222509_01_control",
+      "condition_id": "cond_exp_GSE222509_01_control",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "Day 64",
+        "normalized_value": "Day 64",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_control_9"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "exposure_start_time_or_stage": {
+        "original_value": "Day 64",
+        "normalized_value": "Day 64",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_control_10"
+        ]
+      },
+      "vehicle": {
+        "original_value": "vehicle",
+        "normalized_value": "vehicle",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_control_11"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "24",
+        "normalized_value": 24.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_control_12"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_control_13"
+        ]
+      }
+    },
+    {
+      "exposure_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "condition_id": "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "exposure_scope": "condition_planned",
+      "developmental_age_or_stage_at_exposure": {
+        "original_value": "Day 64",
+        "normalized_value": "Day 64",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_31"
+        ]
+      },
+      "metadata_validation_status": "not_validated",
+      "exposure_start_time_or_stage": {
+        "original_value": "Day 64",
+        "normalized_value": "Day 64",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_32"
+        ]
+      },
+      "agent_name": {
+        "original_value": "Valproic Acid",
+        "normalized_value": "Valproic Acid",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_33"
+        ]
+      },
+      "concentration_or_dose": {
+        "original_value": "200.0",
+        "normalized_value": 200.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_34"
+        ]
+      },
+      "concentration_or_dose_unit": {
+        "original_value": "ug/mL",
+        "normalized_value": "ug/mL",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_35"
+        ]
+      },
+      "exposure_duration": {
+        "original_value": "24",
+        "normalized_value": 24.0,
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_36"
+        ]
+      },
+      "exposure_duration_unit": {
+        "original_value": "hours",
+        "normalized_value": "h",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_37"
+        ]
+      }
+    }
+  ],
+  "treatment_control_relationships": [
+    {
+      "relationship_id": "rel_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_vs_cond_exp_GSE222509_01_control",
+      "treatment_condition_ids": [
+        "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL"
+      ],
+      "matched_control_condition_ids": [
+        "cond_exp_GSE222509_01_control"
+      ],
+      "matching_basis": {
+        "original_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "normalized_value": "Matched on study, biological source, organoid context, developmental stage, and duration",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_treatment_control_relationships_rel_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_vs_cond_exp_GSE222509_01_control_57"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "sample_comparison_exceptions": [],
+  "sequencing_assays": [
+    {
+      "assay_id": "assay_exp_GSE222509_01_bulk",
+      "sample_ids": [
+        "GSM6925115",
+        "GSM6925116",
+        "GSM6925117",
+        "GSM6925118",
+        "GSM6925119",
+        "GSM6925120"
+      ],
+      "rna_seq_modality": {
+        "original_value": "bulk_rna_seq",
+        "normalized_value": "bulk_rna_seq",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE222509_01_bulk_51"
+        ]
+      },
+      "library_strategy": {
+        "original_value": "polyA",
+        "normalized_value": "polyA",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE222509_01_bulk_52"
+        ]
+      },
+      "sequencing_platform": {
+        "original_value": "Illumina NovaSeq 6000",
+        "normalized_value": "Illumina NovaSeq 6000",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_sequencing_assays_assay_exp_GSE222509_01_bulk_53"
+        ]
+      },
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "input_data_assets": [
+    {
+      "asset_id": "asset_exp_GSE222509_01_counts",
+      "assay_ids": [
+        "assay_exp_GSE222509_01_bulk"
+      ],
+      "input_data_format": {
+        "original_value": "raw_counts",
+        "normalized_value": "raw_counts",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE222509_01_counts_54"
+        ]
+      },
+      "gene_identifier_type": {
+        "original_value": "Ensembl Gene ID",
+        "normalized_value": "Ensembl Gene ID",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE222509_01_counts_55"
+        ]
+      },
+      "source_file_identifier_or_reference": {
+        "original_value": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE222509\\GSE222509_counttable_justified.txt.gz",
+        "normalized_value": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE222509\\GSE222509_counttable_justified.txt.gz",
+        "value_status": "reported",
+        "assertion_provenance_ids": [
+          "prov_input_data_assets_asset_exp_GSE222509_01_counts_56"
+        ]
+      },
+      "availability": "available",
+      "metadata_validation_status": "not_validated"
+    }
+  ],
+  "provenance": [
+    {
+      "provenance_id": "prov_studies_GSE222509_1",
+      "entity_type": "studies",
+      "entity_id": "GSE222509",
+      "field_path": "study_title",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.907517+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_experiments_exp_GSE222509_01_2",
+      "entity_type": "experiments",
+      "entity_id": "exp_GSE222509_01",
+      "field_path": "experiment_title",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "title",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.907556+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_3",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909485+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_4",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909514+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_organoid_contexts_ctx_iPSC_derived_neurons_5",
+      "entity_type": "organoid_contexts",
+      "entity_id": "ctx_iPSC_derived_neurons",
+      "field_path": "organoid_type",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "organoid",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909622+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE222509_01_control_6",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE222509_01_control",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "treatment_control_status",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909647+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE222509_01_control_7",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE222509_01_control",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909660+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE222509_01_control_8",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE222509_01_control",
+      "field_path": "control_type",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "control_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909673+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_control_9",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_control",
+      "field_path": "developmental_age_or_stage_at_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909686+00:00",
+      "notes": "GSM6925115"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_control_10",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_control",
+      "field_path": "exposure_start_time_or_stage",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909697+00:00",
+      "notes": "GSM6925115"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_control_11",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_control",
+      "field_path": "vehicle",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "vehicle",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909708+00:00",
+      "notes": "GSM6925115"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_control_12",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_control",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909719+00:00",
+      "notes": "GSM6925115"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_control_13",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_control",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909729+00:00",
+      "notes": "GSM6925115"
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925115_14",
+      "entity_type": "samples",
+      "entity_id": "GSM6925115",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909747+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925115_15",
+      "entity_type": "samples",
+      "entity_id": "GSM6925115",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909757+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925115_16",
+      "entity_type": "samples",
+      "entity_id": "GSM6925115",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.909773+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_17",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910189+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_18",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910210+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925116_19",
+      "entity_type": "samples",
+      "entity_id": "GSM6925116",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910312+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925116_20",
+      "entity_type": "samples",
+      "entity_id": "GSM6925116",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910324+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925116_21",
+      "entity_type": "samples",
+      "entity_id": "GSM6925116",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910341+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_22",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910660+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_23",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910675+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925117_24",
+      "entity_type": "samples",
+      "entity_id": "GSM6925117",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910754+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925117_25",
+      "entity_type": "samples",
+      "entity_id": "GSM6925117",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910765+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925117_26",
+      "entity_type": "samples",
+      "entity_id": "GSM6925117",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.910777+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_27",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911095+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_28",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911107+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_29",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "treatment_control_status",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "treatment_control_status",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911213+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_conditions_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_30",
+      "entity_type": "conditions",
+      "entity_id": "cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "condition_label",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "condition_label",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911223+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_31",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "developmental_age_or_stage_at_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911235+00:00",
+      "notes": "GSM6925118"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_32",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "exposure_start_time_or_stage",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "exposure_start_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911244+00:00",
+      "notes": "GSM6925118"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_33",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "agent_name",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "compound",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911253+00:00",
+      "notes": "GSM6925118"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_34",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "concentration_or_dose",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "dose",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911263+00:00",
+      "notes": "GSM6925118"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_35",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "concentration_or_dose_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "dose_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911271+00:00",
+      "notes": "GSM6925118"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_36",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "exposure_duration",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911279+00:00",
+      "notes": "GSM6925118"
+    },
+    {
+      "provenance_id": "prov_exposures_exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_37",
+      "entity_type": "exposures",
+      "entity_id": "exp_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL",
+      "field_path": "exposure_duration_unit",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration_unit",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911287+00:00",
+      "notes": "GSM6925118"
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925118_38",
+      "entity_type": "samples",
+      "entity_id": "GSM6925118",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911299+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925118_39",
+      "entity_type": "samples",
+      "entity_id": "GSM6925118",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911306+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925118_40",
+      "entity_type": "samples",
+      "entity_id": "GSM6925118",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911316+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_41",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911623+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_42",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911635+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925119_43",
+      "entity_type": "samples",
+      "entity_id": "GSM6925119",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911713+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925119_44",
+      "entity_type": "samples",
+      "entity_id": "GSM6925119",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911723+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925119_45",
+      "entity_type": "samples",
+      "entity_id": "GSM6925119",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.911733+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_46",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "species",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "species",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912041+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_biological_sources_source_I_93_7_47",
+      "entity_type": "biological_sources",
+      "entity_id": "source_I_93_7",
+      "field_path": "cell_line_or_source_identifier",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "cell_line",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912062+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925120_48",
+      "entity_type": "samples",
+      "entity_id": "GSM6925120",
+      "field_path": "biological_replicate_id",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "replicate",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912154+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925120_49",
+      "entity_type": "samples",
+      "entity_id": "GSM6925120",
+      "field_path": "developmental_age_or_stage_at_collection",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "collection_stage",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912165+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_samples_GSM6925120_50",
+      "entity_type": "samples",
+      "entity_id": "GSM6925120",
+      "field_path": "collection_time_relative_to_exposure",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "duration",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912177+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE222509_01_bulk_51",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE222509_01_bulk",
+      "field_path": "rna_seq_modality",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "rna_seq_modality",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912194+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE222509_01_bulk_52",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE222509_01_bulk",
+      "field_path": "library_strategy",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "library_strategy",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912204+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_sequencing_assays_assay_exp_GSE222509_01_bulk_53",
+      "entity_type": "sequencing_assays",
+      "entity_id": "assay_exp_GSE222509_01_bulk",
+      "field_path": "sequencing_platform",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "sequencing_platform",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912213+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE222509_01_counts_54",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE222509_01_counts",
+      "field_path": "input_data_format",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "input_data_format",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912227+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE222509_01_counts_55",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE222509_01_counts",
+      "field_path": "gene_identifier_type",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "gene_identifier_type",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912236+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_input_data_assets_asset_exp_GSE222509_01_counts_56",
+      "entity_type": "input_data_assets",
+      "entity_id": "asset_exp_GSE222509_01_counts",
+      "field_path": "source_file_identifier_or_reference",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "source_file",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912244+00:00",
+      "notes": null
+    },
+    {
+      "provenance_id": "prov_treatment_control_relationships_rel_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_vs_cond_exp_GSE222509_01_control_57",
+      "entity_type": "treatment_control_relationships",
+      "entity_id": "rel_cond_exp_GSE222509_01_valproic_acid_200.0ug/mL_vs_cond_exp_GSE222509_01_control",
+      "field_path": "matching_basis",
+      "source_kind": "public_repository",
+      "source_reference": "GSE222509_geo_brief.txt",
+      "original_metadata_key": "matching_basis",
+      "recorded_by": "CanonicalMetadataMapper_v2",
+      "recorded_at": "2026-12-02T21:04:27.912352+00:00",
+      "notes": null
+    }
+  ],
+  "dnt_reference_evidence": []
+}

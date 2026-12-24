@@ -1,0 +1,95 @@
+{
+  "source": "chembl_inchikey",
+  "key": "NAUWTFJOPJWYOT-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/NAUWTFJOPJWYOT-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:13:46.695714+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [],
+    "availability_type": null,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": null,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "3.0",
+    "molecule_chembl_id": "CHEMBL281594",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL281594",
+      "molecule_chembl_id": "CHEMBL281594",
+      "parent_chembl_id": "CHEMBL281594"
+    },
+    "molecule_properties": {
+      "alogp": "5.32",
+      "aromatic_rings": 3,
+      "full_molformula": "C28H32F2N2O",
+      "full_mwt": "450.57",
+      "hba": 3,
+      "hbd": 0,
+      "heavy_atoms": 33,
+      "mw_freebase": "450.57",
+      "np_likeness_score": "-0.81",
+      "num_ro5_violations": 1,
+      "psa": "15.71",
+      "qed_weighted": "0.42",
+      "ro3_pass": "N",
+      "rtb": 10
+    },
+    "molecule_structures": {
+      "canonical_smiles": "Fc1ccc(C(OCCN2CCN(CCCc3ccccc3)CC2)c2ccc(F)cc2)cc1",
+      "molfile": "\n     RDKit          2D\n\n 33 36  0  0  0  0  0  0  0  0999 V2000\n    0.0292   -1.0042    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3542   -1.0042    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9708    0.1333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3875    0.4833    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5458   -0.2000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1125    0.1333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.5458   -0.8542    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3875    1.1458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8250    0.1458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3500   -0.4375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0167   -1.5667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0167   -0.4375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3500   -1.5667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2583    1.1458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6833   -0.8542    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6375   -0.4375    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8250    1.4833    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2583    0.4833    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6833   -0.2000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1125   -1.1917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2708   -1.2125    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3375    1.4958    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6458   -1.0042    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0167   -1.0042    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9708   -0.4375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3500    0.1333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3542   -0.4375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0042   -0.4375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0042    0.1333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0042    0.7208    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.3417    0.7208    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3500    1.2833    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0042    1.2833    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2 11  1  0\n  3 16  1  0\n  4  3  1  0\n  5  3  1  0\n  6  5  2  0\n  7  5  1  0\n  8  4  2  0\n  9  4  1  0\n 10  1  1  0\n 11 13  1  0\n 12 10  1  0\n 13  1  1  0\n 14 18  1  0\n 15 20  1  0\n 16 25  1  0\n 17  8  1  0\n 18  9  2  0\n 19  6  1  0\n 20  7  2  0\n 21 15  1  0\n 22 14  1  0\n 23  1  1  0\n 24  2  1  0\n 25 23  1  0\n 26 28  1  0\n 27 24  1  0\n 28 27  1  0\n 29 26  2  0\n 30 26  1  0\n 31 29  1  0\n 32 30  2  0\n 33 32  1  0\n 12  2  1  0\n 19 15  2  0\n 17 14  2  0\n 31 33  2  0\nM  END\n> <chembl_id>\nCHEMBL281594\n\n> <chembl_pref_name>\nVANOXERINE",
+      "standard_inchi": "InChI=1S/C28H32F2N2O/c29-26-12-8-24(9-13-26)28(25-10-14-27(30)15-11-25)33-22-21-32-19-17-31(18-20-32)16-4-7-23-5-2-1-3-6-23/h1-3,5-6,8-15,28H,4,7,16-22H2",
+      "standard_inchi_key": "NAUWTFJOPJWYOT-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "GBR 12909",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "GBR 12909"
+      },
+      {
+        "molecule_synonym": "GBR-12909",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "GBR-12909"
+      },
+      {
+        "molecule_synonym": "Vanoxerina",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "VANOXERINA"
+      },
+      {
+        "molecule_synonym": "Vanoxerine",
+        "syn_type": "INN",
+        "synonyms": "VANOXERINE"
+      },
+      {
+        "molecule_synonym": "Vanoxerine",
+        "syn_type": "OTHER",
+        "synonyms": "VANOXERINE"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 0,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "VANOXERINE",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": false,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

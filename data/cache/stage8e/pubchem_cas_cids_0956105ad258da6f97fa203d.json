@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "82413-23-8",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/82413-23-8/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:49:40.306118+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        5284643
+      ]
+    }
+  }
+}

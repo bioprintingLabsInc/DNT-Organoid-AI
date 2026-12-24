@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Saccharin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Saccharin/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:09.233491+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5143,
+          "MolecularFormula": "C7H5NO3S",
+          "MolecularWeight": "183.19",
+          "SMILES": "C1=CC=C2C(=C1)C(=O)NS2(=O)=O",
+          "ConnectivitySMILES": "C1=CC=C2C(=C1)C(=O)NS2(=O)=O",
+          "InChI": "InChI=1S/C7H5NO3S/c9-7-5-3-1-2-4-6(5)12(10,11)8-7/h1-4H,(H,8,9)",
+          "InChIKey": "CVHZOJJKTDOEJC-UHFFFAOYSA-N",
+          "XLogP": 0.9,
+          "TPSA": 71.6,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 12,
+          "Title": "Saccharin"
+        }
+      ]
+    }
+  }
+}

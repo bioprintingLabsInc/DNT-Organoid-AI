@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Monosodium glutamate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Monosodium%20glutamate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:10.874297+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 23689119,
+          "MolecularFormula": "C5H10NNaO5",
+          "MolecularWeight": "187.13",
+          "SMILES": "C(CC(=O)[O-])[C@@H](C(=O)O)N.O.[Na+]",
+          "ConnectivitySMILES": "C(CC(=O)[O-])C(C(=O)O)N.O.[Na+]",
+          "InChI": "InChI=1S/C5H9NO4.Na.H2O/c6-3(5(9)10)1-2-4(7)8;;/h3H,1-2,6H2,(H,7,8)(H,9,10);;1H2/q;+1;/p-1/t3-;;/m0../s1",
+          "InChIKey": "GJBHGUUFMNITCI-QTNFYWBSSA-M",
+          "TPSA": 104,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 6,
+          "RotatableBondCount": 4,
+          "HeavyAtomCount": 12,
+          "Title": "Monosodium Glutamate"
+        }
+      ]
+    }
+  }
+}

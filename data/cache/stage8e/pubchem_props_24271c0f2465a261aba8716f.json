@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Diphenhydramine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Diphenhydramine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:14.744735+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3100,
+          "MolecularFormula": "C17H21NO",
+          "MolecularWeight": "255.35",
+          "SMILES": "CN(C)CCOC(C1=CC=CC=C1)C2=CC=CC=C2",
+          "ConnectivitySMILES": "CN(C)CCOC(C1=CC=CC=C1)C2=CC=CC=C2",
+          "InChI": "InChI=1S/C17H21NO/c1-18(2)13-14-19-17(15-9-5-3-6-10-15)16-11-7-4-8-12-16/h3-12,17H,13-14H2,1-2H3",
+          "InChIKey": "ZZVUWRFHKOJYTH-UHFFFAOYSA-N",
+          "XLogP": 3.3,
+          "TPSA": 12.5,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 19,
+          "Title": "Diphenhydramine"
+        }
+      ]
+    }
+  }
+}

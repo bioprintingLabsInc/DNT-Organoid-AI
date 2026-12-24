@@ -1,0 +1,168 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2362985",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2362985.json",
+  "retrieved_at_utc": "2026-12-14T02:15:45.374982+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Sarcoptes scabiei",
+    "pref_name": "Voltage-sensitive sodium channel",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2362985",
+    "target_components": [
+      {
+        "accession": "Q2VKV6",
+        "component_description": "Sodium channel protein",
+        "component_id": 7331,
+        "component_type": "PROTEIN",
+        "relationship": "SINGLE PROTEIN",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "Sodium channel protein",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "vssc",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "Q2VKV6",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005216",
+            "xref_name": "monoatomic ion channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005261",
+            "xref_name": "monoatomic cation channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005509",
+            "xref_name": "calcium ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006811",
+            "xref_name": "monoatomic ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019228",
+            "xref_name": "neuronal action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086010",
+            "xref_name": "membrane depolarization during action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR002048",
+            "xref_name": "EF_hand_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037:SF288",
+            "xref_name": "SODIUM CHANNEL PROTEIN PARA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "Q2VKV6",
+            "xref_name": "Sodium channel protein",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      }
+    ],
+    "target_type": "SINGLE PROTEIN",
+    "tax_id": 52283
+  }
+}

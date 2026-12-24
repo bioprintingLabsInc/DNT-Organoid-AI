@@ -1,0 +1,1013 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2095215",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2095215.json",
+  "retrieved_at_utc": "2026-12-14T02:14:07.583770+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "Ribonucleoside-diphosphate reductase RR1",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2095215",
+    "target_components": [
+      {
+        "accession": "P23921",
+        "component_description": "Ribonucleoside-diphosphate reductase large subunit",
+        "component_id": 128,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "1.17.4.1",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "Ribonucleoside-diphosphate reductase large subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Ribonucleoside-diphosphate reductase subunit M1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Ribonucleotide reductase large subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RR1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "RRM1",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P23921",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P23921",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0005635",
+            "xref_name": "nuclear envelope",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005739",
+            "xref_name": "mitochondrion",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005971",
+            "xref_name": "ribonucleoside-diphosphate reductase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042995",
+            "xref_name": "cell projection",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043025",
+            "xref_name": "neuronal cell body",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0004748",
+            "xref_name": "ribonucleoside-diphosphate reductase activity, thioredoxin disulfide as acceptor",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005524",
+            "xref_name": "ATP binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016491",
+            "xref_name": "oxidoreductase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0017076",
+            "xref_name": "purine nucleotide binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0042802",
+            "xref_name": "identical protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0061731",
+            "xref_name": "ribonucleoside-diphosphate reductase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0097718",
+            "xref_name": "disordered domain specific binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000731",
+            "xref_name": "DNA synthesis involved in DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006206",
+            "xref_name": "pyrimidine nucleobase metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006264",
+            "xref_name": "mitochondrial DNA replication",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008584",
+            "xref_name": "male gonad development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009185",
+            "xref_name": "ribonucleoside diphosphate metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009263",
+            "xref_name": "deoxyribonucleotide biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009265",
+            "xref_name": "2'-deoxyribonucleotide biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010971",
+            "xref_name": "positive regulation of G2/M transition of mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021846",
+            "xref_name": "cell proliferation in forebrain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051290",
+            "xref_name": "protein heterotetramerization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060041",
+            "xref_name": "retina development in camera-type eye",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070318",
+            "xref_name": "positive regulation of G0 to G1 transition",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1900087",
+            "xref_name": "positive regulation of G1/S transition of mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:10451",
+            "xref_name": "RRM1",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "P23921",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000788",
+            "xref_name": "RNR_lg_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR005144",
+            "xref_name": "ATP-cone_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR008926",
+            "xref_name": "RNR_R1-su_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013346",
+            "xref_name": "NrdE_NrdA_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013509",
+            "xref_name": "RNR_lsu_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR039718",
+            "xref_name": "Rrm1",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR11573",
+            "xref_name": "RIBONUCLEOSIDE-DIPHOSPHATE REDUCTASE LARGE CHAIN",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR11573:SF6",
+            "xref_name": "RIBONUCLEOSIDE-DIPHOSPHATE REDUCTASE LARGE SUBUNIT",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "2WGH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3HNC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3HND",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3HNE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3HNF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4X3V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5D1Y",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5TUS",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6AUI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6L3R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6L7L",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6LKM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2WGH",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3HNC",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3HND",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3HNE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3HNF",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4X3V",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5D1Y",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5TUS",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6L3R",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6L7L",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6LKM",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF00317",
+            "xref_name": "Ribonuc_red_lgN",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF02867",
+            "xref_name": "Ribonuc_red_lgC",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF03477",
+            "xref_name": "ATP-cone",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA298",
+            "xref_name": "ribonucleotide reductase catalytic subunit M1",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P23921",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-499943",
+            "xref_name": "Interconversion of nucleotide di- and triphosphates",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P23921",
+            "xref_name": "Ribonucleoside-diphosphate reductase large subunit",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UNN2",
+            "xref_name": "Ribonucleoside-diphosphate reductase large subunit",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      },
+      {
+        "accession": "Q7LG56",
+        "component_description": "Ribonucleoside-diphosphate reductase subunit M2 B",
+        "component_id": 210,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "1.17.4.1",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "p53-inducible ribonucleotide reductase small subunit 2-like protein",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "p53R2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "P53R2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RRM2B",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "TP53-inducible ribonucleotide reductase M2 B",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "Q7LG56",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q7LG56",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005739",
+            "xref_name": "mitochondrion",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005971",
+            "xref_name": "ribonucleoside-diphosphate reductase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0004748",
+            "xref_name": "ribonucleoside-diphosphate reductase activity, thioredoxin disulfide as acceptor",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016491",
+            "xref_name": "oxidoreductase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0042802",
+            "xref_name": "identical protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000731",
+            "xref_name": "DNA synthesis involved in DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001822",
+            "xref_name": "kidney development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006264",
+            "xref_name": "mitochondrial DNA replication",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006979",
+            "xref_name": "response to oxidative stress",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009185",
+            "xref_name": "ribonucleoside diphosphate metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009200",
+            "xref_name": "deoxyribonucleoside triphosphate metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009263",
+            "xref_name": "deoxyribonucleotide biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009265",
+            "xref_name": "2'-deoxyribonucleotide biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010971",
+            "xref_name": "positive regulation of G2/M transition of mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070318",
+            "xref_name": "positive regulation of G0 to G1 transition",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1902254",
+            "xref_name": "negative regulation of intrinsic apoptotic signaling pathway by p53 class mediator",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:17296",
+            "xref_name": "RRM2B",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "Q7LG56",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000358",
+            "xref_name": "RNR_small_fam",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR009078",
+            "xref_name": "Ferritin-like_SF",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012348",
+            "xref_name": "RNR-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR030475",
+            "xref_name": "RNR_small_AS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR033909",
+            "xref_name": "RNR_small",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR23409",
+            "xref_name": "RIBONUCLEOSIDE-DIPHOSPHATE REDUCTASE SMALL CHAIN",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR23409:SF19",
+            "xref_name": "RIBONUCLEOSIDE-DIPHOSPHATE REDUCTASE SUBUNIT M2 B",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "2VUX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3HF1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4DJN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2VUX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3HF1",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4DJN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF00268",
+            "xref_name": "Ribonuc_red_sm",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA34866",
+            "xref_name": "ribonucleotide reductase regulatory TP53 inducible subunit M2B",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q7LG56",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-499943",
+            "xref_name": "Interconversion of nucleotide di- and triphosphates",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5628897",
+            "xref_name": "TP53 Regulates Metabolic Genes",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "B4E2N4",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q17R22",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q75PQ6",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q75PQ7",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q75PY8",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q75PY9",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q7LG56",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q86YE3",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NPD6",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NTD8",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NUW3",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2 B",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      },
+      {
+        "accession": "P31350",
+        "component_description": "Ribonucleoside-diphosphate reductase subunit M2",
+        "component_id": 278,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "1.17.4.1",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "Ribonucleoside-diphosphate reductase subunit M2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Ribonucleotide reductase small chain",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Ribonucleotide reductase small subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RR2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "RRM2",
+            "syn_type": "GENE_SYMBOL"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P31350",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P31350",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005971",
+            "xref_name": "ribonucleoside-diphosphate reductase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0004748",
+            "xref_name": "ribonucleoside-diphosphate reductase activity, thioredoxin disulfide as acceptor",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008199",
+            "xref_name": "ferric iron binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016491",
+            "xref_name": "oxidoreductase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0042802",
+            "xref_name": "identical protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0042803",
+            "xref_name": "protein homodimerization activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0001824",
+            "xref_name": "blastocyst development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009185",
+            "xref_name": "ribonucleoside diphosphate metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009262",
+            "xref_name": "deoxyribonucleotide metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009263",
+            "xref_name": "deoxyribonucleotide biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009265",
+            "xref_name": "2'-deoxyribonucleotide biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051290",
+            "xref_name": "protein heterotetramerization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1900087",
+            "xref_name": "positive regulation of G1/S transition of mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:10452",
+            "xref_name": "RRM2",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "P31350",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000358",
+            "xref_name": "RNR_small_fam",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR009078",
+            "xref_name": "Ferritin-like_SF",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR012348",
+            "xref_name": "RNR-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR030475",
+            "xref_name": "RNR_small_AS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR033909",
+            "xref_name": "RNR_small",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR23409",
+            "xref_name": "RIBONUCLEOSIDE-DIPHOSPHATE REDUCTASE SMALL CHAIN",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR23409:SF20",
+            "xref_name": "RIBONUCLEOSIDE-DIPHOSPHATE REDUCTASE SUBUNIT M2",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "2UW2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3OLJ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3VPM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3VPN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3VPO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2UW2",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3OLJ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3VPM",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3VPN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3VPO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF00268",
+            "xref_name": "Ribonuc_red_sm",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA299",
+            "xref_name": "ribonucleotide reductase regulatory subunit M2",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P31350",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-499943",
+            "xref_name": "Interconversion of nucleotide di- and triphosphates",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69205",
+            "xref_name": "G1/S-Specific Transcription",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-8953750",
+            "xref_name": "Transcriptional Regulation by E2F6",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "B2R9B5",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "J3KP43",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P31350",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q5WRU7",
+            "xref_name": "Ribonucleoside-diphosphate reductase subunit M2",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      }
+    ],
+    "target_type": "PROTEIN COMPLEX GROUP",
+    "tax_id": 9606
+  }
+}

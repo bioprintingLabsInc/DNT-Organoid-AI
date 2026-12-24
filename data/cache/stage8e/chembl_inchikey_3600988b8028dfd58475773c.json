@@ -1,0 +1,180 @@
+{
+  "source": "chembl_inchikey",
+  "key": "AUYYCJSJGJYCDS-LBPRGKRZSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/AUYYCJSJGJYCDS-LBPRGKRZSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:16:39.513487+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 1,
+    "chemical_probe": 0,
+    "chirality": 1,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": 1956,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL1544",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL1544",
+      "molecule_chembl_id": "CHEMBL1544",
+      "parent_chembl_id": "CHEMBL1544"
+    },
+    "molecule_properties": {
+      "alogp": "3.95",
+      "aromatic_rings": 2,
+      "full_molformula": "C15H12I3NO4",
+      "full_mwt": "650.98",
+      "hba": 4,
+      "hbd": 3,
+      "heavy_atoms": 23,
+      "mw_freebase": "650.98",
+      "np_likeness_score": "0.63",
+      "num_ro5_violations": 1,
+      "psa": "92.78",
+      "qed_weighted": "0.43",
+      "ro3_pass": "N",
+      "rtb": 5
+    },
+    "molecule_structures": {
+      "canonical_smiles": "N[C@@H](Cc1cc(I)c(Oc2ccc(O)c(I)c2)c(I)c1)C(=O)O",
+      "molfile": "\n     RDKit          2D\n\n 23 24  0  0  1  0  0  0  0  0999 V2000\n    4.2417   -5.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2417   -4.5292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8542   -5.5917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.3042   -4.1792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6250   -5.5917    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4667   -4.5292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7792   -5.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4000   -5.5917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.6917   -4.5292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4667   -5.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8542   -4.1792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0125   -5.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0792   -4.1792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7792   -4.5292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.9167   -4.5292    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    7.3042   -3.4667    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4000   -4.1792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6292   -4.1792    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8542   -6.3042    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1667   -5.5917    0.0000 I   0  0  0  0  0  0  0  0  0  0  0  0\n    6.6917   -5.2417    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0125   -4.5292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1667   -4.1792    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  2  0\n  3  1  1  0\n  4  9  1  0\n  5  1  1  0\n  6 10  1  0\n  7  8  2  0\n  8 12  1  0\n  9 13  1  0\n 10  3  2  0\n 11  2  1  0\n 12  5  1  0\n 13  6  1  0\n 14 17  2  0\n 15  4  1  0\n 16  4  2  0\n 17 22  1  0\n 18  2  1  0\n 19  3  1  0\n 20  7  1  0\n  9 21  1  1\n 22 12  2  0\n 23 14  1  0\n  6 11  2  0\n 14  7  1  0\nM  END\n> <chembl_id>\nCHEMBL1544\n\n> <chembl_pref_name>\nLIOTHYRONINE",
+      "standard_inchi": "InChI=1S/C15H12I3NO4/c16-9-6-8(1-2-13(9)20)23-14-10(17)3-7(4-11(14)18)5-12(19)15(21)22/h1-4,6,12,20H,5,19H2,(H,21,22)/t12-/m0/s1",
+      "standard_inchi_key": "AUYYCJSJGJYCDS-LBPRGKRZSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "3,5,3'-triiodothyronine, l-",
+        "syn_type": "OTHER",
+        "synonyms": "3,5,3'-TRIIODOTHYRONINE, L-"
+      },
+      {
+        "molecule_synonym": "Cyronine",
+        "syn_type": "OTHER",
+        "synonyms": "CYRONINE"
+      },
+      {
+        "molecule_synonym": "Euthroid-0.5",
+        "syn_type": "OTHER",
+        "synonyms": "Euthroid-0.5"
+      },
+      {
+        "molecule_synonym": "Euthroid-1",
+        "syn_type": "OTHER",
+        "synonyms": "Euthroid-1"
+      },
+      {
+        "molecule_synonym": "Euthroid-2",
+        "syn_type": "OTHER",
+        "synonyms": "Euthroid-2"
+      },
+      {
+        "molecule_synonym": "Euthroid-3",
+        "syn_type": "OTHER",
+        "synonyms": "Euthroid-3"
+      },
+      {
+        "molecule_synonym": "Levothyroxine sodium related compound liothyronine",
+        "syn_type": "USP",
+        "synonyms": "LEVOTHYROXINE SODIUM RELATED COMPOUND LIOTHYRONINE"
+      },
+      {
+        "molecule_synonym": "Liothyronine",
+        "syn_type": "BAN",
+        "synonyms": "LIOTHYRONINE"
+      },
+      {
+        "molecule_synonym": "Liothyronine",
+        "syn_type": "INN",
+        "synonyms": "LIOTHYRONINE"
+      },
+      {
+        "molecule_synonym": "Liothyronine",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "LIOTHYRONINE"
+      },
+      {
+        "molecule_synonym": "Liothyronine",
+        "syn_type": "OTHER",
+        "synonyms": "LIOTHYRONINE"
+      },
+      {
+        "molecule_synonym": "Liothyronine",
+        "syn_type": "USP",
+        "synonyms": "LIOTHYRONINE"
+      },
+      {
+        "molecule_synonym": "Liotironina",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "LIOTIRONINA"
+      },
+      {
+        "molecule_synonym": "NSC-80203",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-80203"
+      },
+      {
+        "molecule_synonym": "Rathyronine, (s)-",
+        "syn_type": "OTHER",
+        "synonyms": "RATHYRONINE, (S)-"
+      },
+      {
+        "molecule_synonym": "Thyrolar-0.25",
+        "syn_type": "OTHER",
+        "synonyms": "Thyrolar-0.25"
+      },
+      {
+        "molecule_synonym": "Thyrolar-0.5",
+        "syn_type": "OTHER",
+        "synonyms": "Thyrolar-0.5"
+      },
+      {
+        "molecule_synonym": "Thyrolar-1",
+        "syn_type": "OTHER",
+        "synonyms": "Thyrolar-1"
+      },
+      {
+        "molecule_synonym": "Thyrolar-2",
+        "syn_type": "OTHER",
+        "synonyms": "Thyrolar-2"
+      },
+      {
+        "molecule_synonym": "Thyrolar-3",
+        "syn_type": "OTHER",
+        "synonyms": "Thyrolar-3"
+      },
+      {
+        "molecule_synonym": "Thyrolar-5",
+        "syn_type": "OTHER",
+        "synonyms": "Thyrolar-5"
+      },
+      {
+        "molecule_synonym": "Triiodothyronine (t3 or liothyronine, active) (6-11%)",
+        "syn_type": "OTHER",
+        "synonyms": "Triiodothyronine (T3 Or Liothyronine, Active) (6-11%)"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": true,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "LIOTHYRONINE",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": 1963,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

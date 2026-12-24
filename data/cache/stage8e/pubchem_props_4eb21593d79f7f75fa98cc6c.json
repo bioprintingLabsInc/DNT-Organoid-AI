@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Triphenyl phosphate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Triphenyl%20phosphate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:40.730775+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 8289,
+          "MolecularFormula": "C18H15O4P",
+          "MolecularWeight": "326.3",
+          "SMILES": "C1=CC=C(C=C1)OP(=O)(OC2=CC=CC=C2)OC3=CC=CC=C3",
+          "ConnectivitySMILES": "C1=CC=C(C=C1)OP(=O)(OC2=CC=CC=C2)OC3=CC=CC=C3",
+          "InChI": "InChI=1S/C18H15O4P/c19-23(20-16-10-4-1-5-11-16,21-17-12-6-2-7-13-17)22-18-14-8-3-9-15-18/h1-15H",
+          "InChIKey": "XZZNDPSIHUTMOC-UHFFFAOYSA-N",
+          "XLogP": 4.6,
+          "TPSA": 44.8,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 23,
+          "Title": "Triphenyl Phosphate"
+        }
+      ]
+    }
+  }
+}

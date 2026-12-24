@@ -1,0 +1,18 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL2227750",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL2227750",
+  "retrieved_at_utc": "2026-12-14T02:12:50.174718+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 0
+    }
+  }
+}

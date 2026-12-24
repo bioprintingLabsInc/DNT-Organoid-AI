@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Diethyl phthalate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Diethyl%20phthalate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:05.939432+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 6781,
+          "MolecularFormula": "C12H14O4",
+          "MolecularWeight": "222.24",
+          "SMILES": "CCOC(=O)C1=CC=CC=C1C(=O)OCC",
+          "ConnectivitySMILES": "CCOC(=O)C1=CC=CC=C1C(=O)OCC",
+          "InChI": "InChI=1S/C12H14O4/c1-3-15-11(13)9-7-5-6-8-10(9)12(14)16-4-2/h5-8H,3-4H2,1-2H3",
+          "InChIKey": "FLKPEMZONWLCSK-UHFFFAOYSA-N",
+          "XLogP": 2.5,
+          "TPSA": 52.6,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 16,
+          "Title": "Diethyl Phthalate"
+        }
+      ]
+    }
+  }
+}

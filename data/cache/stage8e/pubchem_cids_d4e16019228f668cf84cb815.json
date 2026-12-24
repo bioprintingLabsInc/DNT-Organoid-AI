@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Rotenone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Rotenone/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:21.067118+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        6758
+      ]
+    }
+  }
+}

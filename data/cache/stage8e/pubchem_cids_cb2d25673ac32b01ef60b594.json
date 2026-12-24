@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Carbenicillin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Carbenicillin/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:16.966303+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        20824
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "3,5-di-tert-butyl-4-hydroxybenzaldehyde",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/3%2C5-di-tert-butyl-4-hydroxybenzaldehyde/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:06.762051+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        73219
+      ]
+    }
+  }
+}

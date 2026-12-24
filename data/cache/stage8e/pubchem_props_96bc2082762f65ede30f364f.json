@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Maneb",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Maneb/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:49.235341+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3032581,
+          "MolecularFormula": "C4H6MnN2S4",
+          "MolecularWeight": "265.3",
+          "SMILES": "C(CNC(=S)[S-])NC(=S)[S-].[Mn+2]",
+          "ConnectivitySMILES": "C(CNC(=S)[S-])NC(=S)[S-].[Mn+2]",
+          "InChI": "InChI=1S/C4H8N2S4.Mn/c7-3(8)5-1-2-6-4(9)10;/h1-2H2,(H2,5,7,8)(H2,6,9,10);/q;+2/p-2",
+          "InChIKey": "YKSNLCVSTHTHJA-UHFFFAOYSA-L",
+          "TPSA": 90.2,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 11,
+          "Title": "Maneb"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "pubchem_props",
+  "key": "Butylated hydroxyanisole",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Butylated%20hydroxyanisole/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:02.656108+00:00",
+  "status_code": 404,
+  "ok": false,
+  "payload": null,
+  "error": "http_404"
+}

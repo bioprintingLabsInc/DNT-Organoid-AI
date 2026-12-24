@@ -1,0 +1,57 @@
+{
+  "source": "pubchem_syns",
+  "key": "56843331",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/56843331/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:15.789293+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 56843331,
+          "Synonym": [
+            "Semaglutide",
+            "910463-68-2",
+            "Ozempic",
+            "Rybelsus",
+            "Wegovy",
+            "NN9535",
+            "semaglutida",
+            "semaglutidum",
+            "NN 9535",
+            "Oral Semaglutide",
+            "NNC 0113-0217",
+            "53AXN4NNHX",
+            "NN-9535",
+            "CHEBI:167574",
+            "DTXSID101027903",
+            "NNC-0113-0217",
+            "RefChem:6213",
+            "A10BJ06",
+            "DTXCID301816952",
+            "L-Histidyl-2-methylalanyl-L-alpha-glutamylglycyl-L-threonyl-L-phenylalanyl-L-threonyl-L-seryl-L-alpha-aspartyl-L-valyl-L-seryl-L-seryl-L-tyrosyl-L-leucyl-L-alpha-glutamylglycyl-L-glutaminyl-L-alanyl-L-alanyl-N6-(N-(17-carboxy-1-oxoheptadecyl)-L-gamma-glutamyl-2-(2-(2-aminoethoxy)ethoxy)acetyl-2-(2-(2-aminoethoxy)ethoxy)acetyl)-L-lysyl-L-alpha-glutamyl-L-phenylalanyl-L-isoleucyl-L-alanyl-L-tryptophyl-L-leucyl-L-valyl-L-arginylglycyl-L-arginylglycine",
+            "Kayshild",
+            "Semaglutide impurity",
+            "UNII-53AXN4NNHX",
+            "Semaglutide [USAN:INN]",
+            "Semaglutide free base",
+            "Semaglutide(sodium salt)?",
+            "Rybelsus (oral semaglutide)",
+            "GTPL9724",
+            "orb1306844",
+            "Ozempic (injectable semaglutide)",
+            "SCHEMBL29350607",
+            "EX-A2424",
+            "AC-32580",
+            "FS171058",
+            "NNC0480 0389",
+            "T19850",
+            "S176481",
+            "Rybelsus;Ozempic;NN9535;OG217SC;NNC 0113-0217"
+          ]
+        }
+      ]
+    }
+  }
+}

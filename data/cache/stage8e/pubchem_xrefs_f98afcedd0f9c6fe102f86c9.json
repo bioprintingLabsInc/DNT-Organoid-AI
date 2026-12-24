@@ -1,0 +1,72 @@
+{
+  "source": "pubchem_xrefs",
+  "key": "45588096",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/45588096/xrefs/RegistryID/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:31.643097+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 45588096,
+          "RegistryID": [
+            "0141758749",
+            "10-101-16",
+            "10-101-83",
+            "141758-74-9",
+            "190013471777",
+            "1933",
+            "201324243",
+            "2023-03-13i1553",
+            "313127719",
+            "43629",
+            "45588096",
+            "4837",
+            "5385",
+            "A18.033.462",
+            "AA01DQ15",
+            "AG01DQ3X",
+            "AKOS015994651",
+            "API0232959",
+            "AX19781",
+            "B527673",
+            "BAT-010772",
+            "BRD-K00003559",
+            "CQ_141758-74-9",
+            "DA-63338",
+            "DC22518",
+            "E9417",
+            "EBD17822",
+            "ENKE141758749",
+            "FE31731",
+            "GLXC-22467",
+            "HB3157",
+            "HS-2012",
+            "HTQBXNHDCUEHJF-XWLPCZSASA-N",
+            "HY-13443R",
+            "I001603",
+            "LT00537",
+            "M10034",
+            "MCULE-4523232848",
+            "MolPort-009-194-177",
+            "orb1226329",
+            "orb1303499",
+            "PD071714",
+            "PI-49512",
+            "PI141758749",
+            "PIMP26942",
+            "R598312",
+            "SB029",
+            "sc-474611",
+            "SCHEMBL14634818",
+            "ToxPlanet-MTQxNzU4LTc0LTk0NTU4ODA5Ng==",
+            "TP-055CL",
+            "TX01DR9L",
+            "Y1345001"
+          ]
+        }
+      ]
+    }
+  }
+}

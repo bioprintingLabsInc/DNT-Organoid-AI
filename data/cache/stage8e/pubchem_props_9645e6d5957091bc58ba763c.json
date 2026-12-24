@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Isotretinoin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Isotretinoin/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:16.449137+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5282379,
+          "MolecularFormula": "C20H28O2",
+          "MolecularWeight": "300.4",
+          "SMILES": "CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C\\C(=O)O)/C)/C",
+          "ConnectivitySMILES": "CC1=C(C(CCC1)(C)C)C=CC(=CC=CC(=CC(=O)O)C)C",
+          "InChI": "InChI=1S/C20H28O2/c1-15(8-6-9-16(2)14-19(21)22)11-12-18-17(3)10-7-13-20(18,4)5/h6,8-9,11-12,14H,7,10,13H2,1-5H3,(H,21,22)/b9-6+,12-11+,15-8+,16-14-",
+          "InChIKey": "SHGAZHPCJJPHSC-XFYACQKRSA-N",
+          "XLogP": 6.3,
+          "TPSA": 37.3,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 22,
+          "Title": "Isotretinoin"
+        }
+      ]
+    }
+  }
+}

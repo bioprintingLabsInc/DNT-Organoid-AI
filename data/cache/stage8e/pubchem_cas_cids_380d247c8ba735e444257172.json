@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "630-60-4",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/630-60-4/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:12.290151+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        439501
+      ]
+    }
+  }
+}

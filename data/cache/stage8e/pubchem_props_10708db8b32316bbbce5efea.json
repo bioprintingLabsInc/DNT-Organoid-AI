@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "L-741,626",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/L-741%2C626/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:26.310434+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 133633,
+          "MolecularFormula": "C20H21ClN2O",
+          "MolecularWeight": "340.8",
+          "SMILES": "C1CN(CCC1(C2=CC=C(C=C2)Cl)O)CC3=CNC4=CC=CC=C43",
+          "ConnectivitySMILES": "C1CN(CCC1(C2=CC=C(C=C2)Cl)O)CC3=CNC4=CC=CC=C43",
+          "InChI": "InChI=1S/C20H21ClN2O/c21-17-7-5-16(6-8-17)20(24)9-11-23(12-10-20)14-15-13-22-19-4-2-1-3-18(15)19/h1-8,13,22,24H,9-12,14H2",
+          "InChIKey": "LLBLNMUONVVVPG-UHFFFAOYSA-N",
+          "XLogP": 3.7,
+          "TPSA": 39.3,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 24,
+          "Title": "L-741,626"
+        }
+      ]
+    }
+  }
+}

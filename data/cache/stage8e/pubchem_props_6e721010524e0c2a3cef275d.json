@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "2,6-di-tert-butyl-4-hydroxy-4-methylcyclohexa-2,5-dien-1-one",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C6-di-tert-butyl-4-hydroxy-4-methylcyclohexa-2%2C5-dien-1-one/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:21.821896+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 146102,
+          "MolecularFormula": "C15H24O2",
+          "MolecularWeight": "236.35",
+          "SMILES": "CC1(C=C(C(=O)C(=C1)C(C)(C)C)C(C)(C)C)O",
+          "ConnectivitySMILES": "CC1(C=C(C(=O)C(=C1)C(C)(C)C)C(C)(C)C)O",
+          "InChI": "InChI=1S/C15H24O2/c1-13(2,3)10-8-15(7,17)9-11(12(10)16)14(4,5)6/h8-9,17H,1-7H3",
+          "InChIKey": "DQBHJILNHNRDTM-UHFFFAOYSA-N",
+          "XLogP": 3.5,
+          "TPSA": 37.3,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 17,
+          "Title": "2,6-Di(tert-butyl)-4-hydroxy-4-methyl-2,5-cyclohexadien-1-one"
+        }
+      ]
+    }
+  }
+}

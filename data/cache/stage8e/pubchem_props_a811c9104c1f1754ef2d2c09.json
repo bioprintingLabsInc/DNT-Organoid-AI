@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Glycerol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Glycerol/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:54.248010+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 753,
+          "MolecularFormula": "C3H8O3",
+          "MolecularWeight": "92.09",
+          "SMILES": "C(C(CO)O)O",
+          "ConnectivitySMILES": "C(C(CO)O)O",
+          "InChI": "InChI=1S/C3H8O3/c4-1-3(6)2-5/h3-6H,1-2H2",
+          "InChIKey": "PEDCQBHIVMGVHV-UHFFFAOYSA-N",
+          "XLogP": -1.8,
+          "TPSA": 60.7,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 6,
+          "Title": "Glycerol"
+        }
+      ]
+    }
+  }
+}

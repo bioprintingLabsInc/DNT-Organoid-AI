@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "956697-53-3",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/956697-53-3/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:59.906710+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        24775005
+      ]
+    }
+  }
+}

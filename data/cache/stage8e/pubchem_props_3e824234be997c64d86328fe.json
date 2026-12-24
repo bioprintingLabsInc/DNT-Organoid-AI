@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "3,5-di-tert-butyl-4-hydroxybenzoic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/3%2C5-di-tert-butyl-4-hydroxybenzoic%20acid/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:18.608508+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 15007,
+          "MolecularFormula": "C15H22O3",
+          "MolecularWeight": "250.33",
+          "SMILES": "CC(C)(C)C1=CC(=CC(=C1O)C(C)(C)C)C(=O)O",
+          "ConnectivitySMILES": "CC(C)(C)C1=CC(=CC(=C1O)C(C)(C)C)C(=O)O",
+          "InChI": "InChI=1S/C15H22O3/c1-14(2,3)10-7-9(13(17)18)8-11(12(10)16)15(4,5)6/h7-8,16H,1-6H3,(H,17,18)",
+          "InChIKey": "YEXOWHQZWLCHHD-UHFFFAOYSA-N",
+          "XLogP": 4.4,
+          "TPSA": 57.5,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 18,
+          "Title": "3,5-Di-tert-butyl-4-hydroxybenzoic acid"
+        }
+      ]
+    }
+  }
+}

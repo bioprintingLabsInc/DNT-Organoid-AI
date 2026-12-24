@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Glyphosate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Glyphosate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:00.642094+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3496,
+          "MolecularFormula": "C3H8NO5P",
+          "MolecularWeight": "169.07",
+          "SMILES": "C(C(=O)O)NCP(=O)(O)O",
+          "ConnectivitySMILES": "C(C(=O)O)NCP(=O)(O)O",
+          "InChI": "InChI=1S/C3H8NO5P/c5-3(6)1-4-2-10(7,8)9/h4H,1-2H2,(H,5,6)(H2,7,8,9)",
+          "InChIKey": "XDDAORKBJWWYJS-UHFFFAOYSA-N",
+          "XLogP": -4.6,
+          "TPSA": 107,
+          "Charge": 0,
+          "HBondDonorCount": 4,
+          "HBondAcceptorCount": 6,
+          "RotatableBondCount": 4,
+          "HeavyAtomCount": 10,
+          "Title": "Glyphosate"
+        }
+      ]
+    }
+  }
+}

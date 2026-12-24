@@ -1,0 +1,3806 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2331043",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2331043.json",
+  "retrieved_at_utc": "2026-12-14T02:12:21.598710+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "Sodium channel alpha subunit",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2331043",
+    "target_components": [
+      {
+        "accession": "P35498",
+        "component_description": "Sodium channel protein type 1 subunit alpha",
+        "component_id": 150,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "NAC1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SCN1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SCN1A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Sodium channel protein brain I subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 1 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type I subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.1",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0099508",
+            "xref_name": "voltage-gated monoatomic ion channel activity involved in regulation of presynaptic membrane potential",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007628",
+            "xref_name": "adult walking behavior",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008340",
+            "xref_name": "determination of adult lifespan",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019227",
+            "xref_name": "neuronal action potential propagation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019228",
+            "xref_name": "neuronal action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021675",
+            "xref_name": "nerve development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042391",
+            "xref_name": "regulation of membrane potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0050884",
+            "xref_name": "neuromuscular process controlling posture",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086010",
+            "xref_name": "membrane depolarization during action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0099505",
+            "xref_name": "regulation of presynaptic membrane potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0014704",
+            "xref_name": "intercalated disc",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016604",
+            "xref_name": "nuclear body",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030018",
+            "xref_name": "Z disc",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030315",
+            "xref_name": "T-tubule",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030424",
+            "xref_name": "axon",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0033268",
+            "xref_name": "node of Ranvier",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043025",
+            "xref_name": "neuronal cell body",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043194",
+            "xref_name": "axon initial segment",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034706",
+            "xref_name": "sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA301",
+            "xref_name": "sodium voltage-gated channel alpha subunit 1",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "E9PG49",
+            "xref_name": "Sodium channel protein type 1 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q16172",
+            "xref_name": "Sodium channel protein type 1 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q585T7",
+            "xref_name": "Sodium channel protein type 1 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8IUJ6",
+            "xref_name": "Sodium channel protein type 1 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q96LA3",
+            "xref_name": "Sodium channel protein type 1 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9C008",
+            "xref_name": "Sodium channel protein type 1 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P35498",
+            "xref_name": "Sodium channel protein type 1 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "7DTD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P35498",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P35498",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10585",
+            "xref_name": "SCN1A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P35498",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "P35498",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR008051",
+            "xref_name": "Na_channel_a1su",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024583",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF280",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 1 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF11933",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q14524",
+        "component_description": "Sodium channel protein type 5 subunit alpha",
+        "component_id": 303,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "hH1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "SCN5A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Sodium channel protein cardiac muscle subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 5 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type V subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.5",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "4DCK",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4DJC",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5DBR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4OVN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4JQ0",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6MUD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0005901",
+            "xref_name": "caveola",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005516",
+            "xref_name": "calmodulin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0017134",
+            "xref_name": "fibroblast growth factor binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019899",
+            "xref_name": "enzyme binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019901",
+            "xref_name": "protein kinase binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019904",
+            "xref_name": "protein domain specific binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0030506",
+            "xref_name": "ankyrin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0031625",
+            "xref_name": "ubiquitin protein ligase binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0044325",
+            "xref_name": "transmembrane transporter binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0050998",
+            "xref_name": "nitric-oxide synthase binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0086006",
+            "xref_name": "voltage-gated sodium channel activity involved in cardiac muscle cell action potential",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0086060",
+            "xref_name": "voltage-gated sodium channel activity involved in AV node cell action potential",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0086061",
+            "xref_name": "voltage-gated sodium channel activity involved in bundle of His cell action potential",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0086062",
+            "xref_name": "voltage-gated sodium channel activity involved in Purkinje myocyte action potential",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0086063",
+            "xref_name": "voltage-gated sodium channel activity involved in SA node cell action potential",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0097110",
+            "xref_name": "scaffold protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0002027",
+            "xref_name": "regulation of heart rate",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003161",
+            "xref_name": "cardiac conduction system development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003231",
+            "xref_name": "cardiac ventricle development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003360",
+            "xref_name": "brainstem development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010765",
+            "xref_name": "positive regulation of sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021537",
+            "xref_name": "telencephalon development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021549",
+            "xref_name": "cerebellum development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042475",
+            "xref_name": "odontogenesis of dentin-containing tooth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045760",
+            "xref_name": "positive regulation of action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0050679",
+            "xref_name": "positive regulation of epithelial cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051899",
+            "xref_name": "membrane depolarization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060307",
+            "xref_name": "regulation of ventricular cardiac muscle cell membrane repolarization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060371",
+            "xref_name": "regulation of atrial cardiac muscle cell membrane depolarization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060372",
+            "xref_name": "regulation of atrial cardiac muscle cell membrane repolarization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060373",
+            "xref_name": "regulation of ventricular cardiac muscle cell membrane depolarization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071277",
+            "xref_name": "cellular response to calcium ion",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086004",
+            "xref_name": "regulation of cardiac muscle cell contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086005",
+            "xref_name": "ventricular cardiac muscle cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086010",
+            "xref_name": "membrane depolarization during action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086012",
+            "xref_name": "membrane depolarization during cardiac muscle cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086014",
+            "xref_name": "atrial cardiac muscle cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086015",
+            "xref_name": "SA node cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086016",
+            "xref_name": "AV node cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086043",
+            "xref_name": "bundle of His cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086045",
+            "xref_name": "membrane depolarization during AV node cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086046",
+            "xref_name": "membrane depolarization during SA node cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086047",
+            "xref_name": "membrane depolarization during Purkinje myocyte cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086048",
+            "xref_name": "membrane depolarization during bundle of His cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086091",
+            "xref_name": "regulation of heart rate by cardiac conduction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0098912",
+            "xref_name": "membrane depolarization during atrial cardiac muscle cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1902305",
+            "xref_name": "regulation of sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005730",
+            "xref_name": "nucleolus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005783",
+            "xref_name": "endoplasmic reticulum",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0009986",
+            "xref_name": "cell surface",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0014704",
+            "xref_name": "intercalated disc",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016328",
+            "xref_name": "lateral plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030018",
+            "xref_name": "Z disc",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030315",
+            "xref_name": "T-tubule",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042383",
+            "xref_name": "sarcolemma",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0048471",
+            "xref_name": "perinuclear region of cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0070161",
+            "xref_name": "anchoring junction",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA304",
+            "xref_name": "sodium voltage-gated channel alpha subunit 5",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A5H1P8",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "A6N922",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "A6N923",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "B2RTU0",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "E7ET19",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "E9PEF3",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "E9PEK2",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "E9PFW7",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q59H93",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q75RX9",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q75RY0",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q86UR3",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8IZC9",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q96J69",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q14524",
+            "xref_name": "Sodium channel protein type 5 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "2KBI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2L53",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4DCK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4DJC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4JQ0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4OVN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5DBR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6LQA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6MUD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7DTC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7L83",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8VYJ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8VYK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9ITH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q14524",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q14524",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10593",
+            "xref_name": "SCN5A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q14524",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q14524",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR008053",
+            "xref_name": "Na_channel_a5su",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024583",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF206",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 5 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF11933",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P35499",
+        "component_description": "Sodium channel protein type 4 subunit alpha",
+        "component_id": 432,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "SCN4A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "SkM1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein skeletal muscle subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 4 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type IV subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.4",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "6MC9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6MBA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0100001",
+            "xref_name": "regulation of skeletal muscle contraction by action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35006",
+            "xref_name": "sodium voltage-gated channel alpha subunit 4",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q15478",
+            "xref_name": "Sodium channel protein type 4 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q16447",
+            "xref_name": "Sodium channel protein type 4 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q7Z6B1",
+            "xref_name": "Sodium channel protein type 4 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P35499",
+            "xref_name": "Sodium channel protein type 4 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "6AGF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6MBA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6MC9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P35499",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P35499",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10591",
+            "xref_name": "SCN4A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P35499",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR008052",
+            "xref_name": "Na_channel_a4su_mammal",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF223",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 4 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q01118",
+        "component_description": "Sodium channel protein type 7 subunit alpha",
+        "component_id": 1905,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "Atypical sodium channel Nav2.1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Nax channel",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "SCN6A",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SCN7A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 7 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type VII subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Synonyms=SCN6A",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0044325",
+            "xref_name": "transmembrane transporter binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:1990760",
+            "xref_name": "osmolarity-sensing monoatomic cation channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007231",
+            "xref_name": "osmosensory signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055078",
+            "xref_name": "sodium ion homeostasis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0097386",
+            "xref_name": "glial cell projection",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35008",
+            "xref_name": "sodium voltage-gated channel alpha subunit 7",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q01118",
+            "xref_name": "Sodium channel protein type 7 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "7TJ8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7TJ9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q01118",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q01118",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10594",
+            "xref_name": "SCN7A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q01118",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q01118",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF14",
+            "xref_name": "SODIUM CHANNEL PROTEIN",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q99250",
+        "component_description": "Sodium channel protein type 2 subunit alpha",
+        "component_id": 2506,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "HBSC II",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "NAC2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SCN2A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "SCN2A1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SCN2A2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Sodium channel protein brain II subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 2 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type II subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Synonyms=HBA",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.2",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "4RLY",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4JPZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007399",
+            "xref_name": "nervous system development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008627",
+            "xref_name": "intrinsic apoptotic signaling pathway in response to osmotic stress",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051402",
+            "xref_name": "neuron apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005516",
+            "xref_name": "calmodulin binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0007613",
+            "xref_name": "memory",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008340",
+            "xref_name": "determination of adult lifespan",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019228",
+            "xref_name": "neuronal action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021542",
+            "xref_name": "dentate gyrus development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021675",
+            "xref_name": "nerve development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042552",
+            "xref_name": "myelination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071456",
+            "xref_name": "cellular response to hypoxia",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0014704",
+            "xref_name": "intercalated disc",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030315",
+            "xref_name": "T-tubule",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030424",
+            "xref_name": "axon",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0033268",
+            "xref_name": "node of Ranvier",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0033270",
+            "xref_name": "paranode region of axon",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042734",
+            "xref_name": "presynaptic membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0098978",
+            "xref_name": "glutamatergic synapse",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35004",
+            "xref_name": "sodium voltage-gated channel alpha subunit 2",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A6NC14",
+            "xref_name": "Sodium channel protein type 2 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "A6NIQ5",
+            "xref_name": "Sodium channel protein type 2 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q14472",
+            "xref_name": "Sodium channel protein type 2 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q53T77",
+            "xref_name": "Sodium channel protein type 2 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9BZC9",
+            "xref_name": "Sodium channel protein type 2 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9BZD0",
+            "xref_name": "Sodium channel protein type 2 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q99250",
+            "xref_name": "Sodium channel protein type 2 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "2KAV",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4JPZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4RLY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BUT",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6J8E",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q99250",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q99250",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10588",
+            "xref_name": "SCN2A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9717207",
+            "xref_name": "Sensory perception of sweet, bitter, and umami (glutamate) taste",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q99250",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q99250",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR000048",
+            "xref_name": "IQ_motif_EF-hand-BS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024583",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF278",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 2 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF11933",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q15858",
+        "component_description": "Sodium channel protein type 9 subunit alpha",
+        "component_id": 2613,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "hNE-Na",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "NENA",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Neuroendocrine sodium channel",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peripheral sodium channel 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PN1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "SCN9A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 9 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type IX subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.7",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "8YHZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5EK0",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007623",
+            "xref_name": "circadian rhythm",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009636",
+            "xref_name": "response to toxic substance",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019228",
+            "xref_name": "neuronal action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019233",
+            "xref_name": "sensory perception of pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048266",
+            "xref_name": "behavioral response to pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0098870",
+            "xref_name": "action potential propagation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030424",
+            "xref_name": "axon",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0033268",
+            "xref_name": "node of Ranvier",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042995",
+            "xref_name": "cell projection",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043679",
+            "xref_name": "axon terminus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35010",
+            "xref_name": "sodium voltage-gated channel alpha subunit 9",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A1BUH5",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6B4R9",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6B4S0",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6B4S1",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q70HX1",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q70HX2",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8WTU1",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8WWN4",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q15858",
+            "xref_name": "Sodium channel protein type 9 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "5EK0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6J8G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6J8H",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6J8I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6J8J",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6N4Q",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6N4R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6NT3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6NT4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6VXO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6W6O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7K48",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7W9K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7W9L",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7W9M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7W9P",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7W9T",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7XM9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7XMF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7XMG",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7XVE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7XVF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8F0P",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8F0Q",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8F0R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8F0S",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8G1A",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8I5B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8I5G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8I5X",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8I5Y",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8J4F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8S9B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8S9C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8THG",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8THH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8XMM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8XMN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8XMO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8YHZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9ITI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q15858",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q15858",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10597",
+            "xref_name": "SCN9A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9717207",
+            "xref_name": "Sensory perception of sweet, bitter, and umami (glutamate) taste",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q15858",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q15858",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR000048",
+            "xref_name": "IQ_motif_EF-hand-BS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024583",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF221",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 9 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF11933",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q9NY46",
+        "component_description": "Sodium channel protein type 3 subunit alpha",
+        "component_id": 3467,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "KIAA1356",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "NAC3",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SCN3A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Sodium channel protein brain III subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 3 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type III subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Synonyms=KIAA1356",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subtype III",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.3",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048266",
+            "xref_name": "behavioral response to pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086010",
+            "xref_name": "membrane depolarization during action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0009925",
+            "xref_name": "basal plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016528",
+            "xref_name": "sarcoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35005",
+            "xref_name": "sodium voltage-gated channel alpha subunit 3",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q16142",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q53SX0",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9BZB3",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9C006",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NYK2",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9P2J1",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UPD1",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9Y6P4",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NY46",
+            "xref_name": "Sodium channel protein type 3 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "7W77",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7W7F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q9NY46",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q9NY46",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10590",
+            "xref_name": "SCN3A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9717207",
+            "xref_name": "Sensory perception of sweet, bitter, and umami (glutamate) taste",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q9NY46",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q9NY46",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024583",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF237",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 3 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF11933",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q9UI33",
+        "component_description": "Sodium channel protein type 11 subunit alpha",
+        "component_id": 3471,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "hNaN",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peripheral nerve sodium channel 5",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PN5",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "SCN11A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "SCN12A",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Sensory neuron sodium channel 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "SNS2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SNS2 GN  ",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 11 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type XI subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Synonyms=SCN12A",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.9",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0001508",
+            "xref_name": "action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001966",
+            "xref_name": "thigmotaxis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007186",
+            "xref_name": "G protein-coupled receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007409",
+            "xref_name": "axonogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007623",
+            "xref_name": "circadian rhythm",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007635",
+            "xref_name": "chemosensory behavior",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009408",
+            "xref_name": "response to heat",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009409",
+            "xref_name": "response to cold",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009636",
+            "xref_name": "response to toxic substance",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019226",
+            "xref_name": "transmission of nerve impulse",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019228",
+            "xref_name": "neuronal action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019233",
+            "xref_name": "sensory perception of pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0040040",
+            "xref_name": "thermosensory behavior",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042391",
+            "xref_name": "regulation of membrane potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043303",
+            "xref_name": "mast cell degranulation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048265",
+            "xref_name": "response to pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048266",
+            "xref_name": "behavioral response to pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048870",
+            "xref_name": "cell motility",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060538",
+            "xref_name": "skeletal muscle organ development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060840",
+            "xref_name": "artery development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061367",
+            "xref_name": "behavioral response to acetic acid induced pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061368",
+            "xref_name": "behavioral response to formalin induced pain",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070417",
+            "xref_name": "cellular response to cold",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070588",
+            "xref_name": "calcium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086010",
+            "xref_name": "membrane depolarization during action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0099610",
+            "xref_name": "action potential initiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0141156",
+            "xref_name": "cAMP/PKA signal transduction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0160025",
+            "xref_name": "sensory perception of itch",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1990408",
+            "xref_name": "calcitonin gene-related peptide receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030424",
+            "xref_name": "axon",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043025",
+            "xref_name": "neuronal cell body",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0044295",
+            "xref_name": "axonal growth cone",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0044297",
+            "xref_name": "cell body",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0044299",
+            "xref_name": "C-fiber",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0070062",
+            "xref_name": "extracellular exosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35001",
+            "xref_name": "sodium voltage-gated channel alpha subunit 11",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A6NN05",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "C9JD48",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "C9JR31",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q68K15",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8NDX3",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UHE0",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UHM0",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UI33",
+            "xref_name": "Sodium channel protein type 11 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UI33",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q9UI33",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10583",
+            "xref_name": "SCN11A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q9UI33",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q9UI33",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF210",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 11 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q9UQD0",
+        "component_description": "Sodium channel protein type 8 subunit alpha",
+        "component_id": 3503,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "MED",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "SCN8A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 8 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type VIII subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.6",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0031402",
+            "xref_name": "sodium ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0001508",
+            "xref_name": "action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007422",
+            "xref_name": "peripheral nervous system development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019228",
+            "xref_name": "neuronal action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021554",
+            "xref_name": "optic nerve development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042552",
+            "xref_name": "myelination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030018",
+            "xref_name": "Z disc",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030054",
+            "xref_name": "cell junction",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030424",
+            "xref_name": "axon",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0033268",
+            "xref_name": "node of Ranvier",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042995",
+            "xref_name": "cell projection",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0043194",
+            "xref_name": "axon initial segment",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0048787",
+            "xref_name": "presynaptic active zone membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0070161",
+            "xref_name": "anchoring junction",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0098688",
+            "xref_name": "parallel fiber to Purkinje cell synapse",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0098839",
+            "xref_name": "postsynaptic density membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0098978",
+            "xref_name": "glutamatergic synapse",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35009",
+            "xref_name": "sodium voltage-gated channel alpha subunit 8",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "B9VWG8",
+            "xref_name": "Sodium channel protein type 8 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "O95788",
+            "xref_name": "Sodium channel protein type 8 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9NYX2",
+            "xref_name": "Sodium channel protein type 8 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UPB2",
+            "xref_name": "Sodium channel protein type 8 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UQD0",
+            "xref_name": "Sodium channel protein type 8 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "8FHD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8GZ1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8GZ2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q9UQD0",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q9UQD0",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:10596",
+            "xref_name": "SCN8A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q9UQD0",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q9UQD0",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR000048",
+            "xref_name": "IQ_motif_EF-hand-BS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR008054",
+            "xref_name": "Na_channel_a8su",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024583",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF23",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 8 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF11933",
+            "xref_name": "Na_trans_cytopl",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q9Y5Y9",
+        "component_description": "Sodium channel protein type 10 subunit alpha",
+        "component_id": 3744,
+        "component_type": "PROTEIN",
+        "relationship": "GROUP MEMBER",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "hPN3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Peripheral nerve sodium channel 3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "PN3",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "SCN10A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Sodium channel protein type 10 subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Sodium channel protein type X subunit alpha",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Voltage-gated sodium channel subunit alpha Nav1.8",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "GO:0005248",
+            "xref_name": "voltage-gated sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005272",
+            "xref_name": "sodium channel activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0044325",
+            "xref_name": "transmembrane transporter binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0099508",
+            "xref_name": "voltage-gated monoatomic ion channel activity involved in regulation of presynaptic membrane potential",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0002027",
+            "xref_name": "regulation of heart rate",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006814",
+            "xref_name": "sodium ion transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007600",
+            "xref_name": "sensory perception",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034220",
+            "xref_name": "monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034765",
+            "xref_name": "regulation of monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035725",
+            "xref_name": "sodium ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042475",
+            "xref_name": "odontogenesis of dentin-containing tooth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055085",
+            "xref_name": "transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0055117",
+            "xref_name": "regulation of cardiac muscle contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060371",
+            "xref_name": "regulation of atrial cardiac muscle cell membrane depolarization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086002",
+            "xref_name": "cardiac muscle cell action potential involved in contraction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086010",
+            "xref_name": "membrane depolarization during action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086016",
+            "xref_name": "AV node cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0086043",
+            "xref_name": "bundle of His cell action potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0099505",
+            "xref_name": "regulation of presynaptic membrane potential",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030424",
+            "xref_name": "axon",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042734",
+            "xref_name": "presynaptic membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0070062",
+            "xref_name": "extracellular exosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0098978",
+            "xref_name": "glutamatergic synapse",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0001518",
+            "xref_name": "voltage-gated sodium channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0034702",
+            "xref_name": "monoatomic ion channel complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0071439",
+            "xref_name": "clathrin complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA35000",
+            "xref_name": "sodium voltage-gated channel alpha subunit 10",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A6NDQ1",
+            "xref_name": "Sodium channel protein type 10 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9Y5Y9",
+            "xref_name": "Sodium channel protein type 10 subunit alpha",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "7WE4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7WEL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7WFR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7WFW",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DBK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DBL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DBM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DBN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q9Y5Y9",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "HGNC:10582",
+            "xref_name": "SCN10A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-445095",
+            "xref_name": "Interaction between L1 and Ankyrins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5576892",
+            "xref_name": "Phase 0 - rapid depolarisation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q9Y5Y9",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q9Y5Y9",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR005821",
+            "xref_name": "Ion_trans_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058542",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001696",
+            "xref_name": "Na_channel_asu",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR044564",
+            "xref_name": "Na_chnl_inactivation_gate",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010526",
+            "xref_name": "Na_trans_assoc_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR043203",
+            "xref_name": "VGCC_Ca_Na",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027359",
+            "xref_name": "Volt_channel_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10037:SF208",
+            "xref_name": "SODIUM CHANNEL PROTEIN TYPE 10 SUBUNIT ALPHA",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR10037",
+            "xref_name": "VOLTAGE-GATED CATION CHANNEL CALCIUM AND SODIUM",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00520",
+            "xref_name": "Ion_trans",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF24609",
+            "xref_name": "IQ_SCN5A_C",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF06512",
+            "xref_name": "Na_trans_assoc",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      }
+    ],
+    "target_type": "PROTEIN FAMILY",
+    "tax_id": 9606
+  }
+}

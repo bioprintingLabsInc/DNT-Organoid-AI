@@ -1,0 +1,469 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2964",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2964.json",
+  "retrieved_at_utc": "2026-12-14T02:15:34.629509+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "Dual specificity mitogen-activated protein kinase kinase 2",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2964",
+    "target_components": [
+      {
+        "accession": "P36507",
+        "component_description": "Dual specificity mitogen-activated protein kinase kinase 2",
+        "component_id": 1295,
+        "component_type": "PROTEIN",
+        "relationship": "SINGLE PROTEIN",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.7.12.2",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "Dual specificity mitogen-activated protein kinase kinase 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "ERK activator kinase 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "MAP2K2",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "MAPK/ERK kinase 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "MAP kinase kinase 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "MAPKK 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "MEK 2",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "MEK2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "MKK2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "PRKMK2",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P36507",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P36507",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0005576",
+            "xref_name": "extracellular region",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005739",
+            "xref_name": "mitochondrion",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005769",
+            "xref_name": "early endosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005770",
+            "xref_name": "late endosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005778",
+            "xref_name": "peroxisomal membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005783",
+            "xref_name": "endoplasmic reticulum",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005794",
+            "xref_name": "Golgi apparatus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005874",
+            "xref_name": "microtubule",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005911",
+            "xref_name": "cell-cell junction",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005925",
+            "xref_name": "focal adhesion",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0009898",
+            "xref_name": "cytoplasmic side of plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0048471",
+            "xref_name": "perinuclear region of cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005078",
+            "xref_name": "MAP-kinase scaffold activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005524",
+            "xref_name": "ATP binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0030165",
+            "xref_name": "PDZ domain binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0097110",
+            "xref_name": "scaffold protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000165",
+            "xref_name": "MAPK cascade",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007254",
+            "xref_name": "JNK cascade",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007507",
+            "xref_name": "heart development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010628",
+            "xref_name": "positive regulation of gene expression",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0014044",
+            "xref_name": "Schwann cell development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030878",
+            "xref_name": "thyroid gland development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032872",
+            "xref_name": "regulation of stress-activated MAPK cascade",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0036289",
+            "xref_name": "peptidyl-serine autophosphorylation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0038133",
+            "xref_name": "ERBB2-ERBB3 signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042552",
+            "xref_name": "myelination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045893",
+            "xref_name": "positive regulation of DNA-templated transcription",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048009",
+            "xref_name": "insulin-like growth factor receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048538",
+            "xref_name": "thymus development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048679",
+            "xref_name": "regulation of axon regeneration",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0050772",
+            "xref_name": "positive regulation of axonogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060324",
+            "xref_name": "face development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060425",
+            "xref_name": "lung morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060440",
+            "xref_name": "trachea formation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060502",
+            "xref_name": "epithelial cell proliferation involved in lung morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070371",
+            "xref_name": "ERK1 and ERK2 cascade",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071902",
+            "xref_name": "positive regulation of protein serine/threonine kinase activity",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0090170",
+            "xref_name": "regulation of Golgi inheritance",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000147",
+            "xref_name": "positive regulation of cell motility",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000641",
+            "xref_name": "regulation of early endosome to late endosome transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:6842",
+            "xref_name": "MAP2K2",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "P36507",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000719",
+            "xref_name": "Prot_kinase_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR008271",
+            "xref_name": "Ser/Thr_kinase_AS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR011009",
+            "xref_name": "Kinase-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR017441",
+            "xref_name": "Protein_kinase_ATP_BS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR050915",
+            "xref_name": "MAP_kinase_kinase",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR47448",
+            "xref_name": "DUAL SPECIFICITY MITOGEN-ACTIVATED PROTEIN KINASE KINASE DSOR1-LIKE PROTEIN",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR47448:SF3",
+            "xref_name": "MITOGEN-ACTIVATED PROTEIN KINASE KINASE 2",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "1S9I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4H3Q",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1S9I",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4H3Q",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF00069",
+            "xref_name": "Pkinase",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA30587",
+            "xref_name": "mitogen-activated protein kinase kinase 2",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P36507",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-112411",
+            "xref_name": "MAPK1 (ERK2) activation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-170968",
+            "xref_name": "Frs2-mediated activation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-445144",
+            "xref_name": "Signal transduction by L1",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5210891",
+            "xref_name": "Uptake and function of anthrax toxins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5673000",
+            "xref_name": "RAF activation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5674135",
+            "xref_name": "MAP2K and MAPK activation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5674499",
+            "xref_name": "Negative feedback regulation of MAPK pathway",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6802946",
+            "xref_name": "Signaling by moderate kinase activity BRAF mutants",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6802948",
+            "xref_name": "Signaling by high-kinase activity BRAF mutants",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6802952",
+            "xref_name": "Signaling by BRAF and RAF1 fusions",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6802955",
+            "xref_name": "Paradoxical activation of RAF signaling by kinase inactive BRAF",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9649948",
+            "xref_name": "Signaling downstream of RAS mutants",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9652169",
+            "xref_name": "Signaling by MAP2K mutants",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9656223",
+            "xref_name": "Signaling by RAF1 mutants",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P36507",
+            "xref_name": "Dual specificity mitogen-activated protein kinase kinase 2",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      }
+    ],
+    "target_type": "SINGLE PROTEIN",
+    "tax_id": 9606
+  }
+}

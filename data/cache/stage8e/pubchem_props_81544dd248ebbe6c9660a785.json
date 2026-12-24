@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Arsenic",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Arsenic/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:08.307082+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5359596,
+          "MolecularFormula": "As",
+          "MolecularWeight": "74.92159",
+          "SMILES": "[As]",
+          "ConnectivitySMILES": "[As]",
+          "InChI": "InChI=1S/As",
+          "InChIKey": "RQNWIZPPADIBDY-UHFFFAOYSA-N",
+          "TPSA": 0,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 0,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 1,
+          "Title": "Arsenic"
+        }
+      ]
+    }
+  }
+}

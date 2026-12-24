@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Bioallethrin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Bioallethrin/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:10.489269+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        15558638
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "2,2'-Methylenebis(6-tert-butyl-4-methylphenol)",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C2%27-Methylenebis%286-tert-butyl-4-methylphenol%29/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:03.960555+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        8398
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Cycloxaprid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Cycloxaprid/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:21.675712+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        76329516
+      ]
+    }
+  }
+}

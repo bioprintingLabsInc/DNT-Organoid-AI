@@ -1,0 +1,54 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL1544",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL1544",
+  "retrieved_at_utc": "2026-12-14T02:16:39.969763+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "AGONIST",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 1303,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Thyroid hormone receptor agonist",
+        "mechanism_refs": [
+          {
+            "ref_id": "setid=51452b31-ff68-4e0c-b982-c15502ebf1d3#nlm34090-1",
+            "ref_type": "DailyMed",
+            "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=51452b31-ff68-4e0c-b982-c15502ebf1d3#nlm34090-1"
+          },
+          {
+            "ref_id": "Thyroid_hormone",
+            "ref_type": "Wikipedia",
+            "ref_url": "http://en.wikipedia.org/wiki/Thyroid_hormone"
+          },
+          {
+            "ref_id": "Thyroid_hormone_receptor",
+            "ref_type": "Wikipedia",
+            "ref_url": "http://en.wikipedia.org/wiki/Thyroid_hormone_receptor"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL1544",
+        "parent_molecule_chembl_id": "CHEMBL1544",
+        "record_id": 3130045,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL2111462",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Liothyronine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Liothyronine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:37.189749+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5920,
+          "MolecularFormula": "C15H12I3NO4",
+          "MolecularWeight": "650.97",
+          "SMILES": "C1=CC(=C(C=C1OC2=C(C=C(C=C2I)C[C@@H](C(=O)O)N)I)I)O",
+          "ConnectivitySMILES": "C1=CC(=C(C=C1OC2=C(C=C(C=C2I)CC(C(=O)O)N)I)I)O",
+          "InChI": "InChI=1S/C15H12I3NO4/c16-9-6-8(1-2-13(9)20)23-14-10(17)3-7(4-11(14)18)5-12(19)15(21)22/h1-4,6,12,20H,5,19H2,(H,21,22)/t12-/m0/s1",
+          "InChIKey": "AUYYCJSJGJYCDS-LBPRGKRZSA-N",
+          "XLogP": 1.7,
+          "TPSA": 92.8,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 5,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 23,
+          "Title": "Liothyronine"
+        }
+      ]
+    }
+  }
+}

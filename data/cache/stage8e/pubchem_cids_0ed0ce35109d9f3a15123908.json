@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "2,3,7,8-Tetrachlorodibenzo-p-dioxin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C3%2C7%2C8-Tetrachlorodibenzo-p-dioxin/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:26.489236+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        15625
+      ]
+    }
+  }
+}

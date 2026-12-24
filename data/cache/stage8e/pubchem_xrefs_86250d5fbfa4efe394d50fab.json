@@ -1,0 +1,73 @@
+{
+  "source": "pubchem_xrefs",
+  "key": "13668407",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/13668407/xrefs/RegistryID/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:07.216229+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 13668407,
+          "RegistryID": [
+            "10662152",
+            "13668407",
+            "190013409446",
+            "264465",
+            "2952293",
+            "3100548",
+            "31412660",
+            "A1063261",
+            "A1112968",
+            "AA001DPT",
+            "AA64333",
+            "ABE60E1811E712A66F3BA42AF4693D69",
+            "AC1Q2XCM",
+            "ACMC-20m7f2",
+            "AG001DSL",
+            "AI64333",
+            "AKOS008127080",
+            "B2895045",
+            "BD01068408",
+            "C1312091",
+            "C1823860-GU",
+            "CM460946",
+            "CQ_14620-87-2",
+            "CSSB00000745936",
+            "CTK0B2470",
+            "EBD3562872",
+            "EN300-56194",
+            "F026C23C4F71E005725B3EB73C62292A",
+            "HR118656",
+            "K11.153.077",
+            "LXSVWFRZICUOLU-UHFFFAOYSA-N",
+            "MC789122",
+            "MCULE-2711768240",
+            "MolPort-012-576-318",
+            "NE25727",
+            "NSTH-C025897",
+            "PAA62087",
+            "PBCM1190411",
+            "R116588",
+            "S3183471",
+            "S687992",
+            "SCHEMBL27484046",
+            "SCHEMBL442956",
+            "SCHEMBL8694963",
+            "SCHEMBL9628641",
+            "ST001F9D",
+            "starbld0323645",
+            "SWOT-0090214",
+            "TH-C025897",
+            "TX001EY9",
+            "US20100251432A1-20100930-C00008_1",
+            "VT-00687813",
+            "Y3256406",
+            "Z409190966"
+          ]
+        }
+      ]
+    }
+  }
+}

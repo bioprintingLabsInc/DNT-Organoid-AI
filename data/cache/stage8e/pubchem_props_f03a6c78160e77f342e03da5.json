@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "beta-N-Methylamino-L-alanine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/beta-N-Methylamino-L-alanine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:43.445293+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 105089,
+          "MolecularFormula": "C4H10N2O2",
+          "MolecularWeight": "118.13",
+          "SMILES": "CNC[C@@H](C(=O)O)N",
+          "ConnectivitySMILES": "CNCC(C(=O)O)N",
+          "InChI": "InChI=1S/C4H10N2O2/c1-6-2-3(5)4(7)8/h3,6H,2,5H2,1H3,(H,7,8)/t3-/m0/s1",
+          "InChIKey": "UJVHVMNGOZXSOZ-VKHMYHEASA-N",
+          "XLogP": -3.8,
+          "TPSA": 75.4,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 8,
+          "Title": "beta-(N-Methylamino)-L-alanine"
+        }
+      ]
+    }
+  }
+}

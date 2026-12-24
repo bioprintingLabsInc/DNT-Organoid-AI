@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "2,6-di-tert-butyl-4-hydroxy-4-methylcyclohexa-2,5-dien-1-one",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C6-di-tert-butyl-4-hydroxy-4-methylcyclohexa-2%2C5-dien-1-one/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:08.013872+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        146102
+      ]
+    }
+  }
+}

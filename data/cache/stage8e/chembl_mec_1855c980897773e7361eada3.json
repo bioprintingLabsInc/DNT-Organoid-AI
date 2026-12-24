@@ -1,0 +1,49 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL468",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL468",
+  "retrieved_at_utc": "2026-12-14T02:16:28.820563+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "INHIBITOR",
+        "binding_site_comment": "Cereblon",
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 5875,
+        "mechanism_comment": null,
+        "mechanism_of_action": "CRL4(CRBN) E3 ubiquitin ligase inhibitor",
+        "mechanism_refs": [
+          {
+            "ref_id": "22552008",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/22552008"
+          },
+          {
+            "ref_id": "25043012",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/25043012"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL468",
+        "parent_molecule_chembl_id": "CHEMBL468",
+        "record_id": 1343268,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL3833061",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

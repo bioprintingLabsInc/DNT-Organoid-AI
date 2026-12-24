@@ -1,0 +1,49 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL526",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL526",
+  "retrieved_at_utc": "2026-12-14T02:15:51.426941+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+        "binding_site_comment": "Likely allosteric but unclear whether benzodiazepine or barbiturate site involved",
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 1616,
+        "mechanism_comment": null,
+        "mechanism_of_action": "GABA-A receptor; anion channel positive allosteric modulator",
+        "mechanism_refs": [
+          {
+            "ref_id": "10637364",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/10637364"
+          },
+          {
+            "ref_id": "16402123",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/16402123"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL526",
+        "parent_molecule_chembl_id": "CHEMBL526",
+        "record_id": 1343635,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL2093872",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

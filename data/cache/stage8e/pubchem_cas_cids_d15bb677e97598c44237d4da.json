@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "57-41-0",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/57-41-0/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:16.868622+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        1775
+      ]
+    }
+  }
+}

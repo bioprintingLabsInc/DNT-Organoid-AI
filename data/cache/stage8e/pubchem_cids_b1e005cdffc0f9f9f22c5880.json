@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Diazinon",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Diazinon/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:24.605608+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        3017
+      ]
+    }
+  }
+}

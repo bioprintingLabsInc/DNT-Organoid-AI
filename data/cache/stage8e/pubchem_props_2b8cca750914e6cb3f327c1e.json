@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Maltose",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Maltose/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:46.290392+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 439186,
+          "MolecularFormula": "C12H22O11",
+          "MolecularWeight": "342.30",
+          "SMILES": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@@H]2[C@H](OC([C@@H]([C@H]2O)O)O)CO)O)O)O)O",
+          "ConnectivitySMILES": "C(C1C(C(C(C(O1)OC2C(OC(C(C2O)O)O)CO)O)O)O)O",
+          "InChI": "InChI=1S/C12H22O11/c13-1-3-5(15)6(16)9(19)12(22-3)23-10-4(2-14)21-11(20)8(18)7(10)17/h3-20H,1-2H2/t3-,4-,5-,6+,7-,8-,9-,10-,11?,12-/m1/s1",
+          "InChIKey": "GUBGYTABKSRVRQ-PICCSMPSSA-N",
+          "XLogP": -4.7,
+          "TPSA": 190,
+          "Charge": 0,
+          "HBondDonorCount": 8,
+          "HBondAcceptorCount": 11,
+          "RotatableBondCount": 4,
+          "HeavyAtomCount": 23,
+          "Title": "Maltose"
+        }
+      ]
+    }
+  }
+}

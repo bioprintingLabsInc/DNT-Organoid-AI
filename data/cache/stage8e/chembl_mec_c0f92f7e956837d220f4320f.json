@@ -1,0 +1,44 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL596",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL596",
+  "retrieved_at_utc": "2026-12-14T02:13:36.570640+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "AGONIST",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 725,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Mu opioid receptor agonist",
+        "mechanism_refs": [
+          {
+            "ref_id": "setid=4906457e-30ad-4da7-b3ac-bb9e6651a670#nlm34090-1",
+            "ref_type": "DailyMed",
+            "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4906457e-30ad-4da7-b3ac-bb9e6651a670#nlm34090-1"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL596",
+        "parent_molecule_chembl_id": "CHEMBL596",
+        "record_id": 1343744,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL233",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

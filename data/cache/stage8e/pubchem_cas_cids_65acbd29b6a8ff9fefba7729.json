@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "109511-58-2",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/109511-58-2/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:32.127174+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        3006531
+      ]
+    }
+  }
+}

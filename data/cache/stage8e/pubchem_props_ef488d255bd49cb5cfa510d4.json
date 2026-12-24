@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "CHIR99021",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/CHIR99021/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:09.111393+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 9956119,
+          "MolecularFormula": "C22H18Cl2N8",
+          "MolecularWeight": "465.3",
+          "SMILES": "CC1=CN=C(N1)C2=CN=C(N=C2C3=C(C=C(C=C3)Cl)Cl)NCCNC4=NC=C(C=C4)C#N",
+          "ConnectivitySMILES": "CC1=CN=C(N1)C2=CN=C(N=C2C3=C(C=C(C=C3)Cl)Cl)NCCNC4=NC=C(C=C4)C#N",
+          "InChI": "InChI=1S/C22H18Cl2N8/c1-13-10-29-21(31-13)17-12-30-22(32-20(17)16-4-3-15(23)8-18(16)24)27-7-6-26-19-5-2-14(9-25)11-28-19/h2-5,8,10-12H,6-7H2,1H3,(H,26,28)(H,29,31)(H,27,30,32)",
+          "InChIKey": "AQGNHMOJWBZFQQ-UHFFFAOYSA-N",
+          "XLogP": 4.3,
+          "TPSA": 115,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 7,
+          "RotatableBondCount": 7,
+          "HeavyAtomCount": 32,
+          "Title": "Laduviglusib"
+        }
+      ]
+    }
+  }
+}

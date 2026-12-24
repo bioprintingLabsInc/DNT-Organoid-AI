@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Sonidegib",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Sonidegib/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:35.947439+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 24775005,
+          "MolecularFormula": "C26H26F3N3O3",
+          "MolecularWeight": "485.5",
+          "SMILES": "C[C@@H]1CN(C[C@@H](O1)C)C2=NC=C(C=C2)NC(=O)C3=CC=CC(=C3C)C4=CC=C(C=C4)OC(F)(F)F",
+          "ConnectivitySMILES": "CC1CN(CC(O1)C)C2=NC=C(C=C2)NC(=O)C3=CC=CC(=C3C)C4=CC=C(C=C4)OC(F)(F)F",
+          "InChI": "InChI=1S/C26H26F3N3O3/c1-16-14-32(15-17(2)34-16)24-12-9-20(13-30-24)31-25(33)23-6-4-5-22(18(23)3)19-7-10-21(11-8-19)35-26(27,28)29/h4-13,16-17H,14-15H2,1-3H3,(H,31,33)/t16-,17+",
+          "InChIKey": "VZZJRYRQSPEMTK-CALCHBBNSA-N",
+          "XLogP": 5.8,
+          "TPSA": 63.7,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 8,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 35,
+          "Title": "Sonidegib"
+        }
+      ]
+    }
+  }
+}

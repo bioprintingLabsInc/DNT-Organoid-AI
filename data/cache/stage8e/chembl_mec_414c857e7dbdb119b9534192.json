@@ -1,0 +1,54 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL493287",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL493287",
+  "retrieved_at_utc": "2026-12-14T02:13:53.904916+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": null,
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 8265,
+        "mechanism_comment": "Not fully elucidated. May have anti-inflammatory, anti-catabolic and additional effects.",
+        "mechanism_of_action": "Supplement",
+        "mechanism_refs": [
+          {
+            "ref_id": "setid=8fbde87b-d0d9-4a62-b8a3-9320cbb727a5",
+            "ref_type": "DailyMed",
+            "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8fbde87b-d0d9-4a62-b8a3-9320cbb727a5"
+          },
+          {
+            "ref_id": "21826146",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/21826146"
+          },
+          {
+            "ref_id": "22293240",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/22293240"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL493287",
+        "parent_molecule_chembl_id": "CHEMBL493287",
+        "record_id": 1705826,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": null,
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

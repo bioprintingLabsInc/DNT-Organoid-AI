@@ -1,0 +1,68 @@
+{
+  "source": "pubchem_syns",
+  "key": "146102",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/146102/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:23.765353+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 146102,
+          "Synonym": [
+            "10396-80-2",
+            "2,6-DI(TERT-BUTYL)-4-HYDROXY-4-METHYL-2,5-CYCLOHEXADIEN-1-ONE",
+            "BHT-OH",
+            "2,6-Di-tert-butyl-4-hydroxy-4-methyl-2,5-cyclohexadien-1-one",
+            "2,6-ditert-butyl-4-hydroxy-4-methylcyclohexa-2,5-dien-1-one",
+            "RCK267MPS5",
+            "2,5-Cyclohexadien-1-one, 2,6-di-tert-butyl-4-hydroxy-4-methyl-",
+            "BHTOH",
+            "RefChem:445265",
+            "6-t-butyl-2-(hydroxy-t-butyl)-4-methylphenol",
+            "2,6-di-tert-butyl-4-hydroxy-4-methylcyclohexa-2,5-dien-1-one",
+            "2,6-DI-TERT-BUTYL-4-HYDROXY-4-METHYLCYCLOHEXA-2,5-DIENONE",
+            "MFCD01734499",
+            "2,5-Cyclohexadien-1-one,2,6-bis(1,1-dimethylethyl)-4-hydroxy-4-methyl-",
+            "2,6-Di-t-butyl-4-hydroxy-4-methyl-2,5-cyclohexadienone",
+            "4-Hydroxy-BHT",
+            "C15H24O2",
+            "2,6-Di-tert-butyl-4-hydroxy-4-methyl-2,5-cyclohexadienone",
+            "2,5-cyclohexadien-1-one, 2,6-bis(1,1-dimethylethyl)-4-hydroxy-4-methyl-",
+            "BRN 2050856",
+            "UNII-RCK267MPS5",
+            "DTXSID10146165",
+            "4-08-00-00142 (Beilstein Handbook Reference)",
+            "orb3173559",
+            "SCHEMBL7213737",
+            "DQBHJILNHNRDTM-UHFFFAOYSA-",
+            "KAA39680",
+            "AB09882",
+            "AT10109",
+            "HY-W328786",
+            "MSK160925-100B",
+            "BS-25552",
+            "SY068221",
+            "CS-0440337",
+            "NS00010300",
+            "A70118",
+            "EN300-6503846",
+            "F765650",
+            "T213489",
+            "Q27288051",
+            "2,6-di(t-Butyl)-4-hydroxy-4-methyl-2,5-cyclohexadien-1-one",
+            "2,6-di(t-butyl)-4-hydroxy-4-methyl-2,5-cyclohexadiene-1-one",
+            "2,6-ditert-butyl-4-hydroxy-4-methyl-cyclohexa-2,5-dien-1-one",
+            "4-methyl-4-hydroxy-2,6-di-t-butylcyclohexa-2,5-diene-1-one",
+            "4-HYDROXY-4-METHYL-2,6-DI-TERT-BUTYL-2,5-CYCLOHEXADIENONE",
+            "2,6-di-(1,1-dimethylethyl)-4-hydroxy-4-methylcyclohexa-2,5-dien-1-one",
+            "2,6-Di-tert-butyl-4-hydroxy-4-methylcyclohexa-2,5-dien-1-one (BHT)",
+            "2,6-Di-tert-butyl-4-hydroxy-4-methyl-2,5-cyclohexadien-1-one Solution in Acetone, 100ug/mL",
+            "InChI=1/C15H24O2/c1-13(2,3)10-8-15(7,17)9-11(12(10)16)14(4,5)6/h8-9,17H,1-7H3"
+          ]
+        }
+      ]
+    }
+  }
+}

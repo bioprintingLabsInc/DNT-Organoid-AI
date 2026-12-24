@@ -1,0 +1,143 @@
+{
+  "source": "chembl_inchikey",
+  "key": "BPQMGSKTAYIVFO-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/BPQMGSKTAYIVFO-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:13:50.073416+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "L01XJ01"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 1,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [
+      {
+        "xref_id": "vismodegib",
+        "xref_name": "vismodegib",
+        "xref_src": "DailyMed"
+      },
+      {
+        "xref_id": "human/EPAR/erivedge",
+        "xref_name": "erivedge",
+        "xref_src": "EMA"
+      }
+    ],
+    "dosed_ingredient": true,
+    "first_approval": 2012,
+    "first_in_class": 1,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL473417",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL473417",
+      "molecule_chembl_id": "CHEMBL473417",
+      "parent_chembl_id": "CHEMBL473417"
+    },
+    "molecule_properties": {
+      "alogp": "4.71",
+      "aromatic_rings": 3,
+      "full_molformula": "C19H14Cl2N2O3S",
+      "full_mwt": "421.31",
+      "hba": 4,
+      "hbd": 1,
+      "heavy_atoms": 27,
+      "mw_freebase": "421.31",
+      "np_likeness_score": "-2.12",
+      "num_ro5_violations": 0,
+      "psa": "76.13",
+      "qed_weighted": "0.66",
+      "ro3_pass": "N",
+      "rtb": 4
+    },
+    "molecule_structures": {
+      "canonical_smiles": "CS(=O)(=O)c1ccc(C(=O)Nc2ccc(Cl)c(-c3ccccn3)c2)c(Cl)c1",
+      "molfile": "\n     RDKit          2D\n\n 27 29  0  0  0  0  0  0  0  0999 V2000\n   10.1395   -9.9200    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    9.4197  -10.3283    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    9.4135  -11.1521    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.1287  -11.5727    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.8493  -11.1588    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.8493  -10.3326    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   11.5633  -11.5722    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   12.2782  -11.1605    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.9922  -11.5738    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.2792  -10.3355    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    8.7084   -9.9104    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n    8.6979  -11.5566    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.9864  -11.1368    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.2693  -11.5432    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.2624  -12.3689    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.9787  -12.7867    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    8.6929  -12.3781    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   12.9892  -12.3985    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   13.7025  -12.8117    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   14.4183  -12.4000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   14.4166  -11.5708    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   13.7029  -11.1612    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   15.1328  -12.8124    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0\n   15.8471  -12.3998    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   14.5422  -13.3918    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   15.5367  -13.5202    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   13.7008  -10.3363    0.0000 Cl  0  0  0  0  0  0  0  0  0  0  0  0\n 13 14  1  0\n  5  7  1  0\n 14 15  2  0\n  3  4  2  0\n 15 16  1  0\n  7  8  1  0\n 16 17  2  0\n 17 12  1  0\n  3 12  1  0\n  9 18  1  0\n  8  9  1  0\n 18 19  2  0\n  4  5  1  0\n 19 20  1  0\n  8 10  2  0\n 20 21  2  0\n  2  3  1  0\n 21 22  1  0\n 22  9  2  0\n  2 11  1  0\n 20 23  1  0\n  5  6  2  0\n 23 24  1  0\n  6  1  1  0\n 23 25  2  0\n 12 13  2  0\n 23 26  2  0\n  1  2  2  0\n 22 27  1  0\nM  END\n> <chembl_id>\nCHEMBL473417\n\n> <chembl_pref_name>\nVISMODEGIB",
+      "standard_inchi": "InChI=1S/C19H14Cl2N2O3S/c1-27(25,26)13-6-7-14(17(21)11-13)19(24)23-12-5-8-16(20)15(10-12)18-4-2-3-9-22-18/h2-11H,1H3,(H,23,24)",
+      "standard_inchi_key": "BPQMGSKTAYIVFO-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Erivedge",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ERIVEDGE"
+      },
+      {
+        "molecule_synonym": "GDC-0449",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "GDC-0449"
+      },
+      {
+        "molecule_synonym": "NSC-747691",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-747691"
+      },
+      {
+        "molecule_synonym": "NSC-755986",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-755986"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "ATC",
+        "synonyms": "VISMODEGIB"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "BNF",
+        "synonyms": "VISMODEGIB"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "EMA",
+        "synonyms": "VISMODEGIB"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "FDA",
+        "synonyms": "VISMODEGIB"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "INN",
+        "synonyms": "VISMODEGIB"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "VISMODEGIB"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "OTHER",
+        "synonyms": "VISMODEGIB"
+      },
+      {
+        "molecule_synonym": "Vismodegib",
+        "syn_type": "USAN",
+        "synonyms": "VISMODEGIB"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": true,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "VISMODEGIB",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": "-degib",
+    "usan_stem_definition": "hedgehog signaling inhibitors",
+    "usan_substem": "-degib",
+    "usan_year": 2009,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

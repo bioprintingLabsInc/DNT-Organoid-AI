@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "2,6-di-tert-butyl-1,4-benzoquinone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C6-di-tert-butyl-1%2C4-benzoquinone/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:39.857651+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 12867,
+          "MolecularFormula": "C14H20O2",
+          "MolecularWeight": "220.31",
+          "SMILES": "CC(C)(C)C1=CC(=O)C=C(C1=O)C(C)(C)C",
+          "ConnectivitySMILES": "CC(C)(C)C1=CC(=O)C=C(C1=O)C(C)(C)C",
+          "InChI": "InChI=1S/C14H20O2/c1-13(2,3)10-7-9(15)8-11(12(10)16)14(4,5)6/h7-8H,1-6H3",
+          "InChIKey": "RDQSIADLBQFVMY-UHFFFAOYSA-N",
+          "XLogP": 3.4,
+          "TPSA": 34.1,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 16,
+          "Title": "2,6-Di-t-butyl-p-benzoquinone"
+        }
+      ]
+    }
+  }
+}

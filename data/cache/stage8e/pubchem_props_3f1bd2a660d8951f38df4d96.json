@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Dipentyl phthalate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Dipentyl%20phthalate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:11.365244+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 8561,
+          "MolecularFormula": "C18H26O4",
+          "MolecularWeight": "306.4",
+          "SMILES": "CCCCCOC(=O)C1=CC=CC=C1C(=O)OCCCCC",
+          "ConnectivitySMILES": "CCCCCOC(=O)C1=CC=CC=C1C(=O)OCCCCC",
+          "InChI": "InChI=1S/C18H26O4/c1-3-5-9-13-21-17(19)15-11-7-8-12-16(15)18(20)22-14-10-6-4-2/h7-8,11-12H,3-6,9-10,13-14H2,1-2H3",
+          "InChIKey": "IPKKHRVROFYTEK-UHFFFAOYSA-N",
+          "XLogP": 5.8,
+          "TPSA": 52.6,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 12,
+          "HeavyAtomCount": 22,
+          "Title": "Dipentyl phthalate"
+        }
+      ]
+    }
+  }
+}

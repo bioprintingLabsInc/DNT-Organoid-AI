@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Fluoxetine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Fluoxetine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:38.410646+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3386,
+          "MolecularFormula": "C17H18F3NO",
+          "MolecularWeight": "309.33",
+          "SMILES": "CNCCC(C1=CC=CC=C1)OC2=CC=C(C=C2)C(F)(F)F",
+          "ConnectivitySMILES": "CNCCC(C1=CC=CC=C1)OC2=CC=C(C=C2)C(F)(F)F",
+          "InChI": "InChI=1S/C17H18F3NO/c1-21-12-11-16(13-5-3-2-4-6-13)22-15-9-7-14(8-10-15)17(18,19)20/h2-10,16,21H,11-12H2,1H3",
+          "InChIKey": "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+          "XLogP": 4,
+          "TPSA": 21.3,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 5,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 22,
+          "Title": "Fluoxetine"
+        }
+      ]
+    }
+  }
+}

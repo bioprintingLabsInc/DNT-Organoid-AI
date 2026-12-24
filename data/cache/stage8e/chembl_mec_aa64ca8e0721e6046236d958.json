@@ -1,0 +1,59 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL1525",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL1525",
+  "retrieved_at_utc": "2026-12-14T02:15:44.977920+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "BLOCKER",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 1738,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Voltage-sensitive sodium channel blocker",
+        "mechanism_refs": [
+          {
+            "ref_id": "setid=4de55a80-67d6-42c0-a6fc-57b89400c5b3",
+            "ref_type": "DailyMed",
+            "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4de55a80-67d6-42c0-a6fc-57b89400c5b3"
+          },
+          {
+            "ref_id": "Pediculicide",
+            "ref_type": "Wikipedia",
+            "ref_url": "http://en.wikipedia.org/wiki/Pediculicide"
+          },
+          {
+            "ref_id": "Permethrin",
+            "ref_type": "Wikipedia",
+            "ref_url": "http://en.wikipedia.org/wiki/Permethrin"
+          },
+          {
+            "ref_id": "Pyrethroid",
+            "ref_type": "Wikipedia",
+            "ref_url": "http://en.wikipedia.org/wiki/Pyrethroid"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL1525",
+        "parent_molecule_chembl_id": "CHEMBL1525",
+        "record_id": 1343655,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL2362985",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

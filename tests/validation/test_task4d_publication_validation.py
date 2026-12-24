@@ -30,13 +30,41 @@ def test_task4d_28_datasets_254_comparisons_and_corrected_gse129241() -> None:
     assert g129["analysis_method"] == "limma_trend"
     assert "limma-trend" in str(g129["methodological_differences"])
 
-    # Verify independent comparison-level evaluation includes genuine DISCORDANT (GSE252522) and NOT_ASSESSABLE
-    allowed = {"CONCORDANT", "PARTIALLY_CONCORDANT", "DISCORDANT", "NOT_ASSESSABLE"}
+    # Verify independent comparison-level evaluation uses the 4 explicit categories
+    allowed = {
+        "QUANTITATIVE_REPRODUCTION",
+        "QUALITATIVE_BIOLOGICAL_AGREEMENT",
+        "CONFLICTING_FINDINGS",
+        "UNAVAILABLE_EVIDENCE",
+    }
     assert set(ds_df["dataset_rollup_outcome"].unique()) <= allowed
     assert set(cp_df["validation_outcome"].unique()) <= allowed
-    assert int((cp_df["validation_outcome"] == "DISCORDANT").sum()) >= 2
-    assert int((cp_df["validation_outcome"] == "NOT_ASSESSABLE").sum()) >= 42
-    # GSE129241 has 1 CONCORDANT (Day 1) and 2 PARTIALLY_CONCORDANT (Day 21, Day 50-56)
+    assert int((cp_df["validation_outcome"] == "CONFLICTING_FINDINGS").sum()) == 0
+    assert int((cp_df["validation_outcome"] == "QUALITATIVE_BIOLOGICAL_AGREEMENT").sum()) == 24
+    assert int((cp_df["validation_outcome"] == "UNAVAILABLE_EVIDENCE").sum()) == 230
+    # GSE252522 (scRNA-seq vs bulk) is UNAVAILABLE_EVIDENCE, not conflicting
+    g252_cp = cp_df[cp_df["dataset_id"] == "GSE252522"]
+    assert int((g252_cp["validation_outcome"] == "UNAVAILABLE_EVIDENCE").sum()) == 2
+    # GSE129241 has 1 QUALITATIVE_BIOLOGICAL_AGREEMENT (Day 1) and 2 UNAVAILABLE_EVIDENCE (Day 21, Day 50-56)
     g129_cp = cp_df[cp_df["dataset_id"] == "GSE129241"]
-    assert int((g129_cp["validation_outcome"] == "CONCORDANT").sum()) == 1
-    assert int((g129_cp["validation_outcome"] == "PARTIALLY_CONCORDANT").sum()) == 2
+    assert int((g129_cp["validation_outcome"] == "QUALITATIVE_BIOLOGICAL_AGREEMENT").sum()) == 1
+    assert int((g129_cp["validation_outcome"] == "UNAVAILABLE_EVIDENCE").sum()) == 2
+
+    # Verify the 3 Dr. Lee Milestone 1 Word documents exist and use Arial Normal 12pt / Heading 1 14pt bold
+    from docx import Document
+    outputs_dir = Path(__file__).resolve().parents[2] / "outputs"
+    for fname in [
+        "1_Dr_Lee_DNT_Chemical_Classification.docx",
+        "2_Dr_Lee_Pipeline_Validation_Report.docx",
+        "3_Dr_Lee_Model_Development_and_Validation_Plan.docx",
+    ]:
+        doc_path = outputs_dir / fname
+        assert doc_path.exists(), f"Missing {doc_path}"
+        doc = Document(str(doc_path))
+        normal_style = doc.styles["Normal"]
+        assert normal_style.font.name == "Arial"
+        assert normal_style.font.size.pt == 12
+        h1_style = doc.styles["Heading 1"]
+        assert h1_style.font.name == "Arial"
+        assert h1_style.font.size.pt == 14
+        assert h1_style.font.bold is True

@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "L-phenylalanine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/L-phenylalanine/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:58.950198+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        6140
+      ]
+    }
+  }
+}

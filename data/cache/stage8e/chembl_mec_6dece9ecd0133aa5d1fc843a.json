@@ -1,0 +1,79 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL507361",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL507361",
+  "retrieved_at_utc": "2026-12-14T02:15:33.824532+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "INHIBITOR",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 2,
+        "mec_id": 4782,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Dual specificity mitogen-activated protein kinase kinase 1 inhibitor",
+        "mechanism_refs": [
+          {
+            "ref_id": "http://cancerres.aacrjournals.org/content/64/7_Supplement/925.1",
+            "ref_type": "Other",
+            "ref_url": "http://cancerres.aacrjournals.org/content/64/7_Supplement/925.1"
+          },
+          {
+            "ref_id": "15573115",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/15573115"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL507361",
+        "parent_molecule_chembl_id": "CHEMBL507361",
+        "record_id": 2472888,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL3587",
+        "variant_sequence": null
+      },
+      {
+        "action_type": "INHIBITOR",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 2,
+        "mec_id": 4783,
+        "mechanism_comment": null,
+        "mechanism_of_action": "Dual specificity mitogen-activated protein kinase kinase 2 inhibitor",
+        "mechanism_refs": [
+          {
+            "ref_id": "http://cancerres.aacrjournals.org/content/64/7_Supplement/925.1",
+            "ref_type": "Other",
+            "ref_url": "http://cancerres.aacrjournals.org/content/64/7_Supplement/925.1"
+          },
+          {
+            "ref_id": "15573115",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/15573115"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL507361",
+        "parent_molecule_chembl_id": "CHEMBL507361",
+        "record_id": 2472888,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL2964",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 2
+    }
+  }
+}

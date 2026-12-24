@@ -1,0 +1,44 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL547",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL547",
+  "retrieved_at_utc": "2026-12-14T02:14:18.954776+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "AGONIST",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 2365,
+        "mechanism_comment": "Prodrug. RARG/RXRA are predominant forms in skin",
+        "mechanism_of_action": "Retinoic acid receptor agonist",
+        "mechanism_refs": [
+          {
+            "ref_id": "20436884",
+            "ref_type": "PubMed",
+            "ref_url": "http://europepmc.org/abstract/MED/20436884"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL547",
+        "parent_molecule_chembl_id": "CHEMBL547",
+        "record_id": 1344095,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL2363069",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

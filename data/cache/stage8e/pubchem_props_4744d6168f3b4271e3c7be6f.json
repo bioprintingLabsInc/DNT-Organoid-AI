@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "4-(Diethylamino)benzaldehyde",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/4-%28Diethylamino%29benzaldehyde/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:55.174539+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 67114,
+          "MolecularFormula": "C11H15NO",
+          "MolecularWeight": "177.24",
+          "SMILES": "CCN(CC)C1=CC=C(C=C1)C=O",
+          "ConnectivitySMILES": "CCN(CC)C1=CC=C(C=C1)C=O",
+          "InChI": "InChI=1S/C11H15NO/c1-3-12(4-2)11-7-5-10(9-13)6-8-11/h5-9H,3-4H2,1-2H3",
+          "InChIKey": "MNFZZNNFORDXSV-UHFFFAOYSA-N",
+          "XLogP": 2.5,
+          "TPSA": 20.3,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 4,
+          "HeavyAtomCount": 13,
+          "Title": "4-(Diethylamino)benzaldehyde"
+        }
+      ]
+    }
+  }
+}

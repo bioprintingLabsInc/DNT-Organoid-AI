@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "K252a",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/K252a/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:19.980584+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3035817,
+          "MolecularFormula": "C27H21N3O5",
+          "MolecularWeight": "467.5",
+          "SMILES": "C[C@@]12[C@](C[C@@H](O1)N3C4=CC=CC=C4C5=C6C(=C7C8=CC=CC=C8N2C7=C53)CNC6=O)(C(=O)OC)O",
+          "ConnectivitySMILES": "CC12C(CC(O1)N3C4=CC=CC=C4C5=C6C(=C7C8=CC=CC=C8N2C7=C53)CNC6=O)(C(=O)OC)O",
+          "InChI": "InChI=1S/C27H21N3O5/c1-26-27(33,25(32)34-2)11-18(35-26)29-16-9-5-3-7-13(16)20-21-15(12-28-24(21)31)19-14-8-4-6-10-17(14)30(26)23(19)22(20)29/h3-10,18,33H,11-12H2,1-2H3,(H,28,31)/t18-,26+,27+/m1/s1",
+          "InChIKey": "KOZFSFOOLUUIGY-SOLYNIJKSA-N",
+          "XLogP": 2.8,
+          "TPSA": 94.7,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 5,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 35,
+          "Title": "K252a"
+        }
+      ]
+    }
+  }
+}

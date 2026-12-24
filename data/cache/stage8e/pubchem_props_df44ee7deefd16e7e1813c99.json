@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Cocaine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Cocaine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:39.302419+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 446220,
+          "MolecularFormula": "C17H21NO4",
+          "MolecularWeight": "303.35",
+          "SMILES": "CN1[C@H]2CC[C@@H]1[C@H]([C@H](C2)OC(=O)C3=CC=CC=C3)C(=O)OC",
+          "ConnectivitySMILES": "CN1C2CCC1C(C(C2)OC(=O)C3=CC=CC=C3)C(=O)OC",
+          "InChI": "InChI=1S/C17H21NO4/c1-18-12-8-9-13(18)15(17(20)21-2)14(10-12)22-16(19)11-6-4-3-5-7-11/h3-7,12-15H,8-10H2,1-2H3/t12-,13+,14-,15+/m0/s1",
+          "InChIKey": "ZPUCINDJVBIVPJ-LJISPDSOSA-N",
+          "XLogP": 2.3,
+          "TPSA": 55.8,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 5,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 22,
+          "Title": "Cocaine"
+        }
+      ]
+    }
+  }
+}

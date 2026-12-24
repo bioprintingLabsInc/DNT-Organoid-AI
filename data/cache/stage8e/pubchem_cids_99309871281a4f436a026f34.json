@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "2,6-di-tert-butyl-1,4-benzoquinone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C6-di-tert-butyl-1%2C4-benzoquinone/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:08.625555+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        12867
+      ]
+    }
+  }
+}

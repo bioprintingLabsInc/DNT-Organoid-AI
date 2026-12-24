@@ -1,0 +1,38 @@
+{
+  "source": "pubchem_syns",
+  "key": "13668407",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/13668407/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:08.025782+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 13668407,
+          "Synonym": [
+            "2-butoxypropanoic acid",
+            "14620-87-2",
+            "RefChem:468090",
+            "871-137-9",
+            "Propanoic acid, 2-butoxy-",
+            "2-butoxypropionic acid",
+            "(S)-2-butoxypropanoicacid",
+            "2-butoxypropanoicacid",
+            "2-n-butyloxypropionic acid",
+            "(S)-2-butyloxypropionic acid",
+            "SCHEMBL442956",
+            "SCHEMBL8694963",
+            "SCHEMBL9628641",
+            "SCHEMBL27484046",
+            "LXSVWFRZICUOLU-UHFFFAOYSA-N",
+            "PAA62087",
+            "AKOS008127080",
+            "EN300-56194",
+            "Z409190966"
+          ]
+        }
+      ]
+    }
+  }
+}

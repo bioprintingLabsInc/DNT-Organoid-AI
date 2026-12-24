@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "L-ascorbic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/L-ascorbic%20acid/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:29.292165+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 54670067,
+          "MolecularFormula": "C6H8O6",
+          "MolecularWeight": "176.12",
+          "SMILES": "C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O",
+          "ConnectivitySMILES": "C(C(C1C(=C(C(=O)O1)O)O)O)O",
+          "InChI": "InChI=1S/C6H8O6/c7-1-2(8)5-3(9)4(10)6(11)12-5/h2,5,7-10H,1H2/t2-,5+/m0/s1",
+          "InChIKey": "CIWBSHSKHKDKBQ-JLAZNSOCSA-N",
+          "XLogP": -1.6,
+          "TPSA": 107,
+          "Charge": 0,
+          "HBondDonorCount": 4,
+          "HBondAcceptorCount": 6,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 12,
+          "Title": "L-Ascorbic Acid"
+        }
+      ]
+    }
+  }
+}

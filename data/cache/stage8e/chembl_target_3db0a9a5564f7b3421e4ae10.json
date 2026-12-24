@@ -1,0 +1,271 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL1839",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL1839.json",
+  "retrieved_at_utc": "2026-12-14T02:15:58.790520+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "Thyroid peroxidase",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL1839",
+    "target_components": [
+      {
+        "accession": "P07202",
+        "component_description": "Thyroid peroxidase",
+        "component_id": 139,
+        "component_type": "PROTEIN",
+        "relationship": "SINGLE PROTEIN",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "1.11.1.8",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "Thyroid peroxidase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "TPO",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "TPO",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P07202",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P07202",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0005615",
+            "xref_name": "extracellular space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0009986",
+            "xref_name": "cell surface",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0004447",
+            "xref_name": "iodide peroxidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004601",
+            "xref_name": "peroxidase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005509",
+            "xref_name": "calcium ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006590",
+            "xref_name": "thyroid hormone generation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006979",
+            "xref_name": "response to oxidative stress",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035162",
+            "xref_name": "embryonic hemopoiesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042446",
+            "xref_name": "hormone biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042744",
+            "xref_name": "hydrogen peroxide catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0098869",
+            "xref_name": "cellular oxidant detoxification",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:12015",
+            "xref_name": "TPO",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "IPR000152",
+            "xref_name": "EGF-type_Asp/Asn_hydroxyl_site",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR000436",
+            "xref_name": "Sushi_SCR_CCP_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR000742",
+            "xref_name": "EGF",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001881",
+            "xref_name": "EGF-like_Ca-bd_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR010255",
+            "xref_name": "Haem_peroxidase_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR018097",
+            "xref_name": "EGF_Ca-bd_CS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR019791",
+            "xref_name": "Haem_peroxidase_animal",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR029589",
+            "xref_name": "TPO",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR035976",
+            "xref_name": "Sushi/SCR/CCP_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR037120",
+            "xref_name": "Haem_peroxidase_sf_animal",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR049883",
+            "xref_name": "NOTCH1_EGF-like",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR11475",
+            "xref_name": "OXIDASE/PEROXIDASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR11475:SF60",
+            "xref_name": "THYROID PEROXIDASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00084",
+            "xref_name": "Sushi",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF03098",
+            "xref_name": "An_peroxidase",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF07645",
+            "xref_name": "EGF_CA",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA36694",
+            "xref_name": "thyroid peroxidase",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P07202",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-209968",
+            "xref_name": "Thyroxine biosynthesis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P07202",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P09934",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P09935",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8IUL0",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8NF94",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8NF95",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8NF96",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8NF97",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8TCI9",
+            "xref_name": "Thyroid peroxidase",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      }
+    ],
+    "target_type": "SINGLE PROTEIN",
+    "tax_id": 9606
+  }
+}

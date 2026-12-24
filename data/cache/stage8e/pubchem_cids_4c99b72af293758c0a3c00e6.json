@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Semaglutide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Semaglutide/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:22.706691+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        56843331
+      ]
+    }
+  }
+}

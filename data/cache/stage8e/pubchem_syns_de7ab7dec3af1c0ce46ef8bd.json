@@ -1,0 +1,71 @@
+{
+  "source": "pubchem_syns",
+  "key": "105089",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/105089/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:45.214946+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 105089,
+          "Synonym": [
+            "15920-93-1",
+            "(S)-2-AMINO-3-(METHYLAMINO)PROPANOIC ACID",
+            "BMAA",
+            "beta-N-Methylamino-L-alanine",
+            "(2S)-2-amino-3-(methylamino)propanoic acid",
+            "L-Alanine, 3-(methylamino)-",
+            "3-Methylamino-L-alanine",
+            "108SA6URTV",
+            "L-alpha-Amino-beta-(methylamino)propionic acid",
+            "beta-(N-Methylamino)-L-alanine",
+            "Beta-Methylamino-L-alanine",
+            "DTXSID60166611",
+            "2-Amino-3(methylamino)propionic acid",
+            "RefChem:917034",
+            "DTXCID9089102",
+            "(2S)-2-azaniumyl-3-(methylamino)propanoate",
+            "L-Bmaa",
+            "3-(N-METHYLAMINO)-L-ALANINE",
+            "3-(Methylamino)-L-alanine",
+            "BETA-N-METHYLAMINO-L-ALA",
+            "Alanine, 3-(methylamino)-",
+            "MFCD08063270",
+            "(S)-2-Amino-3-(methylamino)-propanoic acid",
+            "L-alpha-amino-beta-(methylamino)propanoic acid",
+            "Propionic acid, alpha-amino-beta-methylamino-",
+            "UNII-108SA6URTV",
+            "L-BMAA HCl",
+            "(S)-2-amino-3-(methylamino)propanoicacid",
+            "-N-Methylamino-L-alanine",
+            "|?-N-Methylamino-L-Ala",
+            "C08291",
+            "|A-N-Methylamino-L-alanine",
+            "SCHEMBL43839",
+            "CHEMBL11488",
+            "CHEBI:73169",
+            "UJVHVMNGOZXSOZ-VKHMYHEASA-N",
+            "EX-A1666",
+            ".BETA.-METHYLAMINO-L-ALANINE",
+            "AKOS006272382",
+            "AKOS015854057",
+            "L-(.BETA.-METHYLAMINO)ALANINE",
+            ".BETA.-(N-METHYLAMINO)-L-ALANINE",
+            "FN137479",
+            "PS-12000",
+            "NS00075477",
+            "?-METHYLAMINO-L-ALANINE DIHYDROCHLORIDE",
+            "(S)-2-AMINO-3-METHYLAMINOPROPANOIC ACID",
+            "Propionic acid, alpha-amino-beta-methylamino-, L-",
+            "PROPIONIC ACID, 2-AMINO-3-(METHYLAMINO)-, L-",
+            "L-.ALPHA.-AMINO-.BETA.-(METHYLAMINO)PROPIONIC ACID",
+            "(S)-2-Amino-3-(methylamino)propanoic acid (H-L-Dap(Me)-OH)",
+            "S(+)-.BETA.-METHYL-.ALPHA.,.BETA.-DIAMINOPROPIONIC ACID"
+          ]
+        }
+      ]
+    }
+  }
+}

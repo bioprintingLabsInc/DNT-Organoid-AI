@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "phase": "Phase 1 Pilot",
+  "assets": [
+    {
+      "dataset_accession": "GSE232218",
+      "filename": "GSE232218_gene_expected_count.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE232nnn/GSE232218/suppl/GSE232218_gene_expected_count.txt.gz",
+      "local_path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE232218\\GSE232218_gene_expected_count.txt.gz",
+      "file_size_bytes": 1960948,
+      "sha256_checksum": "8a1c28c9f43e99bf706325a65a9b19ec236fff24fa15c4b5127259dd6877e0cf",
+      "download_timestamp_utc": "2026-11-24T18:16:30Z",
+      "verification_status": "DOWNLOAD_VERIFIED"
+    },
+    {
+      "dataset_accession": "GSE166297",
+      "filename": "GSE166297_counttable.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166297/suppl/GSE166297_counttable.txt.gz",
+      "local_path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE166297\\GSE166297_counttable.txt.gz",
+      "file_size_bytes": 18555096,
+      "sha256_checksum": "41537a673a9ac92c52ad11bbb43189e896f864396c310813a963b99a755a2d9d",
+      "download_timestamp_utc": "2026-11-24T18:16:32Z",
+      "verification_status": "DOWNLOAD_VERIFIED"
+    },
+    {
+      "dataset_accession": "GSE335920",
+      "filename": "GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE335nnn/GSE335920/suppl/GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz",
+      "local_path": "C:\\Projects\\DNT-Organoid-AI\\data\\raw\\GSE335920\\GSE335920_raw_counts_BulkRNAseq_APAP_organoids.csv.gz",
+      "file_size_bytes": 2530036,
+      "sha256_checksum": "e8d0aee3827e38a779ec795bc8caba38a9209aa53aaff581199dce1cbc9d8c09",
+      "download_timestamp_utc": "2026-11-24T18:16:34Z",
+      "verification_status": "DOWNLOAD_VERIFIED"
+    }
+  ]
+}

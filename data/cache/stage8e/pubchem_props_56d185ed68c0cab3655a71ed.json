@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Chlorpyrifos",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Chlorpyrifos/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:29.178312+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 2730,
+          "MolecularFormula": "C9H11Cl3NO3PS",
+          "MolecularWeight": "350.6",
+          "SMILES": "CCOP(=S)(OCC)OC1=NC(=C(C=C1Cl)Cl)Cl",
+          "ConnectivitySMILES": "CCOP(=S)(OCC)OC1=NC(=C(C=C1Cl)Cl)Cl",
+          "InChI": "InChI=1S/C9H11Cl3NO3PS/c1-3-14-17(18,15-4-2)16-9-7(11)5-6(10)8(12)13-9/h5H,3-4H2,1-2H3",
+          "InChIKey": "SBPBAQFWLVIOKP-UHFFFAOYSA-N",
+          "XLogP": 5.3,
+          "TPSA": 72.7,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 5,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 18,
+          "Title": "Chlorpyrifos"
+        }
+      ]
+    }
+  }
+}

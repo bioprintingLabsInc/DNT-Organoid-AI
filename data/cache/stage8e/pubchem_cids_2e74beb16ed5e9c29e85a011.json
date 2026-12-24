@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "L-741,626",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/L-741%2C626/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:50:56.798965+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        133633
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Thalidomide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Thalidomide/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:25.927757+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5426,
+          "MolecularFormula": "C13H10N2O4",
+          "MolecularWeight": "258.23",
+          "SMILES": "C1CC(=O)NC(=O)C1N2C(=O)C3=CC=CC=C3C2=O",
+          "ConnectivitySMILES": "C1CC(=O)NC(=O)C1N2C(=O)C3=CC=CC=C3C2=O",
+          "InChI": "InChI=1S/C13H10N2O4/c16-10-6-5-9(11(17)14-10)15-12(18)7-3-1-2-4-8(7)13(15)19/h1-4,9H,5-6H2,(H,14,16,17)",
+          "InChIKey": "UEJJHQNACJXSKW-UHFFFAOYSA-N",
+          "XLogP": 0.3,
+          "TPSA": 83.6,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 1,
+          "HeavyAtomCount": 19,
+          "Title": "Thalidomide"
+        }
+      ]
+    }
+  }
+}

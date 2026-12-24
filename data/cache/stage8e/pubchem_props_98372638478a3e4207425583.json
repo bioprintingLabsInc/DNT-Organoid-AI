@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Bisphenol A",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Bisphenol%20A/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:55.487261+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 6623,
+          "MolecularFormula": "C15H16O2",
+          "MolecularWeight": "228.29",
+          "SMILES": "CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O",
+          "ConnectivitySMILES": "CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O",
+          "InChI": "InChI=1S/C15H16O2/c1-15(2,11-3-7-13(16)8-4-11)12-5-9-14(17)10-6-12/h3-10,16-17H,1-2H3",
+          "InChIKey": "IISBACLAFKSPIT-UHFFFAOYSA-N",
+          "XLogP": 3.3,
+          "TPSA": 40.5,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 17,
+          "Title": "Bisphenol A"
+        }
+      ]
+    }
+  }
+}

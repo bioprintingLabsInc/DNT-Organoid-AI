@@ -1,0 +1,95 @@
+{
+  "source": "chembl_inchikey",
+  "key": "LPMXVESGRSUGHW-HBYQJFLCSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/LPMXVESGRSUGHW-HBYQJFLCSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:15:27.558053+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [],
+    "availability_type": null,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 1,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": null,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "-1.0",
+    "molecule_chembl_id": "CHEMBL222863",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL222863",
+      "molecule_chembl_id": "CHEMBL222863",
+      "parent_chembl_id": "CHEMBL222863"
+    },
+    "molecule_properties": {
+      "alogp": "-1.51",
+      "aromatic_rings": 0,
+      "full_molformula": "C29H44O12",
+      "full_mwt": "584.66",
+      "hba": 12,
+      "hbd": 8,
+      "heavy_atoms": 41,
+      "mw_freebase": "584.66",
+      "np_likeness_score": "3.21",
+      "num_ro5_violations": 3,
+      "psa": "206.60",
+      "qed_weighted": "0.14",
+      "ro3_pass": "N",
+      "rtb": 4
+    },
+    "molecule_structures": {
+      "canonical_smiles": "C[C@@H]1O[C@@H](O[C@H]2C[C@@H](O)[C@]3(CO)[C@H]4[C@H](O)C[C@]5(C)[C@@H](C6=CC(=O)OC6)CC[C@]5(O)[C@@H]4CC[C@]3(O)C2)[C@H](O)[C@H](O)[C@H]1O",
+      "molfile": "\n     RDKit          2D\n\n 43 48  0  0  1  0  0  0  0  0999 V2000\n    1.7389   -1.6008    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7801   -2.0114    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3411    1.0923    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.4710    0.9470    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0013    1.1392    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6558   -0.8952    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0013    1.8560    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9073    0.5114    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4452    1.5790    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2801   -1.1857    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.3437    0.0757    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.7831    1.6276    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5927   -0.3144    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1245   -0.9451    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2195   -0.4596    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9366   -0.7999    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2169   -0.0239    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.4998   -1.2355    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8730    0.4615    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8442   -1.7210    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6851    0.6068    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7513    0.1711    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0415   -0.0508    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5879   -1.3062    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0321   -1.8662    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0608    0.3163    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3119   -1.3807    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2708   -0.8432    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5768    0.7184    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5634    0.0259    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8437   -0.7500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5478    0.6006    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.3724    0.5738    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3185    1.3931    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6527    1.3497    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1876   -0.2645    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.9998   -0.4097    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.5316    0.2210    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4392    1.1421    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2513    0.9969    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1589    1.9180    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3086    0.4602    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4085   -1.7196    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n 16  1  1  1\n 18  2  1  1\n 19  3  1  6\n 22  4  1  1\n  5 26  1  0\n 31  6  1  1\n 36  6  1  1\n  7 34  1  0\n  7 35  1  0\n  8 36  1  0\n  8 39  1  0\n  9 35  2  0\n 37 10  1  6\n 38 11  1  6\n 40 12  1  1\n 13 14  1  0\n 13 15  1  0\n 13 19  1  0\n 13 42  1  6\n 14 16  1  0\n 14 20  1  0\n 14 43  1  1\n 15 18  1  0\n 15 22  1  0\n 15 26  1  1\n 16 17  1  0\n 16 24  1  0\n 17 21  1  0\n 17 23  1  0\n 17 29  1  1\n 18 25  1  0\n 18 27  1  0\n 19 21  1  0\n 20 25  1  0\n 22 30  1  0\n 23 28  1  0\n 23 32  1  1\n 24 28  1  0\n 27 31  1  0\n 30 31  1  0\n 32 33  2  0\n 32 34  1  0\n 33 35  1  0\n 36 37  1  0\n 37 38  1  0\n 38 40  1  0\n 39 40  1  0\n 39 41  1  6\nM  END\n> <chembl_id>\nCHEMBL222863\n\n> <chembl_pref_name>\nOUABAIN",
+      "standard_inchi": "InChI=1S/C29H44O12/c1-13-22(34)23(35)24(36)25(40-13)41-15-8-19(32)28(12-30)21-17(3-5-27(28,37)9-15)29(38)6-4-16(14-7-20(33)39-11-14)26(29,2)10-18(21)31/h7,13,15-19,21-25,30-32,34-38H,3-6,8-12H2,1-2H3/t13-,15-,16+,17+,18+,19+,21+,22-,23+,24+,25-,26+,27-,28+,29-/m0/s1",
+      "standard_inchi_key": "LPMXVESGRSUGHW-HBYQJFLCSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Acocantherin",
+        "syn_type": "OTHER",
+        "synonyms": "ACOCANTHERIN"
+      },
+      {
+        "molecule_synonym": "Gratus strophanthin",
+        "syn_type": "OTHER",
+        "synonyms": "GRATUS STROPHANTHIN"
+      },
+      {
+        "molecule_synonym": "NSC-25485",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-25485"
+      },
+      {
+        "molecule_synonym": "Ouabain",
+        "syn_type": "OTHER",
+        "synonyms": "OUABAIN"
+      },
+      {
+        "molecule_synonym": "Strophantin-g",
+        "syn_type": "OTHER",
+        "synonyms": "STROPHANTIN-G"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "OUABAIN",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source": "pubchem_syns",
+  "key": "7906",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/7906/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:09.652674+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 7906,
+          "Synonym": [
+            "Monomethylmercury",
+            "Mercury, methyl-",
+            "16056-34-1",
+            "J7U55S5JQ0",
+            "UNII-J7U55S5JQ0",
+            "Methyl mercury",
+            "Methylmercury",
+            "methylmercury(.)",
+            "methylemercury",
+            "Monomethyl mercury",
+            "methylmercury hydride",
+            "CH3Hg(.)",
+            "SCHEMBL154450",
+            "SCHEMBL4426945",
+            "SCHEMBL5845817",
+            "DTXSID2031615",
+            "CHEBI:30785",
+            "Q26840788"
+          ]
+        }
+      ]
+    }
+  }
+}

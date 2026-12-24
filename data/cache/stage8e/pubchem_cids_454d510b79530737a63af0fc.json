@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Permethrin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Permethrin/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:15.743505+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        40326
+      ]
+    }
+  }
+}

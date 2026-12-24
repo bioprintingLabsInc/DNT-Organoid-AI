@@ -1,0 +1,209 @@
+{
+  "source": "chembl_inchikey",
+  "key": "CXOFVDLJLONNDW-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CXOFVDLJLONNDW-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:15:47.526423+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "N03AB02",
+      "N03AB52"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 1,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [
+      {
+        "xref_id": "phenytoin",
+        "xref_name": "phenytoin",
+        "xref_src": "DailyMed"
+      }
+    ],
+    "dosed_ingredient": true,
+    "first_approval": 1953,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL16",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL16",
+      "molecule_chembl_id": "CHEMBL16",
+      "parent_chembl_id": "CHEMBL16"
+    },
+    "molecule_properties": {
+      "alogp": "1.77",
+      "aromatic_rings": 2,
+      "full_molformula": "C15H12N2O2",
+      "full_mwt": "252.27",
+      "hba": 2,
+      "hbd": 2,
+      "heavy_atoms": 19,
+      "mw_freebase": "252.27",
+      "np_likeness_score": "-0.27",
+      "num_ro5_violations": 0,
+      "psa": "58.20",
+      "qed_weighted": "0.80",
+      "ro3_pass": "Y",
+      "rtb": 2
+    },
+    "molecule_structures": {
+      "canonical_smiles": "O=C1NC(=O)C(c2ccccc2)(c2ccccc2)N1",
+      "molfile": "\n     RDKit          2D\n\n 19 21  0  0  0  0  0  0  0  0999 V2000\n    4.7542   -7.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0375   -7.2417    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.9792   -6.5667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8167   -6.5625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4042   -6.1542    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    5.1542   -7.8250    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1417   -6.3417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.5792   -6.9292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3250   -5.9625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.5667   -7.6417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2000   -6.5875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0375   -5.9667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.9792   -5.3417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.8125   -6.9500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.4000   -5.3500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.3375   -4.7292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.1792   -8.0125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.8000   -7.6625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.0417   -4.7292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  1  0\n  3  1  1  0\n  4  2  1  0\n  5  3  1  0\n  6  1  2  0\n  7  4  2  0\n  8  3  1  0\n  9  3  1  0\n 10  8  2  0\n 11  8  1  0\n 12  9  2  0\n 13  9  1  0\n 14 11  2  0\n 15 12  1  0\n 16 13  2  0\n 17 10  1  0\n 18 14  1  0\n 19 16  1  0\n  4  5  1  0\n 19 15  2  0\n 18 17  2  0\nM  END\n> <chembl_id>\nCHEMBL16\n\n> <chembl_pref_name>\nPHENYTOIN",
+      "standard_inchi": "InChI=1S/C15H12N2O2/c18-13-15(17-14(19)16-13,11-7-3-1-4-8-11)12-9-5-2-6-10-12/h1-10H,(H2,16,17,18,19)",
+      "standard_inchi_key": "CXOFVDLJLONNDW-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Dilabid",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "Dilabid"
+      },
+      {
+        "molecule_synonym": "Dilantin",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DILANTIN"
+      },
+      {
+        "molecule_synonym": "Dilantin-125",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DILANTIN-125"
+      },
+      {
+        "molecule_synonym": "Dilantin-30",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DILANTIN-30"
+      },
+      {
+        "molecule_synonym": "Diphenylhydantoin",
+        "syn_type": "OTHER",
+        "synonyms": "DIPHENYLHYDANTOIN"
+      },
+      {
+        "molecule_synonym": "Epamin",
+        "syn_type": "OTHER",
+        "synonyms": "EPAMIN"
+      },
+      {
+        "molecule_synonym": "Fenitoina",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "FENITOINA"
+      },
+      {
+        "molecule_synonym": "Hydantol",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "Hydantol"
+      },
+      {
+        "molecule_synonym": "Lepitoin",
+        "syn_type": "OTHER",
+        "synonyms": "LEPITOIN"
+      },
+      {
+        "molecule_synonym": "NSC-8722",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-8722"
+      },
+      {
+        "molecule_synonym": "Phentytoin",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "Phentytoin"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "ATC",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "BAN",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "BNF",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "FDA",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "INN",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "JAN",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "OTHER",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "USAN",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "Phenytoin",
+        "syn_type": "USP",
+        "synonyms": "PHENYTOIN"
+      },
+      {
+        "molecule_synonym": "PHENYTOIN COMPONENT OF SM-88",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "PHENYTOIN COMPONENT OF SM-88"
+      },
+      {
+        "molecule_synonym": "Phenytoine",
+        "syn_type": "INN_FRENCH",
+        "synonyms": "PHENYTOINE"
+      },
+      {
+        "molecule_synonym": "Phenytoinum",
+        "syn_type": "OTHER",
+        "synonyms": "PHENYTOINUM"
+      },
+      {
+        "molecule_synonym": "Zentropil",
+        "syn_type": "OTHER",
+        "synonyms": "ZENTROPIL"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": true,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "PHENYTOIN",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": "-toin",
+    "usan_stem_definition": "antiepileptics (hydantoin derivatives)",
+    "usan_substem": "-toin",
+    "usan_year": 1975,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "source": "chembl_inchikey",
+  "key": "ZPUCINDJVBIVPJ-LJISPDSOSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/ZPUCINDJVBIVPJ-LJISPDSOSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:12:42.824929+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "N01BC01",
+      "S02DA02",
+      "S01HA01",
+      "R02AD03"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 1,
+    "chemical_probe": 0,
+    "chirality": 1,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": 2017,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL370805",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL370805",
+      "molecule_chembl_id": "CHEMBL370805",
+      "parent_chembl_id": "CHEMBL370805"
+    },
+    "molecule_properties": {
+      "alogp": "1.87",
+      "aromatic_rings": 1,
+      "full_molformula": "C17H21NO4",
+      "full_mwt": "303.36",
+      "hba": 5,
+      "hbd": 0,
+      "heavy_atoms": 22,
+      "mw_freebase": "303.36",
+      "np_likeness_score": "0.93",
+      "num_ro5_violations": 0,
+      "psa": "55.84",
+      "qed_weighted": "0.80",
+      "ro3_pass": "N",
+      "rtb": 3
+    },
+    "molecule_structures": {
+      "canonical_smiles": "COC(=O)[C@H]1[C@@H](OC(=O)c2ccccc2)C[C@@H]2CC[C@H]1N2C",
+      "molfile": "\n     RDKit          2D\n\n 24 26  0  0  1  0  0  0  0  0999 V2000\n    0.0773    0.5912    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5828   -3.1130    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5997   -4.2194    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0129   -3.5054    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7747   -4.2186    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6011   -2.7905    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3629   -3.5037    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7400   -1.2658    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1197   -1.6427    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9893   -0.5417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7761   -2.7897    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0605   -0.5572    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6396   -0.9304    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1275   -1.3591    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6113   -0.9304    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3643   -2.0748    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3311   -1.7064    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4999   -0.1173    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7775   -1.3607    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5190   -1.8517    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.8630   -2.3370    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5393   -2.0740    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8706    0.2456    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0368   -0.3671    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  4  3  2  0\n  5  3  1  0\n  6  4  1  0\n  7  5  2  0\n  9  8  1  0\n 11  6  2  0\n 11  7  1  0\n 12  8  1  0\n 12 10  1  0\n 13  9  1  0\n 14 10  1  0\n 15 13  1  0\n 15 14  1  0\n 16 11  1  0\n 15 17  1  1\n 18  1  1  0\n 18 12  1  0\n 13 18  1  0\n 19 16  2  0\n 20 17  2  0\n 21  2  1  0\n 21 17  1  0\n 14 22  1  6\n 22 16  1  0\n 12 23  1  1\n 13 24  1  6\nM  END\n> <chembl_id>\nCHEMBL370805\n\n> <chembl_pref_name>\nCOCAINE",
+      "standard_inchi": "InChI=1S/C17H21NO4/c1-18-12-8-9-13(18)15(17(20)21-2)14(10-12)22-16(19)11-6-4-3-5-7-11/h3-7,12-15H,8-10H2,1-2H3/t12-,13+,14-,15+/m0/s1",
+      "standard_inchi_key": "ZPUCINDJVBIVPJ-LJISPDSOSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Benzoylmethylecgonine",
+        "syn_type": "OTHER",
+        "synonyms": "BENZOYLMETHYLECGONINE"
+      },
+      {
+        "molecule_synonym": "Cocaine",
+        "syn_type": "ATC",
+        "synonyms": "COCAINE"
+      },
+      {
+        "molecule_synonym": "Cocaine",
+        "syn_type": "BNF",
+        "synonyms": "COCAINE"
+      },
+      {
+        "molecule_synonym": "Cocaine",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "COCAINE"
+      },
+      {
+        "molecule_synonym": "Cocaine",
+        "syn_type": "OTHER",
+        "synonyms": "COCAINE"
+      },
+      {
+        "molecule_synonym": "Cocainum",
+        "syn_type": "OTHER",
+        "synonyms": "COCAINUM"
+      },
+      {
+        "molecule_synonym": "IDS-NC-004",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "IDS-NC-004"
+      },
+      {
+        "molecule_synonym": "Neurocaine",
+        "syn_type": "OTHER",
+        "synonyms": "NEUROCAINE"
+      },
+      {
+        "molecule_synonym": "(r)-(-)-cocaine",
+        "syn_type": "OTHER",
+        "synonyms": "(R)-(-)-COCAINE"
+      },
+      {
+        "molecule_synonym": "RX-0041",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "RX-0041"
+      },
+      {
+        "molecule_synonym": "RX0041",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "RX0041"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "COCAINE",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": true,
+    "usan_stem": "-caine",
+    "usan_stem_definition": "local anesthetics",
+    "usan_substem": "-caine",
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

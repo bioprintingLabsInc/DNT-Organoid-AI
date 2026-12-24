@@ -1,0 +1,1 @@
+{"url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30055544,25725765,18502400&retmode=xml", "retrieved_utc": "2026-12-16T20:53:18.347909+00:00", "status": 400, "ok": false, "error": "http_400", "data": null}

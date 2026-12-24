@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "4-hydroxy-tamoxifen",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/4-hydroxy-tamoxifen/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:27.694109+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5284643,
+          "MolecularFormula": "C26H29NO2",
+          "MolecularWeight": "387.5",
+          "SMILES": "CC/C(=C(\\C1=CC=CC=C1)/C2=CC=C(C=C2)OCCN(C)C)/C3=CC=C(C=C3)O",
+          "ConnectivitySMILES": "CCC(=C(C1=CC=CC=C1)C2=CC=C(C=C2)OCCN(C)C)C3=CC=C(C=C3)O",
+          "InChI": "InChI=1S/C26H29NO2/c1-4-25(20-10-14-23(28)15-11-20)26(21-8-6-5-7-9-21)22-12-16-24(17-13-22)29-19-18-27(2)3/h5-17,28H,4,18-19H2,1-3H3/b26-25-",
+          "InChIKey": "DODQJNMQWMSYGS-QPLCGJKRSA-N",
+          "XLogP": 6.8,
+          "TPSA": 32.7,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 8,
+          "HeavyAtomCount": 29,
+          "Title": "4'-Hydroxytamoxifen"
+        }
+      ]
+    }
+  }
+}

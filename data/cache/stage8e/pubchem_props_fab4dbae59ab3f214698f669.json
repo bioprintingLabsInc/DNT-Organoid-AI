@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Tris(2-chloroethyl) phosphate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Tris%282-chloroethyl%29%20phosphate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:45.973443+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 8295,
+          "MolecularFormula": "C6H12Cl3O4P",
+          "MolecularWeight": "285.5",
+          "SMILES": "C(CCl)OP(=O)(OCCCl)OCCCl",
+          "ConnectivitySMILES": "C(CCl)OP(=O)(OCCCl)OCCCl",
+          "InChI": "InChI=1S/C6H12Cl3O4P/c7-1-4-11-14(10,12-5-2-8)13-6-3-9/h1-6H2",
+          "InChIKey": "HQUQLFOMPYWACS-UHFFFAOYSA-N",
+          "XLogP": 1.3,
+          "TPSA": 44.8,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 9,
+          "HeavyAtomCount": 14,
+          "Title": "Tris(2-chloroethyl) phosphate"
+        }
+      ]
+    }
+  }
+}

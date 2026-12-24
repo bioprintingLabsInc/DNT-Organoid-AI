@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Resveratrol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Resveratrol/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:59.621379+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 445154,
+          "MolecularFormula": "C14H12O3",
+          "MolecularWeight": "228.24",
+          "SMILES": "C1=CC(=CC=C1/C=C/C2=CC(=CC(=C2)O)O)O",
+          "ConnectivitySMILES": "C1=CC(=CC=C1C=CC2=CC(=CC(=C2)O)O)O",
+          "InChI": "InChI=1S/C14H12O3/c15-12-5-3-10(4-6-12)1-2-11-7-13(16)9-14(17)8-11/h1-9,15-17H/b2-1+",
+          "InChIKey": "LUKBXSAWLPMMSZ-OWOJBTEDSA-N",
+          "XLogP": 3.1,
+          "TPSA": 60.7,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 17,
+          "Title": "Resveratrol"
+        }
+      ]
+    }
+  }
+}

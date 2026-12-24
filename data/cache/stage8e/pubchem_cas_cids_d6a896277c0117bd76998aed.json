@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "16056-34-1",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/16056-34-1/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:08.062217+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        7906
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Triphenyl phosphate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Triphenyl%20phosphate/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:28.855966+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        8289
+      ]
+    }
+  }
+}

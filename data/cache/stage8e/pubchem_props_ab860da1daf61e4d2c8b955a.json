@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Naproxen sodium",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Naproxen%20sodium/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:16.798309+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 23681059,
+          "MolecularFormula": "C14H13NaO3",
+          "MolecularWeight": "252.24",
+          "SMILES": "C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)[O-].[Na+]",
+          "ConnectivitySMILES": "CC(C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)[O-].[Na+]",
+          "InChI": "InChI=1S/C14H14O3.Na/c1-9(14(15)16)10-3-4-12-8-13(17-2)6-5-11(12)7-10;/h3-9H,1-2H3,(H,15,16);/q;+1/p-1/t9-;/m0./s1",
+          "InChIKey": "CDBRNDSHEYLDJV-FVGYRXGTSA-M",
+          "TPSA": 49.4,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 18,
+          "Title": "Naproxen Sodium"
+        }
+      ]
+    }
+  }
+}

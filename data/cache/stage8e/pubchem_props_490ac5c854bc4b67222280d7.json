@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "2,2'-Methylenebis(6-tert-butyl-4-methylphenol)",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C2%27-Methylenebis%286-tert-butyl-4-methylphenol%29/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:01.125480+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 8398,
+          "MolecularFormula": "C23H32O2",
+          "MolecularWeight": "340.5",
+          "SMILES": "CC1=CC(=C(C(=C1)C(C)(C)C)O)CC2=C(C(=CC(=C2)C)C(C)(C)C)O",
+          "ConnectivitySMILES": "CC1=CC(=C(C(=C1)C(C)(C)C)O)CC2=C(C(=CC(=C2)C)C(C)(C)C)O",
+          "InChI": "InChI=1S/C23H32O2/c1-14-9-16(20(24)18(11-14)22(3,4)5)13-17-10-15(2)12-19(21(17)25)23(6,7)8/h9-12,24-25H,13H2,1-8H3",
+          "InChIKey": "KGRVJHAUYBGFFP-UHFFFAOYSA-N",
+          "XLogP": 7.2,
+          "TPSA": 40.5,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 4,
+          "HeavyAtomCount": 25,
+          "Title": "2,2'-Methylenebis(4-methyl-6-tert-butylphenol)"
+        }
+      ]
+    }
+  }
+}

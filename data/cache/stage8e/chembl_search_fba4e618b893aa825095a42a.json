@@ -1,0 +1,10 @@
+{
+  "source": "chembl_search",
+  "key": "2-Butoxypropanoic acid",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=2-Butoxypropanoic%20acid&limit=3",
+  "retrieved_at_utc": "2026-12-14T02:10:08.754975+00:00",
+  "status_code": null,
+  "ok": false,
+  "payload": null,
+  "error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=15.0)"
+}

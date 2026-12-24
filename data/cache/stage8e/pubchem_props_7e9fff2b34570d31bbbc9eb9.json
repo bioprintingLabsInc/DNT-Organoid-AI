@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Methylmercury",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Methylmercury/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:08.105714+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 7906,
+          "MolecularFormula": "CH3Hg",
+          "MolecularWeight": "215.63",
+          "SMILES": "C[Hg]",
+          "ConnectivitySMILES": "C[Hg]",
+          "InChI": "InChI=1S/CH3.Hg/h1H3;",
+          "InChIKey": "JJWSNOOGIUMOEE-UHFFFAOYSA-N",
+          "TPSA": 0,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 0,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 2,
+          "Title": "Methyl mercury"
+        }
+      ]
+    }
+  }
+}

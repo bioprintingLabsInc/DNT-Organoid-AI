@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "3,5-di-tert-butyl-4-hydroxybenzaldehyde",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/3%2C5-di-tert-butyl-4-hydroxybenzaldehyde/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:15.332763+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 73219,
+          "MolecularFormula": "C15H22O2",
+          "MolecularWeight": "234.33",
+          "SMILES": "CC(C)(C)C1=CC(=CC(=C1O)C(C)(C)C)C=O",
+          "ConnectivitySMILES": "CC(C)(C)C1=CC(=CC(=C1O)C(C)(C)C)C=O",
+          "InChI": "InChI=1S/C15H22O2/c1-14(2,3)11-7-10(9-16)8-12(13(11)17)15(4,5)6/h7-9,17H,1-6H3",
+          "InChIKey": "DOZRDZLFLOODMB-UHFFFAOYSA-N",
+          "XLogP": 4.4,
+          "TPSA": 37.3,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 17,
+          "Title": "3,5-Di-tert-butyl-4-hydroxybenzaldehyde"
+        }
+      ]
+    }
+  }
+}

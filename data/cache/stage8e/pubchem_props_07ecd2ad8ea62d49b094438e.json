@@ -1,0 +1,30 @@
+{
+  "source": "pubchem_props",
+  "key": "Lead(II) acetate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Lead%28II%29%20acetate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:17:38.428535+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 9317,
+          "MolecularFormula": "C4H6O4Pb",
+          "MolecularWeight": "325",
+          "SMILES": "CC(=O)[O-].CC(=O)[O-].[Pb+2]",
+          "ConnectivitySMILES": "CC(=O)[O-].CC(=O)[O-].[Pb+2]",
+          "InChI": "InChI=1S/2C2H4O2.Pb/c2*1-2(3)4;/h2*1H3,(H,3,4);/q;;+2/p-2",
+          "InChIKey": "GUWSLQUAAYEZAF-UHFFFAOYSA-L",
+          "TPSA": 80.3,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 9,
+          "Title": "Lead diacetate"
+        }
+      ]
+    }
+  }
+}

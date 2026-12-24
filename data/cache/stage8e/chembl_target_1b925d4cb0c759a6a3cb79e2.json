@@ -1,0 +1,240 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2019",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2019.json",
+  "retrieved_at_utc": "2026-12-14T02:15:59.214674+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "Type I iodothyronine deiodinase",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2019",
+    "target_components": [
+      {
+        "accession": "P49895",
+        "component_description": "Type I iodothyronine deiodinase",
+        "component_id": 352,
+        "component_type": "PROTEIN",
+        "relationship": "SINGLE PROTEIN",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "1.21.99.3",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "1.21.99.4",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "5DI",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DIO1",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "DIOI",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "ITDI1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "TXDI1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Type 1 DI",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Type-I 5'-deiodinase",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Type I iodothyronine deiodinase",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "P49895",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0005783",
+            "xref_name": "endoplasmic reticulum",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005789",
+            "xref_name": "endoplasmic reticulum membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0004800",
+            "xref_name": "thyroxine 5'-deiodinase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016491",
+            "xref_name": "oxidoreductase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006520",
+            "xref_name": "amino acid metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006590",
+            "xref_name": "thyroid hormone generation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042403",
+            "xref_name": "thyroid hormone metabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042446",
+            "xref_name": "hormone biosynthetic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:2883",
+            "xref_name": "DIO1",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "IPR000643",
+            "xref_name": "Iodothyronine_deiodinase",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR008261",
+            "xref_name": "Iodothyronine_deiodinase_AS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR027252",
+            "xref_name": "Iodothyronine_deiodinase_I/III",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036249",
+            "xref_name": "Thioredoxin-like_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR11781",
+            "xref_name": "IODOTHYRONINE DEIODINASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR11781:SF22",
+            "xref_name": "TYPE I IODOTHYRONINE DEIODINASE",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00837",
+            "xref_name": "T4_deiodinase",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA27337",
+            "xref_name": "iodothyronine deiodinase 1",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "P49895",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-350864",
+            "xref_name": "Regulation of thyroid hormone activity",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P49895",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q1RN02",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q3KNP8",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C1",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C2",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C3",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C4",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C5",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C6",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C7",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6Q4C9",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8WWC6",
+            "xref_name": "Type I iodothyronine deiodinase",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      }
+    ],
+    "target_type": "SINGLE PROTEIN",
+    "tax_id": 9606
+  }
+}

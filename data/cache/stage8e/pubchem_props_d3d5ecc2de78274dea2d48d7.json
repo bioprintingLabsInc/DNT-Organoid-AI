@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Dolutegravir",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Dolutegravir/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:21.196681+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 54726191,
+          "MolecularFormula": "C20H19F2N3O5",
+          "MolecularWeight": "419.4",
+          "SMILES": "C[C@@H]1CCO[C@@H]2N1C(=O)C3=C(C(=O)C(=CN3C2)C(=O)NCC4=C(C=C(C=C4)F)F)O",
+          "ConnectivitySMILES": "CC1CCOC2N1C(=O)C3=C(C(=O)C(=CN3C2)C(=O)NCC4=C(C=C(C=C4)F)F)O",
+          "InChI": "InChI=1S/C20H19F2N3O5/c1-10-4-5-30-15-9-24-8-13(17(26)18(27)16(24)20(29)25(10)15)19(28)23-7-11-2-3-12(21)6-14(11)22/h2-3,6,8,10,15,27H,4-5,7,9H2,1H3,(H,23,28)/t10-,15+/m1/s1",
+          "InChIKey": "RHWKPHLQXYSBKR-BMIGLBTASA-N",
+          "XLogP": 2.4,
+          "TPSA": 99.2,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 8,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 30,
+          "Title": "Dolutegravir"
+        }
+      ]
+    }
+  }
+}

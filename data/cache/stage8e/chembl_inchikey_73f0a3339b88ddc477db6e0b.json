@@ -1,0 +1,120 @@
+{
+  "source": "chembl_inchikey",
+  "key": "CVHZOJJKTDOEJC-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CVHZOJJKTDOEJC-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:16:12.425320+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [],
+    "availability_type": null,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": null,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "3.0",
+    "molecule_chembl_id": "CHEMBL310671",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL310671",
+      "molecule_chembl_id": "CHEMBL310671",
+      "parent_chembl_id": "CHEMBL310671"
+    },
+    "molecule_properties": {
+      "alogp": "0.12",
+      "aromatic_rings": 1,
+      "full_molformula": "C7H5NO3S",
+      "full_mwt": "183.19",
+      "hba": 3,
+      "hbd": 1,
+      "heavy_atoms": 12,
+      "mw_freebase": "183.19",
+      "np_likeness_score": "-0.98",
+      "num_ro5_violations": 0,
+      "psa": "63.24",
+      "qed_weighted": "0.62",
+      "ro3_pass": "N",
+      "rtb": 0
+    },
+    "molecule_structures": {
+      "canonical_smiles": "O=C1NS(=O)(=O)c2ccccc21",
+      "molfile": "\n     RDKit          2D\n\n 12 13  0  0  0  0  0  0  0  0999 V2000\n   12.8328  -21.7665    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.1183  -22.1790    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   11.4039  -21.7665    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.6192  -20.6866    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.8328  -20.9415    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.6192  -22.0215    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0\n   10.1343  -21.3540    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   10.3643  -19.9020    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   11.4039  -20.9415    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.1183  -20.5290    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.7823  -22.8302    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   10.0120  -22.5799    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  5  1  1  0\n  2  3  1  0\n  3  6  1  0\n  9  3  2  0\n  4  7  1  0\n  4  8  2  0\n  9  4  1  0\n 10  5  2  0\n  7  6  1  0\n 11  6  2  0\n 12  6  2  0\n  9 10  1  0\nM  END\n> <chembl_id>\nCHEMBL310671\n\n> <chembl_pref_name>\nSACCHARIN",
+      "standard_inchi": "InChI=1S/C7H5NO3S/c9-7-5-3-1-2-4-6(5)12(10,11)8-7/h1-4H,(H,8,9)",
+      "standard_inchi_key": "CVHZOJJKTDOEJC-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "E954",
+        "syn_type": "E_NUMBER",
+        "synonyms": "E954"
+      },
+      {
+        "molecule_synonym": "E-954(I)",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "E-954(I)"
+      },
+      {
+        "molecule_synonym": "INS-954(I)",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "INS-954(I)"
+      },
+      {
+        "molecule_synonym": "INS NO.954(I)",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "INS NO.954(I)"
+      },
+      {
+        "molecule_synonym": "NSC-5349",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-5349"
+      },
+      {
+        "molecule_synonym": "Saccharin",
+        "syn_type": "JAN",
+        "synonyms": "SACCHARIN"
+      },
+      {
+        "molecule_synonym": "Saccharin",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "SACCHARIN"
+      },
+      {
+        "molecule_synonym": "Saccharin",
+        "syn_type": "OTHER",
+        "synonyms": "SACCHARIN"
+      },
+      {
+        "molecule_synonym": "Saccharin",
+        "syn_type": "USP",
+        "synonyms": "SACCHARIN"
+      },
+      {
+        "molecule_synonym": "Saccharinum",
+        "syn_type": "OTHER",
+        "synonyms": "SACCHARINUM"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "SACCHARIN",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": false,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

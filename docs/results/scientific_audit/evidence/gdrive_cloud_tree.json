@@ -1,0 +1,597 @@
+﻿├── active/
+│   ├── GSE129241/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE129241_geo_brief.txt
+│   │   │   ├── GSE129241_log2fpkm_matrix.tsv.gz
+│   │   │   └── GSE129241_Supplementary_Table_T1_final.xlsx
+│   │   ├── stage7b_differential_expression/
+│   │   │   └── deseq2_results.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_3c580cc4.csv
+│   │   │   ├── gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_a2573eee.csv
+│   │   │   ├── gsea_go_bp_rel_cond_exp_GSE129241_01_valpr_de102d9a.csv
+│   │   │   ├── gsea_go_bp_results.csv
+│   │   │   ├── gsea_kegg_rel_cond_exp_GSE129241_01_valpr_3c580cc4.csv.gz
+│   │   │   ├── gsea_kegg_rel_cond_exp_GSE129241_01_valpr_a2573eee.csv.gz
+│   │   │   ├── gsea_kegg_rel_cond_exp_GSE129241_01_valpr_de102d9a.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   ├── stage8c_checkpoints.json
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_rel_cond_exp_GSE129241_01_valpr_3c580cc4.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_rel_cond_exp_GSE129241_01_valpr_a2573eee.csv.gz
+│   │       └── chemical_gene_pathway_evidence_rel_cond_exp_GSE129241_01_valpr_de102d9a.csv.gz
+│   ├── GSE157676/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE157676_counttable_justified.txt.gz
+│   │   │   └── GSE157676_Raw_gene_counts.txt.gz
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE157676_exp_GSE15767_d6df9db0.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE157676_exp_GSE15767_d6df9db0.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE157676_exp_GSE15767_d6df9db0.csv.gz
+│   ├── GSE166297/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE166297_counttable.txt.gz
+│   │   │   ├── GSE166297_counttable_justified.txt.gz
+│   │   │   ├── GSE166297_counttable_justified_88.txt.gz
+│   │   │   └── manifest.json
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv.gz
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_13ce5887.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_17fe9117.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_2801bca5.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_371d0c28.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_567fadf4.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_649dc7dc.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_7a2efaba.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_94afaa00.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_9c89dbed.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE166297_exp_GSE16629_cf366d1d.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_13ce5887.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_17fe9117.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_2801bca5.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_371d0c28.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_567fadf4.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_649dc7dc.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_7a2efaba.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_94afaa00.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_9c89dbed.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE166297_exp_GSE16629_cf366d1d.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_13ce5887.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_17fe9117.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_2801bca5.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_371d0c28.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_567fadf4.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_649dc7dc.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_7a2efaba.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_94afaa00.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_9c89dbed.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE166297_exp_GSE16629_cf366d1d.csv.gz
+│   ├── GSE171566/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE171566_counts.csv.gz
+│   │   │   ├── GSE171566_counttable_justified.txt.gz
+│   │   │   └── GSE171566_geo_brief.txt.gz
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_0f61561d.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_17bf365b.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_19e3efa8.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_217c7cea.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_23f95b99.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_34761e2f.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_3ac9e844.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_44feefbc.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_4a7a1c0e.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_57f350e5.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_653a56b1.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_7da79468.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_80f52243.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_88cbed71.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_98797928.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_a466fdd6.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_b084b33b.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_b66a575d.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_b8839551.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_ba51166f.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_bfbc0b7b.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_c2c987c9.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_ca6d0b45.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_cc47d67d.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_d29f06e2.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_ded3684f.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_e33e0e1c.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_fb30f9fd.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_fb8a45df.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE171566_exp_GSE17156_fe8a4a24.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_0f61561d.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_17bf365b.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_19e3efa8.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_217c7cea.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_23f95b99.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_34761e2f.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_3ac9e844.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_44feefbc.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_4a7a1c0e.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_57f350e5.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_653a56b1.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_7da79468.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_80f52243.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_88cbed71.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_98797928.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_a466fdd6.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_b084b33b.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_b66a575d.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_b8839551.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_ba51166f.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_bfbc0b7b.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_c2c987c9.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_ca6d0b45.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_cc47d67d.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_d29f06e2.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_ded3684f.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_e33e0e1c.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_fb30f9fd.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_fb8a45df.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE171566_exp_GSE17156_fe8a4a24.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_0f61561d.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_17bf365b.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_19e3efa8.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_217c7cea.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_23f95b99.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_34761e2f.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_3ac9e844.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_44feefbc.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_4a7a1c0e.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_57f350e5.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_653a56b1.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_7da79468.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_80f52243.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_88cbed71.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_98797928.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_a466fdd6.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_b084b33b.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_b66a575d.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_b8839551.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_ba51166f.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_bfbc0b7b.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_c2c987c9.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_ca6d0b45.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_cc47d67d.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_d29f06e2.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_ded3684f.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_e33e0e1c.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_fb30f9fd.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_fb8a45df.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE171566_exp_GSE17156_fe8a4a24.csv.gz
+│   ├── GSE186814/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── pseudobulk_counts.tsv.gz
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE186814_geo_brief.txt.gz
+│   │   │   ├── GSE186814_RAW.tar
+│   │   │   └── GSE186814_raw_umi.h5ad
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv.gz
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_pseudobulk_study_exp_s_1b568f81.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_pseudobulk_study_exp_s_1b568f81.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_pseudobulk_study_exp_s_1b568f81.csv.gz
+│   ├── GSE187006/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE187006_geo_brief.txt.gz
+│   │   │   ├── GSE187006_Processed_data.csv.gz
+│   │   │   └── GSE187006_Processed_data_justified.tsv.gz
+│   │   ├── stage7b_differential_expression/
+│   │   │   └── deseq2_results.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_rel_GSE187006_U1M_VPA_vs_NC.csv.gz
+│   │   │   ├── gsea_go_bp_rel_GSE187006_U2F_VPA_vs_NC.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_rel_GSE187006_U1M_VPA_vs_NC.csv.gz
+│   │   │   ├── gsea_kegg_rel_GSE187006_U2F_VPA_vs_NC.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_rel_GSE187006_U1M_VPA_vs_NC.csv.gz
+│   │       └── chemical_gene_pathway_evidence_rel_GSE187006_U2F_VPA_vs_NC.csv.gz
+│   ├── GSE209962/
+│   │   └── raw/
+│   │       ├── GSE209962_geo_brief.txt.gz
+│   │       └── GSE209962_RAW.tar
+│   ├── GSE210682/
+│   │   └── raw/
+│   │       ├── GSE210682_geo_brief.txt
+│   │       └── GSE210682_ProcessedData_Counts.csv.gz
+│   ├── GSE213302/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE213302_counttable_justified.txt.gz
+│   │   │   ├── GSE213302_geo_brief.txt.gz
+│   │   │   └── GSE213302_NSC_core_table_gene.xls.gz
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_036b3097.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_2cc5ce89.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_31f1a28d.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_42866156.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_4aad6d89.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_5ba5fadb.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_712aa759.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_88824cec.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_8c8c3f6f.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_996c34b0.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_9d91458f.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_a2b63a22.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_ac8677f5.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_bc2ae96b.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_c860bc17.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_c89819a2.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_c9526362.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_dc8e1e6a.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE213302_exp_GSE21330_f55fa276.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_036b3097.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_2cc5ce89.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_31f1a28d.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_42866156.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_4aad6d89.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_5ba5fadb.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_712aa759.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_88824cec.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_8c8c3f6f.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_996c34b0.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_9d91458f.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_a2b63a22.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_ac8677f5.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_bc2ae96b.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_c860bc17.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_c89819a2.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_c9526362.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_dc8e1e6a.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE213302_exp_GSE21330_f55fa276.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   ├── stage8c_checkpoints.json
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_026a935a.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_036b3097.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_2cc5ce89.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_31f1a28d.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_42866156.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_4aad6d89.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_5ba5fadb.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_712aa759.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_88824cec.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_8c8c3f6f.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_996c34b0.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_9d91458f.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_a2b63a22.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_ac8677f5.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_bc2ae96b.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_c860bc17.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_c89819a2.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_c9526362.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_dc8e1e6a.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE213302_exp_GSE21330_f55fa276.csv.gz
+│   ├── GSE222509/
+│   │   ├── manifests/
+│   │   │   └── gse222509_tximport_run_manifest.json
+│   │   ├── raw/
+│   │   │   ├── GSE222509_counttable_justified.txt.gz
+│   │   │   ├── GSE222509_geo_brief.txt
+│   │   │   └── GSE222509_RAW.tar
+│   │   ├── stage7b_differential_expression/
+│   │   │   └── deseq2_results.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv.gz
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE222509_exp_GSE22250_aab426e1.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE222509_exp_GSE22250_aab426e1.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   ├── stage8c_checkpoints.json
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       └── chemical_gene_pathway_evidence.csv.gz
+│   ├── GSE232218/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE232218_gene_expected_count.txt.gz
+│   │   │   └── manifest.json
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv.gz
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_chir99021_10_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_200_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_400_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_chir99021_10_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_200_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_400_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_chir99021_10_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_200_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE232218_exp_GSE232218_01_cond_exp_GSE232218_01_valproic_acid_400_0uM_vs_cond_exp_GSE232218_01_control.csv.gz
+│   ├── GSE232669/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE232669_counttable_justified.txt.gz
+│   │   │   ├── GSE232669_D60_RNAseq_matrix.tsv.gz
+│   │   │   └── GSE232669_geo_brief.txt
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv.gz
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE232669_exp_GSE23266_6207c196.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE232669_exp_GSE23266_dbdbfc86.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE232669_exp_GSE23266_6207c196.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE232669_exp_GSE23266_dbdbfc86.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE232669_exp_GSE23266_6207c196.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE232669_exp_GSE23266_dbdbfc86.csv.gz
+│   ├── GSE234766/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE234766_counttable_justified.txt.gz
+│   │   │   ├── GSE234766_geo_brief.txt.gz
+│   │   │   └── GSE234766_Rudibaugh2022_counts_TPMs.xlsx
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE234766_exp_GSE23476_a45d894a.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE234766_exp_GSE23476_bf39c07b.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE234766_exp_GSE23476_a45d894a.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE234766_exp_GSE23476_bf39c07b.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE234766_exp_GSE23476_a45d894a.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE234766_exp_GSE23476_bf39c07b.csv.gz
+│   ├── GSE234767/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE234767_counttable_justified.txt.gz
+│   │   │   ├── GSE234767_geo_brief.txt.gz
+│   │   │   └── GSE234767_Rudibaugh2023_counts_TPMs.xlsx
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE234767_exp_GSE23476_66449005.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE234767_exp_GSE23476_a0dbe291.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE234767_exp_GSE23476_d2a48629.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE234767_exp_GSE23476_db2052f8.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE234767_exp_GSE23476_66449005.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE234767_exp_GSE23476_a0dbe291.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE234767_exp_GSE23476_d2a48629.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE234767_exp_GSE23476_db2052f8.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE234767_exp_GSE23476_66449005.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE234767_exp_GSE23476_a0dbe291.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE234767_exp_GSE23476_d2a48629.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE234767_exp_GSE23476_db2052f8.csv.gz
+│   ├── GSE241071/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── pseudobulk_counts.tsv.gz
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE241071_geo_brief.txt.gz
+│   │   │   ├── GSE241071_RAW.tar
+│   │   │   └── GSE241071_raw_umi.h5ad
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv
+│   │   ├── stage8c_pathway/
+│   │   │   ├── gsea_go_bp_contrast_GSE241071_exp_sc_pseud_87057261.csv.gz
+│   │   │   ├── gsea_go_bp_contrast_GSE241071_exp_sc_pseud_88f37460.csv.gz
+│   │   │   ├── gsea_go_bp_results.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE241071_exp_sc_pseud_87057261.csv.gz
+│   │   │   ├── gsea_kegg_contrast_GSE241071_exp_sc_pseud_88f37460.csv.gz
+│   │   │   ├── gsea_kegg_results.csv.gz
+│   │   │   └── statistically_eligible_universe.csv.gz
+│   │   └── stage8d_evidence/
+│   │       ├── chemical_gene_pathway_evidence.csv.gz
+│   │       ├── chemical_gene_pathway_evidence_contrast_GSE241071_exp_sc_pseud_87057261.csv.gz
+│   │       └── chemical_gene_pathway_evidence_contrast_GSE241071_exp_sc_pseud_88f37460.csv.gz
+│   ├── GSE252522/
+│   │   ├── manifests/
+│   │   │   ├── artifact_catalog.json
+│   │   │   ├── checksums.sha256
+│   │   │   ├── execution.log
+│   │   │   ├── pseudobulk_counts.tsv.gz
+│   │   │   ├── run_manifest.json
+│   │   │   └── stage_status.json
+│   │   ├── raw/
+│   │   │   ├── GSE252522_geo_brief.txt.gz
+│   │   │   ├── GSE252522_RAW.tar
+│   │   │   └── GSE252522_raw_umi.h5ad
+│   │   ├── stage6_qc_metadata/
+│   │   │   ├── canonical_metadata.json
+│   │   │   └── qc_report.json
+│   │   ├── stage7b_differential_expression/
+│   │   │   ├── deseq2_results.csv.gz
+│   │   │   └── excluded_genes_audit.csv.gz
+│   │   ├── stage8a_registry/
+│   │   │   ├── condition_gene_response_registry.csv.gz
+│   │   │   └── retained_non_entrez_genes.csv.gz
+│   │   ├── stage8c_pathway/

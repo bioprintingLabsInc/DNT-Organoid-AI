@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Diazinon",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Diazinon/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:02.406161+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3017,
+          "MolecularFormula": "C12H21N2O3PS",
+          "MolecularWeight": "304.35",
+          "SMILES": "CCOP(=S)(OCC)OC1=NC(=NC(=C1)C)C(C)C",
+          "ConnectivitySMILES": "CCOP(=S)(OCC)OC1=NC(=NC(=C1)C)C(C)C",
+          "InChI": "InChI=1S/C12H21N2O3PS/c1-6-15-18(19,16-7-2)17-11-8-10(5)13-12(14-11)9(3)4/h8-9H,6-7H2,1-5H3",
+          "InChIKey": "FHIVAFMUCKRCQO-UHFFFAOYSA-N",
+          "XLogP": 3.8,
+          "TPSA": 85.6,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 6,
+          "RotatableBondCount": 7,
+          "HeavyAtomCount": 19,
+          "Title": "Diazinon"
+        }
+      ]
+    }
+  }
+}

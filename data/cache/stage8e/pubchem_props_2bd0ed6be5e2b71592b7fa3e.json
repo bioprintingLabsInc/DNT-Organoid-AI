@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Imidaclothiz",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Imidaclothiz/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:13.317912+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 184601,
+          "MolecularFormula": "C7H8ClN5O2S",
+          "MolecularWeight": "261.69",
+          "SMILES": "C1CN(C(=N1)N[N+](=O)[O-])CC2=CN=C(S2)Cl",
+          "ConnectivitySMILES": "C1CN(C(=N1)N[N+](=O)[O-])CC2=CN=C(S2)Cl",
+          "InChI": "InChI=1S/C7H8ClN5O2S/c8-6-10-3-5(16-6)4-12-2-1-9-7(12)11-13(14)15/h3H,1-2,4H2,(H,9,11)",
+          "InChIKey": "OWRSHPAYDYCHSJ-UHFFFAOYSA-N",
+          "XLogP": 0.9,
+          "TPSA": 115,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 5,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 16,
+          "Title": "Imidaclothiz"
+        }
+      ]
+    }
+  }
+}

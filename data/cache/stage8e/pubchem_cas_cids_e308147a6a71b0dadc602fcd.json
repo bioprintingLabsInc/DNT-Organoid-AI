@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "99-66-1",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/99-66-1/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:32.850133+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        3121
+      ]
+    }
+  }
+}

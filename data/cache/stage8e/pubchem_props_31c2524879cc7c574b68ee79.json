@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Dexamethasone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Dexamethasone/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:59.179194+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5743,
+          "MolecularFormula": "C22H29FO5",
+          "MolecularWeight": "392.5",
+          "SMILES": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+          "ConnectivitySMILES": "CC1CC2C3CCC4=CC(=O)C=CC4(C3(C(CC2(C1(C(=O)CO)O)C)O)F)C",
+          "InChI": "InChI=1S/C22H29FO5/c1-12-8-16-15-5-4-13-9-14(25)6-7-19(13,2)21(15,23)17(26)10-20(16,3)22(12,28)18(27)11-24/h6-7,9,12,15-17,24,26,28H,4-5,8,10-11H2,1-3H3/t12-,15+,16+,17+,19+,20+,21+,22+/m1/s1",
+          "InChIKey": "UREBDLICKHMUKA-CXSFZGCWSA-N",
+          "XLogP": 1.9,
+          "TPSA": 94.8,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 6,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 28,
+          "Title": "Dexamethasone"
+        }
+      ]
+    }
+  }
+}

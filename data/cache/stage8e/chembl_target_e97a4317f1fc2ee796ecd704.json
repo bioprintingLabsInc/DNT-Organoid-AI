@@ -1,0 +1,18 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL2311221",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2311221.json",
+  "retrieved_at_utc": "2026-12-14T02:10:35.905309+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "DNA",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL2311221",
+    "target_components": [],
+    "target_type": "NUCLEIC-ACID",
+    "tax_id": 9606
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "2-Imidazolidinethione",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2-Imidazolidinethione/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:23.982814+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 2723650,
+          "MolecularFormula": "C3H6N2S",
+          "MolecularWeight": "102.16",
+          "SMILES": "C1CNC(=S)N1",
+          "ConnectivitySMILES": "C1CNC(=S)N1",
+          "InChI": "InChI=1S/C3H6N2S/c6-3-4-1-2-5-3/h1-2H2,(H2,4,5,6)",
+          "InChIKey": "PDQAZBWRQCGBEV-UHFFFAOYSA-N",
+          "XLogP": -0.7,
+          "TPSA": 56.2,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 1,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 6,
+          "Title": "Ethylenethiourea"
+        }
+      ]
+    }
+  }
+}

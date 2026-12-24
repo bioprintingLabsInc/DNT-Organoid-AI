@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Carbamazepine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Carbamazepine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:17.912733+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 2554,
+          "MolecularFormula": "C15H12N2O",
+          "MolecularWeight": "236.27",
+          "SMILES": "C1=CC=C2C(=C1)C=CC3=CC=CC=C3N2C(=O)N",
+          "ConnectivitySMILES": "C1=CC=C2C(=C1)C=CC3=CC=CC=C3N2C(=O)N",
+          "InChI": "InChI=1S/C15H12N2O/c16-15(18)17-13-7-3-1-5-11(13)9-10-12-6-2-4-8-14(12)17/h1-10H,(H2,16,18)",
+          "InChIKey": "FFGPTBGBLSHEPO-UHFFFAOYSA-N",
+          "XLogP": 2.5,
+          "TPSA": 46.3,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 1,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 18,
+          "Title": "Carbamazepine"
+        }
+      ]
+    }
+  }
+}

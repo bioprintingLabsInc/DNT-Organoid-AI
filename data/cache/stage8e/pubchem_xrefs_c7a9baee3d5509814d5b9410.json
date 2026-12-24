@@ -1,0 +1,28 @@
+{
+  "source": "pubchem_xrefs",
+  "key": "76329516",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/76329516/xrefs/RegistryID/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:48.223962+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 76329516,
+          "RegistryID": [
+            "117768",
+            "190014681382",
+            "C583366",
+            "CHEMBL2227750",
+            "CQ_1203791-41-6",
+            "DTXSID901044624",
+            "J3.421.031D",
+            "RCLS3C11815",
+            "SCHEMBL31485722"
+          ]
+        }
+      ]
+    }
+  }
+}

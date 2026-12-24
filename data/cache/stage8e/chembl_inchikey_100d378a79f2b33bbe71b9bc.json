@@ -1,0 +1,132 @@
+{
+  "source": "chembl_inchikey",
+  "key": "HVFLCNVBZFFHBT-ZKDACBOMSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/HVFLCNVBZFFHBT-ZKDACBOMSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:12:28.256607+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "J01DE01"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 1,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": 1996,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL186",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL186",
+      "molecule_chembl_id": "CHEMBL186",
+      "parent_chembl_id": "CHEMBL186"
+    },
+    "molecule_properties": {
+      "alogp": "-1.28",
+      "aromatic_rings": 1,
+      "full_molformula": "C19H24N6O5S2",
+      "full_mwt": "480.57",
+      "hba": 10,
+      "hbd": 2,
+      "heavy_atoms": 32,
+      "mw_freebase": "480.57",
+      "np_likeness_score": "-0.11",
+      "num_ro5_violations": 0,
+      "psa": "150.04",
+      "qed_weighted": "0.21",
+      "ro3_pass": "N",
+      "rtb": 7
+    },
+    "molecule_structures": {
+      "canonical_smiles": "CO/N=C(\\C(=O)N[C@@H]1C(=O)N2C(C(=O)[O-])=C(C[N+]3(C)CCCC3)CS[C@H]12)c1csc(N)n1",
+      "molfile": "\n     RDKit          2D\n\n 33 36  0  0  1  0  0  0  0  0999 V2000\n    0.2917    1.3083    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5083    1.3083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5083    0.5083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2917    0.5083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9792    1.7083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6750    1.3083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.1833   -1.1792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.4208   -1.3792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.8500   -1.6167    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0625   -0.0542    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8625   -0.8125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9792    0.1083    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4708   -1.1125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0542    1.3083    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9792    2.5000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3958   -0.4125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1875   -0.3667    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3667    1.7083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6750    0.5083    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2208   -2.1500    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0625    1.8708    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1000   -1.0167    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2875    2.9000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6667    2.9000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2458   -1.3167    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.4458   -2.3542    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7542    2.0458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7542    1.6958    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2250    0.5208    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2458   -3.1125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.3417    1.1583    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0042    0.4333    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2917   -0.2917    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  1  0\n  3  4  1  0\n  4  1  1  0\n  5  1  1  0\n  6  5  2  0\n  7  8  1  0\n  8 11  1  0\n  9  7  1  0\n  3 10  1  6\n 11 10  1  0\n 12  4  1  0\n 13  9  2  0\n 14 18  1  0\n 15  5  1  0\n 16  7  2  0\n 17 16  1  0\n 18  6  1  0\n 19  6  1  0\n 20  8  2  0\n 21  2  2  0\n 22 11  2  0\n 23 15  1  0\n 24 15  2  0\n 25 13  1  0\n 26 20  1  0\n 27 14  1  0\n 28 14  1  0\n 29 14  1  0\n 30 26  1  0\n 31 28  1  0\n 32 29  1  0\n  4 33  1  1\n  2  3  1  0\n 12 19  1  0\n 32 31  1  0\n 17 13  1  0\nM  CHG  2  14   1  23  -1\nM  END\n> <chembl_id>\nCHEMBL186\n\n> <chembl_pref_name>\nCEFEPIME",
+      "standard_inchi": "InChI=1S/C19H24N6O5S2/c1-25(5-3-4-6-25)7-10-8-31-17-13(16(27)24(17)14(10)18(28)29)22-15(26)12(23-30-2)11-9-32-19(20)21-11/h9,13,17H,3-8H2,1-2H3,(H3-,20,21,22,26,28,29)/b23-12-/t13-,17-/m1/s1",
+      "standard_inchi_key": "HVFLCNVBZFFHBT-ZKDACBOMSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "BMY-28142",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "BMY-28142"
+      },
+      {
+        "molecule_synonym": "Cefepima",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "CEFEPIMA"
+      },
+      {
+        "molecule_synonym": "Cefepime",
+        "syn_type": "ATC",
+        "synonyms": "CEFEPIME"
+      },
+      {
+        "molecule_synonym": "Cefepime",
+        "syn_type": "BAN",
+        "synonyms": "CEFEPIME"
+      },
+      {
+        "molecule_synonym": "Cefepime",
+        "syn_type": "BNF",
+        "synonyms": "CEFEPIME"
+      },
+      {
+        "molecule_synonym": "Cefepime",
+        "syn_type": "INN",
+        "synonyms": "CEFEPIME"
+      },
+      {
+        "molecule_synonym": "Cefepime",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "CEFEPIME"
+      },
+      {
+        "molecule_synonym": "Cefepime",
+        "syn_type": "OTHER",
+        "synonyms": "CEFEPIME"
+      },
+      {
+        "molecule_synonym": "Cefepime",
+        "syn_type": "USAN",
+        "synonyms": "CEFEPIME"
+      },
+      {
+        "molecule_synonym": "J01DE01",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "J01DE01"
+      },
+      {
+        "molecule_synonym": "Renapime",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "RENAPIME"
+      },
+      {
+        "molecule_synonym": "VNRX-5022",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "VNRX-5022"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "CEFEPIME",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": "cef-",
+    "usan_stem_definition": "cephalosporins",
+    "usan_substem": "cef-",
+    "usan_year": 1987,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "2,3,7,8-Tetrachlorodibenzo-p-dioxin",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2%2C3%2C7%2C8-Tetrachlorodibenzo-p-dioxin/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:08.703410+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 15625,
+          "MolecularFormula": "C12H4Cl4O2",
+          "MolecularWeight": "322.0",
+          "SMILES": "C1=C2C(=CC(=C1Cl)Cl)OC3=CC(=C(C=C3O2)Cl)Cl",
+          "ConnectivitySMILES": "C1=C2C(=CC(=C1Cl)Cl)OC3=CC(=C(C=C3O2)Cl)Cl",
+          "InChI": "InChI=1S/C12H4Cl4O2/c13-5-1-9-10(2-6(5)14)18-12-4-8(16)7(15)3-11(12)17-9/h1-4H",
+          "InChIKey": "HGUFODBRKLSHSI-UHFFFAOYSA-N",
+          "XLogP": 6.4,
+          "TPSA": 18.5,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 18,
+          "Title": "2,3,7,8-Tetrachlorodibenzo-P-Dioxin"
+        }
+      ]
+    }
+  }
+}

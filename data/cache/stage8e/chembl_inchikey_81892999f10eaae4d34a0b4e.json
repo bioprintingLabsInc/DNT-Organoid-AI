@@ -1,0 +1,275 @@
+{
+  "source": "chembl_inchikey",
+  "key": "CIWBSHSKHKDKBQ-JLAZNSOCSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CIWBSHSKHKDKBQ-JLAZNSOCSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:14:31.754633+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "G01AD03",
+      "A11GA01",
+      "S01XA15"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 1,
+    "cross_references": [
+      {
+        "xref_id": "ascorbic%20acid",
+        "xref_name": "ascorbic acid",
+        "xref_src": "DailyMed"
+      }
+    ],
+    "dosed_ingredient": true,
+    "first_approval": 1985,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL196",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL196",
+      "molecule_chembl_id": "CHEMBL196",
+      "parent_chembl_id": "CHEMBL196"
+    },
+    "molecule_properties": {
+      "alogp": "-1.41",
+      "aromatic_rings": 0,
+      "full_molformula": "C6H8O6",
+      "full_mwt": "176.12",
+      "hba": 6,
+      "hbd": 4,
+      "heavy_atoms": 12,
+      "mw_freebase": "176.12",
+      "np_likeness_score": "2.26",
+      "num_ro5_violations": 0,
+      "psa": "107.22",
+      "qed_weighted": "0.39",
+      "ro3_pass": "N",
+      "rtb": 2
+    },
+    "molecule_structures": {
+      "canonical_smiles": "O=C1O[C@H]([C@@H](O)CO)C(O)=C1O",
+      "molfile": "\n     RDKit          2D\n\n 13 13  0  0  0  0  0  0  0  0999 V2000\n   -2.5458   -9.4750    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.3708   -9.4750    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2875   -8.6917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6208   -8.6917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9583   -8.2042    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.3583   -8.3125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5000   -8.4375    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0583  -10.1417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8500  -10.1417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.0500   -8.7542    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6958   -7.0417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.3958   -7.4875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2083   -9.2667    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  2  0\n  3  1  1  0\n  4  2  1  0\n  5  3  1  0\n  6  4  1  0\n  7  3  2  0\n  8  1  1  0\n  9  2  1  0\n  6 10  1  1\n 11 12  1  0\n 12  6  1  0\n  4 13  1  6\n  5  4  1  0\nM  END\n> <chembl_id>\nCHEMBL196\n\n> <chembl_pref_name>\nASCORBIC ACID",
+      "standard_inchi": "InChI=1S/C6H8O6/c7-1-2(8)5-3(9)4(10)6(11)12-5/h2,5,7-10H,1H2/t2-,5+/m0/s1",
+      "standard_inchi_key": "CIWBSHSKHKDKBQ-JLAZNSOCSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "3-keto-l-gulofuranolactone",
+        "syn_type": "OTHER",
+        "synonyms": "3-KETO-L-GULOFURANOLACTONE"
+      },
+      {
+        "molecule_synonym": "Acide ascorbique",
+        "syn_type": "INN_FRENCH",
+        "synonyms": "ACIDE ASCORBIQUE"
+      },
+      {
+        "molecule_synonym": "Acido ascorbico",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "ACIDO ASCORBICO"
+      },
+      {
+        "molecule_synonym": "Acidum ascorbicum",
+        "syn_type": "OTHER",
+        "synonyms": "ACIDUM ASCORBICUM"
+      },
+      {
+        "molecule_synonym": "Ascoltin",
+        "syn_type": "OTHER",
+        "synonyms": "ASCOLTIN"
+      },
+      {
+        "molecule_synonym": "Ascor",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ASCOR"
+      },
+      {
+        "molecule_synonym": "Ascorbate",
+        "syn_type": "OTHER",
+        "synonyms": "ASCORBATE"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid",
+        "syn_type": "ATC",
+        "synonyms": "ASCORBIC ACID"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid",
+        "syn_type": "BNF",
+        "synonyms": "ASCORBIC ACID"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid",
+        "syn_type": "FDA",
+        "synonyms": "ASCORBIC ACID"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid",
+        "syn_type": "INN",
+        "synonyms": "ASCORBIC ACID"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "ASCORBIC ACID"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid",
+        "syn_type": "OTHER",
+        "synonyms": "ASCORBIC ACID"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid component of moviprep",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ASCORBIC ACID COMPONENT OF MOVIPREP"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid component of plenvu",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ASCORBIC ACID COMPONENT OF PLENVU"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid component of vitaped",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ASCORBIC ACID COMPONENT OF VITAPED"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid, l-",
+        "syn_type": "OTHER",
+        "synonyms": "ASCORBIC ACID, L-"
+      },
+      {
+        "molecule_synonym": "Ascorbic acid (vit c)",
+        "syn_type": "ATC",
+        "synonyms": "ASCORBIC ACID (VIT C)"
+      },
+      {
+        "molecule_synonym": "Ascorbicap",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ASCORBICAP"
+      },
+      {
+        "molecule_synonym": "Ascorbicum acidum",
+        "syn_type": "OTHER",
+        "synonyms": "ASCORBICUM ACIDUM"
+      },
+      {
+        "molecule_synonym": "Ascur",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "ASCUR"
+      },
+      {
+        "molecule_synonym": "Bassett's",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "BASSETT'S"
+      },
+      {
+        "molecule_synonym": "E-300",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "E-300"
+      },
+      {
+        "molecule_synonym": "E300",
+        "syn_type": "E_NUMBER",
+        "synonyms": "E300"
+      },
+      {
+        "molecule_synonym": "FEMA NO. 2109",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "FEMA NO. 2109"
+      },
+      {
+        "molecule_synonym": "Haliborange",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "HALIBORANGE"
+      },
+      {
+        "molecule_synonym": "INS-300",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "INS-300"
+      },
+      {
+        "molecule_synonym": "INS NO.300",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "INS NO.300"
+      },
+      {
+        "molecule_synonym": "L-ascorbate",
+        "syn_type": "OTHER",
+        "synonyms": "L-ASCORBATE"
+      },
+      {
+        "molecule_synonym": "L-ascorbic acid",
+        "syn_type": "OTHER",
+        "synonyms": "L-ASCORBIC ACID"
+      },
+      {
+        "molecule_synonym": "NSC-218455",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-218455"
+      },
+      {
+        "molecule_synonym": "NSC-33832",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-33832"
+      },
+      {
+        "molecule_synonym": "Redoxon",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "REDOXON"
+      },
+      {
+        "molecule_synonym": "Redoxon c",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "REDOXON C"
+      },
+      {
+        "molecule_synonym": "Redoxon chew-c",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "REDOXON CHEW-C"
+      },
+      {
+        "molecule_synonym": "Redoxon slow release",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "REDOXON SLOW RELEASE"
+      },
+      {
+        "molecule_synonym": "Top c",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "TOP C"
+      },
+      {
+        "molecule_synonym": "Vital life",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "VITAL LIFE"
+      },
+      {
+        "molecule_synonym": "Vitamin c (as ascorbic acid)",
+        "syn_type": "OTHER",
+        "synonyms": "VITAMIN C (AS ASCORBIC ACID)"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": true,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "ASCORBIC ACID",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": false,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

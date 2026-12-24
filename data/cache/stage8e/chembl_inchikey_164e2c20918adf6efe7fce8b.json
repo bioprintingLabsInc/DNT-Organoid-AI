@@ -1,0 +1,10 @@
+{
+  "source": "chembl_inchikey",
+  "key": "DODQJNMQWMSYGS-QPLCGJKRSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/DODQJNMQWMSYGS-QPLCGJKRSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:10:30.076294+00:00",
+  "status_code": 404,
+  "ok": false,
+  "payload": null,
+  "error": "http_404"
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Oleic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Oleic%20acid/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:22.437833+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 445639,
+          "MolecularFormula": "C18H34O2",
+          "MolecularWeight": "282.5",
+          "SMILES": "CCCCCCCC/C=C\\CCCCCCCC(=O)O",
+          "ConnectivitySMILES": "CCCCCCCCC=CCCCCCCCC(=O)O",
+          "InChI": "InChI=1S/C18H34O2/c1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18(19)20/h9-10H,2-8,11-17H2,1H3,(H,19,20)/b10-9-",
+          "InChIKey": "ZQPPMHVWECSIRJ-KTKRTIGZSA-N",
+          "XLogP": 6.5,
+          "TPSA": 37.3,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 15,
+          "HeavyAtomCount": 20,
+          "Title": "Oleic Acid"
+        }
+      ]
+    }
+  }
+}

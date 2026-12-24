@@ -1,0 +1,26 @@
+{
+  "source": "pubchem_syns",
+  "key": "76329516",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/76329516/synonyms/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:48.976451+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "InformationList": {
+      "Information": [
+        {
+          "CID": 76329516,
+          "Synonym": [
+            "Cycloxaprid",
+            "DTXSID901044624",
+            "1203791-41-6",
+            "RefChem:919456",
+            "DTXCID601526693",
+            "CHEMBL2227750",
+            "SCHEMBL31485722"
+          ]
+        }
+      ]
+    }
+  }
+}

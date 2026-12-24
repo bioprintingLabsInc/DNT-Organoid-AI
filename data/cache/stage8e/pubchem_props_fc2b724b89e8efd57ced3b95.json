@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Benzene",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Benzene/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:11:46.370542+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 241,
+          "MolecularFormula": "C6H6",
+          "MolecularWeight": "78.11",
+          "SMILES": "C1=CC=CC=C1",
+          "ConnectivitySMILES": "C1=CC=CC=C1",
+          "InChI": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H",
+          "InChIKey": "UHOVQNZJYSORNB-UHFFFAOYSA-N",
+          "XLogP": 2.1,
+          "TPSA": 0,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 0,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 6,
+          "Title": "Benzene"
+        }
+      ]
+    }
+  }
+}

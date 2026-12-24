@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "2-Butoxypropanoic acid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/2-Butoxypropanoic%20acid/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:06.250319+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 13668407,
+          "MolecularFormula": "C7H14O3",
+          "MolecularWeight": "146.18",
+          "SMILES": "CCCCOC(C)C(=O)O",
+          "ConnectivitySMILES": "CCCCOC(C)C(=O)O",
+          "InChI": "InChI=1S/C7H14O3/c1-3-4-5-10-6(2)7(8)9/h6H,3-5H2,1-2H3,(H,8,9)",
+          "InChIKey": "LXSVWFRZICUOLU-UHFFFAOYSA-N",
+          "XLogP": 1.3,
+          "TPSA": 46.5,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 10,
+          "Title": "2-Butoxypropanoic acid"
+        }
+      ]
+    }
+  }
+}

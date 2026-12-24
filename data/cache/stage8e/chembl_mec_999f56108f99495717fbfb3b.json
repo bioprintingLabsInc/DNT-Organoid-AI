@@ -1,0 +1,18 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL8659",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL8659",
+  "retrieved_at_utc": "2026-12-14T02:15:25.105546+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 0
+    }
+  }
+}

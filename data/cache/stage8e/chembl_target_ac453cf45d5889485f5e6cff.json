@@ -1,0 +1,806 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL5971",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL5971.json",
+  "retrieved_at_utc": "2026-12-14T02:13:50.891796+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [],
+    "organism": "Homo sapiens",
+    "pref_name": "Protein smoothened",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL5971",
+    "target_components": [
+      {
+        "accession": "Q99835",
+        "component_description": "Protein smoothened",
+        "component_id": 4478,
+        "component_type": "PROTEIN",
+        "relationship": "SINGLE PROTEIN",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "Protein Gx",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Protein smoothened",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "SMO",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "SMOH",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "Q99835",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q99835",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005770",
+            "xref_name": "late endosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005783",
+            "xref_name": "endoplasmic reticulum",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005794",
+            "xref_name": "Golgi apparatus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005886",
+            "xref_name": "plasma membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005901",
+            "xref_name": "caveola",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005929",
+            "xref_name": "cilium",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030425",
+            "xref_name": "dendrite",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0030666",
+            "xref_name": "endocytic vesicle membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0042995",
+            "xref_name": "cell projection",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0060170",
+            "xref_name": "ciliary membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0070062",
+            "xref_name": "extracellular exosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0097542",
+            "xref_name": "ciliary tip",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0097731",
+            "xref_name": "9+0 non-motile cilium",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0120025",
+            "xref_name": "plasma membrane bounded cell projection",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0004862",
+            "xref_name": "cAMP-dependent protein kinase inhibitor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004888",
+            "xref_name": "transmembrane signaling receptor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0004930",
+            "xref_name": "G protein-coupled receptor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005113",
+            "xref_name": "patched binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008142",
+            "xref_name": "oxysterol binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0034236",
+            "xref_name": "protein kinase A catalytic subunit binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000122",
+            "xref_name": "negative regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001503",
+            "xref_name": "ossification",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001570",
+            "xref_name": "vasculogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001649",
+            "xref_name": "osteoblast differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001701",
+            "xref_name": "in utero embryonic development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001708",
+            "xref_name": "cell fate specification",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001755",
+            "xref_name": "neural crest cell migration",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001933",
+            "xref_name": "negative regulation of protein phosphorylation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001942",
+            "xref_name": "hair follicle development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001947",
+            "xref_name": "heart looping",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0002052",
+            "xref_name": "positive regulation of neuroblast proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0002053",
+            "xref_name": "positive regulation of mesenchymal cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003007",
+            "xref_name": "heart morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003140",
+            "xref_name": "determination of left/right asymmetry in lateral mesoderm",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003323",
+            "xref_name": "type B pancreatic cell development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006915",
+            "xref_name": "apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007166",
+            "xref_name": "cell surface receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007186",
+            "xref_name": "G protein-coupled receptor signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007224",
+            "xref_name": "smoothened signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007368",
+            "xref_name": "determination of left/right symmetry",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007371",
+            "xref_name": "ventral midline determination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007389",
+            "xref_name": "pattern specification process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007405",
+            "xref_name": "neuroblast proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007417",
+            "xref_name": "central nervous system development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007494",
+            "xref_name": "midgut development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008283",
+            "xref_name": "cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008284",
+            "xref_name": "positive regulation of cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009888",
+            "xref_name": "tissue development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009952",
+            "xref_name": "anterior/posterior pattern specification",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0009953",
+            "xref_name": "dorsal/ventral pattern formation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010628",
+            "xref_name": "positive regulation of gene expression",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010629",
+            "xref_name": "negative regulation of gene expression",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021513",
+            "xref_name": "spinal cord dorsal/ventral patterning",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021542",
+            "xref_name": "dentate gyrus development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021696",
+            "xref_name": "cerebellar cortex morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021794",
+            "xref_name": "thalamus development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021904",
+            "xref_name": "dorsal/ventral neural tube patterning",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021953",
+            "xref_name": "central nervous system neuron differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0021987",
+            "xref_name": "cerebral cortex development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030335",
+            "xref_name": "positive regulation of cell migration",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030855",
+            "xref_name": "epithelial cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030857",
+            "xref_name": "negative regulation of epithelial cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031069",
+            "xref_name": "hair follicle morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034504",
+            "xref_name": "protein localization to nucleus",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035264",
+            "xref_name": "multicellular organism growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0040018",
+            "xref_name": "positive regulation of multicellular organism growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042307",
+            "xref_name": "positive regulation of protein import into nucleus",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042475",
+            "xref_name": "odontogenesis of dentin-containing tooth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043066",
+            "xref_name": "negative regulation of apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045880",
+            "xref_name": "positive regulation of smoothened signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045892",
+            "xref_name": "negative regulation of DNA-templated transcription",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045893",
+            "xref_name": "positive regulation of DNA-templated transcription",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045944",
+            "xref_name": "positive regulation of transcription by RNA polymerase II",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0046622",
+            "xref_name": "positive regulation of organ growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048143",
+            "xref_name": "astrocyte activation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048468",
+            "xref_name": "cell development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048565",
+            "xref_name": "digestive tract development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048568",
+            "xref_name": "embryonic organ development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048589",
+            "xref_name": "developmental growth",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048741",
+            "xref_name": "skeletal muscle fiber development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048745",
+            "xref_name": "smooth muscle tissue development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048853",
+            "xref_name": "forebrain morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048873",
+            "xref_name": "homeostasis of number of cells within a tissue",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0050673",
+            "xref_name": "epithelial cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0050679",
+            "xref_name": "positive regulation of epithelial cell proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0050821",
+            "xref_name": "protein stabilization",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051451",
+            "xref_name": "myoblast migration",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051799",
+            "xref_name": "negative regulation of hair follicle development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060413",
+            "xref_name": "atrial septum morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060644",
+            "xref_name": "mammary gland epithelial cell differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0060684",
+            "xref_name": "epithelial-mesenchymal cell signaling",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061053",
+            "xref_name": "somite development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0061113",
+            "xref_name": "pancreas morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070986",
+            "xref_name": "left/right axis specification",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071397",
+            "xref_name": "cellular response to cholesterol",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071542",
+            "xref_name": "dopaminergic neuron differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0072285",
+            "xref_name": "mesenchymal to epithelial transition involved in metanephric renal vesicle formation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0090190",
+            "xref_name": "positive regulation of branching involved in ureteric bud morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1904672",
+            "xref_name": "regulation of somatic stem cell population maintenance",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000826",
+            "xref_name": "regulation of heart morphogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "HGNC:11119",
+            "xref_name": "SMO",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "Q99835",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "IPR000539",
+            "xref_name": "Frizzled/Smoothened_7TM",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR015526",
+            "xref_name": "Frizzled/SFRP",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR017981",
+            "xref_name": "GPCR_2-like_7TM",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR020067",
+            "xref_name": "Frizzled_dom",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR035683",
+            "xref_name": "SMO_7TM",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036790",
+            "xref_name": "Frizzled_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR041771",
+            "xref_name": "SMO_CRD",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR11309",
+            "xref_name": "FRIZZLED",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR11309:SF35",
+            "xref_name": "PROTEIN SMOOTHENED",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "4JKV",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4N4W",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4O9R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4QIM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4QIN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5L7D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5L7I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5V56",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5V57",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6OT0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6XBJ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6XBK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6XBL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6XBM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ZI0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4JKV",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4N4W",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4O9R",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4QIM",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4QIN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5L7D",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5L7I",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5V56",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5V57",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7ZI0",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "PF01392",
+            "xref_name": "Fz",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF01534",
+            "xref_name": "Frizzled",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PA35968",
+            "xref_name": "smoothened, frizzled class receptor",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "Q99835",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "R-HSA-373080",
+            "xref_name": "Class B/2 (Secretin family receptors)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5610787",
+            "xref_name": "Hedgehog 'off' state",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5620922",
+            "xref_name": "BBSome-mediated cargo-targeting to cilium",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5632684",
+            "xref_name": "Hedgehog 'on' state",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5635838",
+            "xref_name": "Activation of SMO",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "A4D1K5",
+            "xref_name": "Protein smoothened",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q99835",
+            "xref_name": "Protein smoothened",
+            "xref_src_db": "UniProt"
+          }
+        ]
+      }
+    ],
+    "target_type": "SINGLE PROTEIN",
+    "tax_id": 9606
+  }
+}

@@ -1,0 +1,3877 @@
+{
+  "source": "chembl_target",
+  "key": "CHEMBL3833061",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3833061.json",
+  "retrieved_at_utc": "2026-12-14T02:16:29.305923+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "cross_references": [
+      {
+        "xref_id": "CPX-2759",
+        "xref_name": "CRL4-CRBN E3 ubiquitin ligase complex, CUL4A variant",
+        "xref_src": "ComplexPortal"
+      }
+    ],
+    "organism": "Homo sapiens",
+    "pref_name": "CRL4(CRBN) E3 ubiquitin ligase",
+    "species_group_flag": false,
+    "target_chembl_id": "CHEMBL3833061",
+    "target_components": [
+      {
+        "accession": "Q96SW2",
+        "component_description": "Protein cereblon",
+        "component_id": 16927,
+        "component_type": "PROTEIN",
+        "relationship": "PROTEIN SUBUNIT",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "CRBN",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Protein cereblon",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "8RQ1",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8TZX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5HXB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9GAO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7BQV",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8OJH",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8OIZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9DOM",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7BQU",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8G66",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7U8F",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8U16",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BNB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8U17",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8DEY",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8U15",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5FQD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9CUO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9ODS",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9ODR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9FJX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4TZ4",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7LPS",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9DJX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5V3O",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6UML",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4M91",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6XK9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BN7",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BN9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BN8",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BOY",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9DJT",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6H0G",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8RQA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6H0F",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8RQC",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8RQ9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8RQ8",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0044325",
+            "xref_name": "transmembrane transporter binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0030177",
+            "xref_name": "positive regulation of Wnt signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031333",
+            "xref_name": "negative regulation of protein-containing complex assembly",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031334",
+            "xref_name": "positive regulation of protein-containing complex assembly",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034766",
+            "xref_name": "negative regulation of monoatomic ion transmembrane transport",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035641",
+            "xref_name": "locomotory exploration behavior",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043161",
+            "xref_name": "proteasome-mediated ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0016020",
+            "xref_name": "membrane",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0048471",
+            "xref_name": "perinuclear region of cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031464",
+            "xref_name": "Cul4A-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA134926851",
+            "xref_name": "cereblon",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "B2R6H4",
+            "xref_name": "Protein cereblon",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "C9IZA9",
+            "xref_name": "Protein cereblon",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "C9JAH6",
+            "xref_name": "Protein cereblon",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6AI62",
+            "xref_name": "Protein cereblon",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6NVZ0",
+            "xref_name": "Protein cereblon",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UHW4",
+            "xref_name": "Protein cereblon",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q96SW2",
+            "xref_name": "Protein cereblon",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "4M91",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4TZ4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5FQD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5HXB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5V3O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BN7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BN8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BN9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BNB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BOY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6H0F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6H0G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6UML",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6XK9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7BQU",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7BQV",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7LPS",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7U8F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8CVP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7U",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7W",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7X",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7Y",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7Z",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D80",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D81",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8DEY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8G66",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OIZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OJH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RQ1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RQ8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RQ9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RQA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RQC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TNP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TNQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TNR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TZX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8U15",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8U16",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8U17",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8UH6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9CUO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9D0W",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9D0X",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DJT",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DJX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DOM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DQD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9FJX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9GAO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9ODR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9ODS",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q96SW2",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q96SW2",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:30185",
+            "xref_name": "CRBN",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-9679191",
+            "xref_name": "Potential therapeutics for SARS",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q96SW2",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q96SW2",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR034750",
+            "xref_name": "CULT",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR003111",
+            "xref_name": "Lon_prtase_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR046336",
+            "xref_name": "Lon_prtase_N_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR015947",
+            "xref_name": "PUA-like_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR004910",
+            "xref_name": "Yippee/Mis18/Cereblon",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR14255",
+            "xref_name": "CEREBLON",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PTHR14255:SF4",
+            "xref_name": "PROTEIN CEREBLON",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF02190",
+            "xref_name": "LON_substr_bdg",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF03226",
+            "xref_name": "Yippee-Mis18",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q16531",
+        "component_description": "DNA damage-binding protein 1",
+        "component_id": 17086,
+        "component_type": "PROTEIN",
+        "relationship": "PROTEIN SUBUNIT",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "Damage-specific DNA-binding protein 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DDB1",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "DDBa",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DDB p127 subunit",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA damage-binding protein 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "DNA damage-binding protein a",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "HBV X-associated protein 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "UV-damaged DNA-binding factor",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "UV-damaged DNA-binding protein 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "UV-DDB 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "XAP-1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "XAP1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "Xeroderma pigmentosum group E-complementing protein",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "XPCe",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "XPE-BF",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "XPE-binding factor",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "8BUE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUF",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUC",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUI",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUJ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUG",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUH",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUA",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4E5Z",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2B5L",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU5",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU6",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU3",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU4",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8G66",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU7",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8U16",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I8C",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8U17",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I8E",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8U15",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU1",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3E0C",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BU2",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2B5N",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2B5M",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9FJX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6Q0R",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9BBI",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUS",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUT",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9BBG",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9BBH",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9BBE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUM",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUK",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUL",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUQ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUO",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8BUP",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8TZX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4A0A",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4A0B",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4A08",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4A09",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6Q0V",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6FCV",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6Q0W",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9EJQ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BN7",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6ZUE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BN9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BN8",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4A0K",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6H0G",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4A0L",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6H0F",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4A11",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9FMR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6UD7",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8OJH",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8OIZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7U8F",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BNB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6PAI",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5FQD",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4TZ4",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7LPS",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9DJX",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6UML",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6XK9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6DSZ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6BOY",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "9DJT",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6UE5",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4CI2",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4CI3",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5HXB",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4CI1",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6TD3",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5JK7",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "8DEY",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "6ZX9",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3EI1",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3EI2",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3EI3",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5V3O",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3EI4",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4E54",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I89",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I7K",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I7L",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2HYE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I7N",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I7O",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I7P",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "7UKN",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3I7H",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0010498",
+            "xref_name": "proteasomal protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0003684",
+            "xref_name": "damaged DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003676",
+            "xref_name": "nucleic acid binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0003677",
+            "xref_name": "DNA binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0030674",
+            "xref_name": "protein-macromolecule adaptor activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0071987",
+            "xref_name": "WD40-repeat domain binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0097602",
+            "xref_name": "cullin family protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0160072",
+            "xref_name": "ubiquitin ligase complex scaffold activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006289",
+            "xref_name": "nucleotide-excision repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006511",
+            "xref_name": "ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006915",
+            "xref_name": "apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006974",
+            "xref_name": "DNA damage response",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007056",
+            "xref_name": "spindle assembly involved in female meiosis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0016055",
+            "xref_name": "Wnt signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0019076",
+            "xref_name": "viral release from host cell",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034644",
+            "xref_name": "cellular response to UV",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035234",
+            "xref_name": "ectopic germ cell programmed cell death",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042752",
+            "xref_name": "regulation of circadian rhythm",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043066",
+            "xref_name": "negative regulation of apoptotic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043161",
+            "xref_name": "proteasome-mediated ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045070",
+            "xref_name": "positive regulation of viral genome replication",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045722",
+            "xref_name": "positive regulation of gluconeogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045732",
+            "xref_name": "positive regulation of protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0046726",
+            "xref_name": "positive regulation by virus of viral protein levels in host cell",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048511",
+            "xref_name": "rhythmic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051093",
+            "xref_name": "negative regulation of developmental process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0051702",
+            "xref_name": "biological process involved in interaction with symbiont",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0070914",
+            "xref_name": "UV-damage excision repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1901990",
+            "xref_name": "regulation of mitotic cell cycle phase transition",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000242",
+            "xref_name": "negative regulation of reproductive process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005730",
+            "xref_name": "nucleolus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0035861",
+            "xref_name": "site of double-strand break",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0000781",
+            "xref_name": "chromosome, telomeric region",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005615",
+            "xref_name": "extracellular space",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0070062",
+            "xref_name": "extracellular exosome",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031464",
+            "xref_name": "Cul4A-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031465",
+            "xref_name": "Cul4B-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0032991",
+            "xref_name": "protein-containing complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0080008",
+            "xref_name": "Cul4-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA27187",
+            "xref_name": "damage specific DNA binding protein 1",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "8BUN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "A6NG77",
+            "xref_name": "DNA damage-binding protein 1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "B2R648",
+            "xref_name": "DNA damage-binding protein 1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "B4DG00",
+            "xref_name": "DNA damage-binding protein 1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "O15176",
+            "xref_name": "DNA damage-binding protein 1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q13289",
+            "xref_name": "DNA damage-binding protein 1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q58F96",
+            "xref_name": "DNA damage-binding protein 1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q16531",
+            "xref_name": "DNA damage-binding protein 1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "2B5L",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2B5M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2B5N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2HYE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3E0C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3EI1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3EI2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3EI3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3EI4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I7H",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I7K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I7L",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I7N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I7O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I7P",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I89",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I8C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3I8E",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A08",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A09",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A0A",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A0B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A0K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A0L",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A11",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4CI1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4CI2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4CI3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4E54",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4E5Z",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4TZ4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5FQD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5HXB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5JK7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5V3O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BN7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BN8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BN9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BNB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6BOY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6DSZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6FCV",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6H0F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6H0G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6PAI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6Q0R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6Q0V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6Q0W",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R8Y",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R8Z",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R90",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R91",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R92",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6SJ7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TD3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6UD7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6UE5",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6UML",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6XK9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6ZUE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6ZX9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7LPS",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OKQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OO3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OOB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OOP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7U8F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7UKN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7V7B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7V7C",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ZN7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ZNN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8AJM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8AJN",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8AJO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3D",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU5",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU7",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BU9",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUG",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUJ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUM",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUS",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8BUT",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8CVP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7U",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7W",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7X",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7Y",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D7Z",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D80",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8D81",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8DEY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8G46",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8G66",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OIZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OJH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OV6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8QH5",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8ROX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8ROY",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8T9A",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TL6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TNP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TNQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TNR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8TZX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8U15",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8U16",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8U17",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8UH6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9BBE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9BBG",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9BBH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9BBI",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9BJZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9BZ0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9D0W",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DHD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DJT",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DJX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9DQD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9EJQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9ER2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9FD2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9FJX",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9FMR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9IVD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9J6J",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9J6K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q16531",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q16531",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:2717",
+            "xref_name": "DDB1",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696394",
+            "xref_name": "DNA Damage Recognition in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696395",
+            "xref_name": "Formation of Incision Complex in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6781823",
+            "xref_name": "Formation of TC-NER Pre-Incision Complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6781827",
+            "xref_name": "Transcription-Coupled Nucleotide Excision Repair (TC-NER)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-8951664",
+            "xref_name": "Neddylation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q16531",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q16531",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR018846",
+            "xref_name": "Beta-prop_RSE1/DDB1/CPSF1_1st",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR058543",
+            "xref_name": "Beta-prop_RSE1/DDB1/CPSF1_2nd",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR050358",
+            "xref_name": "RSE1/DDB1/CFT1",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR004871",
+            "xref_name": "RSE1/DDB1/CPSF1_C",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR015943",
+            "xref_name": "WD40/YVTN_repeat-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036322",
+            "xref_name": "WD40_repeat_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR10644",
+            "xref_name": "DNA REPAIR/RNA PROCESSING CPSF FAMILY",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF10433",
+            "xref_name": "Beta-prop_RSE1_1st",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF23726",
+            "xref_name": "Beta-prop_RSE1_2nd",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF03178",
+            "xref_name": "CPSF_A",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "Q13619",
+        "component_description": "Cullin-4A",
+        "component_id": 17087,
+        "component_type": "PROTEIN",
+        "relationship": "PROTEIN SUBUNIT",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "CUL-4A",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "CUL4A",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Cullin-4A",
+            "syn_type": "UNIPROT"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "4A0K",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2HYE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0031625",
+            "xref_name": "ubiquitin protein ligase binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0061630",
+            "xref_name": "ubiquitin protein ligase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0160072",
+            "xref_name": "ubiquitin ligase complex scaffold activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000082",
+            "xref_name": "G1/S transition of mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0001701",
+            "xref_name": "in utero embryonic development",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006511",
+            "xref_name": "ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006974",
+            "xref_name": "DNA damage response",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007283",
+            "xref_name": "spermatogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008283",
+            "xref_name": "cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0008284",
+            "xref_name": "positive regulation of cell population proliferation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0010498",
+            "xref_name": "proteasomal protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030097",
+            "xref_name": "hemopoiesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0030853",
+            "xref_name": "negative regulation of granulocyte differentiation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034644",
+            "xref_name": "cellular response to UV",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0035019",
+            "xref_name": "somatic stem cell population maintenance",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042110",
+            "xref_name": "T cell activation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042254",
+            "xref_name": "ribosome biogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043161",
+            "xref_name": "proteasome-mediated ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045732",
+            "xref_name": "positive regulation of protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0048511",
+            "xref_name": "rhythmic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0097193",
+            "xref_name": "intrinsic apoptotic signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0140627",
+            "xref_name": "ubiquitin-dependent protein catabolic process via the C-end degron rule pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1900087",
+            "xref_name": "positive regulation of G1/S transition of mitotic cell cycle",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000001",
+            "xref_name": "regulation of DNA damage checkpoint",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:2000819",
+            "xref_name": "regulation of nucleotide-excision repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031461",
+            "xref_name": "cullin-RING ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031464",
+            "xref_name": "Cul4A-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0080008",
+            "xref_name": "Cul4-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA27050",
+            "xref_name": "cullin 4A",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "A2A2W2",
+            "xref_name": "Cullin-4A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "O75834",
+            "xref_name": "Cullin-4A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q589T6",
+            "xref_name": "Cullin-4A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q5TC62",
+            "xref_name": "Cullin-4A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q6UP08",
+            "xref_name": "Cullin-4A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9UP17",
+            "xref_name": "Cullin-4A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q13619",
+            "xref_name": "Cullin-4A",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "2HYE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4A0K",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OKQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OPD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "Q13619",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "Q13619",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:2554",
+            "xref_name": "CUL4A",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696394",
+            "xref_name": "DNA Damage Recognition in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696395",
+            "xref_name": "Formation of Incision Complex in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6781823",
+            "xref_name": "Formation of TC-NER Pre-Incision Complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6781827",
+            "xref_name": "Transcription-Coupled Nucleotide Excision Repair (TC-NER)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-8951664",
+            "xref_name": "Neddylation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "Q13619",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "Q13619",
+            "xref_name": null,
+            "xref_src_db": "ExpressionAtlas"
+          },
+          {
+            "xref_id": "IPR045093",
+            "xref_name": "Cullin",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR059120",
+            "xref_name": "Cullin-like_AB",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR016157",
+            "xref_name": "Cullin_CS",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR016158",
+            "xref_name": "Cullin_homology",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036317",
+            "xref_name": "Cullin_homology_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001373",
+            "xref_name": "Cullin_N",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR019559",
+            "xref_name": "Cullin_neddylation_domain",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR016159",
+            "xref_name": "Cullin_repeat-like_dom_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036388",
+            "xref_name": "WH-like_DNA-bd_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR036390",
+            "xref_name": "WH_DNA-bd_sf",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR11932",
+            "xref_name": "CULLIN",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF00888",
+            "xref_name": "Cullin",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF26557",
+            "xref_name": "Cullin_AB",
+            "xref_src_db": "Pfam"
+          },
+          {
+            "xref_id": "PF10557",
+            "xref_name": "Cullin_Nedd8",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      },
+      {
+        "accession": "P62877",
+        "component_description": "E3 ubiquitin-protein ligase RBX1",
+        "component_id": 17088,
+        "component_type": "PROTEIN",
+        "relationship": "PROTEIN SUBUNIT",
+        "target_component_synonyms": [
+          {
+            "component_synonym": "2.3.2.27",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "2.3.2.32",
+            "syn_type": "EC_NUMBER"
+          },
+          {
+            "component_synonym": "E3 ubiquitin-protein ligase RBX1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "E3 ubiquitin-protein ligase RBX1, N-terminally processed",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "E3 ubiquitin-protein transferase RBX1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "E3 ubiquitin-protein transferase RBX1, N-terminally processed",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Protein ZYP",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Rbx1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RBX1",
+            "syn_type": "GENE_SYMBOL"
+          },
+          {
+            "component_synonym": "Regulator of cullins 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RING-box protein 1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RING finger protein 75",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "RNF75",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "ROC1",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          },
+          {
+            "component_synonym": "ROC1",
+            "syn_type": "UNIPROT"
+          },
+          {
+            "component_synonym": "Synonyms=RNF75",
+            "syn_type": "GENE_SYMBOL_OTHER"
+          }
+        ],
+        "target_component_xrefs": [
+          {
+            "xref_id": "1U6G",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1LDK",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "2HYE",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3DPL",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3RTR",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "5N4W",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "1LDJ",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4F52",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "3DQV",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "4P5O",
+            "xref_name": "A",
+            "xref_src_db": "PDBe"
+          },
+          {
+            "xref_id": "GO:0004842",
+            "xref_name": "ubiquitin-protein transferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0005515",
+            "xref_name": "protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0008270",
+            "xref_name": "zinc ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0016740",
+            "xref_name": "transferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0019788",
+            "xref_name": "NEDD8 transferase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0031625",
+            "xref_name": "ubiquitin protein ligase binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0034450",
+            "xref_name": "ubiquitin-ubiquitin ligase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0046872",
+            "xref_name": "metal ion binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0061629",
+            "xref_name": "RNA polymerase II-specific DNA-binding transcription factor binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0061630",
+            "xref_name": "ubiquitin protein ligase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0061663",
+            "xref_name": "NEDD8 ligase activity",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0097602",
+            "xref_name": "cullin family protein binding",
+            "xref_src_db": "GoFunction"
+          },
+          {
+            "xref_id": "GO:0000165",
+            "xref_name": "MAPK cascade",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006281",
+            "xref_name": "DNA repair",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006511",
+            "xref_name": "ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0006974",
+            "xref_name": "DNA damage response",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0007283",
+            "xref_name": "spermatogenesis",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0031146",
+            "xref_name": "SCF-dependent proteasomal ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032436",
+            "xref_name": "positive regulation of proteasomal ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0032480",
+            "xref_name": "negative regulation of type I interferon production",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034599",
+            "xref_name": "cellular response to oxidative stress",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0034644",
+            "xref_name": "cellular response to UV",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0042110",
+            "xref_name": "T cell activation",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043123",
+            "xref_name": "positive regulation of canonical NF-kappaB signal transduction",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0043161",
+            "xref_name": "proteasome-mediated ubiquitin-dependent protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0045732",
+            "xref_name": "positive regulation of protein catabolic process",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0062197",
+            "xref_name": "cellular response to chemical stress",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0071230",
+            "xref_name": "cellular response to amino acid stimulus",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0090090",
+            "xref_name": "negative regulation of canonical Wnt signaling pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0140627",
+            "xref_name": "ubiquitin-dependent protein catabolic process via the C-end degron rule pathway",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1900076",
+            "xref_name": "regulation of cellular response to insulin stimulus",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1902499",
+            "xref_name": "positive regulation of protein autoubiquitination",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1902883",
+            "xref_name": "negative regulation of response to oxidative stress",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:1904263",
+            "xref_name": "positive regulation of TORC1 signaling",
+            "xref_src_db": "GoProcess"
+          },
+          {
+            "xref_id": "GO:0005634",
+            "xref_name": "nucleus",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005737",
+            "xref_name": "cytoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005654",
+            "xref_name": "nucleoplasm",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0005829",
+            "xref_name": "cytosol",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0019005",
+            "xref_name": "SCF ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031461",
+            "xref_name": "cullin-RING ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031462",
+            "xref_name": "Cul2-RING ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031463",
+            "xref_name": "Cul3-RING ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031464",
+            "xref_name": "Cul4A-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031465",
+            "xref_name": "Cul4B-RING E3 ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031466",
+            "xref_name": "Cul5-RING ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "GO:0031467",
+            "xref_name": "Cul7-RING ubiquitin ligase complex",
+            "xref_src_db": "GoComponent"
+          },
+          {
+            "xref_id": "PA34299",
+            "xref_name": "ring-box 1",
+            "xref_src_db": "PharmGKB"
+          },
+          {
+            "xref_id": "7B5L",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "B2RDY1",
+            "xref_name": "E3 ubiquitin-protein ligase RBX1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q8N6Z8",
+            "xref_name": "E3 ubiquitin-protein ligase RBX1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9D1S2",
+            "xref_name": "E3 ubiquitin-protein ligase RBX1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9WUK9",
+            "xref_name": "E3 ubiquitin-protein ligase RBX1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "Q9Y254",
+            "xref_name": "E3 ubiquitin-protein ligase RBX1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "P62877",
+            "xref_name": "E3 ubiquitin-protein ligase RBX1",
+            "xref_src_db": "UniProt"
+          },
+          {
+            "xref_id": "1LDJ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1LDK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "1U6G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2HYE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "2LGV",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3DPL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3DQV",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "3RTR",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4F52",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "4P5O",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "5N4W",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R6H",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R7F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R7H",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R7I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6R7N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "6TTU",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7B5M",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7B5N",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7B5S",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7OKQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7PLO",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7Z8B",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7Z8R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7Z8T",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7Z8V",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ZBW",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "7ZBZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3G",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8B3I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8CDJ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8CDK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8GQ6",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H33",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H34",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H35",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H36",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H37",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H38",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H3A",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H3F",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H3Q",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8H3R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8IJ1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8JAQ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8JAS",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8JAV",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8JE1",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8K9I",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8KHP",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OR0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OR2",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OR3",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8OR4",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8PQL",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8Q7E",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8Q7H",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8Q7R",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8QU8",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8R5H",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RHZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RWZ",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8RX0",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8UBU",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WDK",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQA",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQC",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQE",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQF",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQG",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "8WQH",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9JKB",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "9KBD",
+            "xref_name": null,
+            "xref_src_db": "PDB"
+          },
+          {
+            "xref_id": "P62877",
+            "xref_name": null,
+            "xref_src_db": "AlphaFoldDB"
+          },
+          {
+            "xref_id": "P62877",
+            "xref_name": null,
+            "xref_src_db": "IntAct"
+          },
+          {
+            "xref_id": "HGNC:9928",
+            "xref_name": "RBX1",
+            "xref_src_db": "HGNC"
+          },
+          {
+            "xref_id": "R-HSA-110314",
+            "xref_name": "Recognition of DNA damage by PCNA-containing replication complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-1170546",
+            "xref_name": "Prolactin receptor signaling",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-1234176",
+            "xref_name": "Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-180585",
+            "xref_name": "Vif-mediated degradation of APOBEC3G",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-195253",
+            "xref_name": "Degradation of beta-catenin by the destruction complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-2122947",
+            "xref_name": "NOTCH1 Intracellular Domain Regulates Transcription",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-2644606",
+            "xref_name": "Constitutive Signaling by NOTCH1 PEST Domain Mutants",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-2644607",
+            "xref_name": "Loss of Function of FBXW7 in Cancer and NOTCH1 Signaling",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-2894862",
+            "xref_name": "Constitutive Signaling by NOTCH1 HD+PEST Domain Mutants",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-4641258",
+            "xref_name": "Degradation of DVL",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5610780",
+            "xref_name": "Degradation of GLI1 by the proteasome",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5610783",
+            "xref_name": "Degradation of GLI2 by the proteasome",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5610785",
+            "xref_name": "GLI3 is processed to GLI3R by the proteasome",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5632684",
+            "xref_name": "Hedgehog 'on' state",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5658442",
+            "xref_name": "Regulation of RAS by GAPs",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696394",
+            "xref_name": "DNA Damage Recognition in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696395",
+            "xref_name": "Formation of Incision Complex in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-5696400",
+            "xref_name": "Dual Incision in GG-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6781823",
+            "xref_name": "Formation of TC-NER Pre-Incision Complex",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6781827",
+            "xref_name": "Transcription-Coupled Nucleotide Excision Repair (TC-NER)",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782135",
+            "xref_name": "Dual incision in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-6782210",
+            "xref_name": "Gap-filling DNA repair synthesis and ligation in TC-NER",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-68949",
+            "xref_name": "Orc1 removal from chromatin",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-69601",
+            "xref_name": "Ubiquitin-Mediated Degradation of Phosphorylated Cdc25A",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-8854050",
+            "xref_name": "FBXL7 down-regulates AURKA during mitotic entry and in early mitosis",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-8939902",
+            "xref_name": "Regulation of RUNX2 expression and activity",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-8951664",
+            "xref_name": "Neddylation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9010553",
+            "xref_name": "Regulation of expression of SLITs and ROBOs",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9020702",
+            "xref_name": "Interleukin-1 signaling",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9604323",
+            "xref_name": "Negative regulation of NOTCH4 signaling",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9679191",
+            "xref_name": "Potential therapeutics for SARS",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9708530",
+            "xref_name": "Regulation of BACH1 activity",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9725371",
+            "xref_name": "Nuclear events stimulated by ALK signaling in cancer",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9755511",
+            "xref_name": "KEAP1-NFE2L2 pathway",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9762114",
+            "xref_name": "GSK3B and BTRC:CUL1-mediated-degradation of NFE2L2",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-983168",
+            "xref_name": "Antigen processing: Ubiquitination & Proteasome degradation",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9833109",
+            "xref_name": "Evasion by RSV of host interferon responses",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "R-HSA-9932298",
+            "xref_name": "Degradation of CRY and PER proteins",
+            "xref_src_db": "Reactome"
+          },
+          {
+            "xref_id": "P62877",
+            "xref_name": null,
+            "xref_src_db": "Pharos"
+          },
+          {
+            "xref_id": "IPR051031",
+            "xref_name": "RING-box_E3_Ubiquitin_Ligase",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR001841",
+            "xref_name": "Znf_RING",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR013083",
+            "xref_name": "Znf_RING/FYVE/PHD",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "IPR024766",
+            "xref_name": "Znf_RING_H2",
+            "xref_src_db": "InterPro"
+          },
+          {
+            "xref_id": "PTHR11210",
+            "xref_name": "RING BOX",
+            "xref_src_db": "PANTHER"
+          },
+          {
+            "xref_id": "PF12678",
+            "xref_name": "zf-rbx1",
+            "xref_src_db": "Pfam"
+          }
+        ]
+      }
+    ],
+    "target_type": "PROTEIN COMPLEX",
+    "tax_id": 9606
+  }
+}

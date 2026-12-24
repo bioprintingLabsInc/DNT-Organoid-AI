@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "1-Butoxypropan-2-ol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1-Butoxypropan-2-ol/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:52.294482+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 21210,
+          "MolecularFormula": "C7H16O2",
+          "MolecularWeight": "132.20",
+          "SMILES": "CCCCOCC(C)O",
+          "ConnectivitySMILES": "CCCCOCC(C)O",
+          "InChI": "InChI=1S/C7H16O2/c1-3-4-5-9-6-7(2)8/h7-8H,3-6H2,1-2H3",
+          "InChIKey": "RWNUSVWFHDHRCJ-UHFFFAOYSA-N",
+          "XLogP": 1.1,
+          "TPSA": 29.5,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 9,
+          "Title": "n-Butoxy-2-propanol"
+        }
+      ]
+    }
+  }
+}

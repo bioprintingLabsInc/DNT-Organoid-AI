@@ -1,0 +1,307 @@
+{
+  "source": "chembl_search",
+  "key": "PEG 3350",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=PEG%203350&limit=3",
+  "retrieved_at_utc": "2026-12-14T02:15:38.618642+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "molecules": [
+      {
+        "atc_classifications": [],
+        "availability_type": 2,
+        "biotherapeutic": null,
+        "black_box_warning": 0,
+        "chemical_probe": 0,
+        "chirality": 1,
+        "cross_references": [
+          {
+            "xref_id": "polyethylene%20glycol%203350",
+            "xref_name": "polyethylene glycol 3350",
+            "xref_src": "DailyMed"
+          }
+        ],
+        "dosed_ingredient": true,
+        "first_approval": 1984,
+        "first_in_class": 0,
+        "helm_notation": null,
+        "inorganic_flag": 0,
+        "max_phase": "4.0",
+        "molecule_chembl_id": "CHEMBL1201479",
+        "molecule_hierarchy": {
+          "active_chembl_id": "CHEMBL1201479",
+          "molecule_chembl_id": "CHEMBL1201479",
+          "parent_chembl_id": "CHEMBL1201479"
+        },
+        "molecule_properties": null,
+        "molecule_structures": null,
+        "molecule_synonyms": [
+          {
+            "molecule_synonym": "Carbowax 3350",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "CARBOWAX 3350"
+          },
+          {
+            "molecule_synonym": "Glycolax",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "GLYCOLAX"
+          },
+          {
+            "molecule_synonym": "Lipo polyglycol 3350",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "LIPO POLYGLYCOL 3350"
+          },
+          {
+            "molecule_synonym": "Lipoxol 3350 med",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "LIPOXOL 3350 MED"
+          },
+          {
+            "molecule_synonym": "Lumulse peg 3350",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "LUMULSE PEG 3350"
+          },
+          {
+            "molecule_synonym": "Macrogol 3350",
+            "syn_type": "OTHER",
+            "synonyms": "MACROGOL 3350"
+          },
+          {
+            "molecule_synonym": "Miralax",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "MIRALAX"
+          },
+          {
+            "molecule_synonym": "NER-1006",
+            "syn_type": "RESEARCH_CODE",
+            "synonyms": "NER-1006"
+          },
+          {
+            "molecule_synonym": "NER1006",
+            "syn_type": "RESEARCH_CODE",
+            "synonyms": "NER1006"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350",
+            "syn_type": "FDA",
+            "synonyms": "POLYETHYLENE GLYCOL 3350"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350",
+            "syn_type": "OTHER",
+            "synonyms": "POLYETHYLENE GLYCOL 3350"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350",
+            "syn_type": "USP",
+            "synonyms": "POLYETHYLENE GLYCOL 3350"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of colyte",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF COLYTE"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of golytely",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF GOLYTELY"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of halflytely",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF HALFLYTELY"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of moviprep",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF MOVIPREP"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of nulytely",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF NULYTELY"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of plenvu",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF PLENVU"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of suclear",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF SUCLEAR"
+          },
+          {
+            "molecule_synonym": "Polyethylene glycol 3350 component of suflave",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYETHYLENE GLYCOL 3350 COMPONENT OF SUFLAVE"
+          },
+          {
+            "molecule_synonym": "Polyglykol 3350",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "POLYGLYKOL 3350"
+          },
+          {
+            "molecule_synonym": "Protachem 75",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "PROTACHEM 75"
+          }
+        ],
+        "molecule_type": "Small molecule",
+        "natural_product": 0,
+        "oral": true,
+        "orphan": 0,
+        "parenteral": false,
+        "polymer_flag": 1,
+        "pref_name": "POLYETHYLENE GLYCOL 3350",
+        "prodrug": 0,
+        "score": 34.0,
+        "structure_type": "NONE",
+        "therapeutic_flag": false,
+        "topical": false,
+        "usan_stem": null,
+        "usan_stem_definition": null,
+        "usan_substem": null,
+        "usan_year": null,
+        "veterinary": 0,
+        "withdrawn_flag": false
+      },
+      {
+        "atc_classifications": [],
+        "availability_type": -1,
+        "biotherapeutic": null,
+        "black_box_warning": 0,
+        "chemical_probe": 0,
+        "chirality": -1,
+        "cross_references": [],
+        "dosed_ingredient": false,
+        "first_approval": null,
+        "first_in_class": -1,
+        "helm_notation": null,
+        "inorganic_flag": -1,
+        "max_phase": null,
+        "molecule_chembl_id": "CHEMBL405705",
+        "molecule_hierarchy": {
+          "active_chembl_id": "CHEMBL405705",
+          "molecule_chembl_id": "CHEMBL405705",
+          "parent_chembl_id": "CHEMBL405705"
+        },
+        "molecule_properties": {
+          "alogp": null,
+          "aromatic_rings": null,
+          "full_molformula": "C56H81N5O27",
+          "full_mwt": "1256.27",
+          "hba": null,
+          "hbd": null,
+          "heavy_atoms": null,
+          "mw_freebase": "1256.27",
+          "np_likeness_score": null,
+          "num_ro5_violations": null,
+          "psa": null,
+          "qed_weighted": null,
+          "ro3_pass": null,
+          "rtb": null
+        },
+        "molecule_structures": {
+          "canonical_smiles": "COCCOCCOC(=O)NCCOCCOCC(=O)OCCN(CCOC(=O)COCCOCCNC(=O)OCCOCCOC)CC(=O)NC(=O)[C@@]1(O)Cc2c(O)c3c(c(O)c2[C@H](OC2CC(N)C(O)C(C)O2)C1)C(=O)c1c(OC)cccc1C3=O",
+          "molfile": "\n     RDKit          2D\n\n 88 92  0  0  1  0  0  0  0  0999 V2000\n   -0.6125    0.2250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6125   -1.2625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9083   -2.0167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9083    0.9958    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9708   -1.2625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9708    0.2250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2083   -1.2625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6875    0.9958    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6875   -2.0167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2083    0.2250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5667    0.2250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2667   -2.0167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8250   -0.5542    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2667    0.9958    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8208   -4.5792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8167   -2.0542    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5667   -1.2625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3458   -4.3208    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3375   -5.9875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8958   -6.8792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3708   -7.1375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.1125   -2.8125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3792   -5.4708    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7833   -3.4250    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   16.1167  -20.1250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   17.5542    9.1500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9083    2.1958    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9083   -3.2167    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.5042   -2.0167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.9750   -9.5875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   11.0167   -0.5792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.8667    0.0417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   15.0708  -20.7167    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   18.5875    8.5458    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    8.1542   -2.2167    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    9.9792    0.0250    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   12.0167   -8.9958    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    7.1042   -4.3125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6917    2.1958    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6917   -3.2167    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   16.1208  -18.6250    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   16.2500    8.4042    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5417    1.4250    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7833   -8.2667    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    8.4000   -5.0708    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1250   -7.7958    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.5042    0.9958    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   17.4083  -20.8833    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   17.5583   10.6500    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    9.6792   -8.8292    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   11.0083   -2.0792    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.5083   -3.5167    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    9.6875   -7.3292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    9.7083   -2.8250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.3167    0.1708    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   10.9667  -11.0875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8000   -5.2625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8042    0.2250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.3250    1.6708    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   12.2625  -11.8458    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   21.4833   17.3917    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   21.2708  -27.6583    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   18.6917  -24.6417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   14.9333    4.6583    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   13.5417  -15.6083    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   20.1708   13.6458    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8042   -1.2625    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    9.7000   -4.3250    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    8.3917   -6.5708    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   14.8292  -17.8667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   16.2417    6.9042    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   17.4042  -22.3833    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   18.8625   11.3958    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   14.8333  -16.3667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   14.9417    6.1583    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   21.4792   15.8917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   19.9792  -26.9000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   13.6333    3.9167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   12.2542  -13.3458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   19.9833  -25.4000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   18.8667   12.9000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   18.6958  -23.1417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   20.1750   15.1458    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   13.5500  -14.1042    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   13.6250    2.4167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.5500   -4.1167    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   22.5250   17.9875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   21.2667  -28.8583    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  2  0\n  3  2  1  0\n  4  1  1  0\n  5  6  1  0\n  6  8  2  0\n  7  3  1  0\n  8  1  1  0\n  9  2  1  0\n 10  4  1  0\n 11 14  1  0\n 12  5  1  0\n 13 11  1  0\n 14  6  1  0\n 15 24  1  0\n 16 13  1  0\n 17 11  1  0\n 18 15  1  0\n 19 15  1  0\n 20 23  1  0\n 21 19  1  0\n 22 16  1  0\n 23 18  1  0\n 12 24  1  1\n 25 41  1  0\n 26 42  1  0\n 27  4  2  0\n 28  3  2  0\n 29  7  2  0\n 30 50  1  0\n 31 51  1  0\n 32 13  2  0\n 33 25  2  0\n 34 26  2  0\n 35 22  2  0\n 36 31  2  0\n 37 30  2  0\n 38 22  1  0\n 39  8  1  0\n 40  9  1  0\n 41 70  1  0\n 42 71  1  0\n 11 43  1  1\n 44 21  1  0\n 45 38  1  0\n 46 20  1  0\n 47 10  2  0\n 48 25  1  0\n 49 26  1  0\n 50 53  1  0\n 51 54  1  0\n 52 29  1  0\n 53 69  1  0\n 54 68  1  0\n 55 31  1  0\n 56 30  1  0\n 57 23  1  0\n 58 47  1  0\n 59 55  1  0\n 60 56  1  0\n 61 76  1  0\n 62 77  1  0\n 63 82  1  0\n 64 78  1  0\n 65 84  1  0\n 66 81  1  0\n 67 29  1  0\n 68 45  1  0\n 69 45  1  0\n 70 74  1  0\n 71 75  1  0\n 72 48  1  0\n 73 49  1  0\n 74 65  1  0\n 75 64  1  0\n 76 83  1  0\n 77 80  1  0\n 78 85  1  0\n 79 60  1  0\n 80 63  1  0\n 81 73  1  0\n 82 72  1  0\n 83 66  1  0\n 84 79  1  0\n 85 59  1  0\n 86 52  1  0\n 87 61  1  0\n 88 62  1  0\n  9  5  2  0\n  7 10  1  0\n 12 17  1  0\n 58 67  2  0\n 20 21  1  0\nM  END\n> <chembl_id>\nCHEMBL405705\n\n> <chembl_pref_name>\nNone",
+          "standard_inchi": "InChI=1S/C56H81N5O27/c1-34-48(65)37(57)28-43(87-34)88-39-30-56(73,29-36-45(39)52(69)47-46(50(36)67)49(66)35-6-5-7-38(76-4)44(35)51(47)68)53(70)60-40(62)31-61(10-14-83-41(63)32-81-22-20-77-12-8-58-54(71)85-26-24-79-18-16-74-2)11-15-84-42(64)33-82-23-21-78-13-9-59-55(72)86-27-25-80-19-17-75-3/h5-7,34,37,39,43,48,65,67,69,73H,8-33,57H2,1-4H3,(H,58,71)(H,59,72)(H,60,62,70)/t34?,37?,39-,43?,48?,56-/m1/s1",
+          "standard_inchi_key": "HQHLKVJUFOXONE-GZSWKTNLSA-N"
+        },
+        "molecule_synonyms": [],
+        "molecule_type": "Small molecule",
+        "natural_product": 0,
+        "oral": false,
+        "orphan": -1,
+        "parenteral": false,
+        "polymer_flag": 0,
+        "pref_name": null,
+        "prodrug": -1,
+        "score": 30.0,
+        "structure_type": "MOL",
+        "therapeutic_flag": false,
+        "topical": false,
+        "usan_stem": null,
+        "usan_stem_definition": null,
+        "usan_substem": null,
+        "usan_year": null,
+        "veterinary": -1,
+        "withdrawn_flag": false
+      },
+      {
+        "atc_classifications": [],
+        "availability_type": -1,
+        "biotherapeutic": null,
+        "black_box_warning": 0,
+        "chemical_probe": 0,
+        "chirality": -1,
+        "cross_references": [],
+        "dosed_ingredient": false,
+        "first_approval": null,
+        "first_in_class": -1,
+        "helm_notation": null,
+        "inorganic_flag": -1,
+        "max_phase": null,
+        "molecule_chembl_id": "CHEMBL600747",
+        "molecule_hierarchy": {
+          "active_chembl_id": "CHEMBL600747",
+          "molecule_chembl_id": "CHEMBL600747",
+          "parent_chembl_id": "CHEMBL600747"
+        },
+        "molecule_properties": {
+          "alogp": "5.48",
+          "aromatic_rings": 3,
+          "full_molformula": "C23H19NO",
+          "full_mwt": "325.41",
+          "hba": 2,
+          "hbd": 1,
+          "heavy_atoms": 25,
+          "mw_freebase": "325.41",
+          "np_likeness_score": "-0.35",
+          "num_ro5_violations": 1,
+          "psa": "29.10",
+          "qed_weighted": "0.69",
+          "ro3_pass": "N",
+          "rtb": 3
+        },
+        "molecule_structures": {
+          "canonical_smiles": "Cc1cc(C)cc(NC2=C(c3ccccc3)C(=O)c3ccccc32)c1",
+          "molfile": "\n     RDKit          2D\n\n 25 28  0  0  0  0  0  0  0  0999 V2000\n    3.1422   -2.3221    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3352   -2.4936    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0803   -3.2783    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2733   -3.4498    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0184   -4.2344    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7213   -2.8367    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9762   -2.0521    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4242   -1.4390    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6791   -0.6544    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1942    0.0131    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6791    0.6805    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4242    1.4651    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4638    0.4256    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1782    0.8381    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8927    0.4256    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8927   -0.3994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1782   -0.8119    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4638   -0.3994    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6308    0.0131    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0433   -0.7014    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8683   -0.7014    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2808    0.0131    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8683    0.7275    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0433    0.7275    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7832   -1.8806    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  2  0\n  3  4  1  0\n  4  5  1  0\n  4  6  2  0\n  6  7  1  0\n  7  8  1  0\n  8  9  1  0\n  9 10  2  0\n 10 11  1  0\n 11 12  2  0\n 11 13  1  0\n 13 14  2  0\n 14 15  1  0\n 15 16  2  0\n 16 17  1  0\n 17 18  2  0\n 18  9  1  0\n 18 13  1  0\n 10 19  1  0\n 19 20  2  0\n 20 21  1  0\n 21 22  2  0\n 22 23  1  0\n 23 24  2  0\n 24 19  1  0\n  7 25  2  0\n 25  2  1  0\nM  END\n> <chembl_id>\nCHEMBL600747\n\n> <chembl_pref_name>\nNone",
+          "standard_inchi": "InChI=1S/C23H19NO/c1-15-12-16(2)14-18(13-15)24-22-19-10-6-7-11-20(19)23(25)21(22)17-8-4-3-5-9-17/h3-14,24H,1-2H3",
+          "standard_inchi_key": "XBLRXSDOQKZQRY-UHFFFAOYSA-N"
+        },
+        "molecule_synonyms": [],
+        "molecule_type": "Small molecule",
+        "natural_product": 0,
+        "oral": false,
+        "orphan": -1,
+        "parenteral": false,
+        "polymer_flag": 0,
+        "pref_name": null,
+        "prodrug": -1,
+        "score": 29.0,
+        "structure_type": "MOL",
+        "therapeutic_flag": false,
+        "topical": false,
+        "usan_stem": null,
+        "usan_stem_definition": null,
+        "usan_substem": null,
+        "usan_year": null,
+        "veterinary": -1,
+        "withdrawn_flag": false
+      }
+    ],
+    "page_meta": {
+      "limit": 3,
+      "next": "/chembl/api/data/molecule/search.json?limit=3&offset=3&q=PEG+3350",
+      "offset": 0,
+      "previous": null,
+      "total_count": 96
+    }
+  }
+}

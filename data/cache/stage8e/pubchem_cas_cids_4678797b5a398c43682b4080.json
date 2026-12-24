@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "50-70-4",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/50-70-4/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:23.831962+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        5780
+      ]
+    }
+  }
+}

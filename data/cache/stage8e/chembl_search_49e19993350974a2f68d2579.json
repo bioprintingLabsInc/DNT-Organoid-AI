@@ -1,0 +1,256 @@
+{
+  "source": "chembl_search",
+  "key": "Lead(II) acetate",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=Lead%28II%29%20acetate&limit=3",
+  "retrieved_at_utc": "2026-12-14T02:17:40.843373+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "molecules": [
+      {
+        "atc_classifications": [],
+        "availability_type": -1,
+        "biotherapeutic": null,
+        "black_box_warning": 0,
+        "chemical_probe": 0,
+        "chirality": -1,
+        "cross_references": [],
+        "dosed_ingredient": false,
+        "first_approval": null,
+        "first_in_class": -1,
+        "helm_notation": null,
+        "inorganic_flag": -1,
+        "max_phase": null,
+        "molecule_chembl_id": "CHEMBL1909062",
+        "molecule_hierarchy": {
+          "active_chembl_id": "CHEMBL1909062",
+          "molecule_chembl_id": "CHEMBL1909062",
+          "parent_chembl_id": "CHEMBL1909062"
+        },
+        "molecule_properties": {
+          "alogp": null,
+          "aromatic_rings": null,
+          "full_molformula": "C4H6O4Pb",
+          "full_mwt": "325.29",
+          "hba": null,
+          "hbd": null,
+          "heavy_atoms": null,
+          "mw_freebase": "325.29",
+          "np_likeness_score": null,
+          "num_ro5_violations": null,
+          "psa": null,
+          "qed_weighted": null,
+          "ro3_pass": null,
+          "rtb": null
+        },
+        "molecule_structures": null,
+        "molecule_synonyms": [],
+        "molecule_type": "Small molecule",
+        "natural_product": 0,
+        "oral": false,
+        "orphan": -1,
+        "parenteral": false,
+        "polymer_flag": 0,
+        "pref_name": "LEAD (II) ACETATE",
+        "prodrug": -1,
+        "score": 65.0,
+        "structure_type": "NONE",
+        "therapeutic_flag": false,
+        "topical": false,
+        "usan_stem": null,
+        "usan_stem_definition": null,
+        "usan_substem": null,
+        "usan_year": null,
+        "veterinary": -1,
+        "withdrawn_flag": false
+      },
+      {
+        "atc_classifications": [],
+        "availability_type": -1,
+        "biotherapeutic": null,
+        "black_box_warning": 0,
+        "chemical_probe": 0,
+        "chirality": -1,
+        "cross_references": [],
+        "dosed_ingredient": false,
+        "first_approval": null,
+        "first_in_class": -1,
+        "helm_notation": null,
+        "inorganic_flag": -1,
+        "max_phase": null,
+        "molecule_chembl_id": "CHEMBL1909063",
+        "molecule_hierarchy": {
+          "active_chembl_id": "CHEMBL1909063",
+          "molecule_chembl_id": "CHEMBL1909063",
+          "parent_chembl_id": "CHEMBL1909063"
+        },
+        "molecule_properties": {
+          "alogp": null,
+          "aromatic_rings": null,
+          "full_molformula": "C8H12O8Pb",
+          "full_mwt": "443.38",
+          "hba": null,
+          "hbd": null,
+          "heavy_atoms": null,
+          "mw_freebase": "443.38",
+          "np_likeness_score": null,
+          "num_ro5_violations": null,
+          "psa": null,
+          "qed_weighted": null,
+          "ro3_pass": null,
+          "rtb": null
+        },
+        "molecule_structures": null,
+        "molecule_synonyms": [],
+        "molecule_type": "Small molecule",
+        "natural_product": 0,
+        "oral": false,
+        "orphan": -1,
+        "parenteral": false,
+        "polymer_flag": 0,
+        "pref_name": "LEAD(IV) ACETATE",
+        "prodrug": -1,
+        "score": 46.0,
+        "structure_type": "NONE",
+        "therapeutic_flag": false,
+        "topical": false,
+        "usan_stem": null,
+        "usan_stem_definition": null,
+        "usan_substem": null,
+        "usan_year": null,
+        "veterinary": -1,
+        "withdrawn_flag": false
+      },
+      {
+        "atc_classifications": [],
+        "availability_type": 1,
+        "biotherapeutic": {
+          "biocomponents": [
+            {
+              "component_id": 29360,
+              "component_type": "Protein",
+              "description": "Sequence",
+              "organism": null,
+              "sequence": "H-Asp-Arg-Val-Tyr-Ile-His-Pro-Phe-OH",
+              "tax_id": null
+            }
+          ],
+          "description": null,
+          "helm_notation": null,
+          "molecule_chembl_id": "CHEMBL3989932"
+        },
+        "black_box_warning": 0,
+        "chemical_probe": 0,
+        "chirality": 1,
+        "cross_references": [
+          {
+            "xref_id": "angiotensin%20ii%20acetate",
+            "xref_name": "angiotensin ii acetate",
+            "xref_src": "DailyMed"
+          },
+          {
+            "xref_id": "human/EPAR/giapreza",
+            "xref_name": "giapreza",
+            "xref_src": "EMA"
+          }
+        ],
+        "dosed_ingredient": true,
+        "first_approval": 2017,
+        "first_in_class": 0,
+        "helm_notation": null,
+        "inorganic_flag": 0,
+        "max_phase": "4.0",
+        "molecule_chembl_id": "CHEMBL3989932",
+        "molecule_hierarchy": {
+          "active_chembl_id": "CHEMBL408403",
+          "molecule_chembl_id": "CHEMBL3989932",
+          "parent_chembl_id": "CHEMBL408403"
+        },
+        "molecule_properties": {
+          "alogp": null,
+          "aromatic_rings": null,
+          "full_molformula": "C52H75N13O14",
+          "full_mwt": "1106.25",
+          "hba": null,
+          "hbd": null,
+          "heavy_atoms": null,
+          "mw_freebase": "1046.20",
+          "np_likeness_score": null,
+          "num_ro5_violations": null,
+          "psa": null,
+          "qed_weighted": null,
+          "ro3_pass": null,
+          "rtb": null
+        },
+        "molecule_structures": {
+          "canonical_smiles": "CC(=O)O.CC[C@H](C)[C@H](NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@@H](NC(=O)[C@H](CCCNC(=N)N)NC(=O)[C@@H](N)CC(=O)O)C(C)C)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
+          "molfile": "\n     RDKit          2D\n\n 79 81  0  0  0  0  0  0  0  0999 V2000\n    2.9592    5.8660    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5467    5.1515    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9592    4.4370    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7217    5.1515    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9445   -1.1230    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6590   -1.5355    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6590   -2.3605    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9445   -2.7730    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2300   -2.3605    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2300   -1.5355    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3734   -2.7731    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4844   -1.1230    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4844   -0.2980    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1989    0.1145    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2301    0.1145    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2301    0.9395    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9445   -0.2980    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6590    0.1145    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6590    0.9395    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.9445    1.3520    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3735    1.3519    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3735    2.1769    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3735   -0.2981    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.3735   -1.1231    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0879    0.1144    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8024   -0.2981    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8024   -1.1231    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.3544    0.3150    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.0995    1.0996    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.1614    0.1435    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.7745    0.6955    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.4970   -0.6102    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.3174   -0.5240    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.4890    0.2830    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.6883    1.5160    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.9346    1.8516    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.3557    2.0009    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.2695    2.8214    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.5158    3.1570    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.4296    3.9774    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.9370    3.3063    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.8507    4.1268    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -7.6906    2.9707    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6759    4.3130    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.0971    4.4623    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.0108    5.2828    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2572    5.6184    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.5897    5.1335    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9134   -0.2980    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6278    0.1145    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6278    0.9395    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3423   -0.2980    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0568    0.1145    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0568    0.9395    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7712   -0.2980    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4857    0.1145    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2002   -0.2979    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2002   -1.1229    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    6.9147    0.1146    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.9146    0.9396    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    7.6291   -0.2979    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    8.3436    0.1146    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    9.0581   -0.2979    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    8.3436    0.9396    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7713   -1.1230    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4857   -1.5355    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4857   -2.3605    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2002   -2.7729    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2002   -3.5979    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4858   -4.0105    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    6.9147   -4.0104    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.5169   -1.5356    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2705   -1.2000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8226   -1.8131    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.4101   -2.5276    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6031   -2.3561    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9134   -1.1230    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3423    1.3520    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9133    1.3520    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  2  0\n  2  4  1  0\n  5  6  1  0\n  6  7  2  0\n  7  8  1  0\n  8  9  2  0\n  9 10  1  0\n  5 10  2  0\n  7 11  1  0\n 10 12  1  0\n 12 13  1  0\n 13 14  1  1\n 13 15  1  0\n 15 16  2  0\n 15 17  1  0\n 17 18  1  0\n 18 19  1  0\n 19 20  1  6\n 19 21  1  0\n 21 22  1  0\n 18 23  1  6\n 23 24  2  0\n 25 26  1  0\n 26 27  1  1\n 26 28  1  0\n 28 29  2  0\n 28 30  1  0\n 32 33  1  0\n 33 34  1  0\n 31 34  1  0\n 31 30  1  0\n 30 32  1  0\n 31 35  1  1\n 35 36  2  0\n 35 37  1  0\n 37 38  1  0\n 38 39  1  0\n 39 40  1  0\n 38 41  1  6\n 41 42  2  0\n 41 43  1  0\n 45 46  1  0\n 46 47  2  0\n 47 48  1  0\n 44 48  2  0\n 44 40  1  0\n 40 45  2  0\n 25 23  1  0\n 14 49  1  0\n 49 50  1  0\n 50 51  1  0\n 50 52  1  6\n 52 53  1  0\n 53 54  2  0\n 55 53  1  1\n 55 56  1  0\n 56 57  1  0\n 57 58  2  0\n 57 59  1  0\n 59 60  1  1\n 59 61  1  0\n 61 62  1  0\n 62 63  2  0\n 62 64  1  0\n 55 65  1  0\n 65 66  1  0\n 66 67  1  0\n 67 68  1  0\n 68 69  1  0\n 69 70  2  0\n 69 71  1  0\n 27 72  1  0\n 73 74  1  0\n 74 75  2  0\n 75 76  1  0\n 72 73  2  0\n 72 76  1  0\n 49 77  2  0\n 51 78  1  0\n 51 79  1  0\nM  END\n> <chembl_id>\nCHEMBL3989932\n\n> <chembl_pref_name>\nANGIOTENSIN II ACETATE",
+          "standard_inchi": "InChI=1S/C50H71N13O12.C2H4O2/c1-5-28(4)41(47(72)59-36(23-31-25-54-26-56-31)48(73)63-20-10-14-38(63)45(70)60-37(49(74)75)22-29-11-7-6-8-12-29)62-44(69)35(21-30-15-17-32(64)18-16-30)58-46(71)40(27(2)3)61-43(68)34(13-9-19-55-50(52)53)57-42(67)33(51)24-39(65)66;1-2(3)4/h6-8,11-12,15-18,25-28,33-38,40-41,64H,5,9-10,13-14,19-24,51H2,1-4H3,(H,54,56)(H,57,67)(H,58,71)(H,59,72)(H,60,70)(H,61,68)(H,62,69)(H,65,66)(H,74,75)(H4,52,53,55);1H3,(H,3,4)/t28-,33-,34-,35-,36-,37-,38-,40-,41-;/m0./s1",
+          "standard_inchi_key": "VBTZKFAHKJXHBA-PIONDTTLSA-N"
+        },
+        "molecule_synonyms": [
+          {
+            "molecule_synonym": "Angiotensin ii acetate",
+            "syn_type": "EMA",
+            "synonyms": "ANGIOTENSIN II ACETATE"
+          },
+          {
+            "molecule_synonym": "Angiotensin ii acetate",
+            "syn_type": "FDA",
+            "synonyms": "ANGIOTENSIN II ACETATE"
+          },
+          {
+            "molecule_synonym": "Angiotensin ii acetate",
+            "syn_type": "USAN",
+            "synonyms": "ANGIOTENSIN II ACETATE"
+          },
+          {
+            "molecule_synonym": "Angiotensin ii acetate human",
+            "syn_type": "OTHER",
+            "synonyms": "ANGIOTENSIN II ACETATE HUMAN"
+          },
+          {
+            "molecule_synonym": "Angiotensin ii triacetate",
+            "syn_type": "OTHER",
+            "synonyms": "ANGIOTENSIN II TRIACETATE"
+          },
+          {
+            "molecule_synonym": "Giapreza",
+            "syn_type": "TRADE_NAME",
+            "synonyms": "GIAPREZA"
+          },
+          {
+            "molecule_synonym": "Human angiotensin ii acetate salt",
+            "syn_type": "OTHER",
+            "synonyms": "HUMAN ANGIOTENSIN II ACETATE SALT"
+          }
+        ],
+        "molecule_type": "Protein",
+        "natural_product": 0,
+        "oral": false,
+        "orphan": 0,
+        "parenteral": true,
+        "polymer_flag": 0,
+        "pref_name": "ANGIOTENSIN II ACETATE",
+        "prodrug": 0,
+        "score": 33.0,
+        "structure_type": "BOTH",
+        "therapeutic_flag": true,
+        "topical": false,
+        "usan_stem": null,
+        "usan_stem_definition": null,
+        "usan_substem": null,
+        "usan_year": 2016,
+        "veterinary": 0,
+        "withdrawn_flag": false
+      }
+    ],
+    "page_meta": {
+      "limit": 3,
+      "next": "/chembl/api/data/molecule/search.json?limit=3&offset=3&q=Lead%28II%29+acetate",
+      "offset": 0,
+      "previous": null,
+      "total_count": 10000
+    }
+  }
+}

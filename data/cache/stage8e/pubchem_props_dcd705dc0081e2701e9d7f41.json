@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Hydroxyurea",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Hydroxyurea/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:03.804059+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3657,
+          "MolecularFormula": "CH4N2O2",
+          "MolecularWeight": "76.055",
+          "SMILES": "C(=O)(N)NO",
+          "ConnectivitySMILES": "C(=O)(N)NO",
+          "InChI": "InChI=1S/CH4N2O2/c2-1(4)3-5/h5H,(H3,2,3,4)",
+          "InChIKey": "VSNHCAURESNICA-UHFFFAOYSA-N",
+          "XLogP": -1.8,
+          "TPSA": 75.4,
+          "Charge": 0,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 5,
+          "Title": "Hydroxyurea"
+        }
+      ]
+    }
+  }
+}

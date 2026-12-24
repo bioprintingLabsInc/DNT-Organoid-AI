@@ -1,0 +1,198 @@
+{
+  "source": "chembl_inchikey",
+  "key": "OLBCVFGFOZPWHH-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/OLBCVFGFOZPWHH-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:15:51.009343+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "N01AX10"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [
+      {
+        "xref_id": "propofol",
+        "xref_name": "propofol",
+        "xref_src": "DailyMed"
+      }
+    ],
+    "dosed_ingredient": true,
+    "first_approval": 1989,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL526",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL526",
+      "molecule_chembl_id": "CHEMBL526",
+      "parent_chembl_id": "CHEMBL526"
+    },
+    "molecule_properties": {
+      "alogp": "3.64",
+      "aromatic_rings": 1,
+      "full_molformula": "C12H18O",
+      "full_mwt": "178.27",
+      "hba": 1,
+      "hbd": 1,
+      "heavy_atoms": 13,
+      "mw_freebase": "178.27",
+      "np_likeness_score": "0.28",
+      "num_ro5_violations": 0,
+      "psa": "20.23",
+      "qed_weighted": "0.73",
+      "ro3_pass": "N",
+      "rtb": 2
+    },
+    "molecule_structures": {
+      "canonical_smiles": "CC(C)c1cccc(C(C)C)c1O",
+      "molfile": "\n     RDKit          2D\n\n 13 13  0  0  0  0  0  0  0  0999 V2000\n    5.0750   -6.5917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4542   -6.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6875   -6.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0750   -7.3125    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8417   -6.5917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.3042   -6.5917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4542   -5.5375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6875   -5.5375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0750   -5.1792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2250   -6.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8417   -7.3125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.9167   -6.2417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.3042   -7.3125    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  2  0\n  3  1  1  0\n  4  1  1  0\n  5  2  1  0\n  6  3  1  0\n  7  2  1  0\n  8  3  2  0\n  9  8  1  0\n 10  5  1  0\n 11  5  1  0\n 12  6  1  0\n 13  6  1  0\n  9  7  2  0\nM  END\n> <chembl_id>\nCHEMBL526\n\n> <chembl_pref_name>\nPROPOFOL",
+      "standard_inchi": "InChI=1S/C12H18O/c1-8(2)10-6-5-7-11(9(3)4)12(10)13/h5-9,13H,1-4H3",
+      "standard_inchi_key": "OLBCVFGFOZPWHH-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "Diprivan",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "DIPRIVAN"
+      },
+      {
+        "molecule_synonym": "Disoprivan",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "Disoprivan"
+      },
+      {
+        "molecule_synonym": "Disoprofol",
+        "syn_type": "OTHER",
+        "synonyms": "DISOPROFOL"
+      },
+      {
+        "molecule_synonym": "Fresofol",
+        "syn_type": "OTHER",
+        "synonyms": "FRESOFOL"
+      },
+      {
+        "molecule_synonym": "ICI 35,868",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "ICI 35,868"
+      },
+      {
+        "molecule_synonym": "ICI 35-868",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "ICI 35-868"
+      },
+      {
+        "molecule_synonym": "ICI-35868",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "ICI-35868"
+      },
+      {
+        "molecule_synonym": "ICI35,868",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "ICI35,868"
+      },
+      {
+        "molecule_synonym": "Lipuro",
+        "syn_type": "OTHER",
+        "synonyms": "LIPURO"
+      },
+      {
+        "molecule_synonym": "NSC-5105",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-5105"
+      },
+      {
+        "molecule_synonym": "Phenol, 2,6-bis(1-methylethyl)",
+        "syn_type": "OTHER",
+        "synonyms": "PHENOL, 2,6-BIS(1-METHYLETHYL)"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "ATC",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "BAN",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "BNF",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "FDA",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "INN",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "JAN",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "OTHER",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "USAN",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol",
+        "syn_type": "USP",
+        "synonyms": "PROPOFOL"
+      },
+      {
+        "molecule_synonym": "Propofol component of ketafol",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "PROPOFOL COMPONENT OF KETAFOL"
+      },
+      {
+        "molecule_synonym": "Rapinovet",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "Rapinovet"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "PROPOFOL",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": 1984,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

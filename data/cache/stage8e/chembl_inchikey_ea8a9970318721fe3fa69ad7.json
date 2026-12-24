@@ -1,0 +1,175 @@
+{
+  "source": "chembl_inchikey",
+  "key": "FBPFZTCFMRRESA-JGWLITMVSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/FBPFZTCFMRRESA-JGWLITMVSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:16:19.373588+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "V04CC01",
+      "B05CX02",
+      "A06AD18",
+      "A06AG07"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 1,
+    "cross_references": [],
+    "dosed_ingredient": true,
+    "first_approval": 1982,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL1682",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL1682",
+      "molecule_chembl_id": "CHEMBL1682",
+      "parent_chembl_id": "CHEMBL1682"
+    },
+    "molecule_properties": {
+      "alogp": "-3.59",
+      "aromatic_rings": 0,
+      "full_molformula": "C6H14O6",
+      "full_mwt": "182.17",
+      "hba": 6,
+      "hbd": 6,
+      "heavy_atoms": 12,
+      "mw_freebase": "182.17",
+      "np_likeness_score": "1.14",
+      "num_ro5_violations": 1,
+      "psa": "121.38",
+      "qed_weighted": "0.26",
+      "ro3_pass": "N",
+      "rtb": 5
+    },
+    "molecule_structures": {
+      "canonical_smiles": "OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)CO",
+      "molfile": "\n     RDKit          2D\n\n 12 11  0  0  1  0  0  0  0  0999 V2000\n    3.3625   -4.2375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7500   -3.8875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9750   -3.8875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1292   -4.2375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3625   -4.9417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7500   -3.1750    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.9750   -3.1750    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1292   -4.9417    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.2042   -3.8875    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9042   -4.2375    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5250   -3.8875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5875   -4.2375    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  1  0\n  3  1  1  0\n  4  2  1  0\n  1  5  1  1\n  2  6  1  1\n  3  7  1  6\n  4  8  1  1\n  9 12  1  0\n 10 11  1  0\n 11  4  1  0\n 12  3  1  0\nM  END\n> <chembl_id>\nCHEMBL1682\n\n> <chembl_pref_name>\nSORBITOL",
+      "standard_inchi": "InChI=1S/C6H14O6/c7-1-3(9)5(11)6(12)4(10)2-8/h3-12H,1-2H2/t3-,4+,5-,6-/m1/s1",
+      "standard_inchi_key": "FBPFZTCFMRRESA-JGWLITMVSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "7B5697N",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "7B5697N"
+      },
+      {
+        "molecule_synonym": "D-glucitol",
+        "syn_type": "OTHER",
+        "synonyms": "D-GLUCITOL"
+      },
+      {
+        "molecule_synonym": "D-glucitol syrup",
+        "syn_type": "OTHER",
+        "synonyms": "D-GLUCITOL SYRUP"
+      },
+      {
+        "molecule_synonym": "D-sorbitol",
+        "syn_type": "OTHER",
+        "synonyms": "D-SORBITOL"
+      },
+      {
+        "molecule_synonym": "E 420",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "E 420"
+      },
+      {
+        "molecule_synonym": "E-420(i)",
+        "syn_type": "OTHER",
+        "synonyms": "E-420(I)"
+      },
+      {
+        "molecule_synonym": "FEMA NO. 3029",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "FEMA NO. 3029"
+      },
+      {
+        "molecule_synonym": "Glucitol, d-",
+        "syn_type": "OTHER",
+        "synonyms": "GLUCITOL, D-"
+      },
+      {
+        "molecule_synonym": "Ins-420(i)",
+        "syn_type": "OTHER",
+        "synonyms": "INS-420(I)"
+      },
+      {
+        "molecule_synonym": "Ins no.420(i)",
+        "syn_type": "OTHER",
+        "synonyms": "INS NO.420(I)"
+      },
+      {
+        "molecule_synonym": "Isomalt impurity, sorbitol-",
+        "syn_type": "USP",
+        "synonyms": "ISOMALT IMPURITY, SORBITOL-"
+      },
+      {
+        "molecule_synonym": "Neosorb p 60w",
+        "syn_type": "OTHER",
+        "synonyms": "NEOSORB P 60W"
+      },
+      {
+        "molecule_synonym": "NSC-25944",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-25944"
+      },
+      {
+        "molecule_synonym": "Sorbitol",
+        "syn_type": "ATC",
+        "synonyms": "SORBITOL"
+      },
+      {
+        "molecule_synonym": "Sorbitol",
+        "syn_type": "FDA",
+        "synonyms": "SORBITOL"
+      },
+      {
+        "molecule_synonym": "Sorbitol",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "SORBITOL"
+      },
+      {
+        "molecule_synonym": "Sorbitol",
+        "syn_type": "OTHER",
+        "synonyms": "SORBITOL"
+      },
+      {
+        "molecule_synonym": "Sorbitol component of -mannitol",
+        "syn_type": "TRADE_NAME",
+        "synonyms": "SORBITOL COMPONENT OF -MANNITOL"
+      },
+      {
+        "molecule_synonym": "Sorbitol (e420)",
+        "syn_type": "OTHER",
+        "synonyms": "SORBITOL (E420)"
+      },
+      {
+        "molecule_synonym": "Sorbitol solutions",
+        "syn_type": "OTHER",
+        "synonyms": "SORBITOL SOLUTIONS"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": false,
+    "polymer_flag": 0,
+    "pref_name": "SORBITOL",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": false,
+    "topical": false,
+    "usan_stem": null,
+    "usan_stem_definition": null,
+    "usan_substem": null,
+    "usan_year": null,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

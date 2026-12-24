@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Cyclopamine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Cyclopamine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:43.573641+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 442972,
+          "MolecularFormula": "C27H41NO2",
+          "MolecularWeight": "411.6",
+          "SMILES": "C[C@H]1C[C@@H]2[C@H]([C@H]([C@]3(O2)CC[C@H]4[C@@H]5CC=C6C[C@H](CC[C@@]6([C@H]5CC4=C3C)C)O)C)NC1",
+          "ConnectivitySMILES": "CC1CC2C(C(C3(O2)CCC4C5CC=C6CC(CCC6(C5CC4=C3C)C)O)C)NC1",
+          "InChI": "InChI=1S/C27H41NO2/c1-15-11-24-25(28-14-15)17(3)27(30-24)10-8-20-21-6-5-18-12-19(29)7-9-26(18,4)23(21)13-22(20)16(27)2/h5,15,17,19-21,23-25,28-29H,6-14H2,1-4H3/t15-,17+,19-,20-,21-,23-,24+,25-,26-,27-/m0/s1",
+          "InChIKey": "QASFUMOKHFSJGL-LAFRSMQTSA-N",
+          "XLogP": 3.5,
+          "TPSA": 41.5,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 3,
+          "RotatableBondCount": 0,
+          "HeavyAtomCount": 30,
+          "Title": "Cyclopamine"
+        }
+      ]
+    }
+  }
+}

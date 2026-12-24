@@ -1,0 +1,49 @@
+matrix_column,gsm_accession,sample_title,donor,cell_line,donor_code,replicate,condition,control_type,chemical,concentration_um,concentration_unit,exposure_duration_hours,organoid_type,batch_id
+49-100,GSM9823180,Cortical_organoid_49-Treated100_rep1,AG28049 *B,AG28049 *B,49,rep_1,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,49
+49-100_2,GSM9823181,Cortical_organoid_49-Treated100_rep2,AG28049 *B,AG28049 *B,49,rep_2,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,49
+49-25,GSM9823182,Cortical_organoid_49-Treated25_rep1,AG28049 *B,AG28049 *B,49,rep_1,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,49
+49-25_2,GSM9823183,Cortical_organoid_49-Treated25_rep2,AG28049 *B,AG28049 *B,49,rep_2,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,49
+49-50,GSM9823184,Cortical_organoid_49-Treated50_rep1,AG28049 *B,AG28049 *B,49,rep_1,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,49
+49-50_2,GSM9823185,Cortical_organoid_49-Treated50_rep2,AG28049 *B,AG28049 *B,49,rep_2,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,49
+49-NT,GSM9823186,Cortical_organoid_49-NT_rep1,AG28049 *B,AG28049 *B,49,rep_1,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,49
+49-NT_2,GSM9823187,Cortical_organoid_49-NT_rep2,AG28049 *B,AG28049 *B,49,rep_2,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,49
+55-100,GSM9823188,Cortical_organoid_55-Treated100_rep1,TD55,TD55,55,rep_1,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,55
+55-100_2,GSM9823189,Cortical_organoid_55-Treated100_rep2,TD55,TD55,55,rep_2,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,55
+55-25,GSM9823190,Cortical_organoid_55-Treated25_rep1,TD55,TD55,55,rep_1,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,55
+55-25_2,GSM9823191,Cortical_organoid_55-Treated25_rep2,TD55,TD55,55,rep_2,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,55
+55-50,GSM9823192,Cortical_organoid_55-Treated50_rep1,TD55,TD55,55,rep_1,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,55
+55-50_2,GSM9823193,Cortical_organoid_55-Treated50_rep2,TD55,TD55,55,rep_2,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,55
+55-NT,GSM9823194,Cortical_organoid_55-NT_rep1,TD55,TD55,55,rep_1,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,55
+55-NT_2,GSM9823195,Cortical_organoid_55-NT_rep2,TD55,TD55,55,rep_2,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,55
+57-100,GSM9823196,Cortical_organoid_57-Treated100_rep1,AG28057 *B,AG28057 *B,57,rep_1,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,57
+57-100_2,GSM9823197,Cortical_organoid_57-Treated100_rep2,AG28057 *B,AG28057 *B,57,rep_2,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,57
+57-25,GSM9823198,Cortical_organoid_57-Treated25_rep1,AG28057 *B,AG28057 *B,57,rep_1,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,57
+57-25_2,GSM9823199,Cortical_organoid_57-Treated25_rep2,AG28057 *B,AG28057 *B,57,rep_2,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,57
+57-50,GSM9823200,Cortical_organoid_57-Treated50_rep1,AG28057 *B,AG28057 *B,57,rep_1,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,57
+57-50_2,GSM9823201,Cortical_organoid_57-Treated50_rep2,AG28057 *B,AG28057 *B,57,rep_2,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,57
+57-NT,GSM9823202,Cortical_organoid_57-NT_rep1,AG28057 *B,AG28057 *B,57,rep_1,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,57
+57-NT_2,GSM9823203,Cortical_organoid_57-NT_rep2,AG28057 *B,AG28057 *B,57,rep_2,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,57
+61-100,GSM9823204,Cortical_organoid_61-Treated100_rep1,GM23476 *C,GM23476 *C,61,rep_1,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,61
+61-100_2,GSM9823205,Cortical_organoid_61-Treated100_rep2,GM23476 *C,GM23476 *C,61,rep_2,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,61
+61-25,GSM9823206,Cortical_organoid_61-Treated25_rep1,GM23476 *C,GM23476 *C,61,rep_1,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,61
+61-25_2,GSM9823207,Cortical_organoid_61-Treated25_rep2,GM23476 *C,GM23476 *C,61,rep_2,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,61
+61-50,GSM9823208,Cortical_organoid_61-Treated50_rep1,GM23476 *C,GM23476 *C,61,rep_1,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,61
+61-50_2,GSM9823209,Cortical_organoid_61-Treated50_rep2,GM23476 *C,GM23476 *C,61,rep_2,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,61
+61-NT,GSM9823210,Cortical_organoid_61-NT_rep1,GM23476 *C,GM23476 *C,61,rep_1,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,61
+61-NT_2,GSM9823211,Cortical_organoid_61-NT_rep2,GM23476 *C,GM23476 *C,61,rep_2,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,61
+63-100,GSM9823212,Cortical_organoid_63-Treated100_rep1,TD63,TD63,63,rep_1,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,63
+63-100_2,GSM9823213,Cortical_organoid_63-Treated100_rep2,TD63,TD63,63,rep_2,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,63
+63-25,GSM9823214,Cortical_organoid_63-Treated25_rep1,TD63,TD63,63,rep_1,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,63
+63-25_2,GSM9823215,Cortical_organoid_63-Treated25_rep2,TD63,TD63,63,rep_2,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,63
+63-50,GSM9823216,Cortical_organoid_63-Treated50_rep1,TD63,TD63,63,rep_1,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,63
+63-50_2,GSM9823217,Cortical_organoid_63-Treated50_rep2,TD63,TD63,63,rep_2,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,63
+63-NT,GSM9823218,Cortical_organoid_63-NT_rep1,TD63,TD63,63,rep_1,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,63
+63-NT_2,GSM9823219,Cortical_organoid_63-NT_rep2,TD63,TD63,63,rep_2,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,63
+83-100,GSM9823220,Cortical_organoid_83-Treated100_rep1,WT83 c6,WT83 c6,83,rep_1,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,83
+83-100_2,GSM9823221,Cortical_organoid_83-Treated100_rep2,WT83 c6,WT83 c6,83,rep_2,treatment,,Acetaminophen,100.0,uM,168.0,Human cortical organoids,83
+83-25,GSM9823222,Cortical_organoid_83-Treated25_rep1,WT83 c6,WT83 c6,83,rep_1,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,83
+83-25_2,GSM9823223,Cortical_organoid_83-Treated25_rep2,WT83 c6,WT83 c6,83,rep_2,treatment,,Acetaminophen,25.0,uM,168.0,Human cortical organoids,83
+83-50,GSM9823224,Cortical_organoid_83-Treated50_rep1,WT83 c6,WT83 c6,83,rep_1,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,83
+83-50_2,GSM9823225,Cortical_organoid_83-Treated50_rep2,WT83 c6,WT83 c6,83,rep_2,treatment,,Acetaminophen,50.0,uM,168.0,Human cortical organoids,83
+83-NT,GSM9823226,Cortical_organoid_83-NT_rep1,WT83 c6,WT83 c6,83,rep_1,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,83
+83-NT_2,GSM9823227,Cortical_organoid_83-NT_rep2,WT83 c6,WT83 c6,83,rep_2,control,vehicle,Acetaminophen,0.0,uM,168.0,Human cortical organoids,83

@@ -1,0 +1,127 @@
+{
+  "source": "chembl_inchikey",
+  "key": "VYFYYTLLBUKUHU-UHFFFAOYSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/VYFYYTLLBUKUHU-UHFFFAOYSA-N.json",
+  "retrieved_at_utc": "2026-12-14T02:13:26.827384+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "atc_classifications": [
+      "C01CA04"
+    ],
+    "availability_type": 1,
+    "biotherapeutic": null,
+    "black_box_warning": 0,
+    "chemical_probe": 0,
+    "chirality": 2,
+    "cross_references": [],
+    "dosed_ingredient": false,
+    "first_approval": 1974,
+    "first_in_class": 0,
+    "helm_notation": null,
+    "inorganic_flag": 0,
+    "max_phase": "4.0",
+    "molecule_chembl_id": "CHEMBL59",
+    "molecule_hierarchy": {
+      "active_chembl_id": "CHEMBL59",
+      "molecule_chembl_id": "CHEMBL59",
+      "parent_chembl_id": "CHEMBL59"
+    },
+    "molecule_properties": {
+      "alogp": "0.60",
+      "aromatic_rings": 1,
+      "full_molformula": "C8H11NO2",
+      "full_mwt": "153.18",
+      "hba": 3,
+      "hbd": 3,
+      "heavy_atoms": 11,
+      "mw_freebase": "153.18",
+      "np_likeness_score": "1.15",
+      "num_ro5_violations": 0,
+      "psa": "66.48",
+      "qed_weighted": "0.54",
+      "ro3_pass": "N",
+      "rtb": 2
+    },
+    "molecule_structures": {
+      "canonical_smiles": "NCCc1ccc(O)c(O)c1",
+      "molfile": "\n     RDKit          2D\n\n 11 11  0  0  0  0  0  0  0  0999 V2000\n    6.2292   -5.8667    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2417   -6.5792    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6167   -5.5292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6292   -6.9417    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0125   -5.8875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.8500   -5.5125    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0125   -6.5917    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.8667   -6.9292    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1625   -5.5500    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7792   -5.9000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.3875   -5.5292    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  2  1  1  0\n  3  1  2  0\n  4  2  2  0\n  5  3  1  0\n  6  1  1  0\n  7  5  2  0\n  8  2  1  0\n  9 10  1  0\n 10 11  1  0\n 11  5  1  0\n  7  4  1  0\nM  END\n> <chembl_id>\nCHEMBL59\n\n> <chembl_pref_name>\nDOPAMINE",
+      "standard_inchi": "InChI=1S/C8H11NO2/c9-4-3-6-1-2-7(10)8(11)5-6/h1-2,5,10-11H,3-4,9H2",
+      "standard_inchi_key": "VYFYYTLLBUKUHU-UHFFFAOYSA-N"
+    },
+    "molecule_synonyms": [
+      {
+        "molecule_synonym": "A-dopamine",
+        "syn_type": "OTHER",
+        "synonyms": "A-DOPAMINE"
+      },
+      {
+        "molecule_synonym": "Dobutamine a",
+        "syn_type": "OTHER",
+        "synonyms": "DOBUTAMINE A"
+      },
+      {
+        "molecule_synonym": "Dopamina",
+        "syn_type": "INN_SPANISH",
+        "synonyms": "DOPAMINA"
+      },
+      {
+        "molecule_synonym": "Dopamine",
+        "syn_type": "ATC",
+        "synonyms": "DOPAMINE"
+      },
+      {
+        "molecule_synonym": "Dopamine",
+        "syn_type": "BAN",
+        "synonyms": "DOPAMINE"
+      },
+      {
+        "molecule_synonym": "Dopamine",
+        "syn_type": "INN",
+        "synonyms": "DOPAMINE"
+      },
+      {
+        "molecule_synonym": "Dopamine",
+        "syn_type": "MERCK_INDEX",
+        "synonyms": "DOPAMINE"
+      },
+      {
+        "molecule_synonym": "Dopamine",
+        "syn_type": "OTHER",
+        "synonyms": "DOPAMINE"
+      },
+      {
+        "molecule_synonym": "Medopa",
+        "syn_type": "OTHER",
+        "synonyms": "MEDOPA"
+      },
+      {
+        "molecule_synonym": "NSC-173182",
+        "syn_type": "RESEARCH_CODE",
+        "synonyms": "NSC-173182"
+      },
+      {
+        "molecule_synonym": "Oxytyramine",
+        "syn_type": "OTHER",
+        "synonyms": "OXYTYRAMINE"
+      }
+    ],
+    "molecule_type": "Small molecule",
+    "natural_product": 1,
+    "oral": false,
+    "orphan": 0,
+    "parenteral": true,
+    "polymer_flag": 0,
+    "pref_name": "DOPAMINE",
+    "prodrug": 0,
+    "structure_type": "MOL",
+    "therapeutic_flag": true,
+    "topical": false,
+    "usan_stem": "-pamine",
+    "usan_stem_definition": "dopaminergics (butopamine type)",
+    "usan_substem": "-pamine",
+    "usan_year": 1969,
+    "veterinary": 0,
+    "withdrawn_flag": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cas_cids",
+  "key": "78111-17-8",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/78111-17-8/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:11.031477+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        446512
+      ]
+    }
+  }
+}

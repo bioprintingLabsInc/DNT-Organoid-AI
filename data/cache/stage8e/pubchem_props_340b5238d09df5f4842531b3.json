@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Acrylamide",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Acrylamide/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:10:44.727571+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 6579,
+          "MolecularFormula": "C3H5NO",
+          "MolecularWeight": "71.08",
+          "SMILES": "C=CC(=O)N",
+          "ConnectivitySMILES": "C=CC(=O)N",
+          "InChI": "InChI=1S/C3H5NO/c1-2-3(4)5/h2H,1H2,(H2,4,5)",
+          "InChIKey": "HRPVXLWXLXDGHG-UHFFFAOYSA-N",
+          "XLogP": -0.7,
+          "TPSA": 43.1,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 1,
+          "RotatableBondCount": 1,
+          "HeavyAtomCount": 5,
+          "Title": "Acrylamide"
+        }
+      ]
+    }
+  }
+}

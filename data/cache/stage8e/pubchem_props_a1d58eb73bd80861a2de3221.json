@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Propylthiouracil",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Propylthiouracil/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:55.411026+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 657298,
+          "MolecularFormula": "C7H10N2OS",
+          "MolecularWeight": "170.23",
+          "SMILES": "CCCC1=CC(=O)NC(=S)N1",
+          "ConnectivitySMILES": "CCCC1=CC(=O)NC(=S)N1",
+          "InChI": "InChI=1S/C7H10N2OS/c1-2-3-5-4-6(10)9-7(11)8-5/h4H,2-3H2,1H3,(H2,8,9,10,11)",
+          "InChIKey": "KNAHARQHSZJURB-UHFFFAOYSA-N",
+          "XLogP": 0.8,
+          "TPSA": 73.2,
+          "Charge": 0,
+          "HBondDonorCount": 2,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 11,
+          "Title": "Propylthiouracil"
+        }
+      ]
+    }
+  }
+}

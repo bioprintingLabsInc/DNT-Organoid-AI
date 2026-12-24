@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "Methadone",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Methadone/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:05.400856+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        4095
+      ]
+    }
+  }
+}

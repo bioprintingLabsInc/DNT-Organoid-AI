@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Cycloxaprid",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Cycloxaprid/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:12:47.302150+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 76329516,
+          "MolecularFormula": "C14H15ClN4O3",
+          "MolecularWeight": "322.75",
+          "SMILES": "C1C[C@@H]2N3CCN(C3=C([C@H]1O2)[N+](=O)[O-])CC4=CN=C(C=C4)Cl",
+          "ConnectivitySMILES": "C1CC2N3CCN(C3=C(C1O2)[N+](=O)[O-])CC4=CN=C(C=C4)Cl",
+          "InChI": "InChI=1S/C14H15ClN4O3/c15-11-3-1-9(7-16-11)8-17-5-6-18-12-4-2-10(22-12)13(14(17)18)19(20)21/h1,3,7,10,12H,2,4-6,8H2/t10-,12+/m0/s1",
+          "InChIKey": "NDHXMRFNYMNBKO-CMPLNLGQSA-N",
+          "XLogP": 2.1,
+          "TPSA": 74.4,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 6,
+          "RotatableBondCount": 2,
+          "HeavyAtomCount": 22,
+          "Title": "Cycloxaprid"
+        }
+      ]
+    }
+  }
+}

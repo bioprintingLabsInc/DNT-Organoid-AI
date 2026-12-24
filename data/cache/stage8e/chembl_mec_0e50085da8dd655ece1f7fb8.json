@@ -1,0 +1,44 @@
+{
+  "source": "chembl_mec",
+  "key": "CHEMBL820",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL820",
+  "retrieved_at_utc": "2026-12-14T02:12:02.257243+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "mechanisms": [
+      {
+        "action_type": "INHIBITOR",
+        "binding_site_comment": null,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "max_phase": 4,
+        "mec_id": 1851,
+        "mechanism_comment": null,
+        "mechanism_of_action": "DNA inhibitor",
+        "mechanism_refs": [
+          {
+            "ref_id": "setid=03dc50f9-c7bd-4c0c-8bbb-c1216ec90c95",
+            "ref_type": "DailyMed",
+            "ref_url": "http://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=03dc50f9-c7bd-4c0c-8bbb-c1216ec90c95"
+          }
+        ],
+        "molecular_mechanism": 1,
+        "molecule_chembl_id": "CHEMBL820",
+        "parent_molecule_chembl_id": "CHEMBL820",
+        "record_id": 1344141,
+        "selectivity_comment": null,
+        "site_id": null,
+        "target_chembl_id": "CHEMBL2311221",
+        "variant_sequence": null
+      }
+    ],
+    "page_meta": {
+      "limit": 20,
+      "next": null,
+      "offset": 0,
+      "previous": null,
+      "total_count": 1
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Methamphetamine",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Methamphetamine/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:15:02.060213+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 10836,
+          "MolecularFormula": "C10H15N",
+          "MolecularWeight": "149.23",
+          "SMILES": "C[C@@H](CC1=CC=CC=C1)NC",
+          "ConnectivitySMILES": "CC(CC1=CC=CC=C1)NC",
+          "InChI": "InChI=1S/C10H15N/c1-9(11-2)8-10-6-4-3-5-7-10/h3-7,9,11H,8H2,1-2H3/t9-/m0/s1",
+          "InChIKey": "MYWUZJCMWCOHBA-VIFPVBQESA-N",
+          "XLogP": 2.1,
+          "TPSA": 12,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 1,
+          "RotatableBondCount": 3,
+          "HeavyAtomCount": 11,
+          "Title": "Methamphetamine"
+        }
+      ]
+    }
+  }
+}

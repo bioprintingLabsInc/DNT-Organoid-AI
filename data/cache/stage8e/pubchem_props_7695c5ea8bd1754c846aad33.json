@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Vismodegib",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Vismodegib/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:47.512816+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 24776445,
+          "MolecularFormula": "C19H14Cl2N2O3S",
+          "MolecularWeight": "421.3",
+          "SMILES": "CS(=O)(=O)C1=CC(=C(C=C1)C(=O)NC2=CC(=C(C=C2)Cl)C3=CC=CC=N3)Cl",
+          "ConnectivitySMILES": "CS(=O)(=O)C1=CC(=C(C=C1)C(=O)NC2=CC(=C(C=C2)Cl)C3=CC=CC=N3)Cl",
+          "InChI": "InChI=1S/C19H14Cl2N2O3S/c1-27(25,26)13-6-7-14(17(21)11-13)19(24)23-12-5-8-16(20)15(10-12)18-4-2-3-9-22-18/h2-11H,1H3,(H,23,24)",
+          "InChIKey": "BPQMGSKTAYIVFO-UHFFFAOYSA-N",
+          "XLogP": 3.8,
+          "TPSA": 84.5,
+          "Charge": 0,
+          "HBondDonorCount": 1,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 4,
+          "HeavyAtomCount": 27,
+          "Title": "Vismodegib"
+        }
+      ]
+    }
+  }
+}

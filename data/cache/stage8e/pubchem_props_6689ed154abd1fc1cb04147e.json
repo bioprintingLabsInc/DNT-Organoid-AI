@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Fentanyl",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Fentanyl/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:13:34.006872+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 3345,
+          "MolecularFormula": "C22H28N2O",
+          "MolecularWeight": "336.5",
+          "SMILES": "CCC(=O)N(C1CCN(CC1)CCC2=CC=CC=C2)C3=CC=CC=C3",
+          "ConnectivitySMILES": "CCC(=O)N(C1CCN(CC1)CCC2=CC=CC=C2)C3=CC=CC=C3",
+          "InChI": "InChI=1S/C22H28N2O/c1-2-22(25)24(20-11-7-4-8-12-20)21-14-17-23(18-15-21)16-13-19-9-5-3-6-10-19/h3-12,21H,2,13-18H2,1H3",
+          "InChIKey": "PJMPHNIQZUBGLI-UHFFFAOYSA-N",
+          "XLogP": 4,
+          "TPSA": 23.6,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 2,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 25,
+          "Title": "Fentanyl"
+        }
+      ]
+    }
+  }
+}

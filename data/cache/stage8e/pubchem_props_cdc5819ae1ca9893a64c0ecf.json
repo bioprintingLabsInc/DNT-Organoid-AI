@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Triethyl phosphate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Triethyl%20phosphate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:33.591029+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 6535,
+          "MolecularFormula": "C6H15O4P",
+          "MolecularWeight": "182.15",
+          "SMILES": "CCOP(=O)(OCC)OCC",
+          "ConnectivitySMILES": "CCOP(=O)(OCC)OCC",
+          "InChI": "InChI=1S/C6H15O4P/c1-4-8-11(7,9-5-2)10-6-3/h4-6H2,1-3H3",
+          "InChIKey": "DQWPFSLDHJDLRL-UHFFFAOYSA-N",
+          "XLogP": 0.8,
+          "TPSA": 44.8,
+          "Charge": 0,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 4,
+          "RotatableBondCount": 6,
+          "HeavyAtomCount": 11,
+          "Title": "Triethyl Phosphate"
+        }
+      ]
+    }
+  }
+}

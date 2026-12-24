@@ -1,0 +1,31 @@
+{
+  "source": "pubchem_props",
+  "key": "Sucrose",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Sucrose/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:16:20.191592+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "PropertyTable": {
+      "Properties": [
+        {
+          "CID": 5988,
+          "MolecularFormula": "C12H22O11",
+          "MolecularWeight": "342.30",
+          "SMILES": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O",
+          "ConnectivitySMILES": "C(C1C(C(C(C(O1)OC2(C(C(C(O2)CO)O)O)CO)O)O)O)O",
+          "InChI": "InChI=1S/C12H22O11/c13-1-4-6(16)8(18)9(19)11(21-4)23-12(3-15)10(20)7(17)5(2-14)22-12/h4-11,13-20H,1-3H2/t4-,5-,6-,7-,8+,9-,10+,11-,12+/m1/s1",
+          "InChIKey": "CZMRCDWAGMRECN-UGDNZRGBSA-N",
+          "XLogP": -3.7,
+          "TPSA": 190,
+          "Charge": 0,
+          "HBondDonorCount": 8,
+          "HBondAcceptorCount": 11,
+          "RotatableBondCount": 5,
+          "HeavyAtomCount": 23,
+          "Title": "Sucrose"
+        }
+      ]
+    }
+  }
+}

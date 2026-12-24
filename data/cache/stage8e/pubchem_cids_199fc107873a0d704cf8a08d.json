@@ -1,0 +1,15 @@
+{
+  "source": "pubchem_cids",
+  "key": "1-Butoxypropan-2-ol",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/1-Butoxypropan-2-ol/cids/JSON",
+  "retrieved_at_utc": "2026-12-14T05:51:17.892573+00:00",
+  "status_code": 200,
+  "ok": true,
+  "payload": {
+    "IdentifierList": {
+      "CID": [
+        21210
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "pubchem_props",
+  "key": "Lead acetate",
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/Lead%20acetate/property/CanonicalSMILES,IsomericSMILES,InChI,InChIKey,MolecularFormula,MolecularWeight,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge,Title/JSON",
+  "retrieved_at_utc": "2026-12-14T02:14:41.792651+00:00",
+  "status_code": 404,
+  "ok": false,
+  "payload": null,
+  "error": "http_404"
+}
