@@ -1,0 +1,13 @@
+chemical_or_group,rna_seq_availability,notes
+Metformin,COVERED_IN_GSE164788_AND_GSE247159,Martin 2022 Favorable; 2 independent human neural/oligodendrocyte RNA-seq studies pending approval.
+Ibuprofen,BASELINE_GSE63935_ONLY,Martin 2022 Favorable & Aschner 2017 Table 4; no independent non-GSE63935 RNA-seq found.
+Saccharin,BASELINE_GSE63935_ONLY,Martin 2022 Favorable & Aschner 2017 Table 4; no independent non-GSE63935 RNA-seq found.
+L-ascorbic acid (vitamin C),BASELINE_GSE171566_ONLY,"Martin 2022 Favorable & NTP Negative; E-MTAB-14543 excluded (FX-only rescue, no WT+AsA)."
+D-Mannitol,BASELINE_GSE63935_ONLY,Martin 2022 Favorable & Aschner 2017 Table 4; E-MTAB-14839 excluded (blood vessel organoids).
+Glycerol,NOT_IN_ELIGIBLE_RNASEQ,Martin 2022 Favorable & Aschner 2017 Table 4; only in excluded n=1 GSE126786.
+Omeprazole,NOT_IN_ELIGIBLE_RNASEQ,"Martin 2022 Favorable; PRJNA498429 is Barrett's esophagus, GSE119291 is array."
+Selegiline hydrochloride,NOT_IN_ELIGIBLE_RNASEQ,Martin 2022 Favorable; 0 human neural/organoid RNA-seq exposure datasets found.
+Sodium benzoate,NOT_IN_ELIGIBLE_RNASEQ,Martin 2022 Favorable; 0 human neural/organoid RNA-seq exposure datasets found.
+Dinotefuran,NOT_IN_ELIGIBLE_RNASEQ,Martin 2022 Favorable & Aschner 2017 Table 4; 0 human neural/organoid RNA-seq datasets found.
+Furosemide / Metoprolol / Diphenhydramine,UNSUPPORTED_ARRAY_ONLY_GSE119291,Martin 2022 Favorable / Aschner Table 4; present only in excluded GPL25480 array GSE119291.
+Captopril / Warfarin / Sumatriptan / Metoclopramide / Verapamil / Levetiracetam / Atropine / Naloxone / Deferoxamine,NOT_IN_ELIGIBLE_RNASEQ,Aschner 2017 Table 4; 0 eligible independent human neural/organoid RNA-seq exposure datasets found.
