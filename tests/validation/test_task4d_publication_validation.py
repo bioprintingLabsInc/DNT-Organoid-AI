@@ -24,12 +24,19 @@ def test_task4d_28_datasets_254_comparisons_and_corrected_gse129241() -> None:
     assert len(cp_df) == 254
     assert int(ds_df["comparisons"].sum()) == 254
 
-    # Verify GSE129241 reference was corrected from Krug et al. to Chanda 2019 (PMID:31155484)
+    # Verify GSE129241 reference & limma-trend method
     g129 = ds_df[ds_df["dataset_id"] == "GSE129241"].iloc[0]
     assert "31155484" in str(g129["geo_pmids"])
-    assert "MARCKSL1" in str(g129["observed_marker_checks"])
+    assert g129["analysis_method"] == "limma_trend"
+    assert "limma-trend" in str(g129["methodological_differences"])
 
-    # Verify outcomes are strictly from allowed taxonomy
+    # Verify independent comparison-level evaluation includes genuine DISCORDANT (GSE252522) and NOT_ASSESSABLE
     allowed = {"CONCORDANT", "PARTIALLY_CONCORDANT", "DISCORDANT", "NOT_ASSESSABLE"}
-    assert set(ds_df["validation_outcome"].unique()) <= allowed
+    assert set(ds_df["dataset_rollup_outcome"].unique()) <= allowed
     assert set(cp_df["validation_outcome"].unique()) <= allowed
+    assert int((cp_df["validation_outcome"] == "DISCORDANT").sum()) >= 2
+    assert int((cp_df["validation_outcome"] == "NOT_ASSESSABLE").sum()) >= 42
+    # GSE129241 has 1 CONCORDANT (Day 1) and 2 PARTIALLY_CONCORDANT (Day 21, Day 50-56)
+    g129_cp = cp_df[cp_df["dataset_id"] == "GSE129241"]
+    assert int((g129_cp["validation_outcome"] == "CONCORDANT").sum()) == 1
+    assert int((g129_cp["validation_outcome"] == "PARTIALLY_CONCORDANT").sum()) == 2

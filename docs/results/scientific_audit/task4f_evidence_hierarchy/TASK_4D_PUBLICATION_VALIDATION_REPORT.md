@@ -1,36 +1,37 @@
-# Task 4D — Evidence-Based Publication Validation Report (28 Datasets, 254 Comparisons)
+# Task 4D — Comparison-Level Evidence-Based Publication Validation Report (28 Datasets, 254 Comparisons)
 
-- **Dataset Outcomes (`28`):** `CONCORDANT` = 7, `PARTIALLY_CONCORDANT` = 18, `DISCORDANT` = 0, `NOT_ASSESSABLE` = 3
-- **Comparison Outcomes (`254`):** `CONCORDANT` = 29, `PARTIALLY_CONCORDANT` = 183, `DISCORDANT` = 0, `NOT_ASSESSABLE` = 42
-- **Corrected Reference Example (`GSE129241`):** Verified via GEO as **Chanda et al. 2019 (`PMID:31155484`, *Cell Stem Cell*)** + Burlingham et al. 2022 (`PMID:35650274`), NOT Krug et al.; observed `MARCKSL1` downregulation (`LFC = -0.61, padj = 1.48e-03`).
+- **Comparison-Level Outcomes (`254`):** `CONCORDANT` = 23, `PARTIALLY_CONCORDANT` = 186, `DISCORDANT` = 2, `NOT_ASSESSABLE` = 43
+- **Dataset-Level Rollup (`28`):** `CONCORDANT` = 4, `PARTIALLY_CONCORDANT` = 20, `DISCORDANT` = 1, `NOT_ASSESSABLE` = 3
+- **Corrected `GSE129241` Method & Reference:** Chanda et al. 2019 (`PMID:31155484`) + Burlingham et al. 2022 (`PMID:35650274`), executed via **`limma-trend`** (NOT DESeq2): Day 1 is `CONCORDANT` (`MARCKSL1 LFC=-0.61, padj=1.48e-03`), while Day 21 and Day 50-56 are `PARTIALLY_CONCORDANT` (`MARCKSL1` negative direction, `padj=1.00`).
+- **Genuine `DISCORDANT` Outcome (`GSE252522`, `2` comparisons):** Dony et al. 2025 (`PMID:39951527`) reports glucocorticoid amplification of inhibitory neuron fate, whereas bulk-organoid DESeq2 shows negative LFCs for `DLX1` (`-0.86`/`-0.71`), `DLX2` (`-0.68`/`-0.92`), `GAD2` (`-0.12`/`-0.19`), and `SST` (`-0.50`/`-2.20`).
 
-| Dataset | Comps | Publication | Outcome | Observed Marker / Top Evidence |
-|---|---:|---|---|---|
-| GSE129241 | 3 | [Chanda 2019 (PMID:31155484)](https://pubmed.ncbi.nlm.nih.gov/31155484/) | CONCORDANT | MARCKSL1:LFC=-0.61,padj=1.48e-03; MARCKSL1:LFC=-1.37,padj=1.00e+00; MARCKSL1:LFC=-0.19,padj=1.00e+00 |
-| GSE157676 | 1 | [Lee 2020 (PMID:33311479)](https://pubmed.ncbi.nlm.nih.gov/33311479/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE164788 | 8 | [Rodriguez 2021 (PMID:33589615)](https://pubmed.ncbi.nlm.nih.gov/33589615/) | CONCORDANT | Observed Rotenone 10 uM mitochondrial/oxidative stress GO BP (184 pathways) and Metformin 0-DEG DNT-negative p |
-| GSE171566 | 14 | [Caporale 2022 (PMID:35175820)](https://pubmed.ncbi.nlm.nih.gov/35175820/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE186814 | 1 | [Meng 2022 (PMID:35351869)](https://pubmed.ncbi.nlm.nih.gov/35351869/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE187006 | 2 | [Meng 2022 (PMID:35351869)](https://pubmed.ncbi.nlm.nih.gov/35351869/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE210682 | 2 | [Dwivedi 2023 (PMID:37147277)](https://pubmed.ncbi.nlm.nih.gov/37147277/) | CONCORDANT | SYN1:LFC=+1.23,padj=8.70e-05; SYP:LFC=+1.28,padj=1.34e-06; GRIN1:LFC=+1.85,padj=2.62e-08; COL1A1:LFC=-0.96,padj=6.39e-02; SYN1:LFC=+0.75,padj=2.55e-03; SYP:LFC=+0.81,padj=2.20e-05; GRIN1:LFC=+0.43,padj=4.85e-01; COL1A1:LFC=-1.73,padj=1.51e-08 |
-| GSE213302 | 20 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213302) | NOT_ASSESSABLE | Direct publication-level gene/pathway comparison unavailable; computational QC, DE, and GSEA passed. |
-| GSE222509 | 1 | [Leung 2023 (PMID:36621967)](https://pubmed.ncbi.nlm.nih.gov/36621967/) | CONCORDANT | SOX2:LFC=-0.36,padj=1.74e-01; PAX6:LFC=+0.14,padj=5.25e-01; MAP2:LFC=-0.48,padj=7.70e-03; TUBB3:LFC=-0.39,padj=4.96e-02 |
-| GSE232218 | 3 | [Takla 2023 (PMID:37443734)](https://pubmed.ncbi.nlm.nih.gov/37443734/) | CONCORDANT | SHROOM3:LFC=-0.76,padj=4.60e-02; SHROOM3:LFC=-0.28,padj=3.38e-01; SHROOM3:LFC=-0.53,padj=1.38e-03 |
-| GSE232669 | 2 | [Hao 2026 (PMID:42230569)](https://pubmed.ncbi.nlm.nih.gov/42230569/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE234766 | 2 | [Rudibaugh 2023 (PMID:37398046)](https://pubmed.ncbi.nlm.nih.gov/37398046/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE234767 | 2 | [Rudibaugh 2023 (PMID:37398046)](https://pubmed.ncbi.nlm.nih.gov/37398046/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE241071 | 2 | [Hao 2026 (PMID:42230569)](https://pubmed.ncbi.nlm.nih.gov/42230569/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE247159 | 4 | [Mohammadnia 2024 (PMID:38601917)](https://pubmed.ncbi.nlm.nih.gov/38601917/) | PARTIALLY_CONCORDANT | MBP:LFC=-0.32,padj=1.00e+00; PLP1:LFC=-0.26,padj=1.00e+00; MYRF:LFC=-0.31,padj=1.00e+00; MOG:LFC=-0.19,padj=1.00e+00; MBP:LFC=+0.09,padj=1.00e+00; PLP1:LFC=+0.09,padj=1.00e+00; MYRF:LFC=+0.13,padj=1.00e+00; MOG:LFC=+0.22,padj=1.00e+00; MBP:LFC=+0.01,padj=1.00e+00; PLP1:LFC=-0.01,padj=1.00e+00; MYRF: |
-| GSE252522 | 2 | [Dony 2025 (PMID:39951527)](https://pubmed.ncbi.nlm.nih.gov/39951527/) | PARTIALLY_CONCORDANT | GAD1:LFC=+0.43,padj=9.92e-01; GAD2:LFC=-0.12,padj=9.92e-01; DLX1:LFC=-0.86,padj=9.92e-01; DLX2:LFC=-0.68,padj=7.30e-01; SST:LFC=-0.50,padj=9.92e-01; GAD1:LFC=+0.63,padj=9.94e-01; GAD2:LFC=-0.19,padj=9.94e-01; DLX1:LFC=-0.71,padj=9.94e-01; DLX2:LFC=-0.92,padj=9.94e-01; SST:LFC=-2.20,padj=2.76e-01 |
-| GSE262517 | 2 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262517) | PARTIALLY_CONCORDANT | SGK1:LFC=-0.68,padj=1.14e-02; SGK1:LFC=+0.05,padj=9.61e-01 |
-| GSE274212 | 3 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274212) | CONCORDANT | Observed 11,869 DEGs and strong oxidative phosphorylation / mitochondrial pathway enrichment match Jung et al. |
-| GSE275931 | 1 | [LaNoce 2024 (PMID:39569018)](https://pubmed.ncbi.nlm.nih.gov/39569018/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE286054 | 1 | [Dang 2021 (PMID:32051547)](https://pubmed.ncbi.nlm.nih.gov/32051547/) | PARTIALLY_CONCORDANT | IL6:LFC=+0.97,padj=nan; TNF:LFC=-1.10,padj=9.98e-01; IL1B:LFC=+0.87,padj=9.98e-01; GFAP:LFC=+1.22,padj=9.98e-01; AIF1:LFC=+1.18,padj=9.71e-01 |
-| GSE294524 | 2 | [Wang 2026 (PMID:41586936)](https://pubmed.ncbi.nlm.nih.gov/41586936/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE304103 | 12 | [Lopez-Rodriguez 2025 (PMID:41106325)](https://pubmed.ncbi.nlm.nih.gov/41106325/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE315127 | 9 | [Zhang 2026 (PMID:42808816)](https://pubmed.ncbi.nlm.nih.gov/42808816/) | CONCORDANT | CEBPB:LFC=-1.32,padj=3.53e-19; DDIT3:LFC=-0.92,padj=3.30e-22; HSPA5:LFC=-0.06,padj=2.23e-01; ATF4:LFC=-0.29,padj=1.34e-23; CEBPB:LFC=-0.82,padj=1.07e-08; DDIT3:LFC=-0.35,padj=8.08e-04; HSPA5:LFC=-0.40,padj=8.81e-30; ATF4:LFC=+0.08,padj=9.91e-03; CEBPB:LFC=-1.74,padj=3.33e-19; DDIT3:LFC=-1.22,padj=3. |
-| GSE316010 | 1 | [Mendez-Vazquez 2026 (PMID:42167917)](https://pubmed.ncbi.nlm.nih.gov/42167917/) | PARTIALLY_CONCORDANT | IFIT1:LFC=+1.91,padj=nan; IFIT2:LFC=+2.34,padj=nan; IFIT3:LFC=+2.52,padj=nan; ISG15:LFC=+2.45,padj=nan; STAT1:LFC=+0.67,padj=4.45e-01 |
-| GSE324518 | 2 | [Yu 2026 (PMID:42805933)](https://pubmed.ncbi.nlm.nih.gov/42805933/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
-| GSE335920 | 18 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE335920) | NOT_ASSESSABLE | Direct publication-level gene/pathway comparison unavailable; computational QC, DE, and GSEA passed. |
-| GSE348515 | 4 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE348515) | NOT_ASSESSABLE | Direct publication-level gene/pathway comparison unavailable; computational QC, DE, and GSEA passed. |
-| GSE63935 | 130 | [Schwartz 2015 (PMID:26392547)](https://pubmed.ncbi.nlm.nih.gov/26392547/) | PARTIALLY_CONCORDANT | Observed enriched pathways and top DEGs align with published biological themes, though exact author DEG tables |
+| Dataset | Method | Comps | Concordant | Partial | Discordant | Not Assessable | Publication |
+|---|---|---:|---:|---:|---:|---:|---|
+| GSE129241 | limma_trend | 3 | 1 | 2 | 0 | 0 | [Chanda 2019 (PMID:31155484)](https://pubmed.ncbi.nlm.nih.gov/31155484/) |
+| GSE157676 | deseq2_wald | 1 | 0 | 1 | 0 | 0 | [Lee 2020 (PMID:33311479)](https://pubmed.ncbi.nlm.nih.gov/33311479/) |
+| GSE164788 | deseq2_wald | 8 | 5 | 3 | 0 | 0 | [Rodriguez 2021 (PMID:33589615)](https://pubmed.ncbi.nlm.nih.gov/33589615/) |
+| GSE171566 | edger_tmm_qlf | 14 | 0 | 14 | 0 | 0 | [Caporale 2022 (PMID:35175820)](https://pubmed.ncbi.nlm.nih.gov/35175820/) |
+| GSE186814 | deseq2_wald | 1 | 0 | 1 | 0 | 0 | [Meng 2022 (PMID:35351869)](https://pubmed.ncbi.nlm.nih.gov/35351869/) |
+| GSE187006 | limma_trend | 2 | 0 | 2 | 0 | 0 | [Meng 2022 (PMID:35351869)](https://pubmed.ncbi.nlm.nih.gov/35351869/) |
+| GSE210682 | deseq2_wald | 2 | 2 | 0 | 0 | 0 | [Dwivedi 2023 (PMID:37147277)](https://pubmed.ncbi.nlm.nih.gov/37147277/) |
+| GSE213302 | deseq2_wald | 20 | 0 | 0 | 0 | 20 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213302) |
+| GSE222509 | deseq2_tximport_wald | 1 | 1 | 0 | 0 | 0 | [Leung 2023 (PMID:36621967)](https://pubmed.ncbi.nlm.nih.gov/36621967/) |
+| GSE232218 | deseq2_wald | 3 | 2 | 1 | 0 | 0 | [Takla 2023 (PMID:37443734)](https://pubmed.ncbi.nlm.nih.gov/37443734/) |
+| GSE232669 | deseq2_wald | 2 | 0 | 2 | 0 | 0 | [Hao 2026 (PMID:42230569)](https://pubmed.ncbi.nlm.nih.gov/42230569/) |
+| GSE234766 | deseq2_wald | 2 | 0 | 2 | 0 | 0 | [Rudibaugh 2023 (PMID:37398046)](https://pubmed.ncbi.nlm.nih.gov/37398046/) |
+| GSE234767 | deseq2_wald | 2 | 0 | 2 | 0 | 0 | [Rudibaugh 2023 (PMID:37398046)](https://pubmed.ncbi.nlm.nih.gov/37398046/) |
+| GSE241071 | deseq2_wald | 2 | 0 | 2 | 0 | 0 | [Hao 2026 (PMID:42230569)](https://pubmed.ncbi.nlm.nih.gov/42230569/) |
+| GSE247159 | deseq2_wald | 4 | 0 | 4 | 0 | 0 | [Mohammadnia 2024 (PMID:38601917)](https://pubmed.ncbi.nlm.nih.gov/38601917/) |
+| GSE252522 | deseq2_wald | 2 | 0 | 0 | 2 | 0 | [Dony 2025 (PMID:39951527)](https://pubmed.ncbi.nlm.nih.gov/39951527/) |
+| GSE262517 | deseq2_wald | 2 | 0 | 1 | 0 | 1 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262517) |
+| GSE274212 | deseq2_wald | 3 | 3 | 0 | 0 | 0 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274212) |
+| GSE275931 | deseq2_wald | 1 | 0 | 1 | 0 | 0 | [LaNoce 2024 (PMID:39569018)](https://pubmed.ncbi.nlm.nih.gov/39569018/) |
+| GSE286054 | deseq2_wald | 1 | 0 | 1 | 0 | 0 | [Dang 2021 (PMID:32051547)](https://pubmed.ncbi.nlm.nih.gov/32051547/) |
+| GSE294524 | deseq2_wald | 2 | 0 | 2 | 0 | 0 | [Wang 2026 (PMID:41586936)](https://pubmed.ncbi.nlm.nih.gov/41586936/) |
+| GSE304103 | deseq2_wald | 12 | 0 | 12 | 0 | 0 | [Lopez-Rodriguez 2025 (PMID:41106325)](https://pubmed.ncbi.nlm.nih.gov/41106325/) |
+| GSE315127 | deseq2_wald | 9 | 9 | 0 | 0 | 0 | [Zhang 2026 (PMID:42808816)](https://pubmed.ncbi.nlm.nih.gov/42808816/) |
+| GSE316010 | deseq2_wald | 1 | 0 | 1 | 0 | 0 | [Mendez-Vazquez 2026 (PMID:42167917)](https://pubmed.ncbi.nlm.nih.gov/42167917/) |
+| GSE324518 | limma_voom_mor_v1 | 2 | 0 | 2 | 0 | 0 | [Yu 2026 (PMID:42805933)](https://pubmed.ncbi.nlm.nih.gov/42805933/) |
+| GSE335920 | limma_voom_mor_v1 | 18 | 0 | 0 | 0 | 18 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE335920) |
+| GSE348515 | deseq2_wald | 4 | 0 | 0 | 0 | 4 | [No linked PMID in GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE348515) |
+| GSE63935 | limma_trend | 130 | 0 | 130 | 0 | 0 | [Schwartz 2015 (PMID:26392547)](https://pubmed.ncbi.nlm.nih.gov/26392547/) |
