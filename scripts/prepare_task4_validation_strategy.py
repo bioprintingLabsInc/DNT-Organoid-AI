@@ -164,7 +164,7 @@ Across the **60 provisionally binary-labeled chemicals** (**43 Positive**, **17 
    - `DEAB` (`2` comparisons across `2` datasets: `GSE232669`, `GSE241071`)
    - Grouping by `chemical_group_id` keeps all cross-study replicates of each chemical strictly in one partition.
 3. **Study-Family & Shared-Control Constraint (`GSE63935` Dominance):**
-   - `GSE63935` alone contains **47 of 60 binary chemicals** (`31/43` Positive, `16/17` Negative). Only `1` Negative chemical (`Saccharin` in `GSE171566`) is independent of `GSE63935`.
+   - `GSE63935` alone contains **47 of 60 binary chemicals** (`31/43` Positive, `16/17` Negative). Only `1` Negative chemical (`L-ascorbic acid (vitamin C)` in `GSE171566`) is independent of `GSE63935`.
    - **Feasibility Conclusion:** The proposed **75:25 allocation (`45` Dev [`33P / 12N`] : `15` Test [`10P / 5N`])** is **100% feasible** under whole-chemical + stereoisomer-connectivity + multi-dataset chemical grouping (verified in `draft_partition_manifest_75_25.csv` with `0` chemical/group overlap and `0` connectivity overlap). However, **strict whole-dataset (`GSE`-level) isolation is mathematically impossible** for any split containing negatives in both Development and Test because `16/17` negatives originate from `GSE63935`. Therefore:
      - Shared-control / batch dependence within `GSE63935` is explicitly documented as a study-family limitation.
      - Adaptive Stage 8B co-response networks fitted on `GSE63935` must never pool test chemicals into training modules.
