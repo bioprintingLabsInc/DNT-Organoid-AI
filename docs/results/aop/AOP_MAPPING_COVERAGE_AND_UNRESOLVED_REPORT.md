@@ -21,8 +21,11 @@
 - **Non-Human Mammalian Only (Quarantined from Human-Only Score):** 4
 - **Mappings with Documented Uncertainty / Conflicting Context:** 74
 
-## 3. Transcriptomic Cohort Coverage & Unresolved Items
-- **Stage 9 Consolidated Contrasts Inspected:** 242 (26 accepted datasets, 112 active chemicals; 28-dataset candidate cohort preserved separately)
+## 3. Transcriptomic Cohort Coverage, 242 vs. 254 Reconciliation & Unresolved Items
+- **Stage 9 Consolidated Accepted Contrasts Inspected:** 242 (26 accepted datasets, 112 active chemicals)
+- **Additional Candidate Contrasts (254 − 242 = 12, `CANDIDATE_PENDING_APPROVAL`):**
+  - **`GSE164788` (8 comparisons):** Metformin (`0.3, 1.0, 3.0, 10.0 µM`), Resveratrol (`1.0, 10.0 µM`), and Rotenone (`1.0, 10.0 µM`) in human ReNcell VM neural/glial cells (`CANDIDATE_PENDING_APPROVAL` — excluded from active Stage 9/10 modeling until team approval).
+  - **`GSE247159` (4 comparisons):** Metformin (`1000.0 µM`) across adult/pediatric `A2B5+` / `A2B5-` primary human brain oligodendrocyte-lineage cells (`CANDIDATE_PENDING_APPROVAL` — excluded from active Stage 9/10 modeling until team approval).
 - **Contrasts with Local Stage 7B/8C CSVs on Workstation:** 242
 - **Contrasts Archived in Google Drive (Not Local):** 0
 - **Generated Key-Event Perturbation Scores:** 31702
