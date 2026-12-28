@@ -1,0 +1,32 @@
+{
+  "id": 402,
+  "title": "Cognitive function, decreased ",
+  "short_name": "Cognitive function, decreased ",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2024-07-25T17:23:57.000-04:00",
+  "biological_organization": "Individual",
+  "event_components": [
+    {
+      "id": 215,
+      "process": {
+        "term": "learning or memory",
+        "source_id": "GO:0007611"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    },
+    {
+      "id": 216,
+      "process": {
+        "term": "cognition",
+        "source_id": "GO:0050890"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 961,
+  "title": "Increased, Clearance of thyroxine from serum",
+  "short_name": "Increased, Clearance of thyroxine from serum",
+  "created_at": "2016-11-29T18:41:28.000-05:00",
+  "updated_at": "2021-01-26T10:41:19.000-05:00",
+  "biological_organization": "Tissue",
+  "organ_term": {
+    "official_name": "liver",
+    "source_id": "UBERON:0002107"
+  },
+  "event_components": [
+    {
+      "id": 506,
+      "process": {
+        "term": "metabolic process",
+        "source_id": "GO:0008152"
+      },
+      "object": {
+        "term": "thyroxine",
+        "source_id": "CHEBI:30660"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 382,
+  "title": "Aberrant, Dendritic morphology",
+  "short_name": "Aberrant, Dendritic morphology",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2017-09-16T10:14:27.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 60,
+      "process": {
+        "term": "dendrite morphogenesis",
+        "source_id": "GO:0048813"
+      },
+      "object": {
+        "term": "dendrite",
+        "source_id": "GO:0030425"
+      },
+      "action": {
+        "term": "abnormal",
+        "source_id": "4"
+      }
+    }
+  ]
+}

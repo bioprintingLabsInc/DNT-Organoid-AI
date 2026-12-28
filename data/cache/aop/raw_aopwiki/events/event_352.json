@@ -1,0 +1,25 @@
+{
+  "id": 352,
+  "title": "N/A, Neurodegeneration",
+  "short_name": "N/A, Neurodegeneration",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2021-02-23T05:07:07.000-05:00",
+  "biological_organization": "Tissue",
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 58,
+      "process": {
+        "term": "neurodegeneration",
+        "source_id": "MP:0002229"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

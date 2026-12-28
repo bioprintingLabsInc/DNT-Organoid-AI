@@ -1,0 +1,29 @@
+{
+  "id": 424,
+  "title": "Inhibition, Na+/I- symporter (NIS)",
+  "short_name": "Inhibition, Na+/I- symporter (NIS)",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2026-04-27T05:31:38.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "thyroid follicular cell",
+    "source_id": "CL:0002258"
+  },
+  "event_components": [
+    {
+      "id": 235,
+      "process": {
+        "term": "sodium:iodide symporter activity",
+        "source_id": "GO:0008507"
+      },
+      "object": {
+        "term": "sodium/iodide cotransporter",
+        "source_id": "PR:000015171"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

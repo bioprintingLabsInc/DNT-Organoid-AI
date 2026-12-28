@@ -1,0 +1,21 @@
+{
+  "id": 560,
+  "title": "Abnormal, Foraging activity and behavior",
+  "short_name": "Abnormal, Foraging activity and behavior",
+  "created_at": "2016-11-29T18:41:25.000-05:00",
+  "updated_at": "2018-06-07T10:51:36.000-04:00",
+  "biological_organization": "Individual",
+  "event_components": [
+    {
+      "id": 302,
+      "process": {
+        "term": "foraging behavior",
+        "source_id": "GO:0060756"
+      },
+      "action": {
+        "term": "abnormal",
+        "source_id": "4"
+      }
+    }
+  ]
+}

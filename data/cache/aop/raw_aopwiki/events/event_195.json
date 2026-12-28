@@ -1,0 +1,29 @@
+{
+  "id": 195,
+  "title": "Inhibition, NMDARs",
+  "short_name": "Inhibition, NMDARs",
+  "created_at": "2016-11-29T18:41:23.000-05:00",
+  "updated_at": "2017-09-16T10:14:24.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 685,
+      "process": {
+        "term": "NMDA glutamate receptor activity",
+        "source_id": "GO:0004972"
+      },
+      "object": {
+        "term": "NMDA selective glutamate receptor complex",
+        "source_id": "GO:0017146"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

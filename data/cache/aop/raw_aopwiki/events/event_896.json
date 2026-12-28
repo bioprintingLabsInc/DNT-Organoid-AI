@@ -1,0 +1,21 @@
+{
+  "id": 896,
+  "title": "Parkinsonian motor deficits",
+  "short_name": "Parkinsonian motor deficits",
+  "created_at": "2016-11-29T18:41:27.000-05:00",
+  "updated_at": "2018-03-12T12:44:17.000-04:00",
+  "biological_organization": "Individual",
+  "event_components": [
+    {
+      "id": 11,
+      "object": {
+        "term": "Parkinsonian disorders",
+        "source_id": "D020734"
+      },
+      "action": {
+        "term": "occurrence",
+        "source_id": "3"
+      }
+    }
+  ]
+}

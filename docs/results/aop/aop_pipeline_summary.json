@@ -1,0 +1,71 @@
+{
+  "enable_aop_integration": false,
+  "enable_aop_features_for_training": false,
+  "enable_aop_ui": false,
+  "standalone_mode_executed": true,
+  "database_provenance": {
+    "database_version": "AOP-Wiki-API-2026-12-28",
+    "retrieval_date_utc": "2026-12-28T18:03:18Z",
+    "n_aops": 14,
+    "n_oecd_endorsed": 8,
+    "n_under_development": 6,
+    "n_mappings": 131,
+    "duplicate_events_collapsed": 0,
+    "dnt_processes_covered": [
+      "Apoptosis",
+      "Mitochondrial dysfunction",
+      "Myelination",
+      "Neural network formation and function",
+      "Neural stem cell proliferation",
+      "Neurite outgrowth",
+      "Neuroinflammation",
+      "Neuronal differentiation",
+      "Neuronal migration",
+      "Oxidative stress",
+      "Synapse formation",
+      "Thyroid hormone signaling"
+    ]
+  },
+  "stage9_contrasts_inspected": 242,
+  "contrasts_with_local_stage7b_8c_files": 242,
+  "contrasts_archived_in_google_drive": 0,
+  "key_event_scores_generated": 31702,
+  "milestone_model_configurations": [
+    {
+      "config_id": "Model A",
+      "milestone": "Milestone 1 (Active Baseline)",
+      "includes_transcriptomic_signature": true,
+      "includes_aop_features": false,
+      "includes_chemical_descriptors": false,
+      "enabled_by_default": true,
+      "description": "Transcriptomic genetic signature only (validated Milestone 1 baseline)."
+    },
+    {
+      "config_id": "Model B",
+      "milestone": "Milestone 2 (Disabled Pending Approval)",
+      "includes_transcriptomic_signature": true,
+      "includes_aop_features": true,
+      "includes_chemical_descriptors": false,
+      "enabled_by_default": false,
+      "description": "Transcriptomic genetic signature + AOP key-event features."
+    },
+    {
+      "config_id": "Model C",
+      "milestone": "Milestone 2 (Disabled Pending Approval)",
+      "includes_transcriptomic_signature": true,
+      "includes_aop_features": false,
+      "includes_chemical_descriptors": true,
+      "enabled_by_default": false,
+      "description": "Transcriptomic genetic signature + Stage 8E chemical descriptors."
+    },
+    {
+      "config_id": "Model D",
+      "milestone": "Milestone 2 (Disabled Pending Approval)",
+      "includes_transcriptomic_signature": true,
+      "includes_aop_features": true,
+      "includes_chemical_descriptors": true,
+      "enabled_by_default": false,
+      "description": "Transcriptomic genetic signature + AOP features + Stage 8E chemical descriptors."
+    }
+  ]
+}

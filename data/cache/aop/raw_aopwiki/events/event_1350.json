@@ -1,0 +1,29 @@
+{
+  "id": 1350,
+  "title": "Increased, glutamate",
+  "short_name": "Increased, glutamate",
+  "created_at": "2017-04-14T15:03:14.000-04:00",
+  "updated_at": "2021-10-11T14:58:11.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 823,
+      "process": {
+        "term": "synaptic transmission, glutamatergic",
+        "source_id": "GO:0035249"
+      },
+      "object": {
+        "term": "L-glutamate(1-)",
+        "source_id": "CHEBI:29985"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

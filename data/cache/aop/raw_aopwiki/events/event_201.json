@@ -1,0 +1,13 @@
+{
+  "id": 201,
+  "title": "Binding of antagonist, NMDA receptors",
+  "short_name": "Binding of antagonist, NMDA receptors",
+  "created_at": "2016-11-29T18:41:23.000-05:00",
+  "updated_at": "2018-06-13T08:23:48.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": []
+}

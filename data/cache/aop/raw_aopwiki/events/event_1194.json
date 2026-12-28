@@ -1,0 +1,25 @@
+{
+  "id": 1194,
+  "title": "Increase, DNA damage",
+  "short_name": "Increase, DNA Damage",
+  "created_at": "2016-11-29T18:41:30.000-05:00",
+  "updated_at": "2019-05-08T12:28:46.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "eukaryotic cell",
+    "source_id": "CL:0000255"
+  },
+  "event_components": [
+    {
+      "id": 645,
+      "object": {
+        "term": "deoxyribonucleic acid",
+        "source_id": "CHEBI:16991"
+      },
+      "action": {
+        "term": "functional change",
+        "source_id": "7"
+      }
+    }
+  ]
+}

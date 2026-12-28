@@ -25,6 +25,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.aop.config import ENABLE_AOP_UI
+from src.aop.ui import render_aop_explorer_tab
 from src.app.cloud_data import load_cloud_governance_bundle
 from src.app.dashboard_data import (
     answer_seven_research_questions,
@@ -274,17 +276,21 @@ if _require_auth and current_user is None:
 # Top-Level Navigation
 # -----------------------------------------------------------------------------
 st.sidebar.markdown("## 🧭 Navigation")
+nav_options = [
+    "☁️ Governed Cloud Explorer & Workbook",
+    "📊 Master Pipeline Dashboard",
+    "👥 Research Team Collaboration & Review",
+    "🧬 Treatment-Response Explorer (Ad-Hoc)",
+    "📋 GSM Metadata & Invariants",
+    "❓ Seven Research Questions",
+    "📥 Master Dataset Export (7-Sheet)",
+]
+if ENABLE_AOP_UI:
+    nav_options.append("🧩 AOP Evidence Explorer (Milestone 2)")
+
 nav_choice = st.sidebar.radio(
     "Select View",
-    options=[
-        "☁️ Governed Cloud Explorer & Workbook",
-        "📊 Master Pipeline Dashboard",
-        "👥 Research Team Collaboration & Review",
-        "🧬 Treatment-Response Explorer (Ad-Hoc)",
-        "📋 GSM Metadata & Invariants",
-        "❓ Seven Research Questions",
-        "📥 Master Dataset Export (7-Sheet)",
-    ],
+    options=nav_options,
     index=0,
 )
 
@@ -1294,3 +1300,6 @@ elif nav_choice == "📥 Master Dataset Export (7-Sheet)":
         use_container_width=True,
         type="primary",
     )
+
+elif ENABLE_AOP_UI and nav_choice == "🧩 AOP Evidence Explorer (Milestone 2)":
+    render_aop_explorer_tab()

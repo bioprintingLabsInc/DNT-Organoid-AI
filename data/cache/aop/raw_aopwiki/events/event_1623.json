@@ -1,0 +1,29 @@
+{
+  "id": 1623,
+  "title": "Occurrence, Focal Seizure",
+  "short_name": "Occurrence, Focal Seizure",
+  "created_at": "2019-04-22T15:17:02.000-04:00",
+  "updated_at": "2020-05-20T01:40:21.000-04:00",
+  "biological_organization": "Tissue",
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 737,
+      "process": {
+        "term": "EEG with focal epileptiform discharges",
+        "source_id": "HP:0011185"
+      },
+      "object": {
+        "term": "neuron",
+        "source_id": "CL:0000540"
+      },
+      "action": {
+        "term": "occurrence",
+        "source_id": "3"
+      }
+    }
+  ]
+}

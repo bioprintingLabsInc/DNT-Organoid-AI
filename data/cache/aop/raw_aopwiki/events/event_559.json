@@ -1,0 +1,29 @@
+{
+  "id": 559,
+  "title": "Activation, Nicotinic acetylcholine receptor",
+  "short_name": "Activation, Nicotinic acetylcholine receptor",
+  "created_at": "2016-11-29T18:41:25.000-05:00",
+  "updated_at": "2018-06-07T09:33:27.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 301,
+      "process": {
+        "term": "acetylcholine receptor activity",
+        "source_id": "GO:0015464"
+      },
+      "object": {
+        "term": "Nicotinic acetylcholine receptor",
+        "source_id": "FMA:61796"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

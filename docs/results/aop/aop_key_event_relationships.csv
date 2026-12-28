@@ -1,0 +1,15 @@
+ker_id,aop_id,upstream_event_id,downstream_event_id,adjacency,weight_of_evidence,quantitative_understanding,source_url
+0,3,177,890,adjacent,HIGH (OECD WPHA/WNT Endorsed),Low/Moderate,https://aopwiki.org/relationships/0
+0,12,201,195,adjacent,HIGH (OECD WPHA/WNT Endorsed),Low/Moderate,https://aopwiki.org/relationships/0
+0,13,201,195,adjacent,HIGH (OECD WPHA/WNT Endorsed; OECD No. 377 DNT),Low/Moderate,https://aopwiki.org/relationships/0
+0,17,1487,1538,adjacent,HIGH (OECD WPHA/WNT Endorsed; OECD No. 377 DNT),Low/Moderate,https://aopwiki.org/relationships/0
+0,42,279,277,adjacent,HIGH (OECD WPHA/WNT Endorsed; OECD No. 377 DNT),Low/Moderate,https://aopwiki.org/relationships/0
+0,48,388,389,adjacent,HIGH (OECD WPHA/WNT Endorsed),Low/Moderate,https://aopwiki.org/relationships/0
+0,54,424,425,adjacent,HIGH (OECD WPHA/WNT Endorsed; OECD No. 377 DNT),Low/Moderate,https://aopwiki.org/relationships/0
+0,134,424,425,adjacent,MODERATE (Under Development; mammalian rodent/human T4 homology),Low/Moderate,https://aopwiki.org/relationships/0
+0,152,957,958,adjacent,MODERATE (Under Development; human TTR serum binding),Low/Moderate,https://aopwiki.org/relationships/0
+0,260,1508,1392,adjacent,MODERATE (Under Development),Low/Moderate,https://aopwiki.org/relationships/0
+0,281,12,10,adjacent,MODERATE (Under Development),Low/Moderate,https://aopwiki.org/relationships/0
+0,300,1656,756,adjacent,MODERATE (Under Development; OECD No. 377 DNT),Low/Moderate,https://aopwiki.org/relationships/0
+0,405,12,10,adjacent,LOW_TO_MODERATE (Under Development),Low/Moderate,https://aopwiki.org/relationships/0
+0,442,1353,1977,adjacent,HIGH (OECD WPHA/WNT Endorsed),Low/Moderate,https://aopwiki.org/relationships/0

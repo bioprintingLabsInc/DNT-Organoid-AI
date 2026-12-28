@@ -1,0 +1,33 @@
+{
+  "id": 12,
+  "title": "Acetylcholinesterase (AchE) Inhibition",
+  "short_name": "AchE Inhibition",
+  "created_at": "2016-11-29T18:41:22.000-05:00",
+  "updated_at": "2020-04-29T17:21:36.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "eukaryotic cell",
+    "source_id": "CL:0000255"
+  },
+  "organ_term": {
+    "official_name": "nervous system",
+    "source_id": "UBERON:0001016"
+  },
+  "event_components": [
+    {
+      "id": 75,
+      "process": {
+        "term": "acetylcholinesterase activity",
+        "source_id": "GO:0003990"
+      },
+      "object": {
+        "term": "acetylcholinesterase",
+        "source_id": "PR:000003626"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

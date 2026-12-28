@@ -1,0 +1,47 @@
+{
+  "id": 39,
+  "title": "Increased Cholinergic Signaling",
+  "short_name": "Increased Cholinergic Signaling",
+  "created_at": "2016-11-29T18:41:22.000-05:00",
+  "updated_at": "2019-12-20T17:32:12.000-05:00",
+  "biological_organization": "Organ",
+  "organ_term": {
+    "official_name": "nervous system",
+    "source_id": "UBERON:0001016"
+  },
+  "event_components": [
+    {
+      "id": 80,
+      "process": {
+        "term": "ataxia",
+        "source_id": "MP:0001393"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    },
+    {
+      "id": 81,
+      "process": {
+        "term": "hyperactivity",
+        "source_id": "MP:0001399"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    },
+    {
+      "id": 82,
+      "process": {
+        "term": "paralysis",
+        "source_id": "MP:0000753"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

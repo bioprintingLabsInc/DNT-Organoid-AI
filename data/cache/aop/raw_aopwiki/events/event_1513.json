@@ -1,0 +1,21 @@
+{
+  "id": 1513,
+  "title": "General Apoptosis",
+  "short_name": "General Apoptosis",
+  "created_at": "2018-04-04T14:30:27.000-04:00",
+  "updated_at": "2023-10-18T12:20:28.000-04:00",
+  "biological_organization": "Cellular",
+  "event_components": [
+    {
+      "id": 970,
+      "process": {
+        "term": "increased apoptosis",
+        "source_id": "MP:0006042"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

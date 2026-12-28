@@ -1,0 +1,25 @@
+{
+  "id": 959,
+  "title": "Increased, Free serum thyroxine (T4)",
+  "short_name": "Increased, Free serum thyroxine (T4)",
+  "created_at": "2016-11-29T18:41:28.000-05:00",
+  "updated_at": "2017-09-16T10:16:49.000-04:00",
+  "biological_organization": "Tissue",
+  "organ_term": {
+    "official_name": "blood",
+    "source_id": "UBERON:0000178"
+  },
+  "event_components": [
+    {
+      "id": 504,
+      "object": {
+        "term": "thyroxine",
+        "source_id": "CHEBI:30660"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

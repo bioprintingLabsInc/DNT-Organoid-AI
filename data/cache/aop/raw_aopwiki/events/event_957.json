@@ -1,0 +1,29 @@
+{
+  "id": 957,
+  "title": "Binding, Transthyretin in serum",
+  "short_name": "Binding, Transthyretin in serum",
+  "created_at": "2016-11-29T18:41:28.000-05:00",
+  "updated_at": "2026-04-22T05:02:02.000-04:00",
+  "biological_organization": "Molecular",
+  "organ_term": {
+    "official_name": "serum",
+    "source_id": "UBERON:0001977"
+  },
+  "event_components": [
+    {
+      "id": 503,
+      "process": {
+        "term": "binding",
+        "source_id": "GO:0005488"
+      },
+      "object": {
+        "term": "transthyretin",
+        "source_id": "PR:000016801"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": 1488,
+  "title": "Glutamate dyshomeostasis",
+  "short_name": "Glutamate dyshomeostasis",
+  "created_at": "2017-11-09T04:04:17.000-05:00",
+  "updated_at": "2022-07-15T09:45:16.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "neural cell",
+    "source_id": "CL:0002319"
+  },
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": []
+}

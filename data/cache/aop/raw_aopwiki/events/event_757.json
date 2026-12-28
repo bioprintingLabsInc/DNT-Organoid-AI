@@ -1,0 +1,29 @@
+{
+  "id": 757,
+  "title": "Hippocampal anatomy, Altered ",
+  "short_name": "Hippocampal anatomy, Altered ",
+  "created_at": "2016-11-29T18:41:26.000-05:00",
+  "updated_at": "2024-07-24T23:09:08.000-04:00",
+  "biological_organization": "Tissue",
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 707,
+      "process": {
+        "term": "brain development",
+        "source_id": "GO:0007420"
+      },
+      "object": {
+        "term": "hippocampal formation",
+        "source_id": "UBERON:0002421"
+      },
+      "action": {
+        "term": "morphological change",
+        "source_id": "8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": 1788,
+  "title": "Status epilepticus",
+  "short_name": "Status epilepticus",
+  "created_at": "2020-05-21T18:18:54.000-04:00",
+  "updated_at": "2020-05-21T18:26:15.000-04:00",
+  "biological_organization": "Individual",
+  "event_components": [
+    {
+      "id": 738,
+      "process": {
+        "term": "secondary generalized seizure",
+        "source_id": "NBO:0000703"
+      },
+      "object": {
+        "term": "brain",
+        "source_id": "UBERON:0000955"
+      },
+      "action": {
+        "term": "occurrence",
+        "source_id": "3"
+      }
+    }
+  ]
+}

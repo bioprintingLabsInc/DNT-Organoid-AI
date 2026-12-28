@@ -1,0 +1,44 @@
+{
+  "id": 188,
+  "title": "Neuroinflammation",
+  "short_name": "Neuroinflammation",
+  "created_at": "2016-11-29T18:41:23.000-05:00",
+  "updated_at": "2022-07-15T09:54:27.000-04:00",
+  "biological_organization": "Tissue",
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 8,
+      "process": {
+        "term": "brain inflammation",
+        "source_id": "MP:0001847"
+      },
+      "object": {
+        "term": "microglial cell",
+        "source_id": "CL:0000129"
+      },
+      "action": {
+        "term": "pathological",
+        "source_id": "11"
+      }
+    },
+    {
+      "id": 9,
+      "process": {
+        "term": "brain inflammation",
+        "source_id": "MP:0001847"
+      },
+      "object": {
+        "term": "astrocyte",
+        "source_id": "CL:0000127"
+      },
+      "action": {
+        "term": "pathological",
+        "source_id": "11"
+      }
+    }
+  ]
+}

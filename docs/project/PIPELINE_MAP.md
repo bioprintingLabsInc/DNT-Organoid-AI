@@ -149,3 +149,9 @@ flowchart TD
 * **Components**:
   1. *DNT Signature Discovery* (Planned; Stage 11): Identifies minimal, robust gene/pathway signatures strictly within the training partition.
   2. *Model Training & Calibration* (Planned; Stage 12): Fits classifiers on training data, calibrates probabilistic scores on calibration partitions, and validates on untouched test sets.
+
+---
+
+### Milestone 2 Extensions (Implemented & Disabled by Default)
+* **Stage 8E Chemical Characterization** (`src/chemical_characterization/`): Standardized chemical identities, RDKit descriptors, Morgan fingerprints, and quarantine/leakage guards; deferred from Milestone 1 training.
+* **AOP Integration** (`src/aop/`): Authoritative OECD AOP-Wiki DNT database (`14` AOPs: `8` OECD WPHA/WNT-endorsed, `6` under development), standardized gene/GO/KEGG mappings, evidence-weighted Key Event scoring, and comparative Model A–D configurations. Controlled by `ENABLE_AOP_INTEGRATION = False`, `ENABLE_AOP_FEATURES_FOR_TRAINING = False`, and `ENABLE_AOP_UI = False` until explicit research-team approval.

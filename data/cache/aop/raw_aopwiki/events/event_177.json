@@ -1,0 +1,29 @@
+{
+  "id": 177,
+  "title": "Increase, Mitochondrial dysfunction",
+  "short_name": "Increase, Mitochondrial dysfunction",
+  "created_at": "2016-11-29T18:41:23.000-05:00",
+  "updated_at": "2026-02-11T07:06:25.000-05:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "eukaryotic cell",
+    "source_id": "CL:0000255"
+  },
+  "organ_term": {
+    "official_name": "organ",
+    "source_id": "UBERON:0000062"
+  },
+  "event_components": [
+    {
+      "id": 6,
+      "object": {
+        "term": "mitochondrion",
+        "source_id": "GO:0005739"
+      },
+      "action": {
+        "term": "functional change",
+        "source_id": "7"
+      }
+    }
+  ]
+}

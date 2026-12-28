@@ -1,0 +1,36 @@
+{
+  "id": 406,
+  "title": "decreased, Fertility",
+  "short_name": "decreased, Fertility",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2024-12-17T15:46:15.000-05:00",
+  "biological_organization": "Individual",
+  "event_components": [
+    {
+      "id": 35,
+      "process": {
+        "term": "fertility",
+        "source_id": "D005298"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    },
+    {
+      "id": 1064,
+      "process": {
+        "term": "fertilization",
+        "source_id": "GO:0009566"
+      },
+      "object": {
+        "term": "fertility",
+        "source_id": "D005298"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": 875,
+  "title": "Binding of agonist, Ionotropic glutamate receptors",
+  "short_name": "Binding of agonist, Ionotropic glutamate receptors",
+  "created_at": "2016-11-29T18:41:27.000-05:00",
+  "updated_at": "2017-09-16T10:15:07.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 229,
+      "process": {
+        "term": "ionotropic glutamate receptor activity",
+        "source_id": "GO:0004970"
+      },
+      "object": {
+        "term": "ionotropic glutamate receptor complex",
+        "source_id": "GO:0008328"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

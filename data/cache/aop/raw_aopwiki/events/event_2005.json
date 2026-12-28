@@ -1,0 +1,29 @@
+{
+  "id": 2005,
+  "title": "Altered neurotransmission in development",
+  "short_name": "neurotrasmission in development",
+  "created_at": "2022-05-16T08:25:23.000-04:00",
+  "updated_at": "2024-07-24T22:58:08.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 984,
+      "object": {
+        "term": "synapse",
+        "source_id": "GO:0045202"
+      },
+      "action": {
+        "term": "disrupted",
+        "source_id": "9"
+      }
+    }
+  ]
+}

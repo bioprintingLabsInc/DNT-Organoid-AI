@@ -1,0 +1,29 @@
+{
+  "id": 888,
+  "title": "Binding of inhibitor, NADH-ubiquinone oxidoreductase (complex I)",
+  "short_name": "Binding of inhibitor, NADH-ubiquinone oxidoreductase (complex I)",
+  "created_at": "2016-11-29T18:41:27.000-05:00",
+  "updated_at": "2018-03-28T04:51:46.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "eukaryotic cell",
+    "source_id": "CL:0000255"
+  },
+  "event_components": [
+    {
+      "id": 4,
+      "process": {
+        "term": "mitochondrial electron transport, NADH to ubiquinone",
+        "source_id": "GO:0006120"
+      },
+      "object": {
+        "term": "NADH-ubiquinone oxidoreductase chain 1",
+        "source_id": "PR:000031316"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

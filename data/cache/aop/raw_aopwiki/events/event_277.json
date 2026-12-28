@@ -1,0 +1,33 @@
+{
+  "id": 277,
+  "title": "Thyroid hormone synthesis, Decreased",
+  "short_name": "TH synthesis, Decreased",
+  "created_at": "2016-11-29T18:41:23.000-05:00",
+  "updated_at": "2022-11-04T09:25:39.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "thyroid follicular cell",
+    "source_id": "CL:0002258"
+  },
+  "organ_term": {
+    "official_name": "thyroid gland",
+    "source_id": "UBERON:0002046"
+  },
+  "event_components": [
+    {
+      "id": 214,
+      "process": {
+        "term": "thyroid hormone generation",
+        "source_id": "GO:0006590"
+      },
+      "object": {
+        "term": "thyroid hormone",
+        "source_id": "CHEBI:60311"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

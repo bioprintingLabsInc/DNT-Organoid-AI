@@ -1,0 +1,29 @@
+{
+  "id": 758,
+  "title": "Hippocampal Physiology, Altered",
+  "short_name": "Hippocampal Physiology, Altered",
+  "created_at": "2016-11-29T18:41:26.000-05:00",
+  "updated_at": "2024-07-24T23:15:42.000-04:00",
+  "biological_organization": "Tissue",
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 708,
+      "process": {
+        "term": "chemical synaptic transmission",
+        "source_id": "GO:0007268"
+      },
+      "object": {
+        "term": "synapse",
+        "source_id": "GO:0045202"
+      },
+      "action": {
+        "term": "abnormal",
+        "source_id": "4"
+      }
+    }
+  ]
+}

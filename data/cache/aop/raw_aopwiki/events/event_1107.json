@@ -1,0 +1,21 @@
+{
+  "id": 1107,
+  "title": "Weakened, Colony",
+  "short_name": "Weakened, Colony",
+  "created_at": "2016-11-29T18:41:29.000-05:00",
+  "updated_at": "2018-06-07T11:04:32.000-04:00",
+  "biological_organization": "Population",
+  "event_components": [
+    {
+      "id": 303,
+      "process": {
+        "term": "colony collapse",
+        "source_id": "D056631"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

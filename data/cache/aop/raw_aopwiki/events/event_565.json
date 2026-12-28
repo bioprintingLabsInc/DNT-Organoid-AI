@@ -1,0 +1,32 @@
+{
+  "id": 565,
+  "title": "Reduced, Brood care",
+  "short_name": "Reduced, Brood care",
+  "created_at": "2016-11-29T18:41:25.000-05:00",
+  "updated_at": "2016-12-03T16:37:50.000-05:00",
+  "biological_organization": "Population",
+  "event_components": [
+    {
+      "id": 306,
+      "process": {
+        "term": "reproductive behavior",
+        "source_id": "GO:0019098"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    },
+    {
+      "id": 315,
+      "process": {
+        "term": "abnormal maternal nurturing",
+        "source_id": "MP:0001386"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

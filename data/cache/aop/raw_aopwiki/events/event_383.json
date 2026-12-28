@@ -1,0 +1,29 @@
+{
+  "id": 383,
+  "title": "Reduced, Presynaptic release of glutamate",
+  "short_name": "Reduced, Presynaptic release of glutamate",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2017-09-16T10:14:27.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 687,
+      "process": {
+        "term": "glutamate secretion",
+        "source_id": "GO:0014047"
+      },
+      "object": {
+        "term": "glutamate(1-)",
+        "source_id": "CHEBI:14321"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

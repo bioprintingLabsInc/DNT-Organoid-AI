@@ -1,0 +1,33 @@
+{
+  "id": 279,
+  "title": "Thyroperoxidase, Inhibition",
+  "short_name": "Thyroperoxidase, Inhibition",
+  "created_at": "2016-11-29T18:41:23.000-05:00",
+  "updated_at": "2025-11-18T08:29:00.000-05:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "thyroid follicular cell",
+    "source_id": "CL:0002258"
+  },
+  "organ_term": {
+    "official_name": "thyroid follicle",
+    "source_id": "UBERON:0005305"
+  },
+  "event_components": [
+    {
+      "id": 213,
+      "process": {
+        "term": "iodide peroxidase activity",
+        "source_id": "GO:0004447"
+      },
+      "object": {
+        "term": "thyroid peroxidase",
+        "source_id": "PR:000016584"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

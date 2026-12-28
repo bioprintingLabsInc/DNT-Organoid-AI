@@ -1,0 +1,159 @@
+{
+  "id": 260,
+  "title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+  "short_name": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+  "created_at": "2018-03-26T09:02:49.000-04:00",
+  "updated_at": "2024-07-23T22:02:53.000-04:00",
+  "corresponding_author": {
+    "id": 547,
+    "created_at": "2018-02-12T05:05:54.000-05:00",
+    "updated_at": "2020-01-31T11:00:03.000-05:00",
+    "subscribed": true,
+    "novice": true
+  },
+  "aop_stressors": [
+    {
+      "stressor_id": 57,
+      "stressor_name": "Acetaminophen"
+    },
+    {
+      "stressor_id": 350,
+      "stressor_name": "Enflurane"
+    },
+    {
+      "stressor_id": 351,
+      "stressor_name": "Halothane"
+    },
+    {
+      "stressor_id": 352,
+      "stressor_name": "Isoflurane"
+    },
+    {
+      "stressor_id": 353,
+      "stressor_name": "Methoxyflurane"
+    },
+    {
+      "stressor_id": 354,
+      "stressor_name": "Sevoflurane"
+    },
+    {
+      "stressor_id": 355,
+      "stressor_name": "Chemical:584015 (1-~13~C)Aniline"
+    },
+    {
+      "stressor_id": 356,
+      "stressor_name": "Chlorzoxazone"
+    },
+    {
+      "stressor_id": 357,
+      "stressor_name": "Titanium oxide (TiO)"
+    },
+    {
+      "stressor_id": 358,
+      "stressor_name": "Isoniazid"
+    },
+    {
+      "stressor_id": 360,
+      "stressor_name": "Ethanol"
+    }
+  ],
+  "aop_mies": [
+    {
+      "event_id": 1508,
+      "event": "CYP2E1 Activation",
+      "event_type": "MolecularInitiatingEvent"
+    },
+    {
+      "event_id": 1509,
+      "event": "Protein Adduct Formation",
+      "event_type": "MolecularInitiatingEvent"
+    }
+  ],
+  "aop_kes": [
+    {
+      "event_id": 1392,
+      "event": "Increase, Oxidative Stress ",
+      "event_type": "KeyEvent"
+    },
+    {
+      "event_id": 1511,
+      "event": "Lipid Peroxidation",
+      "event_type": "KeyEvent"
+    },
+    {
+      "event_id": 1512,
+      "event": "Unfolded Protein Response",
+      "event_type": "KeyEvent"
+    },
+    {
+      "event_id": 1513,
+      "event": "General Apoptosis",
+      "event_type": "KeyEvent"
+    }
+  ],
+  "aop_aos": [
+    {
+      "event_id": 1514,
+      "event": "Neurodegeneration",
+      "event_type": "AdverseOutcome"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": 3997,
+      "upstream_event_id": 1508,
+      "upstream_event": "CYP2E1 Activation",
+      "downstream_event_id": 1392,
+      "downstream_event": "Increase, Oxidative Stress "
+    },
+    {
+      "relation": 3998,
+      "upstream_event_id": 1392,
+      "upstream_event": "Increase, Oxidative Stress ",
+      "downstream_event_id": 1511,
+      "downstream_event": "Lipid Peroxidation"
+    },
+    {
+      "relation": 1620,
+      "upstream_event_id": 1511,
+      "upstream_event": "Lipid Peroxidation",
+      "downstream_event_id": 1509,
+      "downstream_event": "Protein Adduct Formation"
+    },
+    {
+      "relation": 1621,
+      "upstream_event_id": 1509,
+      "upstream_event": "Protein Adduct Formation",
+      "downstream_event_id": 1512,
+      "downstream_event": "Unfolded Protein Response"
+    },
+    {
+      "relation": 3999,
+      "upstream_event_id": 1392,
+      "upstream_event": "Increase, Oxidative Stress ",
+      "downstream_event_id": 1512,
+      "downstream_event": "Unfolded Protein Response"
+    },
+    {
+      "relation": 1623,
+      "upstream_event_id": 1511,
+      "upstream_event": "Lipid Peroxidation",
+      "downstream_event_id": 1513,
+      "downstream_event": "General Apoptosis"
+    },
+    {
+      "relation": 1624,
+      "upstream_event_id": 1512,
+      "upstream_event": "Unfolded Protein Response",
+      "downstream_event_id": 1513,
+      "downstream_event": "General Apoptosis"
+    },
+    {
+      "relation": 1625,
+      "upstream_event_id": 1513,
+      "upstream_event": "General Apoptosis",
+      "downstream_event_id": 1514,
+      "downstream_event": "Neurodegeneration"
+    }
+  ]
+}

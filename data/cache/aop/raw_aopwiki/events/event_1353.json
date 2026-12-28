@@ -1,0 +1,29 @@
+{
+  "id": 1353,
+  "title": "Binding to voltage-gated sodium channel",
+  "short_name": "Binding to VGSC",
+  "created_at": "2017-04-14T15:25:30.000-04:00",
+  "updated_at": "2024-07-31T11:33:42.000-04:00",
+  "biological_organization": "Molecular",
+  "cell_term": {
+    "official_name": "eukaryotic cell",
+    "source_id": "CL:0000255"
+  },
+  "organ_term": {
+    "official_name": "cell layer",
+    "source_id": "UBERON:0000119"
+  },
+  "event_components": [
+    {
+      "id": 985,
+      "process": {
+        "term": "voltage-gated sodium channel activity",
+        "source_id": "GO:0005248"
+      },
+      "action": {
+        "term": "disrupted",
+        "source_id": "9"
+      }
+    }
+  ]
+}

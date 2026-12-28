@@ -1,0 +1,29 @@
+{
+  "id": 752,
+  "title": "Altered, Meiotic chromosome dynamics",
+  "short_name": "Altered, Meiotic chromosome dynamics",
+  "created_at": "2016-11-29T18:41:26.000-05:00",
+  "updated_at": "2019-05-27T14:17:48.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "eukaryotic cell",
+    "source_id": "CL:0000255"
+  },
+  "event_components": [
+    {
+      "id": 371,
+      "process": {
+        "term": "chromosome movement towards spindle pole",
+        "source_id": "GO:0051305"
+      },
+      "object": {
+        "term": "chromosome",
+        "source_id": "GO:0005694"
+      },
+      "action": {
+        "term": "abnormal",
+        "source_id": "4"
+      }
+    }
+  ]
+}

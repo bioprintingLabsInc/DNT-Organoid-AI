@@ -134,6 +134,7 @@ class AnalysisRunConfig:
     enable_stage8b: bool = True
     enable_stage8c: bool = True
     enable_stage8d: bool = True
+    enable_aop_integration: bool = False
     r_binary_path: str = "Rscript"
     timeout_seconds: int = 600
     collision_disposition: dict[str, Any] | None = None
@@ -174,6 +175,8 @@ class AnalysisRunConfig:
             d["enable_single_cell_execution"] = True
         if self.enable_raw_read_execution:
             d["enable_raw_read_execution"] = True
+        if self.enable_aop_integration:
+            d["enable_aop_integration"] = True
         if not self.retain_per_contrast_stage8d_csvs:
             d["retain_per_contrast_stage8d_csvs"] = False
         if self.resume_stage8c_from_dir is not None:

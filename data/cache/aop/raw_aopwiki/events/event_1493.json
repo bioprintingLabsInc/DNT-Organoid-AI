@@ -1,0 +1,21 @@
+{
+  "id": 1493,
+  "title": "Increased Pro-inflammatory mediators",
+  "short_name": "Increased pro-inflammatory mediators",
+  "created_at": "2017-11-28T09:00:54.000-05:00",
+  "updated_at": "2024-09-17T08:35:11.000-04:00",
+  "biological_organization": "Tissue",
+  "event_components": [
+    {
+      "id": 695,
+      "process": {
+        "term": "acute inflammatory response",
+        "source_id": "GO:0002526"
+      },
+      "action": {
+        "term": "increased",
+        "source_id": "1"
+      }
+    }
+  ]
+}

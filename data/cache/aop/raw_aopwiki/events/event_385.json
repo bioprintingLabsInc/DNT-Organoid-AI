@@ -1,0 +1,29 @@
+{
+  "id": 385,
+  "title": "Decrease of synaptogenesis",
+  "short_name": "Synaptogenesis, Decreased ",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2017-09-16T10:14:27.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 62,
+      "process": {
+        "term": "synapse assembly",
+        "source_id": "GO:0007416"
+      },
+      "object": {
+        "term": "synapse",
+        "source_id": "GO:0045202"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

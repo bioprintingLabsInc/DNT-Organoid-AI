@@ -1,0 +1,29 @@
+{
+  "id": 52,
+  "title": "Decreased, Calcium influx",
+  "short_name": "Decreased, Calcium influx",
+  "created_at": "2016-11-29T18:41:22.000-05:00",
+  "updated_at": "2018-06-13T08:26:22.000-04:00",
+  "biological_organization": "Cellular",
+  "cell_term": {
+    "official_name": "neuron",
+    "source_id": "CL:0000540"
+  },
+  "event_components": [
+    {
+      "id": 54,
+      "process": {
+        "term": "calcium ion transport",
+        "source_id": "GO:0006816"
+      },
+      "object": {
+        "term": "calcium ion",
+        "source_id": "CHEBI:39124"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

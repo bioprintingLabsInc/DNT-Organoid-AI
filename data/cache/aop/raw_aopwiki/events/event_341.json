@@ -1,0 +1,32 @@
+{
+  "id": 341,
+  "title": "Impairment, Learning and memory",
+  "short_name": "Impairment, Learning and memory",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2026-04-27T05:48:07.000-04:00",
+  "biological_organization": "Individual",
+  "event_components": [
+    {
+      "id": 59,
+      "process": {
+        "term": "learning",
+        "source_id": "GO:0007612"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    },
+    {
+      "id": 64,
+      "process": {
+        "term": "memory",
+        "source_id": "GO:0007613"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

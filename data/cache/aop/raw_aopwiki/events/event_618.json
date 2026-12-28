@@ -1,0 +1,25 @@
+{
+  "id": 618,
+  "title": "Decreased, Neuronal network function in adult brain",
+  "short_name": "Decreased, Neuronal network function in adult brain",
+  "created_at": "2016-11-29T18:41:25.000-05:00",
+  "updated_at": "2017-09-16T10:15:07.000-04:00",
+  "biological_organization": "Organ",
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 63,
+      "process": {
+        "term": "synaptic signaling",
+        "source_id": "GO:0099536"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}

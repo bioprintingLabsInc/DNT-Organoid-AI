@@ -1,0 +1,25 @@
+{
+  "id": 386,
+  "title": "Decrease of neuronal network function",
+  "short_name": "Neuronal network function, Decreased",
+  "created_at": "2016-11-29T18:41:24.000-05:00",
+  "updated_at": "2018-05-28T11:36:00.000-04:00",
+  "biological_organization": "Organ",
+  "organ_term": {
+    "official_name": "brain",
+    "source_id": "UBERON:0000955"
+  },
+  "event_components": [
+    {
+      "id": 63,
+      "process": {
+        "term": "synaptic signaling",
+        "source_id": "GO:0099536"
+      },
+      "action": {
+        "term": "decreased",
+        "source_id": "2"
+      }
+    }
+  ]
+}
